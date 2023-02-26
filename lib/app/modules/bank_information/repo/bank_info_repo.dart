@@ -1,0 +1,58 @@
+import 'package:get/get.dart';
+import 'package:paystation/app/api_providers/api_manager.dart';
+import 'package:paystation/app/api_providers/api_manager_ineterface.dart';
+import 'package:paystation/app/api_providers/api_url.dart';
+import 'package:paystation/app/models/bank_model.dart';
+import 'package:paystation/app/models/user_bank_information_model.dart';
+import 'package:paystation/app/modules/bank_information/repo/interface.dart';
+import 'package:paystation/app/services/auth_service.dart';
+
+class BankInfoRepository extends BankInfoRepositoryInterface {
+  final APIManagerInterface _apiManagerInterface = APIManager();
+  @override
+  Future<List<BankModel>> getBankList() async {
+    final response = await _apiManagerInterface.get(ApiClient.bankList + '1');
+
+    print('bank list: ${response}');
+    return List.from(response.map((item) => BankModel.fromJson(item)));
+  }
+
+  @override
+  Future saveBankInfo(String bankId, String accountName, String accounNo, String routingNo) async {
+    String token = Get.find<AuthService>().currentUser.value.token!;
+
+    print(token);
+
+    Map bankData = {
+      'bank_id': bankId,
+      'acc_name': accountName ?? '',
+      'acc_no': accounNo,
+      'routing_no': routingNo ?? '',
+    };
+
+    var headers = {'token': token};
+
+    final response = await _apiManagerInterface.postAPICallWithHeader(ApiClient.bankInfoSave, bankData, headers);
+
+    print('bank save: ${response}');
+    return response;
+  }
+
+  @override
+  Future<List<UserBankInformationModel>> getBankInfo() async {
+    String token = Get.find<AuthService>().currentUser.value.token!;
+
+    print(token);
+
+    Map bankData = {
+      'bank_id': 'all',
+    };
+
+    var headers = {'token': token};
+
+    final response = await _apiManagerInterface.postAPICallWithHeader(ApiClient.getBankInformation, bankData, headers);
+
+    print('bank info: ${response}');
+    return List.from(response.map((item) => UserBankInformationModel.fromJson(item)));
+  }
+}

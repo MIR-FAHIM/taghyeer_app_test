@@ -1,0 +1,81 @@
+import 'package:get/get.dart';
+import 'package:paystation/app/api_providers/api_manager.dart';
+import 'package:paystation/app/api_providers/api_manager_ineterface.dart';
+import 'package:paystation/app/api_providers/api_url.dart';
+import 'package:paystation/app/models/service_fee_model.dart';
+import 'package:paystation/app/modules/account_setting/repo/interface.dart';
+import 'package:paystation/app/services/auth_service.dart';
+
+class AccountSettingRepository extends AccountSettingRepositoryInterface {
+  final APIManagerInterface _apiManagerInterface = APIManager();
+  @override
+  Future saveAccountInfo(
+    String name,
+    String nid,
+    String email,
+    String mobile,
+    String divisionId,
+    String districtID,
+    String thanaId,
+    String unionId,
+    String wordNo,
+    String permAddress,
+    String presentAddress,
+  ) async {
+    String token = Get.find<AuthService>().currentUser.value.token!;
+
+    print(token);
+
+    Map accountData = {
+      'customer_name': name,
+      'nid': nid,
+      'email': email,
+      'personal_mobile': mobile,
+      'division_id': divisionId,
+      'district_id': districtID,
+      'thana_id': thanaId,
+      'union_id': unionId,
+      'word_no': wordNo,
+      'premanent': permAddress,
+      'present': presentAddress
+    };
+
+    var headers = {'token': token};
+
+    final response = await _apiManagerInterface.postAPICallWithHeader(ApiClient.saveInfo, accountData, headers);
+
+    print('account save: ${response}');
+    return response;
+  }
+
+  @override
+  Future accountInfo() async {
+    String token = Get.find<AuthService>().currentUser.value.token!;
+
+    print(token);
+
+    Map accountData = {};
+
+    var headers = {'token': token};
+
+    final response = await _apiManagerInterface.postAPICallWithHeader(ApiClient.saveInfo, accountData, headers);
+
+    print('account data: ${response}');
+    return response;
+  }
+
+  @override
+  Future<ServiceFeeModel> getServiceFee() async {
+    // String token = Get.find<AuthService>().currentUser.value.token!;
+
+    // var headers = {'token': 'loqCAASkg4v9RnKAuQxZkZElJ5eTBYYZZyb19Awn'};
+
+    Map data = {'remark': 'Agent'};
+
+    final response = await _apiManagerInterface.postAPICall(ApiClient.serviceFee, data);
+
+    print('Service Fee Types: ${response}');
+    return ServiceFeeModel.fromJson(response);
+    // return ServiceFeeModel.fromJson(response);
+  }
+}

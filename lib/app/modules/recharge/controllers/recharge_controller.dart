@@ -1,0 +1,276 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:paystation/app/models/cashback_offer_model.dart';
+import 'package:paystation/app/models/package_model.dart';
+import 'package:paystation/app/modules/home/controllers/home_controller.dart';
+import 'package:paystation/app/modules/recharge/repo/interface.dart';
+import 'package:paystation/app/modules/recharge/repo/recharge_repository.dart';
+import 'package:paystation/app/modules/recharge/widgets/amount_recharge_widget.dart';
+import 'package:paystation/app/modules/recharge/widgets/bundle_widget.dart';
+import 'package:paystation/app/modules/recharge/widgets/cash_back_widget.dart';
+import 'package:paystation/app/modules/recharge/widgets/internet_packages_widget.dart';
+import 'package:paystation/app/modules/recharge/widgets/minute_packages_widget.dart';
+import 'package:paystation/app/modules/recharge/widgets/special_rate_widget.dart';
+import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/common/ui.dart';
+
+class RechargeController extends GetxController {
+  //TODO: Implement RechargeController
+  final RechargeRepositoryInterface _rechargeRepositoryInterface = RechargeRepository();
+  final count = 1.obs;
+
+  final addNumberWidgets = [].obs;
+
+  final rechargeNumber = ''.obs;
+  final amount = ''.obs;
+  final pinNumber = ''.obs;
+  final simOperator = ''.obs;
+  final simOperatorLogo = ''.obs;
+
+  final number_type = 'Prepaid'.obs;
+
+  final internetPackage = <PackageModel>[].obs;
+  final internetLoaded = false.obs;
+  final minutePackage = <PackageModel>[].obs;
+  final minuteLoaded = false.obs;
+  final specialRatePackage = <PackageModel>[].obs;
+  final specialRateLoaded = false.obs;
+  final bundlePackage = <PackageModel>[].obs;
+  final bundleLoaded = false.obs;
+
+  final cashBackOffer = CashBackReportModel().obs;
+
+  final cashBackPackageName = ''.obs;
+  final cashBackValidaity = ''.obs;
+  final cashBackAmount = ''.obs;
+
+  final cashBackOfferLoaded = true.obs;
+
+  final autoFocus = true.obs;
+
+  late FocusNode mobileNumberFocus;
+  late FocusNode amountFocusFocus;
+  late FocusNode pinFocusFocus;
+
+  late TextEditingController amountController;
+  late TextEditingController rechargeNumberController;
+  late TextEditingController simLogoController;
+  late TextEditingController pinController;
+
+  final amountOfferList = <PackageModel>[].obs;
+  final amountOfferListLoaded = true.obs;
+
+  final amountOffer = PackageModel().obs;
+  final amountOfferFound = false.obs;
+
+  final commission = ''.obs;
+
+  final currentIndex = 0.obs;
+
+  final keyboardText = ''.obs;
+
+  final keyboardType = ''.obs;
+
+  final pages = [
+    AmountRechargeWidget(),
+    CashBackPackageWidget(),
+    InternetPackageWidget(),
+    MinutePackageWidget(),
+    BundlePackageWidget(),
+    SpecialRatePackageWidget(),
+  ];
+
+  @override
+  void onInit() {
+    amountController = TextEditingController();
+    rechargeNumberController = TextEditingController();
+    simLogoController = TextEditingController();
+    pinController = TextEditingController();
+    mobileNumberFocus = FocusNode();
+    amountFocusFocus = FocusNode();
+    pinFocusFocus = FocusNode();
+    getCashBackOffer();
+    cashBackAmount.value = '';
+    super.onInit();
+  }
+
+  @override
+  void onReady() {
+    super.onReady();
+  }
+
+  @override
+  void dispose() {
+    // TODO: implement dispose
+
+    mobileNumberFocus.dispose();
+    amountFocusFocus.dispose();
+    pinFocusFocus.dispose();
+    amountOfferListLoaded.value = false;
+
+    rechargeNumberController.clear();
+    simLogoController.clear();
+    pinController.clear();
+
+    rechargeNumber.value = '';
+    rechargeNumber.update((val) {});
+    amountController.text = '';
+    simOperator.value = '';
+    simOperator.update((val) {});
+    simOperatorLogo.value = '';
+    simOperatorLogo.update((val) {});
+    number_type.value = '';
+    pinNumber.value = '';
+
+    super.dispose();
+  }
+
+  @override
+  void onClose() {}
+
+  void increment() {
+    if (count.value < 5) {
+      count.value++;
+    }
+  }
+
+  onKeyboardTap(String value) {
+    keyboardText.value = keyboardText.value + value;
+  }
+
+  Widget get currentPage => pages[currentIndex.value];
+
+  void changePage(int page) {
+    currentIndex.value = page;
+  }
+
+  getOfferList(String operatorId) async {
+    amountFocusFocus.requestFocus();
+    Ui.customLoaderDialog();
+    _rechargeRepositoryInterface.getAmountOffer(operatorId).then((resp) {
+      amountOfferList.value = resp;
+      amountOfferListLoaded.value = true;
+      Get.back();
+    });
+  }
+
+  amountCheck() {
+    amountOfferFound.value = false;
+    amountOffer.value = PackageModel();
+    for (var item in amountOfferList) {
+      if (item.offerAmount.toString() == amountController.text) {
+        amountOfferFound.value = true;
+        amountOffer.value = item;
+      }
+    }
+    print(amountOfferFound.value);
+  }
+
+  getCashBackOffer() async {
+    var oparetor = simOperator.value;
+    cashBackOfferLoaded.value = false;
+    _rechargeRepositoryInterface.getCashBackOffer(oparetor).then((resp) {
+      cashBackOffer.value = resp;
+      cashBackOfferLoaded.value = true;
+    });
+  }
+
+  getCommission() async {
+    _rechargeRepositoryInterface.getCommission(amountController.text, simOperator.value).then((resp) {
+      if (resp['result'] == 'success') {
+        commission.value = double.parse(resp['commission']).toStringAsFixed(2);
+        print("commission.value");
+        print(commission.value);
+
+        if (rechargeNumber.value.length == 11) {
+          if (double.parse(amountController.text) <= double.parse(Get.find<HomeController>().balance.value.toString())) {
+            Get.toNamed(Routes.RECHARGEPIN);
+          } else {
+            Get.showSnackbar(Ui.ErrorSnackBar(message: "You don't have sufficient balance".tr, title: 'Error'.tr));
+          }
+        } else {
+          Get.showSnackbar(Ui.ErrorSnackBar(message: 'Please provide valid phone number'.tr, title: 'Error'.tr));
+        }
+      }
+    });
+  }
+
+  recharge() async {
+    print(number_type.value);
+    print(rechargeNumberController.text);
+    print(amountController.text);
+    print(simOperator.value);
+    print(pinNumber.value);
+    // Get.focusScope!.unfocus();
+    // pinFocusFocus.dispose();
+    Ui.customLoaderDialog();
+
+    _rechargeRepositoryInterface.recharge(rechargeNumberController.text, amountController.text, simOperator.value, number_type.value, pinNumber.value).then((resp) {
+      print('Recharge Response :  $resp');
+
+      if (resp['result'] == 'failed') {
+        Get.back();
+
+        // NotificationLocal.showBigTextNotification(title: "Recharge Failed", body: resp['message'], fln: flutterLocalNotificationsPlugin);
+
+        Get.showSnackbar(Ui.ErrorSnackBar(message: resp['message'], title: 'Error'.tr));
+      } else {
+        // refresh();
+        Map data = {"status_code": resp['status_code'].toString(), "result": resp['result'], "message": resp['message']};
+        // NotificationLocal.showBigTextNotification(title: "Recharge Success", body: resp['message'], fln: flutterLocalNotificationsPlugin);
+        Get.offNamed(Routes.RECHARGESUCCESS, arguments: data);
+      }
+
+      Get.find<HomeController>().getBalance();
+      Get.find<HomeController>().getDashBoardWithoutLoadReport();
+    });
+  }
+
+  getInternet(String packageId) async {
+    internetLoaded.value = false;
+    _rechargeRepositoryInterface.getPackages(simOperator.value, packageId).then((resp) {
+      internetPackage.value = resp;
+      internetLoaded.value = true;
+    });
+  }
+
+  getMinute(String packageId) async {
+    minuteLoaded.value = false;
+    _rechargeRepositoryInterface.getPackages(simOperator.value, packageId).then((resp) {
+      minutePackage.value = resp;
+      minuteLoaded.value = true;
+    });
+  }
+
+  getSpecialRate(String packageId) async {
+    specialRateLoaded.value = false;
+    _rechargeRepositoryInterface.getPackages(simOperator.value, packageId).then((resp) {
+      specialRatePackage.value = resp;
+      specialRateLoaded.value = true;
+    });
+  }
+
+  getBundle(String packageId) async {
+    bundleLoaded.value = false;
+    _rechargeRepositoryInterface.getPackages(simOperator.value, packageId).then((resp) {
+      bundlePackage.value = resp;
+      bundleLoaded.value = true;
+    });
+  }
+
+  @override
+  void refresh() {
+    // TODO: implement refresh
+
+    autoFocus.value = true;
+    autoFocus.update((val) {});
+    rechargeNumberController.clear();
+
+    amountController.text = '';
+    simOperator.value = '';
+    simOperatorLogo.value = '';
+    number_type.value = '';
+    pinNumber.value = '';
+    super.refresh();
+  }
+}

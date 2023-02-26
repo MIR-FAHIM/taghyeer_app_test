@@ -1,0 +1,515 @@
+import 'package:get/get.dart';
+
+import 'package:paystation/app/modules/notification_list/bindings/notification_list_binding.dart';
+import 'package:paystation/app/modules/notification_list/views/notification_list_view.dart';
+import 'package:paystation/app/modules/payment_collection_history/bindings/payment_collection_history_binding.dart';
+import 'package:paystation/app/modules/payment_collection_history/views/payment_collection_history_view.dart';
+import 'package:paystation/app/modules/withdraw_history/bindings/withdraw_history_binding.dart';
+import 'package:paystation/app/modules/withdraw_history/views/withdraw_history_view.dart';
+
+import '../Page/Transaction_successful.dart';
+import '../Page/fast_sale_view.dart';
+import '../Page/sale_payment_system.dart';
+import '../modules/Buy/add_new_product.dart';
+import '../modules/Due/due_dashboard.dart';
+import '../modules/Sales/bindings/sales_binding.dart';
+import '../modules/Sales/views/sales_view.dart';
+import '../modules/Signup_webview/bindings/signup_webview_binding.dart';
+import '../modules/Signup_webview/views/signup_webview_view.dart';
+import '../modules/account_setting/bindings/account_setting_binding.dart';
+import '../modules/account_setting/views/account_setting_view.dart';
+import '../modules/add_balance/bindings/add_balance_binding.dart';
+import '../modules/add_balance/views/add_balance_dashboard_view.dart';
+import '../modules/add_balance/views/add_balance_form_view.dart';
+import '../modules/bank_information/bindings/bank_information_binding.dart';
+import '../modules/bank_information/views/bank_information_view.dart';
+import '../modules/bank_information/views/mobile_bank_info.dart';
+import '../modules/bill_details/bindings/bill_details_binding.dart';
+import '../modules/bill_details/views/bill_details_view.dart';
+import '../modules/bill_payment/bindings/bill_payment_binding.dart';
+import '../modules/bill_payment/views/Water/dhaka_wasa_form_view.dart';
+import '../modules/bill_payment/views/bill_payment_view.dart';
+import '../modules/bill_payment/views/biller_list.dart';
+import '../modules/bill_payment/views/biller_list_gas.dart';
+import '../modules/bill_payment/views/biller_list_water.dart';
+import '../modules/bill_payment/views/electricity/WestZone_Postpaid/westzone_postpaid_bill_view.dart';
+import '../modules/bill_payment/views/electricity/WestZone_Postpaid/westzone_postpaid_form_view.dart';
+import '../modules/bill_payment/views/electricity/desco_postpaid_bill_view.dart';
+import '../modules/bill_payment/views/electricity/desco_postpaid_form_view.dart';
+import '../modules/bill_payment/views/electricity/desco_prepaid_form_view.dart';
+import '../modules/bill_payment/views/electricity/dpdc_postpaid_bill_view.dart';
+import '../modules/bill_payment/views/electricity/dpdc_postpaid_form_view.dart';
+import '../modules/billpay_report/bindings/billpay_report_binding.dart';
+import '../modules/billpay_report/views/billpay_report_view.dart';
+import '../modules/change_password/bindings/change_password_binding.dart';
+import '../modules/change_password/views/change_password_view.dart';
+import '../modules/checkPhoneNumber/bindings/check_phone_number_binding.dart';
+import '../modules/checkPhoneNumber/views/check_phone_number_view.dart';
+import '../modules/daily_report/bindings/daily_report_binding.dart';
+import '../modules/daily_report/views/daily_report_view.dart';
+import '../modules/eTicket/bindings/e_ticket_binding.dart';
+import '../modules/eTicket/views/e_ticket_view.dart';
+import '../modules/expense/add_new_expense.dart';
+import '../modules/forgetPassWtihOTP/bindings/forget_pass_o_t_p_binding.dart';
+import '../modules/forgetPassWtihOTP/views/forget_pass_wtih_o_t_p_view.dart';
+import '../modules/forget_password_new/bindings/forget_password_binding.dart';
+import '../modules/forget_password_new/views/forget_password_view.dart';
+import '../modules/home/bindings/home_binding.dart';
+import '../modules/home/views/home_view.dart';
+import '../modules/hotline/bindings/hotline_binding.dart';
+import '../modules/hotline/views/hotline_view.dart';
+import '../modules/inbox/bindings/inbox_binding.dart';
+import '../modules/inbox/views/inbox_view.dart';
+import '../modules/login/bindings/login_binding.dart';
+import '../modules/login/views/login_view.dart';
+import '../modules/notifications/notifications_view.dart';
+import '../modules/offer/bindings/offer_binding.dart';
+import '../modules/offer/views/offer_view.dart';
+import '../modules/payment_collection/bindings/payment_collection_binding.dart';
+import '../modules/payment_collection/views/link_share_view.dart';
+import '../modules/payment_collection/views/make_bill_for_payment.dart';
+import '../modules/payment_collection/views/payment_collection_bank_selection_view.dart';
+import '../modules/payment_collection/views/payment_collection_view.dart';
+import '../modules/phoneVerificationWtihOTP/bindings/phone_verification_wtih_o_t_p_binding.dart';
+import '../modules/phoneVerificationWtihOTP/views/phone_verification_wtih_o_t_p_view.dart';
+import '../modules/recharge/bindings/recharge_binding.dart';
+import '../modules/recharge/views/pin_code_view.dart';
+import '../modules/recharge/views/recharge_success.dart';
+import '../modules/recharge/views/recharge_view.dart';
+import '../modules/recharge_report/bindings/recharge_report_binding.dart';
+import '../modules/recharge_report/views/recharge_report_view.dart';
+import '../modules/recharge_report_number_check/bindings/number_check_binding.dart';
+import '../modules/recharge_report_number_check/views/number_check_view.dart';
+import '../modules/root/bindings/root_binding.dart';
+import '../modules/root/views/root_view.dart';
+import '../modules/settings/bindings/settings_binding.dart';
+import '../modules/settings/views/settings_view.dart';
+import '../modules/signup/bindings/signup_binding.dart';
+import '../modules/signup/views/signup_view.dart';
+import '../modules/signup/views/start_after_registration.dart';
+import '../modules/signup_service_fee/bindings/signup_service_fee_binding.dart';
+import '../modules/signup_service_fee/views/signup_service_fee_view.dart';
+import '../modules/signup_service_fee_confirm/bindings/signup_service_fee_confirm_binding.dart';
+import '../modules/signup_service_fee_confirm/views/signup_service_fee_confirm_view.dart';
+import '../modules/splashscreen/bindings/splashscreen_binding.dart';
+import '../modules/splashscreen/views/splashscreen_view.dart';
+import '../modules/transaction_charge/bindings/transaction_charge_binding.dart';
+import '../modules/transaction_charge/views/transaction_charge_view.dart';
+import '../modules/transaction_history/bindings/transaction_history_binding.dart';
+import '../modules/transaction_history/views/transaction_history_view.dart';
+import '../modules/webview/bindings/webview_binding.dart';
+import '../modules/webview/views/webview_view.dart';
+import '../modules/welcome/bindings/welcome_binding.dart';
+import '../modules/welcome/views/welcome_view.dart';
+import '../modules/withdraw/bindings/withdraw_binding.dart';
+import '../modules/withdraw/views/bank_view.dart';
+import '../modules/withdraw/views/mobile_bank_view.dart';
+import '../modules/withdraw/views/successful_view.dart';
+import '../modules/withdraw/views/withdraw_amount.dart';
+import '../modules/withdraw/views/withdraw_view.dart';
+
+part 'app_routes.dart';
+
+class AppPages {
+  AppPages._();
+
+  static const INITIAL = Routes.SPLASHSCREEN;
+  // static const INITIAL = Routes.Transaction_Successful;
+
+  static final routes = [
+    GetPage(
+      name: _Paths.HOME,
+      page: () => HomeView(),
+      binding: HomeBinding(),
+    ),
+    GetPage(
+      name: _Paths.LOGIN,
+      page: () => LoginView(),
+      binding: LoginBinding(),
+    ),
+    GetPage(
+      name: _Paths.SIGNUP,
+      page: () => SignupView(),
+      binding: SignupBinding(),
+    ),
+    GetPage(
+      name: _Paths.START_AFTER_REGISTRATION,
+      page: () => StartAfterRegistrationComplete(),
+      binding: SignupBinding(),
+    ),
+    GetPage(
+      name: _Paths.ROOT,
+      page: () => RootView(),
+      binding: RootBinding(),
+    ),
+    GetPage(
+      name: _Paths.SPLASHSCREEN,
+      page: () => SplashscreenView(),
+      binding: SplashscreenBinding(),
+    ),
+    GetPage(
+      name: _Paths.WELCOME,
+      page: () => WelcomeView(),
+      binding: WelcomeBinding(),
+    ),
+    GetPage(
+      name: _Paths.RECHARGE,
+      page: () => RechargeView(),
+      binding: RechargeBinding(),
+    ),
+    GetPage(
+      name: _Paths.RECHARGEPIN,
+      page: () => RechargePINView(),
+      binding: RechargeBinding(),
+    ),
+    GetPage(
+      name: _Paths.RECHARGESUCCESS,
+      page: () => RechargeSuccessView(),
+      binding: RechargeBinding(),
+    ),
+    GetPage(
+      name: _Paths.PAYMENT_COLLECTION,
+      page: () => PaymentCollectionView(),
+      binding: PaymentCollectionBinding(),
+    ),
+    GetPage(
+      name: _Paths.MAKE_BILL_FOR_PAYMENT_COLLECTION,
+      page: () => MakeBillPaymentCollectionView(),
+      binding: PaymentCollectionBinding(),
+    ),
+    GetPage(
+      name: _Paths.LINK_SHARE_FOR_PAYMENT_COLLECTION,
+      page: () => ShareLinkPaymentCollectionView(),
+      binding: PaymentCollectionBinding(),
+    ),
+    GetPage(
+      name: _Paths.PAYMENT_COLLECTION_BANK_SELECT,
+      page: () => PaymentCollectionBankSelectionView(),
+      binding: PaymentCollectionBinding(),
+    ),
+    GetPage(
+      name: _Paths.Transaction_Successful,
+      page: () => TransactionSuccessful(),
+      binding: BillPaymentBinding(),
+    ),
+    GetPage(
+      name: _Paths.BILL_PAYMENT,
+      page: () => BillPaymentView(),
+      binding: BillPaymentBinding(),
+    ),
+    GetPage(
+      name: _Paths.Biller_List_View,
+      page: () => BillerList(),
+      binding: BillPaymentBinding(),
+    ),
+    GetPage(
+      name: _Paths.Water_Biller_List_View,
+      page: () => WaterBillerList(),
+      binding: BillPaymentBinding(),
+    ),
+    GetPage(
+      name: _Paths.Gas_Biller_List_View,
+      page: () => GasBillerList(),
+      binding: BillPaymentBinding(),
+    ),
+    GetPage(
+      name: _Paths.Desco_Postpaid_Billview,
+      page: () => DescoPostpaidBillView(),
+      binding: BillPaymentBinding(),
+    ),
+    GetPage(
+      name: _Paths.Desco_Postpaid_List_View,
+      page: () => DescoPostpaidFormView(),
+      binding: BillPaymentBinding(),
+    ),
+    GetPage(
+      name: _Paths.DPDC_Postpaid_From_View,
+      page: () => DPDCPostpaidFormView(),
+      binding: BillPaymentBinding(),
+    ),
+    GetPage(
+      name: _Paths.Desco_Prepaid_From_View,
+      page: () => DescoPrepaidFormView(),
+      binding: BillPaymentBinding(),
+    ),
+    GetPage(
+      name: _Paths.DPDC_Postpaid_Billview,
+      page: () => DPDCPostpaidBillView(),
+      binding: BillPaymentBinding(),
+    ),
+    GetPage(
+      name: _Paths.Add_New_Product,
+      page: () => AddNewProduct(),
+      binding: SignupBinding(),
+    ),
+    GetPage(
+      name: _Paths.Add_New_Expense,
+      page: () => AddNewExpense(),
+      binding: SignupBinding(),
+    ),
+    GetPage(
+      name: _Paths.Westzone_Postpaid_From_View,
+      page: () => WestZonePostpaidFormView(),
+      binding: BillPaymentBinding(),
+    ),
+    GetPage(
+      name: _Paths.Westzone_Postpaid_Bill_View,
+      page: () => WestZonePostpaidBillView(),
+      binding: BillPaymentBinding(),
+    ),
+    GetPage(
+      name: _Paths.Dhaka_Wasa_From_View,
+      page: () => DhakaWasaFormView(),
+      binding: BillPaymentBinding(),
+    ),
+    // GetPage(
+    //   name: _Paths.ELECTRICITY_BILL,
+    //   page: () => ElectricityBillView(),
+    //   binding: BillPaymentBinding(),
+    // ),
+    // GetPage(
+    //   name: _Paths.ELECTRICITY_BILL_FORM,
+    //   page: () => ElectricityBillFormView(),
+    //   binding: BillPaymentBinding(),
+    // ),
+    // GetPage(
+    //   name: _Paths.WATER_BILL,
+    //   page: () => WaterBillView(),
+    //   binding: BillPaymentBinding(),
+    // ),
+    // GetPage(
+    //   name: _Paths.WATER_BILL_FORM,
+    //   page: () => WaterBillFormView(),
+    //   binding: BillPaymentBinding(),
+    // ),
+    // GetPage(
+    //   name: _Paths.GAS_BILL,
+    //   page: () => GasBillView(),
+    //   binding: BillPaymentBinding(),
+    // ),
+    // GetPage(
+    //   name: _Paths.INTERNET_BILL,
+    //   page: () => InternetBillView(),
+    //   binding: BillPaymentBinding(),
+    // ),
+    // GetPage(
+    //   name: _Paths.INTERNET_BILL_FORM,
+    //   page: () => InternetBillFormView(),
+    //   binding: BillPaymentBinding(),
+    // ),
+    // GetPage(
+    //   name: _Paths.TELEPHONE_BILL_FORM,
+    //   page: () => TelephoneBillFormView(),
+    //   binding: BillPaymentBinding(),
+    // ),
+    // GetPage(
+    //   name: _Paths.TELEPHONE_BILL,
+    //   page: () => TelephoneBillView(),
+    //   binding: BillPaymentBinding(),
+    // ),
+    // GetPage(
+    //   name: _Paths.DTH_BILL,
+    //   page: () => DthBillView(),
+    //   binding: BillPaymentBinding(),
+    // ),
+    // GetPage(
+    //   name: _Paths.DTH_BILL_FORM,
+    //   page: () => DthBillFormView(),
+    //   binding: BillPaymentBinding(),
+    // ),
+    GetPage(
+      name: _Paths.SALES,
+      page: () => SalesView(),
+      binding: SalesBinding(),
+    ),
+    GetPage(
+      name: _Paths.BANK_INFORMATION,
+      page: () => BankInformationView(),
+      binding: BankInformationBinding(),
+    ),
+    GetPage(
+      name: _Paths.MOBILE_BANK_INFORMATION,
+      page: () => MobileBankingInfo(),
+      binding: BankInformationBinding(),
+    ),
+    GetPage(
+      name: _Paths.WITHDRAW,
+      page: () => WithdrawView(),
+      binding: WithdrawBinding(),
+    ),
+    GetPage(
+      name: _Paths.BANK_FOR_WITHDRAW,
+      page: () => BankView(),
+      binding: WithdrawBinding(),
+    ),
+    GetPage(
+      name: _Paths.MOBILE_BANK_FOR_WITHDRAW,
+      page: () => MobileBankView(),
+      binding: WithdrawBinding(),
+    ),
+    GetPage(
+      name: _Paths.WITHDRAW_AMOUNT,
+      page: () => WithdrawAmount(),
+      binding: WithdrawBinding(),
+    ),
+    GetPage(
+      name: _Paths.WITHDRAW_SUCCESS,
+      page: () => WithdrawSuccessView(),
+      binding: WithdrawBinding(),
+    ),
+    GetPage(
+      name: _Paths.INBOX,
+      page: () => InboxView(),
+      binding: InboxBinding(),
+    ),
+    GetPage(
+      name: _Paths.SETTINGS,
+      page: () => SettingsView(),
+      binding: SettingsBinding(),
+    ),
+    GetPage(
+      name: _Paths.CHECK_PHONE_NUMBER,
+      page: () => CheckPhoneNumberView(),
+      binding: CheckPhoneNumberBinding(),
+    ),
+    GetPage(
+      name: _Paths.PHONE_VERIFICATION_WTIH_O_T_P,
+      page: () => PhoneVerificationWtihOTPView(),
+      binding: PhoneVerificationWtihOTPBinding(),
+    ),
+    GetPage(
+      name: _Paths.Forget_pass_otp,
+      page: () => ForgetPassWtihOTPView(),
+      binding: ForgetPassWtihOTPBinding(),
+    ),
+    GetPage(
+      name: _Paths.CHANGE_PASSWORD,
+      page: () => ChangePasswordView(),
+      binding: ChangePasswordBinding(),
+    ),
+    GetPage(
+      name: _Paths.Forget_password,
+      page: () => ForgetPasswordView(),
+      binding: ForgetPasswordBinding(),
+    ),
+    GetPage(
+      name: _Paths.HOTLINE,
+      page: () => HotlineView(),
+      binding: HotlineBinding(),
+    ),
+    GetPage(
+      name: _Paths.RECHARGE_REPORT,
+      page: () => RechargeReportView(),
+      binding: RechargeReportBinding(),
+    ),
+    GetPage(
+      name: _Paths.NUMBER_CHECK,
+      page: () => NumberCheckView(),
+      binding: NumberCheckBinding(),
+    ),
+    GetPage(
+      name: _Paths.E_TICKET,
+      page: () => ETicketView(),
+      binding: ETicketBinding(),
+    ),
+    GetPage(
+      name: _Paths.TRANSACTION_HISTORY,
+      page: () => TransactionHistoryView(),
+      binding: TransactionHistoryBinding(),
+    ),
+    GetPage(
+      name: _Paths.WEBVIEW,
+      page: () => WebviewView(),
+      binding: WebviewBinding(),
+    ),
+    GetPage(
+      name: _Paths.ACCOUNT_SETTING,
+      page: () => AccountSettingView(),
+      binding: AccountSettingBinding(),
+    ),
+    GetPage(
+      name: _Paths.DAILY_REPORT,
+      page: () => DailyReportView(),
+      binding: DailyReportBinding(),
+    ),
+    GetPage(
+      name: _Paths.FAST_SALE,
+      page: () => FastSaleViewScreen(),
+      binding: DailyReportBinding(),
+    ),
+    GetPage(
+      name: _Paths.SALE_PAYMENT_SYSTEM,
+      page: () => SalePaymentSystem(),
+      binding: DailyReportBinding(),
+    ),
+    GetPage(
+      name: _Paths.Due_DashBoard,
+      page: () => DueDashBoard(),
+      binding: DailyReportBinding(),
+    ),
+
+    GetPage(
+      name: _Paths.SIGNUP_WEBVIEW,
+      page: () => SignupWebviewView(),
+      binding: SignupWebviewBinding(),
+    ),
+    GetPage(
+      name: _Paths.SIGNUP_SERVICE_FEE,
+      page: () => const SignupServiceFeeView(),
+      binding: SignupServiceFeeBinding(),
+    ),
+    GetPage(
+      name: _Paths.SIGNUP_SERVICE_FEE_CONFIRM,
+      page: () => const SignupServiceFeeConfirmView(),
+      binding: SignupServiceFeeConfirmBinding(),
+    ),
+
+    GetPage(
+      name: _Paths.BILLPAY_REPORT,
+      page: () => const BillpayReportView(),
+      binding: BillpayReportBinding(),
+    ),
+    GetPage(
+      name: _Paths.BILL_DETAILS,
+      page: () => const BillDetailsView(),
+      binding: BillDetailsBinding(),
+    ),
+
+    GetPage(
+      name: _Paths.Add_Balance_Dashboard_View,
+      page: () => AddBalanceDashBoardView(),
+      binding: AddBalanceBinding(),
+    ),
+    GetPage(
+      name: _Paths.Add_Balance_Form_View,
+      page: () => AddBalanceFormView(),
+      binding: AddBalanceBinding(),
+    ),
+
+    GetPage(
+      name: _Paths.TRANSACTION_CHARGE,
+      page: () => TransactionChargeView(),
+      binding: TransactionChargeBinding(),
+    ),
+    GetPage(
+      name: _Paths.OFFER,
+      page: () => const OfferView(),
+      binding: OfferBinding(),
+    ),
+    GetPage(
+      name: _Paths.PAYMENT_COLLECTION_HISTORY,
+      page: () => PaymentCollectionHistoryView(),
+      binding: PaymentCollectionHistoryBinding(),
+    ),
+    GetPage(
+      name: _Paths.WITHDRAW_HISTORY,
+      page: () => WithdrawHistoryView(),
+      binding: WithdrawHistoryBinding(),
+    ),
+    GetPage(
+      name: _Paths.Notification_View,
+      page: () => NotificationListView(),
+      binding: NotificationListBinding(),
+    ),
+  ];
+}

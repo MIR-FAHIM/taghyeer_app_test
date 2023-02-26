@@ -1,0 +1,143 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:paystation/app/models/bank_model.dart';
+import 'package:paystation/app/modules/bank_information/controllers/interface.dart';
+import 'package:paystation/app/modules/bank_information/repo/bank_info_repo.dart';
+import 'package:paystation/app/modules/bank_information/repo/interface.dart';
+import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/services/auth_service.dart';
+import 'package:paystation/common/ui.dart';
+
+class BankInformationController extends GetxController implements BankInformationControllerInterface {
+  //TODO: Implement BankInformationController
+  final BankInfoRepositoryInterface _bankInfoRepositoryInterface = BankInfoRepository();
+  final bankList = <BankModel>[].obs;
+  final bankListLoaded = false.obs;
+  final selectedBankId = ''.obs;
+
+  // final bankAccountHolderName = ''.obs;
+  // final bankAccountNo = ''.obs;
+  // final bankRouting = ''.obs;
+  //
+  TextEditingController bankAccountController = TextEditingController();
+
+  TextEditingController accountNoController = TextEditingController();
+
+  TextEditingController routingController = TextEditingController();
+
+  final paymentMethod = 'Bank'.obs;
+  final mobileBank = ''.obs;
+
+  late FocusNode accountNameFocus;
+  late FocusNode accountNoFocus;
+  late FocusNode routingFocus;
+  late GlobalKey<FormState> formkey;
+  @override
+  void onInit() {
+    formkey = GlobalKey<FormState>();
+    bankAccountController.text = Get.find<AuthService>().currentUser.value.customerName ?? '';
+    getBankList();
+    accountNameFocus = FocusNode();
+    accountNoFocus = FocusNode();
+    routingFocus = FocusNode();
+    super.onInit();
+  }
+
+  @override
+  void onReady() {
+    super.onReady();
+  }
+
+  @override
+  void dispose() {
+    // TODO: implement dispose
+
+    accountNameFocus.dispose();
+    accountNoFocus.dispose();
+    routingFocus.dispose();
+
+    super.dispose();
+  }
+
+  @override
+  Future getBankList() async {
+    _bankInfoRepositoryInterface.getBankList().then((resp) {
+      bankList.value = resp;
+      selectedBankId.value = bankList[0].id!.toString();
+      bankListLoaded.value = true;
+    });
+  }
+
+  @override
+  Future saveBankDetails() async {
+    Get.focusScope!.unfocus();
+    Ui.customLoaderDialog();
+    _bankInfoRepositoryInterface.saveBankInfo(selectedBankId.value, bankAccountController.text, accountNoController.text, routingController.text).then((resp) {
+      Get.back();
+      if (resp['result'] == 'success') {
+        buildSuccessDialog();
+      } else {
+        Get.showSnackbar(Ui.ErrorSnackBar(message: resp['message'], title: 'Error'.tr));
+      }
+    });
+  }
+
+  @override
+  buildSuccessDialog() {
+    return Get.defaultDialog(
+        title: '',
+        titlePadding: const EdgeInsets.only(left: 20, right: 20),
+        contentPadding: const EdgeInsets.all(10),
+        radius: 8,
+        content: Container(
+          width: Get.size.width,
+          decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(8)),
+          child: Padding(
+            padding: const EdgeInsets.only(bottom: 20.0),
+            child: Text(
+              'Bank info success'.tr,
+              style: const TextStyle(
+                fontSize: 15,
+                color: Color(0xFF652981),
+              ),
+              textAlign: TextAlign.center,
+            ),
+          ),
+        ),
+        actions: [
+          GestureDetector(
+            onTap: () {
+              refresh();
+              Get.back();
+              Get.toNamed(Routes.WITHDRAW);
+            },
+            child: Container(
+              decoration: Ui.getBoxDecoration(color: const Color(0xFF652981), radius: 8),
+              child: Padding(
+                padding: const EdgeInsets.only(left: 8.0, right: 8, top: 5, bottom: 5),
+                child: Center(
+                  child: Text(
+                    'Okay'.tr,
+                    style: const TextStyle(color: Colors.white),
+                  ),
+                ),
+              ),
+            ),
+          )
+        ]);
+  }
+
+  @override
+  void refresh() {
+    // TODO: implement refresh
+
+    selectedBankId.value = '';
+    selectedBankId.update((val) {});
+
+    bankAccountController.clear();
+    accountNoController.clear();
+    routingController.clear();
+
+    super.refresh();
+  }
+}

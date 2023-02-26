@@ -1,0 +1,225 @@
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_switch/flutter_switch.dart';
+import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
+import 'package:paystation/app/modules/home/controllers/home_controller.dart';
+import 'package:paystation/app/modules/settings/controllers/language_controller.dart';
+import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/services/auth_service.dart';
+import 'package:paystation/common/ui.dart';
+import 'drawer_link_widget.dart';
+
+class MainDrawerWidget extends StatelessWidget {
+  final _size = Get.size;
+  final userdata = GetStorage();
+  @override
+  Widget build(BuildContext context) {
+    return Drawer(
+      child: ListView(
+        children: [
+          DrawerHeader(
+              child: Center(
+            child: Text(
+              'Pay Plus'.tr,
+              style: const TextStyle(
+                fontSize: 35,
+                color: Color(0xFF652981),
+              ),
+            ),
+          )),
+          // Obx(() {
+          //   return Padding(
+          //     padding: const EdgeInsets.symmetric(horizontal: 20.0),
+          //     child: Row(
+          //       mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          //       children: [
+          //         Container(
+          //           width: _size.width * .25,
+          //           height: _size.width * .09,
+          //           decoration: Ui.getBoxDecoration(
+          //             color: Get.find<LanguageController>().locale.value == 'bn_BD' ? Color(0xFF652981) : Colors.white,
+          //             radius: 5,
+          //           ),
+          //           child: Padding(
+          //             padding: EdgeInsets.symmetric(vertical: 5.0, horizontal: 15),
+          //             child: Center(
+          //               child: Text(
+          //                 'বাংলা',
+          //                 style: TextStyle(color: Get.find<LanguageController>().locale.value == 'bn_BD' ? Colors.white : Color(0xFF652981)),
+          //               ),
+          //             ),
+          //           ),
+          //         ),
+          //         Container(
+          //           child: FlutterSwitch(
+          //             width: 60.0,
+          //             height: 35.0,
+          //             valueFontSize: 25.0,
+          //             toggleSize: 25.0,
+          //             value: Get.find<HomeController>().status.value,
+          //             borderRadius: 30.0,
+          //             padding: 8.0,
+          //             activeColor: Color(0xFF652981),
+          //             showOnOff: false,
+          //             onToggle: (val) {
+          //               Get.find<HomeController>().status.value = val;
+          //               if (Get.find<HomeController>().status.value == true) {
+          //                 Get.find<LanguageController>().updateLocale('en_US');
+          //               } else {
+          //                 Get.find<LanguageController>().updateLocale('bn_BD');
+          //               }
+          //             },
+          //           ),
+          //         ),
+          //         GestureDetector(
+          //           onTap: () {
+          //             Get.find<LanguageController>().updateLocale('en_US');
+          //           },
+          //           child: Container(
+          //             width: _size.width * .25,
+          //             height: _size.width * .09,
+          //             decoration: Ui.getBoxDecoration(
+          //               color: Get.find<LanguageController>().locale.value == 'en_US' ? Color(0xFF652981) : Colors.white,
+          //               radius: 5,
+          //             ),
+          //             child: Padding(
+          //               padding: EdgeInsets.symmetric(vertical: 5.0, horizontal: 15),
+          //               child: Center(
+          //                 child: Text(
+          //                   'English'.tr,
+          //                   style: TextStyle(color: Get.find<LanguageController>().locale.value == 'en_US' ? Colors.white : Color(0xFF652981)),
+          //                 ),
+          //               ),
+          //             ),
+          //           ),
+          //         ),
+          //       ],
+          //     ),
+          //   );
+          // }),
+
+          InkWell(
+            onTap: () {
+              print(Get.find<LanguageController>().locale.value == 'en_US');
+              if (GetStorage().read<String>('language') == 'en_US') {
+                Get.find<LanguageController>().updateLocale('bn_BD');
+              } else {
+                Get.find<LanguageController>().updateLocale('en_US');
+              }
+            },
+            child: Padding(
+                padding: const EdgeInsets.only(top: 5, bottom: 5, left: 20, right: 10),
+                child: Container(
+                  width: _size.width,
+                  height: 50,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Expanded(
+                        child: Container(
+                          child: Row(
+                            children: [
+                              Image(
+                                image: AssetImage('assets/drawer/7.png'),
+                                height: 25,
+                                width: 25,
+                              ),
+                              Container(
+                                margin: EdgeInsets.symmetric(horizontal: 12),
+                                width: 1,
+                                height: 28,
+                                color: Get.theme.dividerColor.withOpacity(0.2),
+                              ),
+                              Expanded(
+                                child: Text('Language Change'.tr, style: Get.textTheme.bodyText2!.merge(TextStyle(fontSize: 16))),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                      Container(
+                        height: 25,
+                        width: 80,
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          border: Border.all(
+                            width: 1,
+                            color: Color(0xFF652981),
+                          ),
+                          borderRadius: BorderRadius.circular(20),
+                        ),
+                        child: Center(
+                          child: Text(
+                            GetStorage().read<String>('language') == 'en_US' ? 'বাংলা' : 'English',
+                            style: TextStyle(
+                              color: Color(0xFF652981),
+                            ),
+                          ),
+                        ),
+                      )
+                    ],
+                  ),
+                )),
+          ),
+          DrawerLinkWidget(
+            icon: 'assets/drawer/7.png',
+            text: "Account Setting".tr,
+            onTap: (e) {
+              Get.toNamed(Routes.ACCOUNT_SETTING);
+            },
+          ),
+          DrawerLinkWidget(
+            icon: 'assets/drawer/6.png',
+            text: "Change Password".tr,
+            onTap: (e) {
+              Get.toNamed(Routes.CHANGE_PASSWORD);
+            },
+          ),
+          DrawerLinkWidget(
+            icon: 'assets/drawer/5.png',
+            text: "Bank Information".tr,
+            onTap: (e) {
+              Get.toNamed(Routes.BANK_INFORMATION);
+            },
+          ),
+          DrawerLinkWidget(
+            icon: 'assets/drawer/4.png',
+            text: "Withdraw money".tr,
+            onTap: (e) {
+              Get.toNamed(Routes.WITHDRAW);
+            },
+          ),
+          DrawerLinkWidget(
+            icon: 'assets/drawer/3.png',
+            text: "Report".tr,
+            onTap: (e) {
+              Get.toNamed(Routes.DAILY_REPORT);
+            },
+          ),
+          DrawerLinkWidget(
+            icon: 'assets/drawer/2.png',
+            text: "Hotline".tr,
+            onTap: (e) {
+              Get.toNamed(Routes.HOTLINE);
+            },
+          ),
+          DrawerLinkWidget(
+            icon: 'assets/drawer/1.png',
+            text: "Sign Out".tr,
+            onTap: (e) {
+              // userdata.remove('imeiNumber');
+              // userdata.remove('mobile_number');
+              String phone = Get.find<AuthService>().currentUser.value.mobileNumber ?? '';
+              Get.find<AuthService>().removeCurrentUser();
+              Get.offAllNamed(Routes.LOGIN, arguments: phone);
+            },
+          ),
+          SizedBox(
+            height: 5,
+          ),
+        ],
+      ),
+    );
+  }
+}
