@@ -9,6 +9,7 @@ import 'package:paystation/app/routes/app_pages.dart';
 import 'package:paystation/app/services/auth_service.dart';
 import 'package:paystation/app/services/firebase_messaging_service.dart';
 import 'package:paystation/common/ui.dart';
+import 'package:paystation/service/sharedpref_service.dart';
 
 class LoginController extends GetxController {
   //TODO: Implement LoginController
@@ -52,6 +53,7 @@ class LoginController extends GetxController {
         if (resp.result == 'success') {
           AuthRepository().sendDeviceToken(resp.customerCode.toString(), deviceToken.value);
           print('deviceToken : $deviceToken.value');
+          SharedPreff.to.prefss.setString("logindate", DateTime.now().toString());
           Get.offAllNamed(Routes.ROOT);
         } else {
           Get.back();

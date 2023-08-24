@@ -8,6 +8,7 @@ import 'package:paystation/app/modules/global_widgets/block_button_widget.dart';
 import 'package:paystation/app/modules/global_widgets/text_field_widget.dart';
 import 'package:paystation/common/custom_data.dart';
 import 'package:paystation/common/ui.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../controllers/check_phone_number_controller.dart';
 
@@ -185,12 +186,18 @@ class CheckPhoneNumberView extends GetView<CheckPhoneNumberController> {
                                   controller.isChecked.value = value!;
                                 },
                               ),
-                              Text(
-                                'I agree to your terms and condition'.tr,
-                                style: const TextStyle(
-                                  color: Colors.black,
-                                ),
-                              ).paddingSymmetric(vertical: 5, horizontal: 1),
+                              GestureDetector(
+                                onTap: (){
+                                  launchURL() ;
+                                },
+                                child: Text(
+                                  'I agree to your terms and condition'.tr,
+                                  style:  TextStyle(
+                                    color: Get.theme.primaryColor,
+                                  ),
+                                ).paddingSymmetric(vertical: 5, horizontal: 1),
+                              ),
+
                             ],
                           ),
                         ),
@@ -229,5 +236,21 @@ class CheckPhoneNumberView extends GetView<CheckPhoneNumberController> {
         );
       }),
     );
+  }
+  launchURL() async {
+
+
+    final String googleMapslocationUrl = "https://shl.com.bd/terms-and-conditions.php";
+
+
+
+    final String encodedURl = Uri.encodeFull(googleMapslocationUrl);
+
+    if (await canLaunch(encodedURl)) {
+      await launch(encodedURl);
+    } else {
+      print('Could not launch $encodedURl');
+      throw 'Could not launch $encodedURl';
+    }
   }
 }

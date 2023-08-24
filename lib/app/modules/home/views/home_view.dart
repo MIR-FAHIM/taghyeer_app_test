@@ -255,6 +255,7 @@ class HomeView extends GetView<HomeController> {
                                           colors: const Color(0xFF652981),
                                           title: 'Bill'.tr,
                                           padding: "10"),
+
                                     ],
                                   )
                                 ],
@@ -344,13 +345,16 @@ class HomeView extends GetView<HomeController> {
                     ),
 
                     //Card Option Widget
-                    AnimationConfiguration.staggeredList(
-                        position: 2,
-                        duration: const Duration(milliseconds: 375),
-                        child: SlideAnimation(
-                          horizontalOffset: 50.0,
-                          child: FadeInAnimation(child: HomeTopOptionWidget()),
-                        )),
+                    Container(
+                      height: _size.height *.45,
+                      child: AnimationConfiguration.staggeredList(
+                          position: 2,
+                          duration: const Duration(milliseconds: 375),
+                          child: SlideAnimation(
+                            horizontalOffset: 50.0,
+                            child: FadeInAnimation(child: HomeTopOptionWidget()),
+                          )),
+                    ),
 
                     // SizedBox(
                     //   height: 120,

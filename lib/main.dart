@@ -12,6 +12,7 @@ import 'package:paystation/app/services/firebase_messaging_service.dart';
 import 'package:paystation/app/services/location_service.dart';
 import 'package:paystation/app/services/settings_service.dart';
 import 'package:paystation/app/services/translation_service.dart';
+import 'package:paystation/service/sharedpref_service.dart';
 import 'app/routes/app_pages.dart';
 
 String type = '';
@@ -61,6 +62,7 @@ initServices() async {
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await SharedPreff.to.initial();
   await initServices();
   runApp(
     GetMaterialApp(

@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+import 'package:paystation/app/modules/qr/qr_screen.dart';
 import 'package:paystation/app/modules/root/repo/appinfor_repo.dart';
+import 'package:paystation/app/services/auth_service.dart';
 import 'package:paystation/common/ui.dart';
 import 'package:paystation/main.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../../../service/sharedpref_service.dart';
 import '../../../routes/app_pages.dart';
 import '../../home/views/home_view.dart';
 import '../../inbox/views/inbox_view.dart';
@@ -18,6 +21,20 @@ class RootController extends GetxController {
   @override
   void onInit() {
     super.onInit();
+    loginDuration().then((e){
+      int day = DateTime.parse(DateTime.now().toString()).difference(DateTime.parse(e)).inDays ;
+      print("my day duration is ++++++++ $day");
+      if(day > 15){
+
+
+        String phone = Get.find<AuthService>().currentUser.value.mobileNumber ?? '';
+        Get.find<AuthService>().removeCurrentUser();
+
+        SharedPreff.to.prefss.remove("logindate");
+        Get.offAllNamed(Routes.LOGIN, arguments: phone);
+
+      }
+    });
     getAppInformation();
   }
 
@@ -47,7 +64,7 @@ class RootController extends GetxController {
 
   List<Widget> pages = [
     HomeView(),
-    OfferView(),
+    QRView(),
     InboxView(),
   ];
 
@@ -74,7 +91,13 @@ class RootController extends GetxController {
       throw (onError);
     });
   }
-
+  loginDuration() async{
+    String? date = await SharedPreff.to.prefss.getString("logindate");
+    return date;
+    //  print("login duration bro");
+    // int day = DateTime.parse(DateTime.now().toString()).difference(DateTime.parse(date!)).inDays ;
+    // print("my login duration $day");
+  }
   Future<void> changePageOutRoot(int _index) async {
     currentIndex.value = _index;
     await Get.offNamedUntil(Routes.ROOT, (Route route) {

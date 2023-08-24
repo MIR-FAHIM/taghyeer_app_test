@@ -52,6 +52,13 @@ List<IconModel> iconButtonData = [
         // Get.to(SalePage());
       }),
   IconModel(
+      title: 'EMI',
+      image: "assets/images/taka.png",
+      press: () {
+        Get.toNamed(Routes.CREATEEMI);
+        // Get.to(SalePage());
+      }),
+  IconModel(
       title: 'My shop',
       image: "assets/images/shop.png",
       press: () {

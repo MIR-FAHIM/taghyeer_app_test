@@ -22,6 +22,13 @@ class ApiClient {
   static const String businessType = '${baseUrl}api/appapi/businessType';
 
   static const String operators = '${baseUrl}api/appapi/operator-list';
+  //emi
+  static const String emiBankList = '${baseUrl}api/appapi/emi/bank-list';
+  static const String emiBankTenure = '${baseUrl}api/appapi/emi/tenure-list';
+  static const String emiRate = '${baseUrl}api/appapi/emi/tenure-rate';
+  static const String calculateEmi = '${baseUrl}api/appapi/emi/calculate';
+  static const String emiPayLink = '${baseUrl}api/appapi/emi/payment-link';
+
 
   // static const String nidVerification =
   //     'https://api.porichoybd.com/api/Kyc/test-nid-person-values';

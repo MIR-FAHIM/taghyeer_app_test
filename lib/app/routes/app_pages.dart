@@ -1,9 +1,13 @@
 import 'package:get/get.dart';
+import 'package:paystation/app/modules/EMI/binding/emi_binding.dart';
+import 'package:paystation/app/modules/EMI/view/emi_details.dart';
 
 import 'package:paystation/app/modules/notification_list/bindings/notification_list_binding.dart';
 import 'package:paystation/app/modules/notification_list/views/notification_list_view.dart';
 import 'package:paystation/app/modules/payment_collection_history/bindings/payment_collection_history_binding.dart';
 import 'package:paystation/app/modules/payment_collection_history/views/payment_collection_history_view.dart';
+import 'package:paystation/app/modules/qr/bindings/qr_binding.dart';
+import 'package:paystation/app/modules/qr/qr_screen.dart';
 import 'package:paystation/app/modules/withdraw_history/bindings/withdraw_history_binding.dart';
 import 'package:paystation/app/modules/withdraw_history/views/withdraw_history_view.dart';
 
@@ -12,6 +16,7 @@ import '../Page/fast_sale_view.dart';
 import '../Page/sale_payment_system.dart';
 import '../modules/Buy/add_new_product.dart';
 import '../modules/Due/due_dashboard.dart';
+import '../modules/EMI/view/create_emi.dart';
 import '../modules/Sales/bindings/sales_binding.dart';
 import '../modules/Sales/views/sales_view.dart';
 import '../modules/Signup_webview/bindings/signup_webview_binding.dart';
@@ -388,6 +393,16 @@ class AppPages {
       binding: ChangePasswordBinding(),
     ),
     GetPage(
+      name: _Paths.CREATEEMI,
+      page: () => CreateEMIView(),
+      binding: EMIBinding(),
+    ),
+    GetPage(
+      name: _Paths.EMIDETAILS,
+      page: () => EMIDetails(),
+      binding: EMIBinding(),
+    ),
+    GetPage(
       name: _Paths.Forget_password,
       page: () => ForgetPasswordView(),
       binding: ForgetPasswordBinding(),
@@ -495,6 +510,11 @@ class AppPages {
       name: _Paths.OFFER,
       page: () => const OfferView(),
       binding: OfferBinding(),
+    ),
+    GetPage(
+      name: _Paths.QR,
+      page: () => const QRView(),
+      binding: QRBinding(),
     ),
     GetPage(
       name: _Paths.PAYMENT_COLLECTION_HISTORY,

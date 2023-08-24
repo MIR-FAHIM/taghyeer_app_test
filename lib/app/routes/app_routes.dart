@@ -8,6 +8,7 @@ abstract class Routes {
   static const LOGIN = _Paths.LOGIN;
   static const SIGNUP = _Paths.SIGNUP;
   static const ROOT = _Paths.ROOT;
+  static const QR = _Paths.QR;
   static const SPLASHSCREEN = _Paths.SPLASHSCREEN;
   static const WELCOME = _Paths.WELCOME;
   static const PHONE_VERIFICATION = _Paths.PHONE_VERIFICATION;
@@ -84,11 +85,16 @@ abstract class Routes {
   static const PAYMENT_COLLECTION_HISTORY = _Paths.PAYMENT_COLLECTION_HISTORY;
   static const WITHDRAW_HISTORY = _Paths.WITHDRAW_HISTORY;
   static const Notification_View = _Paths.Notification_View;
+  static const CREATEEMI = _Paths.CREATEEMI;
+  static const EMIDETAILS = _Paths.EMIDETAILS;
+
+
 }
 
 abstract class _Paths {
   static const HOME = '/home';
   static const LOGIN = '/login';
+
   static const SIGNUP = '/signup';
   static const ROOT = '/root';
   static const SPLASHSCREEN = '/splashscreen';
@@ -113,6 +119,8 @@ abstract class _Paths {
   static const WITHDRAW_SUCCESS = '/withdraw/success';
   static const INBOX = '/inbox';
   static const SETTINGS = '/settings';
+  static const CREATEEMI = '/create-emi';
+
   static const ELECTRICITY_BILL = '/electricity_bill';
   static const ELECTRICITY_BILL_FORM = '/electricity_bill_form';
   static const WATER_BILL = '/water_bill';
@@ -145,7 +153,7 @@ abstract class _Paths {
   static const Biller_List_View = '/biller-list';
   static const Water_Biller_List_View = '/water-biller-list';
   static const Gas_Biller_List_View = '/gas_biller_List_View';
-
+  static const EMIDETAILS = '/emi-details';
   static const Desco_Postpaid_List_View = '/desco-postpaid';
   static const Desco_Postpaid_Billview = '/desco-postpaid-billview';
 
@@ -172,6 +180,7 @@ abstract class _Paths {
   static const Add_Balance_Form_View = '/add_balance_form_view';
   static const TRANSACTION_CHARGE = '/transaction-charge';
   static const OFFER = '/offer';
+  static const QR = '/qr';
   static const PAYMENT_COLLECTION_HISTORY = '/payment-collection-history';
   static const WITHDRAW_HISTORY = '/withdraw-history';
   static const Notification_View = '/notification-list';

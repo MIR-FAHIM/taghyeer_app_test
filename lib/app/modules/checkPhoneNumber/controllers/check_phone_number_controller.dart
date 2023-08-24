@@ -82,6 +82,8 @@ class CheckPhoneNumberController extends GetxController implements CheckPhoneNum
           if (resp['result'] == 1) {
             Get.back();
             print('CheckPhoneNumberController.checkNumberDuplicacy:${Get.find<AuthService>().alreadyLogged.isTrue}');
+
+            // bypass otp isFalse
             if (Get.find<AuthService>().alreadyLogged.isTrue) {
               Get.offAllNamed(Routes.LOGIN, arguments: textEditingController.text);
             } else {

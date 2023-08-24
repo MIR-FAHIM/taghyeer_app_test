@@ -7,6 +7,7 @@ import 'package:paystation/app/modules/signup/controllers/signup_controller.dart
 import 'package:paystation/app/routes/app_pages.dart';
 import 'package:paystation/common/ui.dart';
 import 'package:sms_autofill/sms_autofill.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class CheckPhoneNumber extends GetView<SignupController> {
   @override
@@ -123,12 +124,18 @@ class CheckPhoneNumber extends GetView<SignupController> {
                   SizedBox(
                     width: 10,
                   ),
-                  Text(
-                    'I agree to your terms and condition'.tr,
-                    style: TextStyle(
-                      color: Colors.black,
+                  GestureDetector(
+                    onTap: (){
+                      launchURL();
+                    },
+                    child: Text(
+                      'I agree to your terms and condition'.tr,
+                      style: TextStyle(
+                        color: Colors.black,
+                      ),
                     ),
-                  )
+                  ),
+
                 ],
               ).paddingSymmetric(vertical: 5, horizontal: 20),
             ],
@@ -164,5 +171,21 @@ class CheckPhoneNumber extends GetView<SignupController> {
       //   ),
       // ),
     );
+  }
+  launchURL() async {
+
+
+    final String googleMapslocationUrl = "https://shl.com.bd/terms-and-conditions.php";
+
+
+
+    final String encodedURl = Uri.encodeFull(googleMapslocationUrl);
+
+    if (await canLaunch(encodedURl)) {
+      await launch(encodedURl);
+    } else {
+      print('Could not launch $encodedURl');
+      throw 'Could not launch $encodedURl';
+    }
   }
 }

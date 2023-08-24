@@ -72,7 +72,7 @@ class RootView extends GetView<RootController> {
                       Padding(
                         padding: const EdgeInsets.only(top: 5),
                         child: Text(
-                          'Offer'.tr,
+                          'QR'.tr,
                           style: TextStyle(
                             color: controller.currentIndex.value == 1 ? Color(0xFF652981) : Colors.grey,
                             fontWeight: FontWeight.normal,

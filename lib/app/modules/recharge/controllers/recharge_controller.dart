@@ -1,4 +1,6 @@
+
 import 'package:flutter/material.dart';
+import 'package:flutter_contacts/flutter_contacts.dart';
 import 'package:get/get.dart';
 import 'package:paystation/app/models/cashback_offer_model.dart';
 import 'package:paystation/app/models/package_model.dart';
@@ -20,7 +22,7 @@ class RechargeController extends GetxController {
   final count = 1.obs;
 
   final addNumberWidgets = [].obs;
-
+  final contactListClicked = false.obs;
   final rechargeNumber = ''.obs;
   final amount = ''.obs;
   final pinNumber = ''.obs;
@@ -47,11 +49,13 @@ class RechargeController extends GetxController {
   final cashBackOfferLoaded = true.obs;
 
   final autoFocus = true.obs;
-
+  final contacts = <Contact>[].obs;
+  final contactsResult = <Contact>[].obs;
+  final contactLoaded = false.obs;
   late FocusNode mobileNumberFocus;
   late FocusNode amountFocusFocus;
   late FocusNode pinFocusFocus;
-
+  final searchString = "".obs;
   late TextEditingController amountController;
   late TextEditingController rechargeNumberController;
   late TextEditingController simLogoController;
@@ -59,10 +63,38 @@ class RechargeController extends GetxController {
 
   final amountOfferList = <PackageModel>[].obs;
   final amountOfferListLoaded = true.obs;
-
+  final alphabetList = [
+    'A',
+    'B',
+    'C',
+    'D',
+    'E',
+    'F',
+    'G',
+    'H',
+    'I',
+    'J',
+    'K',
+    'L',
+    'M',
+    'N',
+    'O',
+    'P',
+    'Q',
+    'R',
+    'S',
+    'T',
+    'U',
+    'V',
+    'W',
+    'X',
+    'Y',
+    'Z'
+  ].obs;
+  final alphabetFoundList = [].obs;
   final amountOffer = PackageModel().obs;
   final amountOfferFound = false.obs;
-
+  TextEditingController searchController = TextEditingController();
   final commission = ''.obs;
 
   final currentIndex = 0.obs;
@@ -89,6 +121,8 @@ class RechargeController extends GetxController {
     mobileNumberFocus = FocusNode();
     amountFocusFocus = FocusNode();
     pinFocusFocus = FocusNode();
+    final searchString = "".obs;
+    getContacts();
     getCashBackOffer();
     cashBackAmount.value = '';
     super.onInit();
@@ -165,7 +199,17 @@ class RechargeController extends GetxController {
     }
     print(amountOfferFound.value);
   }
-
+  addAlphabet() {
+    for (int index = 0; index < alphabetList.length; index++) {
+      for (var item in contacts) {
+        //  print(item);
+        if (item.displayName[0].toUpperCase() == alphabetList[index]) {
+          alphabetFoundList.add(alphabetList[index]);
+          break;
+        }
+      }
+    }
+  }
   getCashBackOffer() async {
     var oparetor = simOperator.value;
     cashBackOfferLoaded.value = false;
@@ -194,7 +238,32 @@ class RechargeController extends GetxController {
       }
     });
   }
+  getContacts() async {
+    try {
+      // Request contact permission
+      if (await FlutterContacts.requestPermission()) {
+        // Get all contacts (lightly fetched)
+        // contacts.value = await FlutterContacts.getContacts();
 
+        // Get all contacts (fully fetched)
+        contacts.value = await FlutterContacts.getContacts(
+            withProperties: true, withPhoto: true);
+
+        // Get contact with specific ID (fully fetched)
+        //  Contact? contact = await FlutterContacts.getContact(contacts.first.id);
+
+        print('MobileRechargeController.getContacts: ${contacts.first.phones}');
+
+        await addAlphabet();
+        // print('MobileRechargeController.alphabet: ${alphabetFoundList[0].contacts!.length}');
+
+        contactLoaded.value = true;
+        contactsResult.value = contacts.value;
+      }
+    } catch (e) {
+      rethrow;
+    }
+  }
   recharge() async {
     print(number_type.value);
     print(rechargeNumberController.text);
