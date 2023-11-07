@@ -1,3 +1,4 @@
+import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:paystation/app/models/emi/bank_tenure_model.dart';
@@ -8,6 +9,7 @@ import 'package:paystation/app/modules/add_balance/controllers/interface.dart';
 import 'package:paystation/app/modules/add_balance/repo/interface.dart';
 import 'package:paystation/app/modules/add_balance/repo/mfsPayment_type_repositoy.dart';
 import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';
 
 import '../../../models/emi/emi_calculate_model.dart';
@@ -17,6 +19,7 @@ class EMIController extends GetxController {
   //TODO: Implement DailyReportController
   final OperatorRepository _mfsPaymentTypeRepositoryInterface = OperatorRepository();
   final selectedBank = ''.obs;
+  final grpValue = 0.obs;
   final selectedTenure = ''.obs;
   final rate = 0.0.obs;
   final paymentURlLoaded = false.obs;
@@ -41,7 +44,7 @@ final principle_amount_monthly ="".obs;
 final  interest_monthly ="".obs;
   final intMonthly ="".obs;
  final total_amount ="".obs;
-
+ final   paiChartSelectionDatas = <PieChartSectionData>[].obs;
   @override
   Future<void> onInit() async {
     getEmiBankListController();
@@ -59,13 +62,14 @@ final  interest_monthly ="".obs;
   }
 
   @override
+
   getEmiBankListController() async {
     _mfsPaymentTypeRepositoryInterface.getEmiBankList().then((resp) {
       emiBankList.value = resp;
 
       print(emiBankList.value.length);
       // userData.value.businessType = businessTypes[0].id!.toString();
-
+      selectedBank.value = emiBankList[0].name;
       dailyReportLoaded.value = true;
     });
   }
@@ -93,6 +97,24 @@ final  interest_monthly ="".obs;
       emiDetails.value = resp;
       if(emiDetails.value.data != null){
         Get.toNamed(Routes.EMIDETAILS, arguments: [emiDetails.value]);
+        paiChartSelectionDatas.value = [
+
+
+          PieChartSectionData(
+            color: Color(0xFF2695E2),
+            value: double.parse(emiDetails.value.data!.totalAmount!),
+
+
+            showTitle: false,
+            radius: 18,
+          ),
+          PieChartSectionData(
+            color:AppColors.primaryColor,
+            value:double.parse(emiDetails.value.data!.totalAmount!)-double.parse(emiDetails.value.data!.principleAmount!),
+            showTitle: false,
+            radius: 16,
+          ),
+        ];
       } else {
 
       }

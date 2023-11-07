@@ -50,6 +50,7 @@ class CreateEMIView extends GetView<EMIController> {
           child: Padding(
             padding: const EdgeInsets.all(8.0),
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 GestureDetector(
@@ -58,131 +59,109 @@ class CreateEMIView extends GetView<EMIController> {
                   },
                   child: Container(
                     width: _size.width,
-                    height: _size.height * .2,
+                    height: _size.height * .3,
                     decoration:
                         Ui.getBoxDecoration(color: Colors.white, radius: 10),
                     child: Padding(
                       padding: const EdgeInsets.all(10.0),
-                      child: Center(
-                          child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.start,
                         children: [
 
-                          Container(
-                            padding: const EdgeInsets.only(top: 10, bottom: 14, left: 20, right: 20),
-                            margin: const EdgeInsets.only(left: 15, right: 15, top: 10, bottom: 10),
-                            decoration: BoxDecoration(
-                              color: Colors.white,
-                              borderRadius: BorderRadius.circular(10),
-                              boxShadow: [
-                                BoxShadow(color: const Color(0xFF652981).withOpacity(0.2), blurRadius: 2, offset: const Offset(0, 2)),
-                              ],
-                            ),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              children: [
-                                Text(
-                                  "EMI Amount".tr,
-                                  style: Get.textTheme.bodyText1,
-                                  textAlign: TextAlign.start,
-                                ),
-                                TextFormField(
-                                  controller: controller.amountController.value,
-                                  keyboardType: TextInputType.text,
-                                  style: Get.textTheme.bodyText2,
-                                  obscureText: false,
-                                  textAlign: TextAlign.start,
-                                  cursorColor: const Color(0xFF652981),
-                                  decoration: Ui.getInputDecoration(
-                                    hintText: "Enter EMI amount".tr,
-                                    iconData: null,
-                                    imageData: 'assets/collection/4.png',
-                                  ),
-                                ),
-                              ],
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Text(
+                            "EMI Amount".tr,
+                            style: TextStyle(color: AppColors.primaryColor, fontSize: 16, fontWeight: FontWeight.bold),
+                          ),
+                          TextFormField(
+                            controller: controller.amountController.value,
+                            keyboardType: TextInputType.number,
+                            style: Get.textTheme.bodyText2,
+                            obscureText: false,
+                            textAlign: TextAlign.start,
+                            cursorColor: const Color(0xFF652981),
+                            decoration: Ui.getInputDecoration(
+                              hintText: "Enter EMI amount".tr,
+                              iconData: null,
+                              imageData: 'assets/collection/4.png',
                             ),
                           ),
-                          // SizedBox(height: 5,),
-                          // Container(
-                          //   width: _size.width *.5,
-                          //   child: Row(
-                          //     children: List.generate(150~/2, (index) => Expanded(
-                          //       child: Container(
-                          //         color: index%2==0?Colors.transparent
-                          //             :Colors.grey,
-                          //         height: 2,
-                          //       ),
-                          //     )),
-                          //   ),
-                          // ),
+                          SizedBox(
+                            height: 20,
+                          ),
+                          Text(
+                            'Select Bank',
+                            style: TextStyle(color: AppColors.primaryColor, fontSize: 16, fontWeight: FontWeight.bold),
+                          ),
+                          SizedBox(
+                            height: 10,
+                          ),
+                          Container(
+                            width: _size.width,
+                            height: _size.height * .08,
+                            decoration:
+                            Ui.getBoxDecoration(color: Colors.white, radius: 10),
+                            child: Padding(
+                              padding: const EdgeInsets.all(16.0),
+                              child: DropdownSearch(
+                                mode: Mode.MENU,
+                                dropdownSearchDecoration: Ui.getInputDecorationWithIcon(
+                                  hintText: 'Bank Name',
+                                  // iconData:
+                                  //     CupertinoIcons.location_solid,
+                                ),
+                                showSelectedItems: true,
+
+
+                                items: controller.emiBankList.value
+                                    .map((item) => item!.name)
+                                    .toList(),
+                                onChanged: (input) {
+                                  controller.selectedBank.value = input.toString();
+
+                                  List<DatumEmiBank> a = controller.emiBankList.value
+                                      .where((element) =>
+                                  element.name == controller.selectedBank.value)
+                                      .toList();
+
+                                  controller.bankID.value = a[0].id!.toString();
+
+                                  controller.getEmiBankTenureListController(
+                                      controller.bankID.value);
+                                },
+                                selectedItem: controller.selectedBank.value,
+                              ),
+                            ),
+                          ),
                         ],
-                      )),
-                    ),
-                  ),
-                ),
-                SizedBox(
-                  height: 20,
-                ),
-                Text(
-                  'Select Bank',
-                  style: TextStyle(color: AppColors.primaryColor, fontSize: 14, fontWeight: FontWeight.bold),
-                ),
-                SizedBox(
-                  height: 10,
-                ),
-                Container(
-                  width: _size.width,
-                  height: _size.height * .08,
-                  decoration:
-                      Ui.getBoxDecoration(color: Colors.white, radius: 10),
-                  child: Padding(
-                    padding: const EdgeInsets.all(16.0),
-                    child: DropdownSearch(
-                      mode: Mode.MENU,
-                      dropdownSearchDecoration: Ui.getInputDecorationWithIcon(
-                        hintText: 'Bank Name',
-                        // iconData:
-                        //     CupertinoIcons.location_solid,
                       ),
-                      showSelectedItems: true,
 
-                      items: controller.emiBankList.value
-                          .map((item) => item!.name)
-                          .toList(),
-                      onChanged: (input) {
-                        controller.selectedBank.value = input.toString();
-
-                        List<DatumEmiBank> a = controller.emiBankList.value
-                            .where((element) =>
-                                element.name == controller.selectedBank.value)
-                            .toList();
-
-                        controller.bankID.value = a[0].id!.toString();
-
-                        controller.getEmiBankTenureListController(
-                            controller.bankID.value);
-                      },
-                      selectedItem: controller.selectedBank.value,
+                        ],
+                      ),
                     ),
                   ),
                 ),
+
+
                 SizedBox(
                   height: 20,
                 ),
                 Container(
                   width: _size.width,
-                  height: _size.height * .4,
+                  height: _size.height * .35,
                   decoration:
                       Ui.getBoxDecoration(color: Colors.white, radius: 10),
                   child: Padding(
-                    padding: const EdgeInsets.all(16.0),
+                    padding: const EdgeInsets.all(8.0),
                     child: Column(
                         mainAxisAlignment: MainAxisAlignment.start,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
                             'Tenure Period',
-                            style: TextStyle(color: Colors.black, fontSize: 14),
+                            style: TextStyle(color: AppColors.primaryColor, fontSize: 16, fontWeight: FontWeight.bold),
                           ),
                           SizedBox(
                             height: 10,
@@ -243,14 +222,13 @@ class CreateEMIView extends GetView<EMIController> {
                             children: [
                               Text(
                                 'Interest Rate',
-                                style: TextStyle(
-                                    color: Colors.black, fontSize: 14),
+                                style: TextStyle(color: AppColors.primaryColor, fontSize: 16, fontWeight: FontWeight.bold),
                               ),
                               Container(
                                 width: 80,
                                 height: 50,
                                 decoration: Ui.getBoxDecoration(
-                                    color: Colors.white, radius: 10),
+                                    color: AppColors.primaryLightColor, radius: 10),
                                 child: Padding(
                                   padding: const EdgeInsets.all(10.0),
                                   child: Center(
@@ -279,9 +257,16 @@ class CreateEMIView extends GetView<EMIController> {
                         ]),
                   ),
                 ),
+                SizedBox(height: 40,),
                 BlockButtonWidget(
                   onPressed: () {
-                    controller.calculateEmiController();
+                    if(controller.amountController.value.text.isEmpty){
+                      Get.showSnackbar(Ui.ErrorSnackBar(message: "Please give an amount", title: 'Error'.tr));
+
+                    }else{
+                      controller.calculateEmiController();
+
+                    }
 
                     // controller.getPaymentCollectionUrl(false);
                   },

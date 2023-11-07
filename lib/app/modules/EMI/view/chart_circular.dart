@@ -23,7 +23,7 @@ class ChartBalanceBoard extends GetView<EMIController> {
                     sectionsSpace: 0,
                     centerSpaceRadius: 70,
                     startDegreeOffset: -90,
-                    sections: paiChartSelectionDatas,
+                    sections: controller.paiChartSelectionDatas.value,
                   ),
                 ),
                 Positioned.fill(
@@ -56,19 +56,4 @@ class ChartBalanceBoard extends GetView<EMIController> {
 
 
 
-List<PieChartSectionData> paiChartSelectionDatas = [
 
-
-  PieChartSectionData(
-    color: Color(0xFF2695E2),
-    value: 15,
-    showTitle: false,
-    radius: 18,
-  ),
-  PieChartSectionData(
-    color:AppColors.primaryColor,
-    value: 25,
-    showTitle: false,
-    radius: 16,
-  ),
-];

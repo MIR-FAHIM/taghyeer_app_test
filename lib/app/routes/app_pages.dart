@@ -74,6 +74,7 @@ import '../modules/payment_collection/bindings/payment_collection_binding.dart';
 import '../modules/payment_collection/views/link_share_view.dart';
 import '../modules/payment_collection/views/make_bill_for_payment.dart';
 import '../modules/payment_collection/views/payment_collection_bank_selection_view.dart';
+import '../modules/payment_collection/views/payment_collection_tab_view.dart';
 import '../modules/payment_collection/views/payment_collection_view.dart';
 import '../modules/phoneVerificationWtihOTP/bindings/phone_verification_wtih_o_t_p_binding.dart';
 import '../modules/phoneVerificationWtihOTP/views/phone_verification_wtih_o_t_p_view.dart';
@@ -520,6 +521,11 @@ class AppPages {
       name: _Paths.PAYMENT_COLLECTION_HISTORY,
       page: () => PaymentCollectionHistoryView(),
       binding: PaymentCollectionHistoryBinding(),
+    ),
+    GetPage(
+      name: _Paths.PAYMENT_COLLECTION_TAB_BAR,
+      page: () => PaymentCollectionTabBarView(),
+      binding: PaymentCollectionBinding(),
     ),
     GetPage(
       name: _Paths.WITHDRAW_HISTORY,

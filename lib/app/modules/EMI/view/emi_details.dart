@@ -99,7 +99,7 @@ class EMIDetails extends GetView<EMIController> {
                                             Text(
                                               data.data!.principleAmountMonthly!.toString(),
                                               style: TextStyle(
-                                                  fontSize: 14,
+                                                  fontSize: 16,
                                                   fontWeight: FontWeight.bold,
                                                   color: AppColors.primaryColor
 
@@ -125,7 +125,7 @@ class EMIDetails extends GetView<EMIController> {
                                                 CircleAvatar(radius: 5,backgroundColor: Colors.blue,),
                                                 SizedBox(width: 5,),
                                                 Text(
-                                                  'Interest Payable',
+                                                  'Total Payable',
                                                   style: TextStyle(
                                                       fontSize: 14,
                                                       fontWeight: FontWeight.normal,
@@ -138,8 +138,8 @@ class EMIDetails extends GetView<EMIController> {
                                             Text(
                                               data.data!.emiMonthly!.toString(),
                                               style: TextStyle(
-                                                  fontSize: 14,
-                                                  fontWeight: FontWeight.normal,
+                                                  fontSize: 16,
+                                                  fontWeight: FontWeight.bold,
                                                   color: AppColors.primaryColor
 
                                               ),
@@ -148,7 +148,7 @@ class EMIDetails extends GetView<EMIController> {
                                               '(Monthly)',
                                               style: TextStyle(
                                                   fontSize: 14,
-                                                  fontWeight: FontWeight.bold,
+                                                  fontWeight: FontWeight.normal,
                                                   color:Colors.grey
 
                                               ),
@@ -172,7 +172,10 @@ class EMIDetails extends GetView<EMIController> {
                     Container(
                       width: _size.width,
                       height: _size.height *.08,
-                      decoration: Ui.getBoxDecoration(color: AppColors.primaryLightColor, radius: 10),
+                      decoration: BoxDecoration(
+                        color: Colors.red.withOpacity(.3),
+                        borderRadius: BorderRadius.all(Radius.circular( 10)),
+                      ),
                       child: Padding(
                         padding: const EdgeInsets.all(16.0),
                         child:   Row(
@@ -181,17 +184,17 @@ class EMIDetails extends GetView<EMIController> {
                             Text(
                               'Tenure Period',
                               style: TextStyle(
-                                  fontSize: 14,
+                                  fontSize: 16,
                                   fontWeight: FontWeight.normal,
-                                  color:Colors.grey
+                                  color:Colors.black54
 
                               ),
                             ),
                             Text(
                               data.data!.tenure!,
                               style: TextStyle(
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.normal,
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.bold,
                                   color:Colors.black
 
                               ),
@@ -207,7 +210,10 @@ class EMIDetails extends GetView<EMIController> {
                     Container(
                       width: _size.width,
                       height: _size.height *.08,
-                      decoration: Ui.getBoxDecoration(color: AppColors.primaryLightColor, radius: 10),
+                      decoration: BoxDecoration(
+                        color: Colors.green.withOpacity(.3),
+                        borderRadius: BorderRadius.all(Radius.circular( 10)),
+                      ),
                       child: Padding(
                         padding: const EdgeInsets.all(16.0),
                         child:   Row(
@@ -216,17 +222,17 @@ class EMIDetails extends GetView<EMIController> {
                             Text(
                               'Principle Amount',
                               style: TextStyle(
-                                  fontSize: 14,
+                                  fontSize: 16,
                                   fontWeight: FontWeight.normal,
-                                  color:Colors.grey
+                                  color:Colors.black54
 
                               ),
                             ),
                             Text(
                               data.data!.principleAmount.toString(),
                               style: TextStyle(
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.normal,
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.bold,
                                   color:Colors.black
 
                               ),
@@ -242,7 +248,10 @@ class EMIDetails extends GetView<EMIController> {
                     Container(
                       width: _size.width,
                       height: _size.height *.08,
-                      decoration: Ui.getBoxDecoration(color: AppColors.primaryLightColor, radius: 10),
+                      decoration: BoxDecoration(
+                        color: Colors.blue.withOpacity(.3),
+                        borderRadius: BorderRadius.all(Radius.circular( 10)),
+                      ),
                       child: Padding(
                         padding: const EdgeInsets.all(16.0),
                         child:   Row(
@@ -251,17 +260,17 @@ class EMIDetails extends GetView<EMIController> {
                             Text(
                               'Interest Rate',
                               style: TextStyle(
-                                  fontSize: 14,
+                                  fontSize: 16,
                                   fontWeight: FontWeight.normal,
-                                  color:Colors.grey
+                                  color:Colors.black54
 
                               ),
                             ),
                             Text(
                               data.data!.rate,
                               style: TextStyle(
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.normal,
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.bold,
                                   color:Colors.black
 
                               ),
@@ -278,7 +287,10 @@ class EMIDetails extends GetView<EMIController> {
                     Container(
                       width: _size.width,
                       height: _size.height *.08,
-                      decoration: Ui.getBoxDecoration(color: AppColors.primaryLightColor, radius: 10),
+                      decoration: BoxDecoration(
+                        color: AppColors.primaryLightColor,
+                        borderRadius: BorderRadius.all(Radius.circular( 10)),
+                      ),
                       child: Padding(
                         padding: const EdgeInsets.all(16.0),
                         child:   Row(
@@ -287,17 +299,17 @@ class EMIDetails extends GetView<EMIController> {
                             Text(
                               'Total Amount',
                               style: TextStyle(
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.normal,
-                                  color:Colors.grey
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.bold,
+                                  color:Colors.black54
 
                               ),
                             ),
                             Text(
                               data.data!.totalAmount,
                               style: TextStyle(
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.normal,
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.bold,
                                   color:Colors.green
 
                               ),
@@ -309,6 +321,38 @@ class EMIDetails extends GetView<EMIController> {
                     SizedBox(
                       height: 20,
                     ),
+                    Obx(() {
+                      return Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: InkWell(
+                          onTap: (){
+                            print("hjggh");
+                          },
+                          child: RadioListTile(
+                            title: Text(
+                              "Charge Applicable" + " ?",
+                              style: TextStyle(fontSize: 18),
+                            ),
+                            value: 1,
+                            groupValue: controller.grpValue.value,
+
+                            toggleable : true,
+                            onChanged: (value) {
+                              print("hjggh");
+                              //controller.radioSelect.value = "Lead MarketPlaces";
+                              if( controller.grpValue.value == 1){
+                                controller.grpValue.value =0;
+                              }else{
+                                controller.grpValue.value=
+                                    int.parse(value.toString());
+                              }
+
+
+                            },
+                          ),
+                        ),
+                      );
+                    }),
                     BlockButtonWidget(
                       onPressed: () {
                          controller.principle_amount.value = data.data!.principleAmount ;

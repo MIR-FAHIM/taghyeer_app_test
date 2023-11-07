@@ -12,6 +12,8 @@ abstract class Routes {
   static const SPLASHSCREEN = _Paths.SPLASHSCREEN;
   static const WELCOME = _Paths.WELCOME;
   static const PHONE_VERIFICATION = _Paths.PHONE_VERIFICATION;
+  static const PAYMENT_COLLECTION_TAB_BAR = _Paths.PAYMENT_COLLECTION_TAB_BAR;
+
   static const RECHARGE = _Paths.RECHARGE;
   static const START_AFTER_REGISTRATION = _Paths.START_AFTER_REGISTRATION;
   static const PAYMENT_COLLECTION = _Paths.PAYMENT_COLLECTION;
@@ -96,6 +98,7 @@ abstract class _Paths {
   static const LOGIN = '/login';
 
   static const SIGNUP = '/signup';
+  static const PAYMENT_COLLECTION_TAB_BAR = '/payment-collection-tab-bar';
   static const ROOT = '/root';
   static const SPLASHSCREEN = '/splashscreen';
   static const WELCOME = '/welcome';

@@ -23,13 +23,13 @@ class PaymentCollectionDrawer extends StatelessWidget {
               ),
             ),
           )),
-          DrawerLinkWidget(
-            icon: 'assets/images/list.png',
-            text: "Make the bill".tr,
-            onTap: (e) {
-              Get.toNamed(Routes.MAKE_BILL_FOR_PAYMENT_COLLECTION);
-            },
-          ),
+          // DrawerLinkWidget(
+          //   icon: 'assets/images/list.png',
+          //   text: "Make the bill".tr,
+          //   onTap: (e) {
+          //     Get.toNamed(Routes.MAKE_BILL_FOR_PAYMENT_COLLECTION);
+          //   },
+          // ),
           DrawerLinkWidget(
             icon: 'assets/images/transaction.png',
             text: "Payment Collection History".tr,

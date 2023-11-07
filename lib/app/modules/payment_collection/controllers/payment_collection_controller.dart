@@ -1,6 +1,8 @@
 import 'package:flutter_share/flutter_share.dart';
 import 'package:get/get.dart';
 import 'package:paystation/app/models/transaction_report_model.dart';
+import 'package:paystation/app/models/user_model.dart';
+import 'package:paystation/app/modules/forget_password/forget_password.dart';
 import 'package:paystation/app/modules/payment_collection/widgets/card.dart';
 import 'package:paystation/app/modules/payment_collection/widgets/mobile_bank.dart';
 import 'package:paystation/app/modules/payment_collection/widgets/net_bank.dart';
@@ -8,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:paystation/app/modules/notification_list/repo/notification_repository.dart';
 import 'package:paystation/app/modules/payment_collection/repo/payment_collection.dart';
 import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/services/auth_service.dart';
 import 'package:paystation/common/ui.dart';
 
 class PaymentCollectionController extends GetxController {
@@ -18,9 +21,13 @@ class PaymentCollectionController extends GetxController {
   late TextEditingController phoneController;
   late TextEditingController emailController;
   late TextEditingController descController;
-
+  late  TabController tabController;
   final paymentUrl = ''.obs;
   final paymentURlLoaded = false.obs;
+  final userDataModel = UserModel().obs;
+  final tabSelect = 0.obs;
+  final radioSelect = true.obs;
+  final grpValue = 0.obs;
 
   late GlobalKey<FormState> paymentFormKey;
 
@@ -30,6 +37,7 @@ class PaymentCollectionController extends GetxController {
   final pages = [MobileBankForPayment(), CardForPayment(), NetBankForPayment()];
   @override
   void onInit() {
+
     paymentFormKey = GlobalKey<FormState>();
     paymentFormKeyShare = GlobalKey<FormState>();
     amountController = TextEditingController();
@@ -50,7 +58,7 @@ class PaymentCollectionController extends GetxController {
     if (paymentFormKey.currentState!.validate()) {
       Ui.customLoaderDialog();
       PaymentCollectionRepository()
-          .getPaymentCollectionUrl(amountController.text, nameController.text, phoneController.text, emailController.text, descController.text)
+          .getPaymentCollectionUrl(amountController.text, nameController.text, phoneController.text, emailController.text, descController.text, grpValue.value.toString())
           .then((resp) {
         Get.back();
         if (resp['status'] == 'success') {
@@ -65,12 +73,14 @@ class PaymentCollectionController extends GetxController {
       });
     }
   }
-
+  void selectRadio(int value) {
+    grpValue.value = value;
+  }
   sharePaymentCollectionUrl(bool isShare) async {
     if (paymentFormKeyShare.currentState!.validate()) {
       Ui.customLoaderDialog();
       PaymentCollectionRepository()
-          .getPaymentCollectionUrl(amountController.text, nameController.text, phoneController.text, emailController.text, descController.text)
+          .getPaymentCollectionUrl(amountController.text, nameController.text, phoneController.text, emailController.text, descController.text, grpValue.value.toString())
           .then((resp) {
         Get.back();
         if (resp['status'] == 'success') {
@@ -86,10 +96,10 @@ class PaymentCollectionController extends GetxController {
 
   Future<void> share() async {
     await FlutterShare.share(
-      title: 'Payment Collection Link',
-      text: 'Payment Collection Link',
+      title: 'Payment Collection Link from ${Get.find<AuthService>().currentUser.value.outletName}',
+      text: 'Payment Collection Link from ${Get.find<AuthService>().currentUser.value.outletName}',
       linkUrl: paymentUrl.value,
-      chooserTitle: 'Payment Collection Link',
+      chooserTitle: 'Payment Collection Link from ${Get.find<AuthService>().currentUser.value.outletName}',
     );
   }
 

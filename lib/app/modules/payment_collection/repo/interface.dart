@@ -5,6 +5,7 @@ abstract class PaymentCollectionRepositoryInterface {
     String phone,
     String email,
     String desc,
+      String charge
   );
   Future getReports({String searchValue = ''});
 }

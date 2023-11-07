@@ -205,6 +205,13 @@ class MainDrawerWidget extends StatelessWidget {
             },
           ),
           DrawerLinkWidget(
+            icon: 'assets/drawer/7.png',
+            text: "App ID: 0011".tr,
+            onTap: (e) {
+         //     Get.toNamed(Routes.ACCOUNT_SETTING);
+            },
+          ),
+          DrawerLinkWidget(
             icon: 'assets/drawer/1.png',
             text: "Sign Out".tr,
             onTap: (e) {
