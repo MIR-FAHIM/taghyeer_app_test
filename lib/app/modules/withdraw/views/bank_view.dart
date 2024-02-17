@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
@@ -80,14 +81,36 @@ class BankView extends GetView<WithdrawController> {
                       child: Text(controller.selectedBankInfo.value.bankName ?? ''),
                     ),
                     Container(
+                      height: Get.height*.04,
+                      width: Get.width*.12,
                       decoration: BoxDecoration(
-                        color: Colors.grey.shade100,
-                        borderRadius: BorderRadius.circular(50),
+                        borderRadius: BorderRadius.circular(30),
                       ),
-                      child: Image(
-                        image: AssetImage('assets/city.jpeg'),
-                        height: 30,
-                        width: 30,
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(30),
+                        child: CachedNetworkImage(
+                          imageUrl: 'https://shl.com.bd/public/uploads/bank-logo/${controller.selectedBankInfo.value.logo_name}',
+                          imageBuilder: (context, imageProvider) => Container(
+                            decoration: BoxDecoration(
+                              image: DecorationImage(
+                                image: imageProvider,
+                                fit: BoxFit.fill,
+                              ),
+                            ),
+                          ),
+                          placeholder: (context, url) => const Padding(
+                            padding: EdgeInsets.all(5.0),
+                            child: Image(
+                              image: AssetImage('assets/images/transaction.png'),
+                            ),
+                          ),
+                          errorWidget: (context, url, error) => const Padding(
+                            padding: EdgeInsets.all(5.0),
+                            child: Image(
+                              image: AssetImage('assets/images/transaction.png'),
+                            ),
+                          ),
+                        ),
                       ),
                     ),
                   ],

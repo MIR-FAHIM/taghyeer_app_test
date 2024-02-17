@@ -34,7 +34,9 @@ class RechargeView extends GetView<RechargeController> {
               centerTitle: true,
               title: Text('Mobile Recharge'.tr),
               elevation: 0,
-              leading: IconButton(icon: const Icon(Icons.arrow_back_ios), onPressed: () => Get.offAllNamed(Routes.ROOT)),
+              leading: IconButton(
+                  icon: const Icon(Icons.arrow_back_ios),
+                  onPressed: () => Get.offAllNamed(Routes.ROOT)),
               actions: [
                 // IconButton(
                 //     onPressed: () {
@@ -47,7 +49,8 @@ class RechargeView extends GetView<RechargeController> {
                 Builder(
                   builder: (context) => // Ensure Scaffold is in context
                       IconButton(
-                          onPressed: () => {Scaffold.of(context).openEndDrawer()},
+                          onPressed: () =>
+                              {Scaffold.of(context).openEndDrawer()},
                           icon: const Icon(
                             Icons.menu,
                             color: Colors.white70,
@@ -71,516 +74,714 @@ class RechargeView extends GetView<RechargeController> {
                   children: [
                     SingleChildScrollView(
                       scrollDirection: Axis.vertical,
-                      child: Obx(
-                         () {
-                           if(controller.contactListClicked == true){
-                             return  Padding(
-                               padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 15),
-                               child: Container(
-                                 width: size.width,
-                                 decoration: Ui.getBoxDecoration(
-                                   color: Get.theme.cardColor,
-                                   radius: 5,
-                                   //  shadowColor: Get.theme.primaryColor.withOpacity(0.2),
-                                 ),
-                                 child: Padding(
-                                   padding: const EdgeInsets.all(8.0),
-                                   child: Container(
+                      child: Obx(() {
+                        if (controller.contactListClicked.value == true) {
+                          return Padding(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 10.0, vertical: 15),
+                            child: Container(
+                              width: size.width,
+                              decoration: Ui.getBoxDecoration(
+                                color: Get.theme.cardColor,
+                                radius: 5,
+                                //  shadowColor: Get.theme.primaryColor.withOpacity(0.2),
+                              ),
+                              child: Padding(
+                                padding: const EdgeInsets.all(8.0),
+                                child: Container(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        'All Contacts',
+                                        style: TextStyle(
+                                          fontSize: 15,
+                                          fontWeight: FontWeight.normal,
+                                          color: Get.theme.disabledColor
+                                              .withOpacity(0.6),
+                                        ),
+                                      ),
+                                      Padding(
+                                        padding: const EdgeInsets.all(8.0),
+                                        child: Container(
+                                          height: 50,
+                                          child: TextField(
+                                            onChanged: (e) {
+                                              controller.setSearchText(e);
+                                              // controller.contactsResult.value =
+                                              //     _search(controller.contacts.value);
+                                            },
+                                            controller: controller
+                                                .searchController.value,
+                                            decoration: InputDecoration(
+                                                labelText: "Search",
+                                                hintText: "Search",
+                                                prefixIcon: Icon(Icons.search),
+                                                border: OutlineInputBorder(
+                                                    borderRadius:
+                                                        BorderRadius.all(
+                                                            Radius.circular(
+                                                                25.0)))),
+                                          ),
+                                        ),
+                                      ),
+                                      SizedBox(
+                                        height: size.width * .04,
+                                      ),
+                                      Container(
+                                        height:
+                                            MediaQuery.of(context).size.height *
+                                                .7,
+                                        child: Obx(() {
+                                          return ListView.builder(
+                                              itemCount: controller
+                                                  .filteredContacts.length,
+                                              itemBuilder: (build, index) {
+                                                var data = controller
+                                                    .filteredContacts[index];
+                                                return InkWell(
+                                                  onTap: () {
+                                                    controller
+                                                            .rechargeNumberController
+                                                            .value
+                                                            .text =
+                                                        data.phones.first
+                                                            .normalizedNumber
+                                                            .substring(3, 14);
+                                                    controller
+                                                        .contactListClicked
+                                                        .value = false;
 
-                                     child: Column(
-                                       crossAxisAlignment: CrossAxisAlignment.start,
-                                       children: [
-                                         Text(
-                                           'All Contacts',
-                                           style: TextStyle(
-                                             fontSize: 15,
-                                             fontWeight: FontWeight.normal,
-                                             color: Get.theme.disabledColor.withOpacity(0.6),
-                                           ),
-                                         ),
-                                         Padding(
-                                           padding: const EdgeInsets.all(8.0),
-                                           child: Container(
-                                             height: 40,
-                                             child: TextField(
-                                               onChanged: (e) {
+                                                    print(
+                                                        "mobile number in contact list clicked +++++++++ ${controller.rechargeNumberController.value.text}");
 
-                                                 controller.searchString.value = e;
-                                                 controller.contactsResult.value = _search(controller.contacts.value);
+                                                    for (var item
+                                                        in operators) {
+                                                      print(item.name);
+                                                      if (controller
+                                                              .rechargeNumberController
+                                                              .value
+                                                              .text
+                                                              .length >=
+                                                          3) {
+                                                        if (controller
+                                                                .rechargeNumberController
+                                                                .value
+                                                                .text
+                                                                .substring(
+                                                                    0, 3) ==
+                                                            item.name) {
+                                                          print(controller
+                                                                  .rechargeNumberController
+                                                                  .value
+                                                                  .text
+                                                                  .substring(
+                                                                      0, 3) ==
+                                                              item.name);
+                                                          controller
+                                                              .simOperatorLogo
+                                                              .value = item.logo!;
+                                                          controller.simOperator
+                                                                  .value =
+                                                              item.id!
+                                                                  .toString();
+                                                          Get.focusScope!
+                                                              .unfocus();
+                                                          controller
+                                                                  .rechargeNumber
+                                                                  .value =
+                                                              controller
+                                                                  .rechargeNumberController
+                                                                  .value
+                                                                  .text;
+                                                          controller.getOfferList(
+                                                              controller
+                                                                  .simOperator
+                                                                  .value);
+                                                          controller.number_type
+                                                                  .value =
+                                                              'Prepaid';
+                                                        }
+                                                      }
+                                                    }
+                                                    //controller.mobileNumber.value = StaticData.mobileNofromPhone!;
+                                                    // controller.name.value = data.displayName;
 
-                                               },
-                                               controller: controller.searchController,
-                                               decoration: InputDecoration(
-                                                   labelText: "Search",
-                                                   hintText: "Search",
-                                                   prefixIcon: Icon(Icons.search),
-                                                   border: OutlineInputBorder(
-                                                       borderRadius:
-                                                       BorderRadius.all(Radius.circular(25.0)))),
-                                             ),
-                                           ),
-                                         ),
-                                         SizedBox(
-                                           height: size.width * .04,
-                                         ),
+                                                    // print("123123${controller.mobileNumber.value}");
+                                                  },
+                                                  child: ListTile(
+                                                    leading: CircleAvatar(
+                                                        child: Icon(Icons
+                                                            .verified_user_outlined)),
+                                                    title: Text(controller
+                                                        .filteredContacts[index]
+                                                        .displayName),
+                                                    subtitle: controller
+                                                            .filteredContacts[
+                                                                index]
+                                                            .phones
+                                                            .isEmpty
+                                                        ? Text("No Number")
+                                                        : Text(controller
+                                                            .filteredContacts[
+                                                                index]
+                                                            .phones
+                                                            .first
+                                                            .number
+                                                            .toString()),
+                                                  ),
+                                                );
+                                              });
+                                        }),
+                                      )
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ),
+                          );
+                        } else {
+                          return Column(
+                            children: [
+                              Padding(
+                                padding: const EdgeInsets.all(15.0),
+                                child: Card(
+                                  elevation: 2,
+                                  child: SizedBox(
+                                    height: _size.width * .32,
+                                    width: _size.width,
+                                    child: Padding(
+                                        padding: const EdgeInsets.all(8.0),
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Text(
+                                              'Mobile Number'.tr,
+                                              style: const TextStyle(
+                                                fontSize: 16,
+                                              ),
+                                            ),
+                                            SingleChildScrollView(
+                                              scrollDirection: Axis.horizontal,
+                                              child: Row(
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment
+                                                        .spaceBetween,
+                                                children: [
+                                                  Padding(
+                                                    padding:
+                                                        const EdgeInsets.only(
+                                                            left: 18.0, top: 5),
+                                                    child: Row(
+                                                      children: [
+                                                        // imageData: 'assets/icons/number_pad.png',
+                                                        GestureDetector(
+                                                          onTap: () {
+                                                            controller
+                                                                .contactListClicked
+                                                                .value = true;
+                                                          },
+                                                          child: Image.asset(
+                                                            'assets/icons/avatar.png',
+                                                            height: 30,
+                                                            width: 30,
+                                                            // color: Colors.,
+                                                          ),
+                                                        ),
+                                                        Padding(
+                                                          padding:
+                                                              const EdgeInsets
+                                                                      .only(
+                                                                  top: 20),
+                                                          child: SizedBox(
+                                                            // color: Colors.blue,
+                                                            width: _size.width *
+                                                                .5,
+                                                            height: 50,
+                                                            child:
+                                                                TextFormField(
+                                                              keyboardType:
+                                                                  TextInputType
+                                                                      .phone,
+                                                              maxLength: 11,
+                                                              onTap: () {
+                                                                controller
+                                                                        .keyboardText
+                                                                        .value =
+                                                                    'phone';
+                                                              },
 
+                                                              controller: controller
+                                                                  .rechargeNumberController.value,
+                                                              // initialValue: controller.rechargeNumber.value,
+                                                              onChanged:
+                                                                  (input) {
+                                                                controller
+                                                                    .rechargeNumber
+                                                                    .value = input;
+                                                                // controller.rechargeNumberController.text = input.replaceAll('+88', '');
+                                                                print(controller
+                                                                    .rechargeNumberController.value
+                                                                    .text);
+                                                                for (var item
+                                                                    in operators) {
+                                                                  print(item
+                                                                      .name);
+                                                                  if (controller
+                                                                          .rechargeNumberController.value
+                                                                          .text
+                                                                          .length >=
+                                                                      3) {
+                                                                    if (controller
+                                                                            .rechargeNumberController.value
+                                                                            .text
+                                                                            .substring(0,
+                                                                                3) ==
+                                                                        item.name) {
+                                                                      print(controller
+                                                                              .rechargeNumberController.value
+                                                                              .text
+                                                                              .substring(0, 3) ==
+                                                                          item.name);
+                                                                      controller
+                                                                          .simOperatorLogo
+                                                                          .value = item.logo!;
+                                                                      controller
+                                                                              .simOperator
+                                                                              .value =
+                                                                          item.id!
+                                                                              .toString();
+                                                                    }
+                                                                  }
+                                                                }
+                                                                if (controller
+                                                                        .rechargeNumberController.value
+                                                                        .text
+                                                                        .length ==
+                                                                    11) {
+                                                                  Get.focusScope!
+                                                                      .unfocus();
+                                                                  controller
+                                                                          .rechargeNumber
+                                                                          .value =
+                                                                      controller
+                                                                          .rechargeNumberController.value
+                                                                          .text;
+                                                                  controller.getOfferList(
+                                                                      controller
+                                                                          .simOperator
+                                                                          .value);
+                                                                  controller
+                                                                          .number_type
+                                                                          .value =
+                                                                      'Prepaid';
+                                                                }
+                                                              },
+                                                              autofocus:
+                                                                  controller
+                                                                      .autoFocus
+                                                                      .value,
 
-                                         Column(
-                                           crossAxisAlignment: CrossAxisAlignment.start,
-                                           children: List.generate(controller.alphabetFoundList.length, (index) {
-                                             return Column(
-                                               crossAxisAlignment: CrossAxisAlignment.start,
-                                               children: [
+                                                              focusNode: controller
+                                                                  .mobileNumberFocus,
+                                                              validator: (input) =>
+                                                                  input!.length <
+                                                                          11
+                                                                      ? 'Please provide valid phone number'
+                                                                      : null,
+                                                              style:
+                                                                  const TextStyle(
+                                                                fontSize: 20.0,
+                                                                color: Color(
+                                                                    0xFF652981),
+                                                              ),
+                                                              obscureText:
+                                                                  false,
 
-                                                 SizedBox(
-                                                   height: size.width * .04,
-                                                 ),
-                                                 Container(
-                                                   height: size.width * .07,
-                                                   width: size.width * .07,
-                                                   decoration: Ui.getBoxDecoration(
-                                                     color: Get.theme.primaryColor,
-                                                     radius: 5,
-                                                     // shadowColor: Get.theme.primaryColor,
-                                                   ),
-                                                   child: Padding(
-                                                     padding: const EdgeInsets.all(3.0),
-                                                     child: Center(
-                                                       child: Text(
-                                                         controller.alphabetFoundList[index],
-                                                         style: const TextStyle(
-                                                           color: Colors.white,
-                                                         ),
-                                                       ),
-                                                     ),
-                                                   ),
-                                                 ),
-                                                 Column(
-                                                   children: List.generate(controller.contactsResult.value.length, (index2) {
-                                                     var data = controller.contactsResult[index2];
-                                                     return data.displayName[0].toUpperCase() == controller.alphabetFoundList[index]
-                                                         ? Padding(
-                                                       padding: const EdgeInsets.only(left: 10.0, right: 10, top: 5),
-                                                       child: ListTile(
-                                                         onTap: () {
-                                                           print("mobile recharge presssed");
+                                                              textAlign:
+                                                                  TextAlign
+                                                                      .start,
+                                                              cursorColor:
+                                                                  const Color(
+                                                                      0xFF652981),
+                                                              decoration:
+                                                                  const InputDecoration(
+                                                                // counterText: controller
+                                                                //             .rechargeNumber
+                                                                //             .value
+                                                                //             .length >
+                                                                //         3
+                                                                //     ? controller
+                                                                //                 .rechargeNumber
+                                                                //                 .value
+                                                                //                 .length >
+                                                                //             10
+                                                                //         ? ''
+                                                                //         : 'Remain ${-(controller.rechargeNumber.value.length - 11)} number'
+                                                                //     : '',
+                                                                // counterStyle:
+                                                                //     TextStyle(
+                                                                //         color: Colors
+                                                                //             .red),
+                                                                hintText:
+                                                                    '01xxxxxxxxx',
+                                                                hintStyle:
+                                                                    TextStyle(
+                                                                  fontSize: 20,
+                                                                  color: Colors
+                                                                      .grey,
+                                                                ),
+                                                                focusColor: Color(
+                                                                    0xFF652981),
+                                                                border: OutlineInputBorder(
+                                                                    borderSide:
+                                                                        BorderSide
+                                                                            .none),
+                                                                focusedBorder:
+                                                                    OutlineInputBorder(
+                                                                        borderSide:
+                                                                            BorderSide.none),
+                                                                enabledBorder:
+                                                                    OutlineInputBorder(
+                                                                        borderSide:
+                                                                            BorderSide.none),
+                                                              ),
+                                                            ),
+                                                          ),
+                                                        ),
+                                                      ],
+                                                    ),
+                                                  ),
+                                                  Padding(
+                                                      padding:
+                                                          const EdgeInsets.only(
+                                                              right: 15.0),
+                                                      child: controller
+                                                                      .simOperatorLogo
+                                                                      .value !=
+                                                                  '' &&
+                                                              controller
+                                                                  .rechargeNumberController.value
+                                                                  .text
+                                                                  .isNotEmpty
+                                                          ? GestureDetector(
+                                                              onTap: () {
+                                                                showOperatorLogo(
+                                                                    context);
+                                                              },
+                                                              child: Stack(
+                                                                children: [
+                                                                  Container(
+                                                                    decoration:
+                                                                        BoxDecoration(
+                                                                      color: Colors
+                                                                          .grey
+                                                                          .shade100,
+                                                                      borderRadius:
+                                                                          BorderRadius.circular(
+                                                                              50),
+                                                                    ),
+                                                                    child:
+                                                                        Padding(
+                                                                      padding:
+                                                                          const EdgeInsets.all(
+                                                                              8.0),
+                                                                      child: Image
+                                                                          .asset(
+                                                                        controller.rechargeNumberController.value.text.isNotEmpty
+                                                                            ? controller.simOperatorLogo.value
+                                                                            : '',
+                                                                        height:
+                                                                            35,
+                                                                        width:
+                                                                            35,
+                                                                      ),
+                                                                    ),
+                                                                  ),
+                                                                  Positioned(
+                                                                    top: 0,
+                                                                    right: 0,
+                                                                    child:
+                                                                        Container(
+                                                                      height:
+                                                                          15,
+                                                                      width: 15,
+                                                                      decoration:
+                                                                          const BoxDecoration(
+                                                                        color: Color(
+                                                                            0xFF652981),
+                                                                        shape: BoxShape
+                                                                            .circle,
+                                                                      ),
+                                                                      child:
+                                                                          const Center(
+                                                                        child:
+                                                                            Icon(
+                                                                          Icons
+                                                                              .edit,
+                                                                          size:
+                                                                              10,
+                                                                          color:
+                                                                              Colors.white,
+                                                                        ),
+                                                                      ),
+                                                                    ),
+                                                                  ),
+                                                                ],
+                                                              ),
+                                                            )
+                                                          : const Text('')),
+                                                ],
+                                              ),
+                                            ),
+                                          ],
+                                        )),
+                                  ),
+                                ),
+                              ),
 
-                                                           //StaticData.mobileNofromPhone = data.phones.first.normalizedNumber;
-                                                           controller.rechargeNumberController.text = data.phones.first.normalizedNumber.substring(3,14);
-                                                           controller.contactListClicked.value = false;
+                              const SizedBox(
+                                height: 15,
+                              ),
+                              // GestureDetector(
+                              //   onTap: () {
+                              //     controller.increment();
+                              //   },
+                              //   child: Row(
+                              //     children: [
+                              //       Icon(
+                              //         Icons.add_circle_outline,
+                              //         color: Color(0xFF652981),
+                              //         size: 30,
+                              //       ),
+                              //       SizedBox(
+                              //         width: 10,
+                              //       ),
+                              //       Text(
+                              //         'Add Another Number'.tr,
+                              //         style: TextStyle(color: Color(0xFF652981), fontSize: 16),
+                              //       )
+                              //     ],
+                              //   ),
+                              // ),
 
-                                                           for (var item in operators) {
-                                                             print(item.name);
-                                                             if (controller.rechargeNumberController.text.length >= 3) {
-                                                               if (controller.rechargeNumberController.text.substring(0, 3) == item.name) {
-                                                                 print(controller.rechargeNumberController.text.substring(0, 3) == item.name);
-                                                                 controller.simOperatorLogo.value = item.logo!;
-                                                                 controller.simOperator.value = item.id!.toString();
-                                                                 Get.focusScope!.unfocus();
-                                                                 controller.rechargeNumber.value = controller.rechargeNumberController.text;
-                                                                 controller.getOfferList(controller.simOperator.value);
-                                                                 controller.number_type.value = 'Prepaid';
-                                                               }
-                                                             }
-                                                           }
-                                                           //controller.mobileNumber.value = StaticData.mobileNofromPhone!;
-                                                           // controller.name.value = data.displayName;
+                              Obx(() {
+                                return SingleChildScrollView(
+                                  scrollDirection: Axis.horizontal,
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(15.0),
+                                    child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        GestureDetector(
+                                          onTap: () {
+                                            controller.mobileNumberFocus
+                                                .unfocus();
+                                            controller.currentIndex.value = 0;
+                                          },
+                                          child: Padding(
+                                            padding: const EdgeInsets.all(4.0),
+                                            child: Ui.getIconButton(
+                                                color: controller.currentIndex
+                                                            .value ==
+                                                        0
+                                                    ? const Color(0xFF652981)
+                                                    : Colors.white,
+                                                textColor: controller
+                                                            .currentIndex
+                                                            .value ==
+                                                        0
+                                                    ? Colors.white
+                                                    : Get.theme.textTheme
+                                                        .bodyText1!.color,
+                                                text: 'Amount'.tr,
+                                                horrizontal: 10,
+                                                vertical: 5,
+                                                radius: 5),
+                                          ),
+                                        ),
+                                        GestureDetector(
+                                          onTap: () {
+                                            controller.mobileNumberFocus
+                                                .unfocus();
+                                            controller.currentIndex.value = 1;
+                                            // controller.getBundle('3');
+                                            controller.getCashBackOffer();
+                                          },
+                                          child: Padding(
+                                            padding: const EdgeInsets.all(4.0),
+                                            child: Ui.getIconButton(
+                                                color: controller.currentIndex
+                                                            .value ==
+                                                        1
+                                                    ? const Color(0xFF652981)
+                                                    : Colors.white,
+                                                textColor: controller
+                                                            .currentIndex
+                                                            .value ==
+                                                        1
+                                                    ? Colors.white
+                                                    : Get.theme.textTheme
+                                                        .bodyText1!.color,
+                                                text: 'CashBack'.tr,
+                                                horrizontal: 10,
+                                                vertical: 5,
+                                                radius: 5),
+                                          ),
+                                        ),
+                                        GestureDetector(
+                                          onTap: () {
+                                            controller.mobileNumberFocus
+                                                .unfocus();
+                                            controller.currentIndex.value = 2;
+                                            controller.getInternet('1');
+                                          },
+                                          child: Padding(
+                                            padding: const EdgeInsets.all(4.0),
+                                            child: Ui.getIconButton(
+                                                color: controller.currentIndex
+                                                            .value ==
+                                                        2
+                                                    ? const Color(0xFF652981)
+                                                    : Colors.white,
+                                                textColor: controller
+                                                            .currentIndex
+                                                            .value ==
+                                                        2
+                                                    ? Colors.white
+                                                    : Get.theme.textTheme
+                                                        .bodyText1!.color,
+                                                text: 'Internet'.tr,
+                                                horrizontal: 10,
+                                                vertical: 5,
+                                                radius: 5),
+                                          ),
+                                        ),
+                                        GestureDetector(
+                                          onTap: () {
+                                            controller.mobileNumberFocus
+                                                .unfocus();
+                                            controller.currentIndex.value = 3;
+                                            controller.getMinute('2');
+                                          },
+                                          child: Padding(
+                                            padding: const EdgeInsets.all(4.0),
+                                            child: Ui.getIconButton(
+                                                color: controller.currentIndex
+                                                            .value ==
+                                                        3
+                                                    ? const Color(0xFF652981)
+                                                    : Colors.white,
+                                                textColor: controller
+                                                            .currentIndex
+                                                            .value ==
+                                                        3
+                                                    ? Colors.white
+                                                    : Get.theme.textTheme
+                                                        .bodyText1!.color,
+                                                text: 'Minute'.tr,
+                                                horrizontal: 10,
+                                                vertical: 5,
+                                                radius: 5),
+                                          ),
+                                        ),
+                                        GestureDetector(
+                                          onTap: () {
+                                            controller.mobileNumberFocus
+                                                .unfocus();
+                                            controller.currentIndex.value = 4;
+                                            controller.getBundle('3');
+                                          },
+                                          child: Padding(
+                                            padding: const EdgeInsets.all(4.0),
+                                            child: Ui.getIconButton(
+                                                color: controller.currentIndex
+                                                            .value ==
+                                                        4
+                                                    ? const Color(0xFF652981)
+                                                    : Colors.white,
+                                                textColor: controller
+                                                            .currentIndex
+                                                            .value ==
+                                                        4
+                                                    ? Colors.white
+                                                    : Get.theme.textTheme
+                                                        .bodyText1!.color,
+                                                text: 'Bundle'.tr,
+                                                horrizontal: 10,
+                                                vertical: 5,
+                                                radius: 5),
+                                          ),
+                                        ),
+                                        GestureDetector(
+                                          onTap: () {
+                                            controller.mobileNumberFocus
+                                                .unfocus();
+                                            controller.currentIndex.value = 5;
+                                            controller.getSpecialRate('4');
+                                          },
+                                          child: Padding(
+                                            padding: const EdgeInsets.all(4.0),
+                                            child: Ui.getIconButton(
+                                                color: controller.currentIndex
+                                                            .value ==
+                                                        5
+                                                    ? const Color(0xFF652981)
+                                                    : Colors.white,
+                                                textColor: controller
+                                                            .currentIndex
+                                                            .value ==
+                                                        5
+                                                    ? Colors.white
+                                                    : Get.theme.textTheme
+                                                        .bodyText1!.color,
+                                                text: 'Special Rate'.tr,
+                                                horrizontal: 10,
+                                                vertical: 5,
+                                                radius: 5),
+                                          ),
+                                        ),
+                                        // GestureDetector(
+                                        //   onTap: () {
+                                        //     controller.currentIndex.value = 5;
+                                        //     // controller.getBundle('3');
+                                        //     controller.getCashBackOffer();
+                                        //   },
+                                        //   child: Padding(
+                                        //     padding: const EdgeInsets.all(4.0),
+                                        //     child: Ui.getIconButton(
+                                        //         color: controller.currentIndex == 5
+                                        //             ? Color(0xFF652981)
+                                        //             : Colors.white,
+                                        //         textColor: controller.currentIndex == 5
+                                        //             ? Colors.white
+                                        //             : Get
+                                        //                 .theme.textTheme.bodyText1!.color,
+                                        //         text: 'CashBack'.tr,
+                                        //         horrizontal: 10,
+                                        //         vertical: 5,
+                                        //         radius: 5),
+                                        //   ),
+                                        // ),
+                                      ],
+                                    ),
+                                  ),
+                                );
+                              }),
 
-                                                           // print("123123${controller.mobileNumber.value}");
+                              Obx(() {
+                                return controller
+                                    .pages[controller.currentIndex.value];
+                              }),
 
-                                                         },
-                                                         leading: Image.asset(
-                                                           'assets/icons/profile.png',
-                                                           color: Get.theme.primaryColor,
-                                                         ),
-                                                         title: Text(
-                                                           data.displayName,
-                                                           style: TextStyle(
-                                                             fontSize: 16,
-                                                             fontWeight: FontWeight.bold,
-                                                             color: Get.theme.textTheme.bodyText1!.color,
-                                                           ),
-                                                         ),
-                                                         subtitle: Text(
-                                                           '', // controller.contacts[index2].phones.first.normalizedNumber,
-                                                           style: TextStyle(
-                                                               fontSize: 14, fontWeight: FontWeight.normal, color: Get.theme.textTheme.bodyText1!.color),
-                                                         ),
-                                                       ),
-                                                     )
-                                                         : Wrap();
-                                                   }),
-                                                 )
-                                               ],
-                                             );
-                                           }),
-                                         )
-                                       ],
-                                     ),
-                                   ),
-                                 ),
-                               ),
-                             );
-                           } else {
-                             return Column(
-                               children: [
-
-                                 Padding(
-                                   padding: const EdgeInsets.all(15.0),
-                                   child: Card(
-                                     elevation: 2,
-                                     child: SizedBox(
-                                       height: _size.width * .32,
-                                       width: _size.width,
-                                       child: Padding(
-                                           padding: const EdgeInsets.all(8.0),
-                                           child: Column(
-                                             crossAxisAlignment: CrossAxisAlignment.start,
-                                             children: [
-                                               Text(
-                                                 'Mobile Number'.tr,
-                                                 style: const TextStyle(
-                                                   fontSize: 16,
-                                                 ),
-                                               ),
-                                               SingleChildScrollView(
-                                                 scrollDirection: Axis.horizontal,
-                                                 child: Row(
-                                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                                   children: [
-                                                     Padding(
-                                                       padding: const EdgeInsets.only(left: 18.0, top: 5),
-                                                       child: Row(
-                                                         children: [
-                                                           // imageData: 'assets/icons/number_pad.png',
-                                                           GestureDetector(
-                                                             onTap:(){
-                                                               controller.contactListClicked.value = true;
-                                                             },
-                                                             child: Image.asset(
-                                                               'assets/icons/avatar.png',
-                                                               height: 30,
-                                                               width: 30,
-                                                               // color: Colors.,
-                                                             ),
-                                                           ),
-                                                           Padding(
-                                                             padding: const EdgeInsets.only(top: 20),
-                                                             child: SizedBox(
-                                                               // color: Colors.blue,
-                                                               width: _size.width * .5,
-                                                               height: 50,
-                                                               child: TextFormField(
-                                                                 keyboardType: TextInputType.phone,
-                                                                 maxLength: 11,
-                                                                 onTap: () {
-                                                                   controller.keyboardText.value = 'phone';
-                                                                 },
-
-                                                                 controller: controller.rechargeNumberController,
-                                                                 // initialValue: controller.rechargeNumber.value,
-                                                                 onChanged: (input) {
-                                                                   controller.rechargeNumber.value = input;
-                                                                   // controller.rechargeNumberController.text = input.replaceAll('+88', '');
-                                                                   print(controller.rechargeNumberController.text);
-                                                                   for (var item in operators) {
-                                                                     print(item.name);
-                                                                     if (controller.rechargeNumberController.text.length >= 3) {
-                                                                       if (controller.rechargeNumberController.text.substring(0, 3) == item.name) {
-                                                                         print(controller.rechargeNumberController.text.substring(0, 3) == item.name);
-                                                                         controller.simOperatorLogo.value = item.logo!;
-                                                                         controller.simOperator.value = item.id!.toString();
-                                                                       }
-                                                                     }
-                                                                   }
-                                                                   if (controller.rechargeNumberController.text.length == 11) {
-                                                                     Get.focusScope!.unfocus();
-                                                                     controller.rechargeNumber.value = controller.rechargeNumberController.text;
-                                                                     controller.getOfferList(controller.simOperator.value);
-                                                                     controller.number_type.value = 'Prepaid';
-                                                                   }
-                                                                 },
-                                                                 autofocus: controller.autoFocus.value,
-
-                                                                 focusNode: controller.mobileNumberFocus,
-                                                                 validator: (input) => input!.length < 11 ? 'Please provide valid phone number' : null,
-                                                                 style: const TextStyle(
-                                                                   fontSize: 20.0,
-                                                                   color: Color(0xFF652981),
-                                                                 ),
-                                                                 obscureText: false,
-
-                                                                 textAlign: TextAlign.start,
-                                                                 cursorColor: const Color(0xFF652981),
-                                                                 decoration: const InputDecoration(
-                                                                   // counterText: controller
-                                                                   //             .rechargeNumber
-                                                                   //             .value
-                                                                   //             .length >
-                                                                   //         3
-                                                                   //     ? controller
-                                                                   //                 .rechargeNumber
-                                                                   //                 .value
-                                                                   //                 .length >
-                                                                   //             10
-                                                                   //         ? ''
-                                                                   //         : 'Remain ${-(controller.rechargeNumber.value.length - 11)} number'
-                                                                   //     : '',
-                                                                   // counterStyle:
-                                                                   //     TextStyle(
-                                                                   //         color: Colors
-                                                                   //             .red),
-                                                                   hintText: '01xxxxxxxxx',
-                                                                   hintStyle: TextStyle(
-                                                                     fontSize: 20,
-                                                                     color: Colors.grey,
-                                                                   ),
-                                                                   focusColor: Color(0xFF652981),
-                                                                   border: OutlineInputBorder(borderSide: BorderSide.none),
-                                                                   focusedBorder: OutlineInputBorder(borderSide: BorderSide.none),
-                                                                   enabledBorder: OutlineInputBorder(borderSide: BorderSide.none),
-                                                                 ),
-                                                               ),
-                                                             ),
-                                                           ),
-                                                         ],
-                                                       ),
-                                                     ),
-                                                     Padding(
-                                                         padding: const EdgeInsets.only(right: 15.0),
-                                                         child:
-                                                         controller.simOperatorLogo.value != '' && controller.rechargeNumberController.text.isNotEmpty
-                                                             ? GestureDetector(
-                                                           onTap: () {
-                                                             showOperatorLogo(context);
-                                                           },
-                                                           child: Stack(
-                                                             children: [
-                                                               Container(
-                                                                 decoration: BoxDecoration(
-                                                                   color: Colors.grey.shade100,
-                                                                   borderRadius: BorderRadius.circular(50),
-                                                                 ),
-                                                                 child: Padding(
-                                                                   padding: const EdgeInsets.all(8.0),
-                                                                   child: Image.asset(
-                                                                     controller.rechargeNumberController.text.isNotEmpty
-                                                                         ? controller.simOperatorLogo.value
-                                                                         : '',
-                                                                     height: 35,
-                                                                     width: 35,
-                                                                   ),
-                                                                 ),
-                                                               ),
-                                                               Positioned(
-                                                                 top: 0,
-                                                                 right: 0,
-                                                                 child: Container(
-                                                                   height: 15,
-                                                                   width: 15,
-                                                                   decoration: const BoxDecoration(
-                                                                     color: Color(0xFF652981),
-                                                                     shape: BoxShape.circle,
-                                                                   ),
-                                                                   child: const Center(
-                                                                     child: Icon(
-                                                                       Icons.edit,
-                                                                       size: 10,
-                                                                       color: Colors.white,
-                                                                     ),
-                                                                   ),
-                                                                 ),
-                                                               ),
-                                                             ],
-                                                           ),
-                                                         )
-                                                             : const Text('')),
-                                                   ],
-                                                 ),
-                                               ),
-                                             ],
-                                           )),
-                                     ),
-                                   ),
-                                 ),
-
-
-
-
-                                 const SizedBox(
-                                   height: 15,
-                                 ),
-                                 // GestureDetector(
-                                 //   onTap: () {
-                                 //     controller.increment();
-                                 //   },
-                                 //   child: Row(
-                                 //     children: [
-                                 //       Icon(
-                                 //         Icons.add_circle_outline,
-                                 //         color: Color(0xFF652981),
-                                 //         size: 30,
-                                 //       ),
-                                 //       SizedBox(
-                                 //         width: 10,
-                                 //       ),
-                                 //       Text(
-                                 //         'Add Another Number'.tr,
-                                 //         style: TextStyle(color: Color(0xFF652981), fontSize: 16),
-                                 //       )
-                                 //     ],
-                                 //   ),
-                                 // ),
-
-                                 Obx(() {
-                                   return SingleChildScrollView(
-                                     scrollDirection: Axis.horizontal,
-                                     child: Padding(
-                                       padding: const EdgeInsets.all(15.0),
-                                       child: Row(
-                                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                         children: [
-                                           GestureDetector(
-                                             onTap: () {
-                                               controller.mobileNumberFocus.unfocus();
-                                               controller.currentIndex.value = 0;
-                                             },
-                                             child: Padding(
-                                               padding: const EdgeInsets.all(4.0),
-                                               child: Ui.getIconButton(
-                                                   color: controller.currentIndex.value == 0 ? const Color(0xFF652981) : Colors.white,
-                                                   textColor: controller.currentIndex.value == 0 ? Colors.white : Get.theme.textTheme.bodyText1!.color,
-                                                   text: 'Amount'.tr,
-                                                   horrizontal: 10,
-                                                   vertical: 5,
-                                                   radius: 5),
-                                             ),
-                                           ),
-                                           GestureDetector(
-                                             onTap: () {
-                                               controller.mobileNumberFocus.unfocus();
-                                               controller.currentIndex.value = 1;
-                                               // controller.getBundle('3');
-                                               controller.getCashBackOffer();
-                                             },
-                                             child: Padding(
-                                               padding: const EdgeInsets.all(4.0),
-                                               child: Ui.getIconButton(
-                                                   color: controller.currentIndex.value == 1 ? const Color(0xFF652981) : Colors.white,
-                                                   textColor: controller.currentIndex.value == 1 ? Colors.white : Get.theme.textTheme.bodyText1!.color,
-                                                   text: 'CashBack'.tr,
-                                                   horrizontal: 10,
-                                                   vertical: 5,
-                                                   radius: 5),
-                                             ),
-                                           ),
-                                           GestureDetector(
-                                             onTap: () {
-                                               controller.mobileNumberFocus.unfocus();
-                                               controller.currentIndex.value = 2;
-                                               controller.getInternet('1');
-                                             },
-                                             child: Padding(
-                                               padding: const EdgeInsets.all(4.0),
-                                               child: Ui.getIconButton(
-                                                   color: controller.currentIndex.value == 2 ? const Color(0xFF652981) : Colors.white,
-                                                   textColor: controller.currentIndex.value == 2 ? Colors.white : Get.theme.textTheme.bodyText1!.color,
-                                                   text: 'Internet'.tr,
-                                                   horrizontal: 10,
-                                                   vertical: 5,
-                                                   radius: 5),
-                                             ),
-                                           ),
-                                           GestureDetector(
-                                             onTap: () {
-                                               controller.mobileNumberFocus.unfocus();
-                                               controller.currentIndex.value = 3;
-                                               controller.getMinute('2');
-                                             },
-                                             child: Padding(
-                                               padding: const EdgeInsets.all(4.0),
-                                               child: Ui.getIconButton(
-                                                   color: controller.currentIndex.value == 3 ? const Color(0xFF652981) : Colors.white,
-                                                   textColor: controller.currentIndex.value == 3 ? Colors.white : Get.theme.textTheme.bodyText1!.color,
-                                                   text: 'Minute'.tr,
-                                                   horrizontal: 10,
-                                                   vertical: 5,
-                                                   radius: 5),
-                                             ),
-                                           ),
-                                           GestureDetector(
-                                             onTap: () {
-                                               controller.mobileNumberFocus.unfocus();
-                                               controller.currentIndex.value = 4;
-                                               controller.getBundle('3');
-                                             },
-                                             child: Padding(
-                                               padding: const EdgeInsets.all(4.0),
-                                               child: Ui.getIconButton(
-                                                   color: controller.currentIndex.value == 4 ? const Color(0xFF652981) : Colors.white,
-                                                   textColor: controller.currentIndex.value == 4 ? Colors.white : Get.theme.textTheme.bodyText1!.color,
-                                                   text: 'Bundle'.tr,
-                                                   horrizontal: 10,
-                                                   vertical: 5,
-                                                   radius: 5),
-                                             ),
-                                           ),
-                                           GestureDetector(
-                                             onTap: () {
-                                               controller.mobileNumberFocus.unfocus();
-                                               controller.currentIndex.value = 5;
-                                               controller.getSpecialRate('4');
-                                             },
-                                             child: Padding(
-                                               padding: const EdgeInsets.all(4.0),
-                                               child: Ui.getIconButton(
-                                                   color: controller.currentIndex.value == 5 ? const Color(0xFF652981) : Colors.white,
-                                                   textColor: controller.currentIndex.value == 5 ? Colors.white : Get.theme.textTheme.bodyText1!.color,
-                                                   text: 'Special Rate'.tr,
-                                                   horrizontal: 10,
-                                                   vertical: 5,
-                                                   radius: 5),
-                                             ),
-                                           ),
-                                           // GestureDetector(
-                                           //   onTap: () {
-                                           //     controller.currentIndex.value = 5;
-                                           //     // controller.getBundle('3');
-                                           //     controller.getCashBackOffer();
-                                           //   },
-                                           //   child: Padding(
-                                           //     padding: const EdgeInsets.all(4.0),
-                                           //     child: Ui.getIconButton(
-                                           //         color: controller.currentIndex == 5
-                                           //             ? Color(0xFF652981)
-                                           //             : Colors.white,
-                                           //         textColor: controller.currentIndex == 5
-                                           //             ? Colors.white
-                                           //             : Get
-                                           //                 .theme.textTheme.bodyText1!.color,
-                                           //         text: 'CashBack'.tr,
-                                           //         horrizontal: 10,
-                                           //         vertical: 5,
-                                           //         radius: 5),
-                                           //   ),
-                                           // ),
-                                         ],
-                                       ),
-                                     ),
-                                   );
-                                 }),
-
-                                 Obx(() {
-                                   return controller.pages[controller.currentIndex.value];
-                                 }),
-
-                                 // controller.currentPage
-                               ],
-                             );
-                           }
-
+                              // controller.currentPage
+                            ],
+                          );
                         }
-                      ),
+                      }),
                     ),
                     // Custom Number Pad
                   ],
@@ -590,22 +791,22 @@ class RechargeView extends GetView<RechargeController> {
           ),
         ));
   }
+
   List<Contact> _search(List<Contact>? contactsList) {
-    if (controller.searchString.value.isNotEmpty == true || controller.searchString.value != "") {
+    if (controller.searchString.value.isNotEmpty == true ||
+        controller.searchString.value != "") {
       //search logic what you want
       return contactsList
-          ?.where((element) =>
-          element.displayName!.toLowerCase().contains(controller.searchString.value))
-          .toList() ??
+              ?.where((element) => element.displayName!
+                  .toLowerCase()
+                  .contains(controller.searchString.value))
+              .toList() ??
           <Contact>[];
-
-
-    }else {
+    } else {
       return controller.contacts.value;
     }
-
-
   }
+
   Future showOperatorLogo(context) async {
     return showModalBottomSheet(
         elevation: 50.0,
@@ -619,7 +820,10 @@ class RechargeView extends GetView<RechargeController> {
             padding: const EdgeInsets.only(top: 25.0, left: 10.0, right: 10.0),
             //  height: _size.width,
             decoration: const BoxDecoration(
-                color: Colors.white, borderRadius: BorderRadius.only(topLeft: Radius.circular(20.0), topRight: Radius.circular(20.0))),
+                color: Colors.white,
+                borderRadius: BorderRadius.only(
+                    topLeft: Radius.circular(20.0),
+                    topRight: Radius.circular(20.0))),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -672,9 +876,12 @@ class RechargeView extends GetView<RechargeController> {
                         children: List.generate(operatorLogos.length, (index) {
                           return GestureDetector(
                             onTap: () {
-                              controller.simOperatorLogo.value = operatorLogos[index].logo!;
-                              controller.simOperator.value = operatorLogos[index].id!.toString();
-                              controller.getOfferList(controller.simOperator.value);
+                              controller.simOperatorLogo.value =
+                                  operatorLogos[index].logo!;
+                              controller.simOperator.value =
+                                  operatorLogos[index].id!.toString();
+                              controller
+                                  .getOfferList(controller.simOperator.value);
                               Get.back();
                             },
                             child: Container(
@@ -693,16 +900,18 @@ class RechargeView extends GetView<RechargeController> {
   }
 
   void _insertText(String myText) {
-    final text = controller.mobileNumberFocus.hasFocus ? controller.rechargeNumberController.text : controller.amountController.text;
-    final textSelection = controller.rechargeNumberController.selection;
+    final text = controller.mobileNumberFocus.hasFocus
+        ? controller.rechargeNumberController.value.text
+        : controller.amountController.text;
+    final textSelection = controller.rechargeNumberController.value.selection;
     final newText = text.replaceRange(
       textSelection.start,
       textSelection.end,
       myText,
     );
     final myTextLength = myText.length;
-    controller.rechargeNumberController.text = newText;
-    controller.rechargeNumberController.selection = textSelection.copyWith(
+    controller.rechargeNumberController.value.text = newText;
+    controller.rechargeNumberController.value.selection = textSelection.copyWith(
       baseOffset: textSelection.start + myTextLength,
       extentOffset: textSelection.start + myTextLength,
     );

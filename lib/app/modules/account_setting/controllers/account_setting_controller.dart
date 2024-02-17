@@ -1,13 +1,23 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:file_picker/file_picker.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:get/get.dart';
+import 'package:image_cropper/image_cropper.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:paystation/app/models/district_model.dart';
 import 'package:paystation/app/models/division_model.dart';
 import 'package:paystation/app/models/thana_model.dart';
 import 'package:paystation/app/models/union_model.dart';
+import 'package:paystation/app/models/user_model.dart';
 import 'package:paystation/app/modules/account_setting/controllers/interface.dart';
 import 'package:paystation/app/modules/account_setting/repo/account_setting_repository.dart';
 import 'package:paystation/app/modules/account_setting/repo/interface.dart';
 import 'package:paystation/app/repositories/location_repo/interface.dart';
 import 'package:paystation/app/repositories/location_repo/location_repository.dart';
+import 'package:paystation/app/routes/app_pages.dart';
 import 'package:paystation/common/ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -21,9 +31,16 @@ final AccountSettingRepositoryInterface _settingRepositoryInterface=AccountSetti
   final id = ''.obs;
   final email = ''.obs;
   final phone = ''.obs;
-
+  final userData = UserModel().obs;
+  var selectedImagePath = ''.obs;
+  var selectedImageSize = ''.obs;
   final imagepath = ''.obs;
-
+  var cropImagePath = ''.obs;
+  var cropImageSize = ''.obs;
+  final orgImageFile = File('').obs;
+  // Compress code
+  var compressImagePath = ''.obs;
+  var compressImageSize = ''.obs;
   final divisionId = ''.obs;
   final districtId = ''.obs;
   final thanaId = ''.obs;
@@ -122,7 +139,128 @@ final AccountSettingRepositoryInterface _settingRepositoryInterface=AccountSetti
       }
     });
   }
+  void getImage(ImageSource imageSource, String type) async {
+    selectedImagePath = ''.obs;
+    selectedImageSize = ''.obs;
 
+    // Crop code
+    cropImagePath = ''.obs;
+    cropImageSize = ''.obs;
+
+    // Compress code
+    compressImagePath = ''.obs;
+    compressImageSize = ''.obs;
+
+    final pickedFile = await ImagePicker().getImage(source: imageSource);
+    if (pickedFile != null) {
+      selectedImagePath.value = pickedFile.path;
+      selectedImageSize.value = ((File(selectedImagePath.value)).lengthSync() / 1024 / 1024).toStringAsFixed(2) + " Mb";
+
+      // Crop
+      final cropImageFile = await ImageCropper().cropImage(sourcePath: selectedImagePath.value, maxWidth: 512, maxHeight: 512, compressFormat: ImageCompressFormat.jpg);
+      cropImagePath.value = cropImageFile!.path;
+      cropImageSize.value = ((File(cropImagePath.value)).lengthSync() / 1024 / 1024).toStringAsFixed(2) + " Mb";
+
+      // Compress
+      print('compress path: ${cropImagePath.value}');
+      final dir = Directory.systemTemp;
+      final targetPath = dir.absolute.path + '/' + cropImagePath.value.split('/').last;
+      var compressedFile = await FlutterImageCompress.compressAndGetFile(cropImagePath.value, targetPath, quality: 100, keepExif: false, autoCorrectionAngle: true, rotate: 0);
+      compressImagePath.value = compressedFile!.path;
+      compressImageSize.value = ((File(compressImagePath.value)).lengthSync() / 1024 / 1024).toStringAsFixed(2) + " Mb";
+
+      // final bytes = compressedFile.readAsBytesSync();
+
+      List<int> bytes = compressedFile.readAsBytesSync();
+
+      if (type == 'org_image') {
+        orgImageFile.value = File(compressedFile.path);
+        // nidRead();
+
+        userData.value.org_image = base64Encode(bytes);
+        userData.update((val) {});
+      }
+
+      // if (type == 'user') {
+      //   userData.value.image = base64Encode(bytes);
+      //   userData.update((val) {});
+      // }
+
+
+
+      uploadImageController(userData.value.org_image);
+    } else {
+      Get.snackbar('Error', 'No image selected', snackPosition: SnackPosition.BOTTOM, backgroundColor: Colors.red, colorText: Colors.white);
+    }
+  }
+  void getImage13(ImageSource imageSource, String type) async {
+    selectedImagePath = ''.obs;
+    selectedImageSize = ''.obs;
+
+    // Crop code
+    cropImagePath = ''.obs;
+    cropImageSize = ''.obs;
+
+    // Compress code
+    compressImagePath = ''.obs;
+    compressImageSize = ''.obs;
+
+    FilePickerResult? pickedFile = await FilePicker.platform.pickFiles(
+      type: FileType.image,
+      allowMultiple: false,
+    );
+    if (pickedFile != null) {
+      selectedImagePath.value = pickedFile.files.first.path.toString();
+      selectedImageSize.value = ((File(selectedImagePath.value)).lengthSync() / 1024 / 1024).toStringAsFixed(2) + " Mb";
+
+      // Crop
+      final cropImageFile = await ImageCropper().cropImage(sourcePath: selectedImagePath.value, maxWidth: 512, maxHeight: 512, compressFormat: ImageCompressFormat.jpg);
+      cropImagePath.value = cropImageFile!.path;
+      cropImageSize.value = ((File(cropImagePath.value)).lengthSync() / 1024 / 1024).toStringAsFixed(2) + " Mb";
+
+      // Compress
+      print('compress path: ${cropImagePath.value}');
+      final dir = Directory.systemTemp;
+      final targetPath = dir.absolute.path + '/' + cropImagePath.value.split('/').last;
+      var compressedFile = await FlutterImageCompress.compressAndGetFile(cropImagePath.value, targetPath, quality: 100, keepExif: false, autoCorrectionAngle: true, rotate: 0);
+      compressImagePath.value = compressedFile!.path;
+      compressImageSize.value = ((File(compressImagePath.value)).lengthSync() / 1024 / 1024).toStringAsFixed(2) + " Mb";
+
+      // final bytes = compressedFile.readAsBytesSync();
+
+      List<int> bytes = compressedFile.readAsBytesSync();
+
+      if (type == 'org_image') {
+        orgImageFile.value = File(compressedFile.path);
+        // nidRead();
+
+        userData.value.org_image = base64Encode(bytes);
+        userData.update((val) {});
+      }
+
+      // if (type == 'user') {
+      //   userData.value.image = base64Encode(bytes);
+      //   userData.update((val) {});
+      // }
+
+
+
+      uploadImageController(userData.value.org_image);
+    } else {
+      Get.snackbar('Error', 'No image selected', snackPosition: SnackPosition.BOTTOM, backgroundColor: Colors.red, colorText: Colors.white);
+    }
+  }
+  uploadImageController(image){
+      AccountSettingRepository().uplaodImage(org_image: image).then((value) {
+if(value["result"] == "success"){
+
+  Get.showSnackbar(Ui.SuccessSnackBar(
+      message: 'Organization Image Uploaded'.tr,
+      title: 'Success'.tr));
+  Get.toNamed(Routes.LOGIN);
+}
+      });
+  }
   @override
   getAccountData() async {
     divisionLoaded.value = false;

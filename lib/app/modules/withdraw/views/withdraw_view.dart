@@ -85,7 +85,12 @@ class WithdrawView extends GetView<WithdrawController> {
                 return GestureDetector(
                   onTap: () {
                     controller.selectedBankInfo.value = controller.userBankInformation[index];
-                    Get.toNamed(Routes.BANK_FOR_WITHDRAW);
+                    if(controller.selectedBankInfo.value.bankType == 2){
+                      Get.toNamed(Routes.WITHDRAW_AMOUNT);
+                    } else {
+                      Get.toNamed(Routes.BANK_FOR_WITHDRAW);
+                    }
+
                   },
                   child: ListTile(
                     leading: Container(

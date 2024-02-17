@@ -1,6 +1,7 @@
 class CustomerModel {
   String? message;
   String? result;
+  String? orgImage;
   int? id;
   String? customerName;
   String? customerCode;
@@ -24,6 +25,7 @@ class CustomerModel {
       this.outletName,
       this.mobileNumber,
       this.image,
+        this.orgImage,
       this.requestStatus,
       this.loginCurrentBalance,
       this.customerTypeId,
@@ -40,6 +42,7 @@ class CustomerModel {
     outletName = json['outlet_name'];
     mobileNumber = json['mobile_number'];
     image = json['image'] ?? '';
+    orgImage = json['org_image'] ?? "";
     requestStatus = json['Request_Status'];
     loginCurrentBalance = json['login_current_balance'];
     customerTypeId = json['customer_type_id'];
@@ -52,6 +55,7 @@ class CustomerModel {
     data['message'] = this.message;
     data['result'] = this.result;
     data['id'] = this.id;
+    data['org_image'] = this.orgImage;
     data['Customer_Name'] = this.customerName;
     data['customer_code'] = this.customerCode;
     data['Customer_status'] = this.customerStatus;

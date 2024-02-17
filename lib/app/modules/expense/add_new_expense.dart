@@ -3,9 +3,9 @@ import 'dart:io';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
+import 'package:paystation/app/modules/auth/signup/controllers/signup_controller.dart';
 import 'package:paystation/app/modules/global_widgets/text_field_widget.dart';
 
-import 'package:paystation/app/modules/signup/controllers/signup_controller.dart';
 
 import 'package:image_picker/image_picker.dart';
 import 'package:paystation/common/Color.dart';

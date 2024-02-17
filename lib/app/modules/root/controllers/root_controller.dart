@@ -71,6 +71,7 @@ class RootController extends GetxController {
   Widget get currentPage => pages[currentIndex.value];
 
   getAppInformation() async {
+    print("merchant id is ${Get.find<AuthService>().currentUser.value.id}");
     PackageInfo packageInfo = await PackageInfo.fromPlatform();
     AppInfoRepository().getAppinfo(packageInfo.version).then((response) async {
       if (response[0]['update_required'].toString() == '1') {

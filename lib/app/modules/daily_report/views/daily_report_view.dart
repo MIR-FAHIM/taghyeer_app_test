@@ -89,6 +89,11 @@ class DailyReportView extends GetView<DailyReportController> {
                         childAspectRatio: 1.4,
                         children: List.generate(controller.dailyReport.length, (index) {
                           return GestureDetector(
+                            onTap: (){
+                              if( controller.dailyReport[index]['title'] == "Payment Collection"){
+                                Get.toNamed(Routes.PAYMENT_COLLECTION_HISTORY);
+                              }
+                            },
                             child: AnimationConfiguration.staggeredGrid(
                               position: index,
                               duration: const Duration(milliseconds: 475),

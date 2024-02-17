@@ -50,7 +50,7 @@ class MobileBankingInfo extends GetView<BankInformationController> {
               child: Card(
                 elevation: 2,
                 child: Container(
-                  height: _size.width * .28,
+                  height: _size.width * .35,
                   width: _size.width,
                   child: Padding(
                       padding: const EdgeInsets.all(8.0),
@@ -67,16 +67,21 @@ class MobileBankingInfo extends GetView<BankInformationController> {
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Padding(
-                                padding: const EdgeInsets.only(left: 25.0, top: 5),
+                                padding:
+                                    const EdgeInsets.only(left: 25.0, top: 5),
                                 child: Row(
                                   children: [
                                     SizedBox(
-                                      width: _size.width * .5,
+                                      width: _size.width * .6,
                                       child: TextFormField(
                                         keyboardType: TextInputType.phone,
-                                        controller: controller.accountNoController,
+                                        controller:
+                                            controller.accountNoController,
                                         autofocus: true,
-                                        validator: (input) => input!.length < 11 ? 'Please provide valid phone number' : null,
+                                        maxLength: 11,
+                                        validator: (input) => input!.length < 11
+                                            ? 'Please provide valid phone number'
+                                            : null,
                                         style: const TextStyle(
                                           fontSize: 20.0,
                                           color: Color(0xFF652981),
@@ -85,15 +90,18 @@ class MobileBankingInfo extends GetView<BankInformationController> {
                                         textAlign: TextAlign.start,
                                         cursorColor: const Color(0xFF652981),
                                         decoration: const InputDecoration(
-                                          hintText: '+880',
+                                          hintText: '11 Digit Mobile No',
                                           hintStyle: TextStyle(
                                             fontSize: 20,
                                             color: Colors.grey,
                                           ),
                                           focusColor: Color(0xFF652981),
-                                          border: OutlineInputBorder(borderSide: BorderSide.none),
-                                          focusedBorder: OutlineInputBorder(borderSide: BorderSide.none),
-                                          enabledBorder: OutlineInputBorder(borderSide: BorderSide.none),
+                                          border: OutlineInputBorder(
+                                              borderSide: BorderSide.none),
+                                          focusedBorder: OutlineInputBorder(
+                                              borderSide: BorderSide.none),
+                                          enabledBorder: OutlineInputBorder(
+                                              borderSide: BorderSide.none),
                                         ),
                                       ),
                                     ),
@@ -158,13 +166,16 @@ class MobileBankingInfo extends GetView<BankInformationController> {
                 if (controller.accountNoController.text.isNotEmpty) {
                   controller.saveBankDetails();
                 } else {
-                  Get.showSnackbar(Ui.ErrorSnackBar(message: 'Please Enter Account No.'.tr, title: 'Error'.tr));
+                  Get.showSnackbar(Ui.ErrorSnackBar(
+                      message: 'Please Enter Account No.'.tr,
+                      title: 'Error'.tr));
                 }
               },
               color: const Color(0xFF652981),
               text: Text(
                 "Next".tr,
-                style: Get.textTheme.headline6!.merge(const TextStyle(color: Colors.white)),
+                style: Get.textTheme.headline6!
+                    .merge(const TextStyle(color: Colors.white)),
               ),
             ).paddingSymmetric(vertical: 10, horizontal: 20),
           ],
@@ -181,7 +192,8 @@ class MobileBankingInfo extends GetView<BankInformationController> {
         radius: 8,
         content: Container(
           width: Get.size.width,
-          decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(8)),
+          decoration: BoxDecoration(
+              color: Colors.white, borderRadius: BorderRadius.circular(8)),
           child: Padding(
             padding: const EdgeInsets.only(bottom: 20.0),
             child: Text(
@@ -198,9 +210,11 @@ class MobileBankingInfo extends GetView<BankInformationController> {
           GestureDetector(
             onTap: () {},
             child: Container(
-              decoration: Ui.getBoxDecoration(color: const Color(0xFF652981), radius: 8),
+              decoration: Ui.getBoxDecoration(
+                  color: const Color(0xFF652981), radius: 8),
               child: Padding(
-                padding: const EdgeInsets.only(left: 8.0, right: 8, top: 5, bottom: 5),
+                padding: const EdgeInsets.only(
+                    left: 8.0, right: 8, top: 5, bottom: 5),
                 child: Center(
                   child: Text(
                     'Okay'.tr,

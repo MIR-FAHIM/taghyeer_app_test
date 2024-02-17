@@ -4,6 +4,7 @@ import 'package:paystation/app/models/bank_model.dart';
 import 'package:paystation/app/modules/bank_information/controllers/interface.dart';
 import 'package:paystation/app/modules/bank_information/repo/bank_info_repo.dart';
 import 'package:paystation/app/modules/bank_information/repo/interface.dart';
+import 'package:paystation/app/modules/withdraw/controllers/withdraw_controller.dart';
 import 'package:paystation/app/routes/app_pages.dart';
 import 'package:paystation/app/services/auth_service.dart';
 import 'package:paystation/common/ui.dart';
@@ -14,7 +15,7 @@ class BankInformationController extends GetxController implements BankInformatio
   final bankList = <BankModel>[].obs;
   final bankListLoaded = false.obs;
   final selectedBankId = ''.obs;
-
+  final selectedaccountId = ''.obs;
   // final bankAccountHolderName = ''.obs;
   // final bankAccountNo = ''.obs;
   // final bankRouting = ''.obs;
@@ -81,7 +82,35 @@ class BankInformationController extends GetxController implements BankInformatio
       }
     });
   }
-
+  @override
+  Future editBankDetails(String selectAcccountId) async {
+    Get.focusScope!.unfocus();
+    Ui.customLoaderDialog();
+    _bankInfoRepositoryInterface.editBankInfo(selectAcccountId.toString(), bankAccountController.text, accountNoController.text, routingController.text).then((resp) {
+      Get.back();
+      print("bank update response is ${resp['result']}");
+      if (resp['result'] == 'success') {
+        Get.find<WithdrawController>().getUserBankInfo();
+        buildSuccessDialog();
+      } else {
+        Get.showSnackbar(Ui.ErrorSnackBar(message: resp['message'], title: 'Error'.tr));
+      }
+    });
+  }
+  @override
+  Future deleteBankDetails(String selectAcccountId) async {
+    Get.focusScope!.unfocus();
+    Ui.customLoaderDialog();
+    _bankInfoRepositoryInterface.deleteBankInfo(selectAcccountId.toString()).then((resp) {
+      Get.back();
+      if (resp['result'] == 'success') {
+        Get.find<WithdrawController>().getUserBankInfo();
+        buildSuccessDialog();
+      } else {
+        Get.showSnackbar(Ui.ErrorSnackBar(message: resp['message'], title: 'Error'.tr));
+      }
+    });
+  }
   @override
   buildSuccessDialog() {
     return Get.defaultDialog(

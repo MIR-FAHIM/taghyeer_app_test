@@ -10,6 +10,8 @@
 "Collection": "কালেকশন",
  "Mobile Recharge": "মোবাইল রিচার্জ",
  "Recharge": "রিচার্জ",
+ "Account":"একাউন্ট",
+ "Change Account": "একাউন্ট পরিবর্তন",
  "Bill Payment": "বিল পেমেন্ট",
  "Bill": "বিল",
  "E-ticketing": "ই টিকেটিং",
@@ -463,7 +465,7 @@
  "Your Request has been ": "আপনার আবেদন গৃহীত হয়েছে ",
  "accepted.": "অনুগ্রহপূর্বক অপেক্ষা করুন",
  "Enter your PIN number to confirm": "নিশ্চিত করতে আপনার পিন নম্বর লিখুন",
-
+ "Copy Link":"লিংক কপি করুন",
  "Please enter valid withdraw amount": "দয়া করে উত্তোলন পরিমাণ লিখুন",
  "Withdraw History": "উত্তোলন ইতিহাস",
  "Pay Plus": "পে প্লাস",

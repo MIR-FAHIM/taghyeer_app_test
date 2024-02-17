@@ -202,47 +202,39 @@ class ForgetPassWtihOTPView extends GetView<ForgetPassWtihOTPController> {
                     //Calender
                     Padding(
                       padding: const EdgeInsets.fromLTRB(18, 10, 18, 10),
-                      child: RaisedButton(
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          mainAxisSize: MainAxisSize.max,
-                          children: [
-                            Padding(
-                              padding: const EdgeInsets.only(top: 3),
-                              child: Text(
-                                'Date of birth'.tr,
-                                style: TextStyle(fontSize: 14),
-                              ),
-                            ),
-                            SizedBox(width: 10),
-                            // Text(
-                            //   // controller.startDate.value,
-                            //   "00",
-                            //   style: TextStyle(
-                            //       fontSize: 14, color: AppColors.homeTextColor3),
-                            // ),
-                            SizedBox(width: 10),
-                            Icon(
-                              Icons.arrow_drop_down,
-                              color: Theme.of(context).primaryColor,
-                              size: 18,
-                            ),
-                          ],
-                        ),
-                        onPressed: () {
+                      child: InkWell(
+                        onTap: (){
                           controller.selectDate(context);
-                          // selectMonth(context);
                         },
-                        color: Colors.white,
-                        textColor: Theme.of(context).primaryColor,
-                        padding: EdgeInsets.fromLTRB(40, 20, 40, 20),
-                        splashColor: Colors.grey,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10),
-                          side: BorderSide(
-                            color: Theme.of(context).primaryColor,
-                            width: 1,
+                        child: Container(
+
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            mainAxisSize: MainAxisSize.max,
+                            children: [
+                              Padding(
+                                padding: const EdgeInsets.only(top: 3),
+                                child: Text(
+                                  'Date of birth'.tr,
+                                  style: TextStyle(fontSize: 14),
+                                ),
+                              ),
+                              SizedBox(width: 10),
+                              // Text(
+                              //   // controller.startDate.value,
+                              //   "00",
+                              //   style: TextStyle(
+                              //       fontSize: 14, color: AppColors.homeTextColor3),
+                              // ),
+                              SizedBox(width: 10),
+                              Icon(
+                                Icons.arrow_drop_down,
+                                color: Theme.of(context).primaryColor,
+                                size: 18,
+                              ),
+                            ],
                           ),
+
                         ),
                       ),
                     ),

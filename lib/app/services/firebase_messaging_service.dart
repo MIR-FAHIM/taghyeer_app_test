@@ -1,8 +1,9 @@
 import 'package:get/get.dart';
 
-import 'package:paystation/app/modules/login/controllers/login_controller.dart';
+
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:paystation/app/modules/auth/login/controllers/login_controller.dart';
 
 import 'package:paystation/app/routes/app_pages.dart';
 import 'package:paystation/main.dart';
@@ -45,7 +46,7 @@ class FireBaseMessagingService extends GetxService {
       if (message != null) {
         RemoteNotification notification = message.notification!;
         type = message.data['notification_type'] != '' && message.data['notification_type'] != null ? message.data['notification_type'].toString() : message.data['notification_sub_type'].toString();
-        print('FireBaseMessagingService.firebaseCloudMessagingListeners 1:${message.data['notification_type']}');
+        print('FireBaseMessagingService.firebaseCloudMessagingListeners :${message.data['notification_type'].toString()}');
 
         // flutterLocalNotificationsPlugin.show(
         //     message.data.hashCode,
@@ -109,7 +110,7 @@ class FireBaseMessagingService extends GetxService {
         } else if (message.data['notification_type'].toString() == '2') {
           Get.toNamed(Routes.RECHARGE_REPORT, arguments: message.data['notification_type'].toString());
         } else if (message.data['notification_type'].toString() == '3') {
-          Get.toNamed(Routes.TRANSACTION_HISTORY, arguments: message.data['notification_type'].toString());
+          Get.toNamed(Routes.PAYMENT_COLLECTION_HISTORY, arguments: message.data['notification_type'].toString());
         } else if (message.data['notification_type'].toString() == '4') {
           Get.toNamed(Routes.BILLPAY_REPORT, arguments: message.data['notification_type'].toString());
         }

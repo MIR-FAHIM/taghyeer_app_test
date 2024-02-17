@@ -34,7 +34,7 @@ class DailyReportController extends GetxController implements DailyReportControl
       if (resp.result == 'success') {
         dailyReportDetails.value = resp;
         dailyReport.value = [
-          {'title': 'Opening Balance'.tr, 'balance': dailyReportDetails.value.openingBalance},
+          {'title': 'Opening Balance'.tr, 'balance': dailyReportDetails.value.openingBalance, },
           {'title': 'Payment Collection'.tr, 'balance': dailyReportDetails.value.paymentCollection},
           {'title': 'Recharge Commission'.tr, 'balance': dailyReportDetails.value.rechargeCommission},
           {'title': 'Otf Commission'.tr, 'balance': dailyReportDetails.value.otfCommission},

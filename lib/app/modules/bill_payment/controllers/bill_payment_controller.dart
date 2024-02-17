@@ -6,7 +6,7 @@ import 'package:paystation/app/services/auth_service.dart';
 
 class BillPaymentController extends GetxController {
   //TODO: Implement BillPaymentController
-
+  final disable = false.obs;
   final count = 0.obs;
   final pin = "".obs;
   final payment_id = ''.obs;

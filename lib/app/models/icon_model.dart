@@ -7,6 +7,7 @@ import 'package:paystation/app/Page/sale_page.dart';
 import 'package:paystation/app/modules/Buy/buy_item_list.dart';
 import 'package:paystation/app/modules/Sales/views/fast_sale.dart';
 import 'package:paystation/app/modules/contacts_list/contact_list_view.dart';
+import 'package:paystation/app/modules/eTicket/views/bus_ticket/views/bus_ticket_web_view.dart';
 import 'package:paystation/app/modules/expense/expense_dashboard.dart';
 import 'package:paystation/app/routes/app_pages.dart';
 
@@ -167,7 +168,9 @@ List<IconModel> simOperators = [
 
 List<IconModel> eticket = [
   IconModel(title: 'Biman', image: "assets/eticket/plane.png", press: () {}),
-  IconModel(title: 'Bus', image: "assets/eticket/bus.png", press: () {}),
+  IconModel(title: 'Bus', image: "assets/eticket/bus.png", press: () {
+    Get.to(()=>  BusTicketWeb(),);
+  }),
   IconModel(title: 'Launch', image: "assets/eticket/ship.png", press: () {}),
   IconModel(title: 'Movie', image: "assets/eticket/movie.png", press: () {}),
   IconModel(title: 'Train', image: "assets/eticket/train.png", press: () {}),

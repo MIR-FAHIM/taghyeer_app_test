@@ -345,52 +345,45 @@ class _OldDueListViewState extends State<OldDueListView> {
                                 style: TextStyle(fontSize: 10),
                               ),
                             ),
-                            RaisedButton(
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Icon(
-                                    Icons.calendar_month,
-                                    color: Theme.of(context).primaryColor,
-                                    size: 14,
-                                  ),
-                                  Padding(
-                                    padding: const EdgeInsets.only(
-                                        top: 3, left: 5, right: 10),
-                                    child: Text(
-                                      'Date'.tr,
-                                      style: TextStyle(fontSize: 10),
-                                    ),
-                                  ),
-
-                                  // Text(
-                                  //   // controller.startDate.value,
-                                  //   "00",
-                                  //   style: TextStyle(
-                                  //       fontSize: 14, color: AppColors.homeTextColor3),
-                                  // ),
-
-                                  Icon(
-                                    Icons.arrow_drop_down,
-                                    color: Theme.of(context).primaryColor,
-                                    size: 18,
-                                  ),
-                                ],
-                              ),
-                              onPressed: () {
-                                // controller.selectDate(context);
+                            InkWell(
+                              onTap: (){
                                 selectDate(context);
                               },
-                              color: AppColors.homeCardBg,
-                              textColor: Theme.of(context).primaryColor,
-                              padding: EdgeInsets.fromLTRB(12, 10, 12, 10),
-                              splashColor: Colors.grey,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(20),
-                                side: BorderSide(
-                                  color: Theme.of(context).primaryColor,
-                                  width: 1,
+                              child: Container(
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Icon(
+                                      Icons.calendar_month,
+                                      color: Theme.of(context).primaryColor,
+                                      size: 14,
+                                    ),
+                                    Padding(
+                                      padding: const EdgeInsets.only(
+                                          top: 3, left: 5, right: 10),
+                                      child: Text(
+                                        'Date'.tr,
+                                        style: TextStyle(fontSize: 10),
+                                      ),
+                                    ),
+
+                                    // Text(
+                                    //   // controller.startDate.value,
+                                    //   "00",
+                                    //   style: TextStyle(
+                                    //       fontSize: 14, color: AppColors.homeTextColor3),
+                                    // ),
+
+                                    Icon(
+                                      Icons.arrow_drop_down,
+                                      color: Theme.of(context).primaryColor,
+                                      size: 18,
+                                    ),
+                                  ],
                                 ),
+
+                                color: AppColors.homeCardBg,
+
                               ),
                             ),
                           ],

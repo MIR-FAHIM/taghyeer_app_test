@@ -249,7 +249,7 @@ class Ui {
   static InputDecoration getInputDecoration({String hintText = '', String? errorText, IconData? iconData, Widget? suffixIcon, Widget? suffix, String? imageData, imageColor}) {
     return InputDecoration(
       hintText: hintText,
-      hintStyle: Get.textTheme.caption,
+      hintStyle: Get.textTheme.bodySmall,
       prefixIcon: imageData == null
           ? iconData != null
               ? Icon(

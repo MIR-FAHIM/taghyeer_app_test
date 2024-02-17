@@ -3,10 +3,10 @@
 #
 
 list(APPEND FLUTTER_PLUGIN_LIST
+  firebase_core
   geolocator_windows
   permission_handler_windows
   printing
-  smart_auth
   url_launcher_windows
 )
 

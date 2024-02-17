@@ -76,6 +76,7 @@ class HomeController extends GetxController implements HomeControllerInterface {
 
   @override
   getBalance() async {
+    print("also calling from ps  button");
     _homeCheckRepositoryInterface.balanceCheck().then((resp) {
       balance.value = resp['balance'].toStringAsFixed(2);
       print("sahed");

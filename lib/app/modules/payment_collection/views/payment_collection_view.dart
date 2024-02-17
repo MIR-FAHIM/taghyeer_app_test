@@ -56,7 +56,7 @@ class PaymentCollectionView extends GetView<PaymentCollectionController> {
         child: SingleChildScrollView(
           child: SizedBox(
             width: _size.width,
-            height: _size.height * 1.4,
+            height: _size.height * 1,
             child: Obx(() {
               return Column(
                 children: [
@@ -628,19 +628,40 @@ class PaymentCollectionView extends GetView<PaymentCollectionController> {
                                     ),
                                   );
                                 }),
-                                BlockButtonWidget(
-                                  onPressed: () {
-                                    print("dfadaksd");
-                                    Get.focusScope!.unfocus();
-                                    controller.sharePaymentCollectionUrl(true);
-                                  },
-                                  color: const Color(0xFF652981),
-                                  text: Text(
-                                    "Share Link".tr,
-                                    style: Get.textTheme.headline6!.merge(
-                                        const TextStyle(color: Colors.white)),
-                                  ),
-                                ).paddingSymmetric(vertical: 5, horizontal: 10),
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    BlockButtonWidget(
+                                      width: Get.width *.4 ,
+                                      onPressed: () {
+                                        print("dfadaksd");
+                                        Get.focusScope!.unfocus();
+                                        controller.sharePaymentCollectionUrl(true);
+                                      },
+                                      color: const Color(0xFF652981),
+                                      text: Text(
+                                        "Share Link".tr,
+                                        style: Get.textTheme.headline6!.merge(
+                                            const TextStyle(color: Colors.white,fontSize: 12)),
+                                      ),
+                                    ).paddingSymmetric(vertical: 5, horizontal: 10),
+                                    BlockButtonWidget(
+                                      width: Get.width *.4 ,
+                                      onPressed: () {
+                                        print("dfadaksd");
+                                        Get.focusScope!.unfocus();
+                                        controller.copyPaymentCollectionUrl(true);
+                                      },
+                                      color: const Color(0xFF652981),
+                                      text: Text(
+                                        "Copy Link".tr,
+                                        style: Get.textTheme.headline6!.merge(
+                                            const TextStyle(color: Colors.white,fontSize: 12)),
+                                      ),
+                                    ).paddingSymmetric(vertical: 5, horizontal: 10),
+                                  ],
+                                ),
+
                               ],
                             ),
                           ),

@@ -11,6 +11,7 @@ import 'package:paystation/app/modules/add_balance/repo/mfsPayment_type_reposito
 import 'package:paystation/app/routes/app_pages.dart';
 import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../models/emi/emi_calculate_model.dart';
 import '../../../repositories/operators_repository.dart';
@@ -31,6 +32,7 @@ class EMIController extends GetxController {
   final gateway = ''.obs;
   final list = <String>["one", "two"].obs;
   final value = 20.0.obs;
+  final isChecked = false.obs;
   final emiBankList = <DatumEmiBank>[].obs;
   final emiDetails = EmiBankCalculateModel().obs;
   final emiPaymentModel = EmiBankPaymentModel().obs;
@@ -48,7 +50,7 @@ final  interest_monthly ="".obs;
   @override
   Future<void> onInit() async {
     getEmiBankListController();
-
+    getEmiBankTenureListController(1);
     // mfsName.value = Get.arguments['name'] ?? "";
     // mfsLogo.value = Get.arguments['images'] ?? "";
     // mfsCode.value = Get.arguments['code'] ?? "";
@@ -62,7 +64,22 @@ final  interest_monthly ="".obs;
   }
 
   @override
+  launchURL() async {
 
+
+    const String googleMapslocationUrl = "https://www.paystation.com.bd/terms-conditions.php";
+
+
+
+    final String encodedURl = Uri.encodeFull(googleMapslocationUrl);
+
+    if (await canLaunch(encodedURl)) {
+      await launch(encodedURl);
+    } else {
+      print('Could not launch $encodedURl');
+      throw 'Could not launch $encodedURl';
+    }
+  }
   getEmiBankListController() async {
     _mfsPaymentTypeRepositoryInterface.getEmiBankList().then((resp) {
       emiBankList.value = resp;
@@ -70,6 +87,7 @@ final  interest_monthly ="".obs;
       print(emiBankList.value.length);
       // userData.value.businessType = businessTypes[0].id!.toString();
       selectedBank.value = emiBankList[0].name;
+     bankID.value = emiBankList[0].id!.toString();
       dailyReportLoaded.value = true;
     });
   }

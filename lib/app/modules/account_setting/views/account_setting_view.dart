@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 import 'dart:ui';
 
@@ -6,6 +7,7 @@ import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:paystation/app/modules/global_widgets/drop_down_search_widget.dart';
 import 'package:paystation/app/services/auth_service.dart';
 import 'package:paystation/common/ui.dart';
@@ -42,75 +44,90 @@ class AccountSettingView extends GetView<AccountSettingController> {
                 const SizedBox(
                   height: 20,
                 ),
-                Container(
-                    height: 100,
-                    width: 100,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(100),
-                      border: Border.all(
-                        width: 2,
-                        color: const Color(0xFF652981),
-                      ),
-                    ),
-                    child: controller.imagepath.value != ''
-                        ? Padding(
-                            padding: const EdgeInsets.all(2.0),
-                            child: ClipOval(
-                                child: Image.file(
-                              File(controller.imagepath.value),
-                              width: 130,
-                              height: 130,
-                              fit: BoxFit.cover,
-                            )),
-                          )
-                        : Padding(
-                            padding: const EdgeInsets.all(2.0),
-                            child: ClipRRect(
-                              borderRadius: BorderRadius.circular(30),
-                              child: const Image(
-                                image: AssetImage('assets/images/user2.png'),
+                InkWell(
+                  onTap: (){
+                    showPicker(context, 'org_image');
+                  },
+                  child: Column(
+                    children: [
+                      Container(
+                          height: 100,
+                          width: 100,
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(100),
+                            border: Border.all(
+                              width: 2,
+                              color: const Color(0xFF652981),
+                            ),
+                          ),
+                          child: Get.find<AuthService>()
+                              .currentUser
+                              .value
+                              .orgImage!
+                              .isNotEmpty
+                              ?
+                          CachedNetworkImage(
+                            imageUrl: Get.find<AuthService>().currentUser.value.orgImage!,
+                            imageBuilder: (context, imageProvider) => Container(
+
+
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(100),
+                                image: DecorationImage(
+                                  image: imageProvider,
+
+                                  fit: BoxFit.fill,
+                                ),
+                              ),
+                            ),
+                            placeholder: (context, url) => const Padding(
+                              padding: EdgeInsets.all(5.0),
+                              child: Image(
+                                image: AssetImage('assets/images/transaction.png'),
+                              ),
+                            ),
+                            errorWidget: (context, url, error) => const Padding(
+                              padding: EdgeInsets.all(5.0),
+                              child: Image(
+                                image: AssetImage('assets/images/transaction.png'),
                               ),
                             ),
                           )
+                              : Padding(
+                                  padding: const EdgeInsets.all(2.0),
+                                  child: ClipRRect(
+                                    borderRadius: BorderRadius.circular(30),
+                                    child: Center(child: Text("Add Logo",style: TextStyle(fontWeight: FontWeight.bold),))
+                                  ),
+                                )
 
-                    // ClipRRect(
-                    //   borderRadius: BorderRadius.circular(100),
-                    //   child: CachedNetworkImage(
-                    //     imageUrl: Get.find<AuthService>().currentUser.value.image!,
-                    //     imageBuilder: (context, imageProvider) => Container(
-                    //       decoration: BoxDecoration(
-                    //         image: DecorationImage(
-                    //           image: imageProvider,
-                    //           fit: BoxFit.fill,
-                    //         ),
-                    //       ),
-                    //     ),
-                    //     placeholder: (context, url) => const Padding(
-                    //       padding: EdgeInsets.all(5.0),
-                    //       child: Image(
-                    //         image: AssetImage('assets/images/user2.png'),
-                    //       ),
-                    //     ),
-                    //     errorWidget: (context, url, error) => const Padding(
-                    //       padding: EdgeInsets.all(5.0),
-                    //       child: Image(
-                    //         image: AssetImage('assets/images/user2.png'),
-                    //       ),
-                    //     ),
-                    //   ),
-                    // ),
-                    ),
+
+                          ),
+                      Get.find<AuthService>()
+                          .currentUser
+                          .value
+                          .orgImage!
+                          .isNotEmpty
+                          ?
+                      Text("Change Logo",style: TextStyle(fontWeight: FontWeight.bold),) : Container()
+                    ],
+                  ),
+                ),
                 const SizedBox(
-                  height: 10,
+                  height: 40,
                 ),
                 Container(
                   padding: const EdgeInsets.only(left: 10, right: 20),
-                  margin: const EdgeInsets.only(left: 15, right: 15, top: 15, bottom: 10),
+                  margin: const EdgeInsets.only(
+                      left: 15, right: 15, top: 15, bottom: 10),
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(10),
                     boxShadow: [
-                      BoxShadow(color: const Color(0xFF652981).withOpacity(0.2), blurRadius: 2, offset: const Offset(0, 2)),
+                      BoxShadow(
+                          color: const Color(0xFF652981).withOpacity(0.2),
+                          blurRadius: 2,
+                          offset: const Offset(0, 2)),
                     ],
                   ),
                   child: TextFormField(
@@ -118,7 +135,11 @@ class AccountSettingView extends GetView<AccountSettingController> {
                     keyboardType: TextInputType.text,
                     style: Get.textTheme.bodyText2,
 
-                    initialValue: Get.find<AuthService>().currentUser.value.customerName ?? '',
+                    initialValue: Get.find<AuthService>()
+                            .currentUser
+                            .value
+                            .customerName ??
+                        '',
                     readOnly: true,
                     obscureText: false,
                     textAlign: TextAlign.start,
@@ -146,20 +167,27 @@ class AccountSettingView extends GetView<AccountSettingController> {
                       ).marginAll(5),
                       contentPadding: const EdgeInsets.all(0),
                       focusColor: const Color(0xFF652981),
-                      border: const OutlineInputBorder(borderSide: BorderSide.none),
-                      focusedBorder: const OutlineInputBorder(borderSide: BorderSide.none),
-                      enabledBorder: const OutlineInputBorder(borderSide: BorderSide.none),
+                      border:
+                          const OutlineInputBorder(borderSide: BorderSide.none),
+                      focusedBorder:
+                          const OutlineInputBorder(borderSide: BorderSide.none),
+                      enabledBorder:
+                          const OutlineInputBorder(borderSide: BorderSide.none),
                     ),
                   ),
                 ),
                 Container(
                   padding: const EdgeInsets.only(left: 10, right: 20),
-                  margin: const EdgeInsets.only(left: 15, right: 15, top: 10, bottom: 10),
+                  margin: const EdgeInsets.only(
+                      left: 15, right: 15, top: 10, bottom: 10),
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(10),
                     boxShadow: [
-                      BoxShadow(color: const Color(0xFF652981).withOpacity(0.2), blurRadius: 2, offset: const Offset(0, 2)),
+                      BoxShadow(
+                          color: const Color(0xFF652981).withOpacity(0.2),
+                          blurRadius: 2,
+                          offset: const Offset(0, 2)),
                     ],
                   ),
                   child: TextFormField(
@@ -193,20 +221,27 @@ class AccountSettingView extends GetView<AccountSettingController> {
                       ).marginAll(5),
                       contentPadding: const EdgeInsets.all(0),
                       focusColor: const Color(0xFF652981),
-                      border: const OutlineInputBorder(borderSide: BorderSide.none),
-                      focusedBorder: const OutlineInputBorder(borderSide: BorderSide.none),
-                      enabledBorder: const OutlineInputBorder(borderSide: BorderSide.none),
+                      border:
+                          const OutlineInputBorder(borderSide: BorderSide.none),
+                      focusedBorder:
+                          const OutlineInputBorder(borderSide: BorderSide.none),
+                      enabledBorder:
+                          const OutlineInputBorder(borderSide: BorderSide.none),
                     ),
                   ),
                 ),
                 Container(
                   padding: const EdgeInsets.only(left: 10, right: 20),
-                  margin: const EdgeInsets.only(left: 15, right: 15, top: 10, bottom: 10),
+                  margin: const EdgeInsets.only(
+                      left: 15, right: 15, top: 10, bottom: 10),
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(10),
                     boxShadow: [
-                      BoxShadow(color: const Color(0xFF652981).withOpacity(0.2), blurRadius: 2, offset: const Offset(0, 2)),
+                      BoxShadow(
+                          color: const Color(0xFF652981).withOpacity(0.2),
+                          blurRadius: 2,
+                          offset: const Offset(0, 2)),
                     ],
                   ),
                   child: TextFormField(
@@ -240,26 +275,37 @@ class AccountSettingView extends GetView<AccountSettingController> {
                       ).marginAll(5),
                       contentPadding: const EdgeInsets.all(0),
                       focusColor: const Color(0xFF652981),
-                      border: const OutlineInputBorder(borderSide: BorderSide.none),
-                      focusedBorder: const OutlineInputBorder(borderSide: BorderSide.none),
-                      enabledBorder: const OutlineInputBorder(borderSide: BorderSide.none),
+                      border:
+                          const OutlineInputBorder(borderSide: BorderSide.none),
+                      focusedBorder:
+                          const OutlineInputBorder(borderSide: BorderSide.none),
+                      enabledBorder:
+                          const OutlineInputBorder(borderSide: BorderSide.none),
                     ),
                   ),
                 ),
                 Container(
                   padding: const EdgeInsets.only(left: 10, right: 20),
-                  margin: const EdgeInsets.only(left: 15, right: 15, top: 10, bottom: 10),
+                  margin: const EdgeInsets.only(
+                      left: 15, right: 15, top: 10, bottom: 10),
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(10),
                     boxShadow: [
-                      BoxShadow(color: const Color(0xFF652981).withOpacity(0.2), blurRadius: 2, offset: const Offset(0, 2)),
+                      BoxShadow(
+                          color: const Color(0xFF652981).withOpacity(0.2),
+                          blurRadius: 2,
+                          offset: const Offset(0, 2)),
                     ],
                   ),
                   child: TextFormField(
                     //controller: controller.descController,
                     keyboardType: TextInputType.text,
-                    initialValue: Get.find<AuthService>().currentUser.value.mobileNumber ?? '',
+                    initialValue: Get.find<AuthService>()
+                            .currentUser
+                            .value
+                            .mobileNumber ??
+                        '',
                     style: Get.textTheme.bodyText2,
                     obscureText: false,
                     readOnly: true,
@@ -288,9 +334,12 @@ class AccountSettingView extends GetView<AccountSettingController> {
                       ).marginAll(5),
                       contentPadding: const EdgeInsets.all(0),
                       focusColor: const Color(0xFF652981),
-                      border: const OutlineInputBorder(borderSide: BorderSide.none),
-                      focusedBorder: const OutlineInputBorder(borderSide: BorderSide.none),
-                      enabledBorder: const OutlineInputBorder(borderSide: BorderSide.none),
+                      border:
+                          const OutlineInputBorder(borderSide: BorderSide.none),
+                      focusedBorder:
+                          const OutlineInputBorder(borderSide: BorderSide.none),
+                      enabledBorder:
+                          const OutlineInputBorder(borderSide: BorderSide.none),
                     ),
                   ),
                 ),
@@ -639,6 +688,7 @@ class AccountSettingView extends GetView<AccountSettingController> {
                 const SizedBox(
                   height: 20,
                 ),
+
               ],
             ),
           );
@@ -649,5 +699,69 @@ class AccountSettingView extends GetView<AccountSettingController> {
         }
       }),
     );
+  }
+
+  void showPicker(context, String type) {
+    Get.bottomSheet(
+      Container(
+        width: double.infinity,
+        decoration: BoxDecoration(
+          color: Get.theme.scaffoldBackgroundColor,
+          borderRadius: const BorderRadius.only(
+              topLeft: Radius.circular(30), topRight: Radius.circular(30)),
+        ),
+        child: Wrap(
+          children: <Widget>[
+
+            ListTile(
+                leading: const Icon(Icons.photo_library),
+                title: Text('Photo Library'.tr),
+                onTap: () {
+                  controller.getImage13(ImageSource.gallery, type);
+                  Get.back();
+                }),
+            ListTile(
+              leading: const Icon(Icons.photo_camera),
+              title: Text('Camera'.tr),
+              onTap: () {
+                controller.getImage(ImageSource.camera, type);
+                Get.back();
+              },
+            ),
+          ],
+        ),
+      ),
+      isScrollControlled: true,
+    );
+    // showModalBottomSheet(
+    //     context: context,
+    //     builder: (BuildContext bc) {
+    //       return Container(
+    //         width: double.infinity,
+    //         decoration: BoxDecoration(
+    //           color: Get.theme.scaffoldBackgroundColor,
+    //           borderRadius: const BorderRadius.only(topLeft: Radius.circular(30), topRight: Radius.circular(30)),
+    //         ),
+    //         child: Wrap(
+    //           children: <Widget>[
+    //             ListTile(
+    //                 leading: const Icon(Icons.photo_library),
+    //                 title: Text('Photo Library'.tr),
+    //                 onTap: () {
+    //                   controller.getImage(ImageSource.gallery);
+    //                   Get.back();
+    //                 }),
+    //             ListTile(
+    //               leading: const Icon(Icons.photo_camera),
+    //               title: Text('Camera'.tr),
+    //               onTap: () {
+    //                 controller.getImage(ImageSource.camera);
+    //                 Get.back();
+    //               },
+    //             ),
+    //           ],
+    //         ),
+    //       );
+    //     });
   }
 }

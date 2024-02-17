@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 import 'package:intl/intl.dart';
-import 'package:month_picker_dialog/month_picker_dialog.dart';
+//import 'package:month_picker_dialog/month_picker_dialog.dart';
 import 'package:paystation/app/modules/bill_payment/controllers/bill_form_controller.dart';
 import 'package:paystation/app/modules/global_widgets/block_button_widget.dart';
 import 'package:paystation/app/modules/global_widgets/text_field_widget.dart';
@@ -52,21 +52,21 @@ class _DPDCPostpaidFormViewState extends State<DPDCPostpaidFormView> {
   //     });
   // }
 
-  selectMonth(BuildContext context) {
-    showMonthPicker(
-      context: context,
-      firstDate: DateTime(DateTime.now().year - 1, 5),
-      lastDate: DateTime(DateTime.now().year + 1, 9),
-      initialDate: selectedDate ?? initialDate,
-      // locale: Locale("en"),
-    ).then((date) {
-      if (date != null) {
-        setState(() {
-          selectedDate = date;
-        });
-      }
-    });
-  }
+  // selectMonth(BuildContext context) {
+  //   showMonthPicker(
+  //     context: context,
+  //     firstDate: DateTime(DateTime.now().year - 1, 5),
+  //     lastDate: DateTime(DateTime.now().year + 1, 9),
+  //     initialDate: selectedDate ?? initialDate,
+  //     // locale: Locale("en"),
+  //   ).then((date) {
+  //     if (date != null) {
+  //       setState(() {
+  //         selectedDate = date;
+  //       });
+  //     }
+  //   });
+  // }
 
   @override
   Widget build(BuildContext context) {
@@ -187,34 +187,28 @@ class _DPDCPostpaidFormViewState extends State<DPDCPostpaidFormView> {
                           Center(
                             child: Padding(
                               padding: const EdgeInsets.fromLTRB(0, 0, 0, 10),
-                              child: RaisedButton(
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.max,
-                                  children: [
-                                    Text(
-                                      'Select Month'.tr,
-                                      style: TextStyle(fontSize: 12),
-                                    ),
-                                    Icon(
-                                      Icons.arrow_drop_down,
-                                      color: Theme.of(context).primaryColor,
-                                      size: 15,
-                                    ),
-                                  ],
-                                ),
-                                onPressed: () {
-                                  selectMonth(context);
+                              child: InkWell(
+                                onTap: (){
+                                 // selectMonth(context);
                                 },
-                                color: Colors.white,
-                                textColor: Theme.of(context).primaryColor,
-                                padding: EdgeInsets.fromLTRB(40, 10, 40, 10),
-                                splashColor: Colors.grey,
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(10),
-                                  side: BorderSide(
-                                    color: Theme.of(context).primaryColor,
-                                    width: 1,
+                                child: Container(
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.max,
+                                    children: [
+                                      Text(
+                                        'Select Month'.tr,
+                                        style: TextStyle(fontSize: 12),
+                                      ),
+                                      Icon(
+                                        Icons.arrow_drop_down,
+                                        color: Theme.of(context).primaryColor,
+                                        size: 15,
+                                      ),
+                                    ],
                                   ),
+
+                                  color: Colors.white,
+
                                 ),
                               ),
                             ),

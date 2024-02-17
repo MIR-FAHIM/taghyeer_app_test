@@ -8,7 +8,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:paystation/app/modules/Buy/Widget/Input_discount.dart';
-import 'package:paystation/app/modules/signup/controllers/signup_controller.dart';
+import 'package:paystation/app/modules/auth/signup/controllers/signup_controller.dart';
+
 import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';
 import 'package:permission_handler/permission_handler.dart';

@@ -81,8 +81,8 @@ class WithdrawSuccessView extends GetView<WithdrawController> {
                       onPressed: () {
                         Get.back();
                         Get.back();
-                        Get.back();
-                        Get.back();
+                      //  Get.back();
+                       // Get.back();
                         controller.refresh();
                       },
                       color: Color(0xFF652981),

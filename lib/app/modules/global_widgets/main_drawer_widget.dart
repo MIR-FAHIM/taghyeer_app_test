@@ -1,3 +1,4 @@
+import 'package:expandable/expandable.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_switch/flutter_switch.dart';
@@ -176,20 +177,58 @@ class MainDrawerWidget extends StatelessWidget {
               Get.toNamed(Routes.CHANGE_PASSWORD);
             },
           ),
-          DrawerLinkWidget(
-            icon: 'assets/drawer/5.png',
-            text: "Bank Information".tr,
-            onTap: (e) {
-              Get.toNamed(Routes.BANK_INFORMATION);
-            },
+          Padding(
+            padding: const EdgeInsets.only(right: 16),
+            child: ExpandablePanel(
+              collapsed: const SizedBox(
+                height: 10,
+              ),
+              header: DrawerLinkWidget(
+                icon: 'assets/drawer/3.png',
+                text: "Account".tr,
+               // id: 0,
+                onTap: (e) async {},
+              ),
+              expanded: Padding(
+                padding: const EdgeInsets.only(left: 20),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    DrawerLinkWidget(
+                      icon: 'assets/drawer/5.png',
+                      text: "Bank Information".tr,
+                      onTap: (e) {
+                        Get.toNamed(Routes.BANK_INFORMATION);
+                      },
+                    ),
+                    SizedBox(
+                      height: 10,
+                    ),
+                    DrawerLinkWidget(
+                      icon: 'assets/drawer/4.png',
+                      text: "Withdraw money".tr,
+                      onTap: (e) {
+                        Get.toNamed(Routes.WITHDRAW);
+                      },
+                    ),
+                    SizedBox(
+                      height: 10,
+                    ),
+                    DrawerLinkWidget(
+                      icon: 'assets/drawer/4.png',
+                      text: "Change Account".tr,
+                      onTap: (e) {
+                        Get.toNamed(Routes.CHANGEACCOUNT);
+                      },
+                    ),
+                  ],
+                ),
+              ),
+            ),
           ),
-          DrawerLinkWidget(
-            icon: 'assets/drawer/4.png',
-            text: "Withdraw money".tr,
-            onTap: (e) {
-              Get.toNamed(Routes.WITHDRAW);
-            },
-          ),
+
+
           DrawerLinkWidget(
             icon: 'assets/drawer/3.png',
             text: "Report".tr,
@@ -219,7 +258,7 @@ class MainDrawerWidget extends StatelessWidget {
               // userdata.remove('mobile_number');
               String phone = Get.find<AuthService>().currentUser.value.mobileNumber ?? '';
               Get.find<AuthService>().removeCurrentUser();
-              Get.offAllNamed(Routes.LOGIN, arguments: phone);
+              Get.offAllNamed(Routes.SPLASHSCREEN, arguments: phone);
             },
           ),
           SizedBox(

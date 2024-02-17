@@ -1,5 +1,8 @@
 import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
+import 'package:paystation/app/models/mfs_list_model.dart';
 import 'package:paystation/app/models/user_bank_information_model.dart';
+import 'package:paystation/app/modules/add_balance/repo/mfsPayment_type_repositoy.dart';
 import 'package:paystation/app/modules/global_widgets/block_button_widget.dart';
 import 'package:paystation/app/modules/withdraw/widgets/bankSelectWidget.dart';
 import 'package:paystation/app/modules/withdraw/widgets/banks_widget.dart';
@@ -12,27 +15,57 @@ import 'package:paystation/app/modules/withdraw/repo/withdraw_repository.dart';
 import 'package:paystation/app/routes/app_pages.dart';
 import 'package:paystation/common/custom_data.dart';
 import 'package:paystation/common/ui.dart';
-import 'package:pinput/pinput.dart';
+import 'package:pin_code_fields/pin_code_fields.dart';
+//import 'package:pinput/pinput.dart';
+import 'package:flutter_contacts/flutter_contacts.dart';
 
 class WithdrawController extends GetxController {
   //TODO: Implement WithdrawController
-
+  final gateWay = ''.obs;
   final selectedIndex = 0.obs;
+  final contactListClicked = false.obs;
+  final searchString = "".obs;
   final bodyPageIndex = 0.obs;
+  final number_type = 'Prepaid'.obs;
+  final amountOfferFound = false.obs;
+  final imageUrl = ''.obs;
   final userBankInformation = <UserBankInformationModel>[].obs;
   final userBankInfoLoaded = false.obs;
   final page = [BanksWidget(), MobileBanksWidget()].obs;
-
+  final contactsResult = <Contact>[].obs;
   final selectedBankInfo = UserBankInformationModel().obs;
+  final currentTabIndex = 0.obs;
+  final box = GetStorage().obs;
+  final mobileNumber = ''.obs;
+  final count = 1.obs;
+  final pinFocusFocus = FocusNode().obs;
+  final alphabetFoundList = [].obs;
+  final addNumberWidgets = [].obs;
+  final keyboardText = ''.obs;
+  final pinNumber = ''.obs;
+  final simOperator = ''.obs;
+  final simOperatorLogo = ''.obs;
+  final keyboardType = ''.obs;
+  final searchStart = false.obs;
+  final contactLoad = false.obs;
+  final paymentTypesMFS = <MFSListModel>[].obs;
 
-  TextEditingController withdrawController = TextEditingController();
-  TextEditingController pinController = TextEditingController();
+  final amount = ''.obs;
+
+  final withdrawController = TextEditingController().obs;
+  final pinController = TextEditingController().obs;
+  final numberController = TextEditingController().obs;
+  final amountController = TextEditingController().obs;
+  TextEditingController searchController = TextEditingController();
+//  final numberController = TextEditingController().obs;
   late FocusNode withdrawFocusFocus;
 
-  final bodyWidget = [BankSelectWidget(), WithdrawAmount(), WithdrawSuccessView()].obs;
+  final bodyWidget =
+      [BankSelectWidget(), WithdrawAmount(), WithdrawSuccessView()].obs;
   @override
   Future<void> onInit() async {
     withdrawFocusFocus = FocusNode();
+    await getPaymentType();
     await getUserBankInfo();
     super.onInit();
   }
@@ -44,16 +77,124 @@ class WithdrawController extends GetxController {
     });
   }
 
+  getMbankCode(name) {
+    return paymentTypesMFS
+        .where((p) => p.name == name)
+        .toList()[0]
+        .id
+        .toString();
+  }
+
+  moneyTransferController({accountNo, gatewayID}) async {
+    String gateWayCode = getMbankCode(gatewayID);
+    if (accountNo.toString().contains("+88")) Ui.customLoaderDialog();
+    WithdrawRepository()
+        .moneyTransfer(accountNo, withdrawController.value.text,
+            gateWayCode.toString(), pinController.value.text)
+        .then((resp) {
+      print("money transfr res is controller ${resp['result']}");
+
+      if (resp['result'] == 'success') {
+        Get.offNamed(Routes.WITHDRAW_SUCCESS, arguments: [resp['message']]);
+        numberController.value.clear();
+        withdrawController.value.clear();
+        pinController.value.clear();
+
+        //  Get.showSnackbar(Ui.SuccessSnackBar(message: resp['message'], title: 'Success'.tr));
+      } else {
+        // Get.toNamed(Routes.WITHDRAW_SUCCESS,arguments: [resp['message']]);
+        // Get.showSnackbar(Ui.ErrorSnackBar(message: resp['message'], title: 'Error'.tr));
+        numberController.value.clear();
+        withdrawController.value.clear();
+        pinController.value.clear();
+        Get.offNamed(Routes.MBANKINGFAIL, arguments: [resp['message']]);
+      }
+    }).catchError((onError) {});
+  }
+
+  void setSearchText(String text) {
+    searchString.value = text;
+  }
+
+  getPaymentType() async {
+    mfsPaymentTypeRepository().getMfsType().then((resp) {
+      paymentTypesMFS.value = resp;
+
+      return resp;
+    });
+  }
+
+  List<Contact> get filteredContacts {
+    return contactsResult.value.where((contact) {
+      final name = contact.displayName.toLowerCase();
+      final number = contact.phones.isEmpty
+          ? "000"
+          : contact.phones.first.toString().toLowerCase();
+      final searchTerm = searchString.value.toLowerCase();
+      if (searchString.value.isNum) {
+        return number.contains(searchTerm);
+      } else {
+        return name.contains(searchTerm);
+      }
+    }).toList();
+  }
+
+  getStoredData() {
+    contactsResult.clear();
+    print("store data");
+
+    try {
+      contactsResult.value = GetStorage()
+          .read('contactbook')
+          .map((e) => Contact.fromJson(e))
+          .toList()
+          .cast<Contact>();
+    } catch (e) {
+      contactsResult.value = GetStorage().read('contactbook');
+    }
+
+    contactListClicked.value = true;
+  }
+
+//
+  getPhoneContact() async {
+    box.value.remove('contactbook');
+    contactLoad.value = true;
+    if (await FlutterContacts.requestPermission()) {
+      // Get all contacts (lightly fetched)
+      List<Contact> contacts = await FlutterContacts.getContacts();
+
+      // Get all contacts (fully fetched)
+      contacts = await FlutterContacts.getContacts(
+          withProperties: true, withPhoto: false);
+
+      // Get contact with specific ID (fully fetched)
+
+      // print("my all contact are ${jsonDecode(source)}");
+
+      contactsResult.value = contacts;
+      await box.value.write('contactbook', contacts);
+      print(
+          "hlw bro ***********************${GetStorage().read('contactbook')}");
+      contactLoad.value = true;
+
+      contactListClicked.value = true;
+    }
+  }
+
   Future withdrawMoney() async {
     Ui.customLoaderDialog();
-    WithdrawRepository().withdrawMoney(selectedBankInfo.value.id!.toString(), withdrawController.text, pinController.text).then((resp) {
+    WithdrawRepository()
+        .withdrawMoney(selectedBankInfo.value.id!.toString(),
+            withdrawController.value.text, pinController.value.text)
+        .then((resp) {
       Get.back();
       if (resp['result'] == 'success') {
-        withdrawController.clear();
-        pinController.clear();
-        Get.toNamed(Routes.WITHDRAW_SUCCESS);
+        withdrawController.value.clear();
+        pinController.value.clear();
+        Get.offNamed(Routes.WITHDRAW_SUCCESS, arguments: [resp['message']]);
       } else {
-        Get.showSnackbar(Ui.ErrorSnackBar(message: resp['message'], title: 'Error'.tr));
+        Get.offNamed(Routes.MBANKINGFAIL, arguments: [resp['message']]);
       }
     }).catchError((onError) {
       Get.back();
@@ -63,31 +204,11 @@ class WithdrawController extends GetxController {
   @override
   void refresh() {
     // TODO: implement refresh
-    withdrawController.clear();
+    withdrawController.value.clear();
     super.refresh();
   }
 
-  showPinPopup() {
-    final defaultPinTheme = PinTheme(
-      width: 56,
-      height: 56,
-      textStyle: const TextStyle(fontSize: 20, color: Color.fromRGBO(30, 60, 87, 1), fontWeight: FontWeight.w600),
-      decoration: BoxDecoration(
-        border: Border.all(color: Colors.grey),
-        borderRadius: BorderRadius.circular(10),
-      ),
-    );
-
-    final focusedPinTheme = defaultPinTheme.copyDecorationWith(
-      border: Border.all(color: Get.theme.primaryColor),
-      borderRadius: BorderRadius.circular(8),
-    );
-
-    final submittedPinTheme = defaultPinTheme.copyWith(
-      decoration: defaultPinTheme.decoration!.copyWith(
-        color: const Color.fromRGBO(234, 239, 243, 1),
-      ),
-    );
+  showPinPopup({accountNo, gateWay, type}) {
     return showDialog(
       context: Get.context!,
       builder: (BuildContext context) {
@@ -127,7 +248,7 @@ class WithdrawController extends GetxController {
                         ),
                       ),
                       Text(
-                        '$uniCodeTk ${withdrawController.text}',
+                        '$uniCodeTk ${withdrawController.value.text}',
                         style: const TextStyle(
                           color: Colors.black,
                           fontSize: 16,
@@ -152,7 +273,7 @@ class WithdrawController extends GetxController {
                         borderRadius: BorderRadius.circular(5.0),
                         child: TextFormField(
                           obscureText: true,
-                          controller: pinController,
+                          controller: pinController.value,
                           cursorColor: const Color(0xFF652981),
                           textAlign: TextAlign.center,
                           maxLength: 6,
@@ -162,7 +283,8 @@ class WithdrawController extends GetxController {
                             fillColor: Colors.white,
                             border: InputBorder.none,
                             hintText: 'Enter PIN here'.tr,
-                            hintStyle: const TextStyle(color: Colors.grey, fontSize: 15),
+                            hintStyle: const TextStyle(
+                                color: Colors.grey, fontSize: 15),
                             focusColor: const Color(0xFF652981),
                           ),
                           keyboardType: TextInputType.phone,
@@ -201,13 +323,7 @@ class WithdrawController extends GetxController {
                 ),
                 BlockButtonWidget(
                   width: size.width * .35,
-                  onPressed: () {
-                    if (pinController.text.isNotEmpty) {
-                      withdrawMoney();
-                    } else {
-                      Get.showSnackbar(Ui.ErrorSnackBar(message: 'Please Enter Your PIN No'.tr, title: 'Error'.tr));
-                    }
-                  },
+                  onPressed: () {},
                   color: Get.theme.primaryColor,
                   text: Text(
                     'Confirm'.tr,

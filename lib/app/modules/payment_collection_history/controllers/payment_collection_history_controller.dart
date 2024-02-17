@@ -11,7 +11,7 @@ class PaymentCollectionHistoryController extends GetxController {
 
   final paymentReport = PaymentCollectionHistoryModel().obs;
   final paymentReportLoaded = true.obs;
-
+  final searchString = "".obs;
   final number = ''.obs;
   @override
   void onInit() {
@@ -23,7 +23,19 @@ class PaymentCollectionHistoryController extends GetxController {
   void onReady() {
     super.onReady();
   }
+  List<PaymentCollectionHistoryData> get filteredPaymentHistory {
+    return paymentReport.value.data!.where((data) {
+      final name = data.custPhone;
 
+      final searchTerm = searchString.value;
+
+        return name!.contains(searchTerm);
+
+    }).toList();
+  }
+  void setSearchText(String text) {
+    searchString.value = text;
+  }
   getReport(String number) async {
     paymentReportLoaded.value = false;
     PaymentCollectionHisRepository().getReports(searchValue: number).then((resp) {

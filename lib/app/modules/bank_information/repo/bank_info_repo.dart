@@ -37,7 +37,48 @@ class BankInfoRepository extends BankInfoRepositoryInterface {
     print('bank save: ${response}');
     return response;
   }
+  @override
+  Future editBankInfo(String bankId, String accountName, String accounNo, String routingNo) async {
+    String token = Get.find<AuthService>().currentUser.value.token!;
 
+    print(token);
+    // --form 'account_id="29"' \
+    // --form 'acc_name=""' \
+    // --form 'acc_no="01743911996"' \
+    // --form 'routing_no=""
+    Map bankData = {
+      'account_id': bankId,
+      'acc_name': accountName ?? '',
+      'acc_no': accounNo,
+      'routing_no': routingNo ?? '',
+    };
+
+    var headers = {'token': token};
+
+    final response = await _apiManagerInterface.postAPICallWithHeader(ApiClient.updateBankInfo, bankData, headers);
+
+    print('bank save: ${response}');
+    return response;
+  } @override
+  Future deleteBankInfo(String accId) async {
+    String token = Get.find<AuthService>().currentUser.value.token!;
+
+    print(token);
+    // --form 'account_id="29"' \
+    // --form 'acc_name=""' \
+    // --form 'acc_no="01743911996"' \
+    // --form 'routing_no=""
+    Map bankData = {
+      'account_id': accId,
+    };
+
+    var headers = {'token': token};
+
+    final response = await _apiManagerInterface.postAPICallWithHeader(ApiClient.deleteBankInfo, bankData, headers);
+
+    print('bank save: ${response}');
+    return response;
+  }
   @override
   Future<List<UserBankInformationModel>> getBankInfo() async {
     String token = Get.find<AuthService>().currentUser.value.token!;

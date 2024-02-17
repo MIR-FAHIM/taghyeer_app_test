@@ -1,5 +1,9 @@
-// import 'dart:html';
-
+import 'dart:convert';
+import 'dart:io';
+import 'package:flutter/material.dart';
+import 'package:http/http.dart' as http;
+import 'package:paystation/app/modules/home/views/ps_button.dart';
+import 'package:paystation_ps/paystation_ps.dart';
 import 'dart:io';
 import 'dart:ui';
 
@@ -20,10 +24,106 @@ import 'package:paystation/common/custom_data.dart';
 import 'package:paystation/common/ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../controllers/home_controller.dart';
+class CustomException implements Exception {
+  String? message;
+  String? prefix;
 
+  CustomException([this.message, this.prefix]);
+  @override
+  String toString() {
+    return "$prefix$message";
+  }
+}
+
+class FetchDataException extends CustomException {
+  FetchDataException([String? message])
+      : super(message, "Error During Communication: ");
+}
+
+class BadRequestException extends CustomException {
+  BadRequestException([message]) : super(message, "Invalid Request: ");
+}
+
+class UnauthorisedException extends CustomException {
+  UnauthorisedException([message]) : super(message, "Unauthorised: ");
+}
 class HomeView extends GetView<HomeController> {
   final _size = Get.size;
+  Future callToken() async {
+    Map<String, String> store = {
+      'merchantId': "4101704973087",
+      'password': "J@yGA3087",
+    };
 
+    final response =
+    await postAPICall("https://api.paystation.com.bd/grant-token",{},header: store);
+    print("response token is ${response}");
+    print("hlw bro ${response['status_code']}");
+    if (response['status_code'] == "200") {
+      callPsPayment(response['token']).then((value) {
+        print("in 200 ${response['status_code']}");
+        print("my payment link is ${value['payment_url']}");
+        return value['payment_url'];
+      });
+    } else {
+      return null;
+    }
+  }
+
+  Future callPsPayment(String? token) async {
+    print("hlw bro 1111");
+    Map<String,dynamic>? payData = {
+      'invoice_number': "46746555656",
+      'currency': "BDT",
+      'payment_amount': "200",
+      'reference': "3656366565",
+      'cust_name': "widget.custName!",
+      'cust_phone': "widget.custPhone!",
+      'cust_email': 'ff@gmail.com',
+      'cust_address': "widget.custAddress!",
+      'callback_url': "https://jayga.io/terms_conditions.html",
+    };
+    final response = await postAPICall(
+        "https://api.paystation.com.bd/create-payment", payData!,
+        header: {
+          "token": token!,
+        });
+    print("my response for payment link $response");
+
+    return response;
+  }
+
+  Future<dynamic> postAPICall(String url, var param, {Map<String,String>? header}) async {
+    Map<String, dynamic>? responseJson;
+
+
+    try {
+      final response =
+      await http.post(Uri.parse(url), body: param, headers: header);
+      responseJson = _response(response);
+    } on SocketException catch (_) {
+      throw FetchDataException('No Internet connection');
+    }
+    return responseJson;
+  }
+
+  dynamic _response(http.Response response) {
+    switch (response.statusCode) {
+      case 200:
+        var responseJson = json.decode(response.body.toString());
+        return responseJson;
+      case 400:
+        throw BadRequestException(response.body.toString());
+      case 401:
+      case 403:
+        throw UnauthorisedException(response.body.toString());
+      case 500:
+        throw UnauthorisedException(response.body.toString());
+      default:
+        throw FetchDataException(
+            'Error occurred while communicating with Server with StatusCode: ${response.statusCode}');
+    }
+  }
   @override
   HomeController controller = Get.put(HomeController());
   @override
@@ -104,6 +204,54 @@ class HomeView extends GetView<HomeController> {
                 scrollDirection: Axis.vertical,
                 child: Column(
                   children: [
+
+                    // SizedBox(height: 20,),
+                    // PsPaymentButton(
+                    //   successFunction: () async{
+                    //     print("hlw bro sucess+++++++++");
+                    //   },
+                    //
+                    //   merchantID: "410178049730876",
+                    //   storePass:"J@yGA3087",
+                    //   textColor: Colors.white,
+                    //   buttonColor: Colors.deepPurple,
+                    //   webViewAppBarName: "PS",
+                    //   invoiceNumber:DateTime.now().millisecond.toString(),
+                    //   currency:"BDT",
+                    //   paymentAmount:"2",
+                    //   reference:DateTime.now().second.milliseconds.toString(),
+                    //   custName:"Customer name",
+                    //   custPhone:"customer phone",
+                    //   custEmail:"customer email",
+                    //   custAddress:"ccustomer address",
+                    //   callbackUrl:"https://jayga.io/terms_conditions.html",
+                    //
+                    // ),
+                    // SizedBox(height: 20,),
+                    // PsPaymentButtonTest(
+                    //   merchantID: "4101704973087",
+                    //   storePass:"J@yGA3087",
+                    //   textColor: Colors.white,
+                    //   buttonColor: Colors.deepPurple,
+                    //   webViewAppBarName: "Payment fromtest",
+                    //   successFunction: ()async{
+                    //     await controller.getBalance();
+                    //   },
+                    //
+                    //
+                    //
+                    //
+                    //
+                    //   invoiceNumber: DateTime.now().millisecond.toString(),
+                    //   currency:"BDT",
+                    //   paymentAmount:"2",
+                    //   reference:DateTime.now().second.toString(),
+                    //   custName:"Customer name",
+                    //   custPhone:"customer phone",
+                    //   custEmail:"customer email",
+                    //   custAddress:"ccustomer address",
+                    //   callbackUrl:"https://jayga.io/terms_conditions.html",
+                    // ),
                     AnimationConfiguration.staggeredList(
                       position: 0,
                       duration: const Duration(milliseconds: 375),

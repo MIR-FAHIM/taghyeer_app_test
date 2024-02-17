@@ -3,6 +3,7 @@ import 'package:paystation/app/api_providers/api_manager.dart';
 import 'package:paystation/app/api_providers/api_url.dart';
 import 'package:paystation/app/models/withdraw_history_model.dart';
 import 'package:paystation/app/services/auth_service.dart';
+import 'package:paystation/common/ui.dart';
 
 class WithdrawRepository {
   Future withdrawMoney(String bankId, String amount, String pin) async {
@@ -19,7 +20,25 @@ class WithdrawRepository {
     print('withdraw info: ${response}');
     return response;
   }
+  Future moneyTransfer(String number, String amount, String gatewayID, String pin) async {
+    String token = Get.find<AuthService>().currentUser.value.token!;
 
+    Map body = {
+      'number': number,
+      'amount': amount,
+      "gateway_id": gatewayID,
+      "pin": pin,
+      "remark": "Merchant"
+    };
+
+    var headers = {'token': token};
+    APIManager _manager = APIManager();
+    final response = await _manager.postAPICallWithHeader(ApiClient.moneyTransfer, body, headers);
+
+    print('money transfer: ${response}');
+
+    return response;
+  }
   Future<WithdrawHistoryModel> getWithdrawHis() async {
     String token = Get.find<AuthService>().currentUser.value.token!;
 

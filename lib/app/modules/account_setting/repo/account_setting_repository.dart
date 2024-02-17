@@ -64,6 +64,25 @@ class AccountSettingRepository extends AccountSettingRepositoryInterface {
     return response;
   }
 
+  Future uplaodImage({String? org_image}) async {
+    print("my image and customer acc is customer code is ______ ${Get.find<AuthService>().currentUser.value.customerCode}");
+    String token = Get.find<AuthService>().currentUser.value.token!;
+
+    print(token);
+
+    Map accountData = {
+      "org_image":org_image!,
+      "acc_no": Get.find<AuthService>().currentUser.value.customerCode,
+    };
+
+    var headers = {'token': token};
+
+    final response = await _apiManagerInterface.postAPICallWithHeader(ApiClient.uploadOrgImage, accountData, {});
+
+    print('account data image +++++++++++++: ${response}');
+    return response;
+  }
+
   @override
   Future<ServiceFeeModel> getServiceFee() async {
     // String token = Get.find<AuthService>().currentUser.value.token!;

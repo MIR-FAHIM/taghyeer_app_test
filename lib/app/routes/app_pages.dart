@@ -1,6 +1,23 @@
 import 'package:get/get.dart';
 import 'package:paystation/app/modules/EMI/binding/emi_binding.dart';
 import 'package:paystation/app/modules/EMI/view/emi_details.dart';
+import 'package:paystation/app/modules/auth/change_password/bindings/change_password_binding.dart';
+import 'package:paystation/app/modules/auth/change_password/views/change_password_view.dart';
+import 'package:paystation/app/modules/auth/checkPhoneNumber/bindings/check_phone_number_binding.dart';
+import 'package:paystation/app/modules/auth/checkPhoneNumber/views/check_phone_number_view.dart';
+import 'package:paystation/app/modules/auth/forget_password_new/bindings/forget_password_binding.dart';
+import 'package:paystation/app/modules/auth/forget_password_new/views/forget_password_view.dart';
+import 'package:paystation/app/modules/auth/login/bindings/login_binding.dart';
+import 'package:paystation/app/modules/auth/login/views/login_view.dart';
+import 'package:paystation/app/modules/auth/signup/bindings/signup_binding.dart';
+import 'package:paystation/app/modules/auth/signup/views/signup_view.dart';
+import 'package:paystation/app/modules/auth/signup/views/start_after_registration.dart';
+import 'package:paystation/app/modules/bank_information/views/change_bank_info.dart';
+import 'package:paystation/app/modules/bank_information/views/change_mobile_info.dart';
+import 'package:paystation/app/modules/bill_payment/views/electricity/Nesco/nesco_form.dart';
+import 'package:paystation/app/modules/bill_payment/views/electricity/Nesco/nesco_postpaid_view.dart';
+import 'package:paystation/app/modules/bill_payment/views/electricity/reb/reb_postpaid_bill_view.dart';
+import 'package:paystation/app/modules/bill_payment/views/electricity/reb/reb_postpaid_form_view.dart';
 
 import 'package:paystation/app/modules/notification_list/bindings/notification_list_binding.dart';
 import 'package:paystation/app/modules/notification_list/views/notification_list_view.dart';
@@ -8,6 +25,8 @@ import 'package:paystation/app/modules/payment_collection_history/bindings/payme
 import 'package:paystation/app/modules/payment_collection_history/views/payment_collection_history_view.dart';
 import 'package:paystation/app/modules/qr/bindings/qr_binding.dart';
 import 'package:paystation/app/modules/qr/qr_screen.dart';
+import 'package:paystation/app/modules/withdraw/views/change_account_view.dart';
+import 'package:paystation/app/modules/withdraw/views/failed_page_transfer.dart';
 import 'package:paystation/app/modules/withdraw_history/bindings/withdraw_history_binding.dart';
 import 'package:paystation/app/modules/withdraw_history/views/withdraw_history_view.dart';
 
@@ -39,6 +58,8 @@ import '../modules/bill_payment/views/biller_list_gas.dart';
 import '../modules/bill_payment/views/biller_list_water.dart';
 import '../modules/bill_payment/views/electricity/WestZone_Postpaid/westzone_postpaid_bill_view.dart';
 import '../modules/bill_payment/views/electricity/WestZone_Postpaid/westzone_postpaid_form_view.dart';
+import '../modules/bill_payment/views/electricity/desco-prepaid/desco_prepaid_bill_view.dart';
+import '../modules/bill_payment/views/electricity/desco-prepaid/desco_prepaid_form_view.dart';
 import '../modules/bill_payment/views/electricity/desco_postpaid_bill_view.dart';
 import '../modules/bill_payment/views/electricity/desco_postpaid_form_view.dart';
 import '../modules/bill_payment/views/electricity/desco_prepaid_form_view.dart';
@@ -46,10 +67,7 @@ import '../modules/bill_payment/views/electricity/dpdc_postpaid_bill_view.dart';
 import '../modules/bill_payment/views/electricity/dpdc_postpaid_form_view.dart';
 import '../modules/billpay_report/bindings/billpay_report_binding.dart';
 import '../modules/billpay_report/views/billpay_report_view.dart';
-import '../modules/change_password/bindings/change_password_binding.dart';
-import '../modules/change_password/views/change_password_view.dart';
-import '../modules/checkPhoneNumber/bindings/check_phone_number_binding.dart';
-import '../modules/checkPhoneNumber/views/check_phone_number_view.dart';
+
 import '../modules/daily_report/bindings/daily_report_binding.dart';
 import '../modules/daily_report/views/daily_report_view.dart';
 import '../modules/eTicket/bindings/e_ticket_binding.dart';
@@ -57,16 +75,14 @@ import '../modules/eTicket/views/e_ticket_view.dart';
 import '../modules/expense/add_new_expense.dart';
 import '../modules/forgetPassWtihOTP/bindings/forget_pass_o_t_p_binding.dart';
 import '../modules/forgetPassWtihOTP/views/forget_pass_wtih_o_t_p_view.dart';
-import '../modules/forget_password_new/bindings/forget_password_binding.dart';
-import '../modules/forget_password_new/views/forget_password_view.dart';
+
 import '../modules/home/bindings/home_binding.dart';
 import '../modules/home/views/home_view.dart';
 import '../modules/hotline/bindings/hotline_binding.dart';
 import '../modules/hotline/views/hotline_view.dart';
 import '../modules/inbox/bindings/inbox_binding.dart';
 import '../modules/inbox/views/inbox_view.dart';
-import '../modules/login/bindings/login_binding.dart';
-import '../modules/login/views/login_view.dart';
+
 import '../modules/notifications/notifications_view.dart';
 import '../modules/offer/bindings/offer_binding.dart';
 import '../modules/offer/views/offer_view.dart';
@@ -90,9 +106,6 @@ import '../modules/root/bindings/root_binding.dart';
 import '../modules/root/views/root_view.dart';
 import '../modules/settings/bindings/settings_binding.dart';
 import '../modules/settings/views/settings_view.dart';
-import '../modules/signup/bindings/signup_binding.dart';
-import '../modules/signup/views/signup_view.dart';
-import '../modules/signup/views/start_after_registration.dart';
 import '../modules/signup_service_fee/bindings/signup_service_fee_binding.dart';
 import '../modules/signup_service_fee/views/signup_service_fee_view.dart';
 import '../modules/signup_service_fee_confirm/bindings/signup_service_fee_confirm_binding.dart';
@@ -339,8 +352,53 @@ class AppPages {
       binding: BankInformationBinding(),
     ),
     GetPage(
+      name: _Paths.CHANGE_MOBILE_BANK_INFORMATION,
+      page: () => ChangeMobileBankingInfo(),
+      binding: BankInformationBinding(),
+    ),
+    GetPage(
+      name: _Paths.Reb_Postpaid_Form_View,
+      page: () => RebPostpaidFormView(),
+      binding: BillPaymentBinding(),
+    ),
+    GetPage(
+      name: _Paths.Reb_Postpaid_Bill_View,
+      page: () => RebPostpaidBillView(),
+      binding: BillPaymentBinding(),
+    ),
+    GetPage(
+      name: _Paths.nesco_From_View,
+      page: () => NescoPostpaidFormView(),
+      binding: BillPaymentBinding(),
+    ),
+    GetPage(
+      name: _Paths.DESCOPREPAIDDETAILS,
+      page: () => DescoPrepaidBillView(),
+      binding: BillPaymentBinding(),
+    ),
+    GetPage(
+      name: _Paths.Nesco_Bill_View,
+      page: () => NescoPostpaidBillView(),
+      binding: BillPaymentBinding(),
+    ),
+    GetPage(
+      name: _Paths.CHANGE_BANK_INFORMATION,
+      page: () => ChangeBankInformationView(),
+      binding: BankInformationBinding(),
+    ),
+    GetPage(
       name: _Paths.WITHDRAW,
       page: () => WithdrawView(),
+      binding: WithdrawBinding(),
+    ),
+    GetPage(
+      name: _Paths.MBANKINGFAIL,
+      page: () => MBankingFailedView(),
+      binding: WithdrawBinding(),
+    ),
+    GetPage(
+      name: _Paths.CHANGEACCOUNT,
+      page: () => ChangeAccountView(),
       binding: WithdrawBinding(),
     ),
     GetPage(
@@ -353,6 +411,7 @@ class AppPages {
       page: () => MobileBankView(),
       binding: WithdrawBinding(),
     ),
+
     GetPage(
       name: _Paths.WITHDRAW_AMOUNT,
       page: () => WithdrawAmount(),

@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_contacts/flutter_contacts.dart';
 import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
 import 'package:paystation/app/models/cashback_offer_model.dart';
 import 'package:paystation/app/models/package_model.dart';
 import 'package:paystation/app/modules/home/controllers/home_controller.dart';
@@ -20,7 +21,7 @@ class RechargeController extends GetxController {
   //TODO: Implement RechargeController
   final RechargeRepositoryInterface _rechargeRepositoryInterface = RechargeRepository();
   final count = 1.obs;
-
+  final box = GetStorage().obs;
   final addNumberWidgets = [].obs;
   final contactListClicked = false.obs;
   final rechargeNumber = ''.obs;
@@ -39,7 +40,7 @@ class RechargeController extends GetxController {
   final specialRateLoaded = false.obs;
   final bundlePackage = <PackageModel>[].obs;
   final bundleLoaded = false.obs;
-
+  final contactLoad = false.obs;
   final cashBackOffer = CashBackReportModel().obs;
 
   final cashBackPackageName = ''.obs;
@@ -57,9 +58,10 @@ class RechargeController extends GetxController {
   late FocusNode pinFocusFocus;
   final searchString = "".obs;
   late TextEditingController amountController;
-  late TextEditingController rechargeNumberController;
+  final  rechargeNumberController =  TextEditingController().obs;
   late TextEditingController simLogoController;
   late TextEditingController pinController;
+  final searchController = TextEditingController().obs;
 
   final amountOfferList = <PackageModel>[].obs;
   final amountOfferListLoaded = true.obs;
@@ -94,7 +96,7 @@ class RechargeController extends GetxController {
   final alphabetFoundList = [].obs;
   final amountOffer = PackageModel().obs;
   final amountOfferFound = false.obs;
-  TextEditingController searchController = TextEditingController();
+
   final commission = ''.obs;
 
   final currentIndex = 0.obs;
@@ -115,14 +117,15 @@ class RechargeController extends GetxController {
   @override
   void onInit() {
     amountController = TextEditingController();
-    rechargeNumberController = TextEditingController();
+    rechargeNumberController.value = TextEditingController();
     simLogoController = TextEditingController();
     pinController = TextEditingController();
     mobileNumberFocus = FocusNode();
     amountFocusFocus = FocusNode();
     pinFocusFocus = FocusNode();
     final searchString = "".obs;
-    getContacts();
+    getPhoneContact();
+    //getContacts();
     getCashBackOffer();
     cashBackAmount.value = '';
     super.onInit();
@@ -142,7 +145,7 @@ class RechargeController extends GetxController {
     pinFocusFocus.dispose();
     amountOfferListLoaded.value = false;
 
-    rechargeNumberController.clear();
+    rechargeNumberController.value.clear();
     simLogoController.clear();
     pinController.clear();
 
@@ -177,7 +180,20 @@ class RechargeController extends GetxController {
   void changePage(int page) {
     currentIndex.value = page;
   }
-
+  List<Contact> get filteredContacts {
+    return contactsResult.value.where((contact) {
+      final name = contact.displayName.toLowerCase();
+      final number = contact.phones.isEmpty
+          ? "000"
+          : contact.phones.first.toString().toLowerCase();
+      final searchTerm = searchString.value.toLowerCase();
+      if (searchString.value.isNum) {
+        return number.contains(searchTerm);
+      } else {
+        return name.contains(searchTerm);
+      }
+    }).toList();
+  }
   getOfferList(String operatorId) async {
     amountFocusFocus.requestFocus();
     Ui.customLoaderDialog();
@@ -198,6 +214,9 @@ class RechargeController extends GetxController {
       }
     }
     print(amountOfferFound.value);
+  }
+  void setSearchText(String text) {
+    searchString.value = text;
   }
   addAlphabet() {
     for (int index = 0; index < alphabetList.length; index++) {
@@ -238,6 +257,29 @@ class RechargeController extends GetxController {
       }
     });
   }
+  getPhoneContact() async {
+    contactLoad.value = true;
+    box.value.remove('contactbook');
+    if (await FlutterContacts.requestPermission()) {
+      // Get all contacts (lightly fetched)
+      List<Contact> contacts = await FlutterContacts.getContacts();
+
+      // Get all contacts (fully fetched)
+      contacts = await FlutterContacts.getContacts(
+          withProperties: true, withPhoto: false);
+
+      // Get contact with specific ID (fully fetched)
+
+      print("my all contact are $contacts");
+
+      contactsResult.value = contacts;
+      await box.value.write('contactbook', contacts);
+      print(
+          "hlw bro ***********************${GetStorage().read('contactbook')}");
+      contactLoad.value = false;
+
+    }
+  }
   getContacts() async {
     try {
       // Request contact permission
@@ -266,7 +308,7 @@ class RechargeController extends GetxController {
   }
   recharge() async {
     print(number_type.value);
-    print(rechargeNumberController.text);
+    print(rechargeNumberController.value.text);
     print(amountController.text);
     print(simOperator.value);
     print(pinNumber.value);
@@ -274,7 +316,7 @@ class RechargeController extends GetxController {
     // pinFocusFocus.dispose();
     Ui.customLoaderDialog();
 
-    _rechargeRepositoryInterface.recharge(rechargeNumberController.text, amountController.text, simOperator.value, number_type.value, pinNumber.value).then((resp) {
+    _rechargeRepositoryInterface.recharge(rechargeNumberController.value.text, amountController.text, simOperator.value, number_type.value, pinNumber.value).then((resp) {
       print('Recharge Response :  $resp');
 
       if (resp['result'] == 'failed') {
@@ -333,7 +375,7 @@ class RechargeController extends GetxController {
 
     autoFocus.value = true;
     autoFocus.update((val) {});
-    rechargeNumberController.clear();
+    rechargeNumberController.value.clear();
 
     amountController.text = '';
     simOperator.value = '';

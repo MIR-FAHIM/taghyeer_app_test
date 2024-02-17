@@ -28,6 +28,9 @@ abstract class Routes {
   static const MOBILE_BANK_FOR_WITHDRAW = _Paths.MOBILE_BANK_FOR_WITHDRAW;
   static const WITHDRAW_AMOUNT = _Paths.WITHDRAW_AMOUNT;
   static const WITHDRAW_SUCCESS = _Paths.WITHDRAW_SUCCESS;
+  static const CHANGEACCOUNT = _Paths.CHANGEACCOUNT;
+
+
   static const INBOX = _Paths.INBOX;
   static const SETTINGS = _Paths.SETTINGS;
   static const ELECTRICITY_BILL = _Paths.ELECTRICITY_BILL;
@@ -89,14 +92,26 @@ abstract class Routes {
   static const Notification_View = _Paths.Notification_View;
   static const CREATEEMI = _Paths.CREATEEMI;
   static const EMIDETAILS = _Paths.EMIDETAILS;
-
-
+  static const MBANKINGFAIL = _Paths.MBANKINGFAIL;
+  static const CHANGE_MOBILE_BANK_INFORMATION = _Paths.CHANGE_MOBILE_BANK_INFORMATION;
+  static const CHANGE_BANK_INFORMATION = _Paths.CHANGE_BANK_INFORMATION;
+  static const Reb_Postpaid_Form_View = _Paths.Reb_Postpaid_Form_View;
+  static const Reb_Postpaid_Bill_View = _Paths.Reb_Postpaid_Bill_View;
+  static const nesco_From_View = _Paths.nesco_From_View;
+  static const Nesco_Bill_View = _Paths.Nesco_Bill_View;
+  static const DESCOPREPAIDDETAILS = _Paths.DESCOPREPAIDDETAILS;
 }
 
 abstract class _Paths {
   static const HOME = '/home';
+  static const CHANGEACCOUNT = '/change-account';
+  static const Reb_Postpaid_Form_View = '/reb-postpaid';
+  static const Reb_Postpaid_Bill_View = '/reb-bill-view';
+  static const DESCOPREPAIDDETAILS = '/desco-pre-details';
+  static const nesco_From_View = '/nesco-form-view';
+  static const Nesco_Bill_View = '/nesco-billview';
   static const LOGIN = '/login';
-
+  static const MBANKINGFAIL = '/m-banking-fail';
   static const SIGNUP = '/signup';
   static const PAYMENT_COLLECTION_TAB_BAR = '/payment-collection-tab-bar';
   static const ROOT = '/root';
@@ -114,6 +129,8 @@ abstract class _Paths {
   static const BILL_PAYMENT = '/bill-payment';
   static const SALES = '/sales';
   static const BANK_INFORMATION = '/bank-information';
+  static const CHANGE_MOBILE_BANK_INFORMATION = '/change-mobile-information';
+  static const CHANGE_BANK_INFORMATION = '/change-bank-information';
   static const MOBILE_BANK_INFORMATION = '/bank-information/mobile_bank_info';
   static const WITHDRAW = '/withdraw';
   static const MOBILE_BANK_FOR_WITHDRAW = '/withdraw/mobile_bank';

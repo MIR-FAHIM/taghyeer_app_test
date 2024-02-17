@@ -60,35 +60,39 @@ class ETicketView extends GetView<ETicketController> {
             ),
             Column(
               children: List.generate(eticket.length, (index) {
-                return Padding(
-                  padding:
-                      const EdgeInsets.only(left: 15.0, right: 15, bottom: 20),
-                  child: Container(
-                    width: _size.width,
-                    decoration: Ui.getBoxDecoration(
-                      color: Colors.white,
-                      radius: 8,
-                    ),
-                    child: Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      child: Row(
-                        children: [
-                          SizedBox(
-                            width: 15,
-                          ),
-                          Image.asset(
-                            eticket[index].image!,
-                            height: 50,
-                            width: 50,
-                            color: Color(0xFF652981),
-                          ),
-                          SizedBox(
-                            width: 15,
-                          ),
-                          Text(
-                            eticket[index].title!.tr,
-                          )
-                        ],
+                return InkWell(
+                  onTap: eticket[index].press,
+
+                  child: Padding(
+                    padding:
+                        const EdgeInsets.only(left: 15.0, right: 15, bottom: 20),
+                    child: Container(
+                      width: _size.width,
+                      decoration: Ui.getBoxDecoration(
+                        color: Colors.white,
+                        radius: 8,
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: Row(
+                          children: [
+                            SizedBox(
+                              width: 15,
+                            ),
+                            Image.asset(
+                              eticket[index].image!,
+                              height: 50,
+                              width: 50,
+                              color: Color(0xFF652981),
+                            ),
+                            SizedBox(
+                              width: 15,
+                            ),
+                            Text(
+                              eticket[index].title!.tr,
+                            )
+                          ],
+                        ),
                       ),
                     ),
                   ),

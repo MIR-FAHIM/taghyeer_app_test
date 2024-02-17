@@ -18,7 +18,7 @@ class PaymentCollectionRepository extends PaymentCollectionRepositoryInterface {
 
     print(token);
 
-    Map paymentCollectionData = {'amount': amount, 'cust_name': name, 'cust_phone': phone, 'cust_email': email, 'description': desc, 'pay_with_charge': charge};
+    Map paymentCollectionData = {'amount': amount, 'cust_name': name, 'cust_phone': phone, 'cust_email': email, 'description': desc, 'pay_with_charge': charge, "payment_type" : "payment_collection", "remark": "Merchant"};
 
     var headers = {'token': token};
     APIManager _manager = APIManager();

@@ -39,10 +39,65 @@ class WebviewView extends GetView<WebviewController> {
             WebView(
               initialUrl: controller.paymentUrl.value,
               javascriptMode: JavascriptMode.unrestricted,
+            navigationDelegate: (NavigationRequest request){
+            if(request.url.contains("terms-conditions.php")){
+
+              showDialog(
+                context: Get.context!,
+                builder: (BuildContext context) {
+                  return AlertDialog(
+                      contentPadding: EdgeInsets.zero,
+                      //title: Text('Select '),
+                      content: Container(
+                        width: Get.width*.9,
+                        decoration: BoxDecoration(
+                          color: Get.theme.scaffoldBackgroundColor,
+                          borderRadius: const BorderRadius.only(topLeft: Radius.circular(30), topRight: Radius.circular(30)),
+                        ),
+                        child: Container(
+                          child:    WebView(
+                            initialUrl: request.url.toString(),
+                            javascriptMode: JavascriptMode.unrestricted,
+                            onWebViewCreated: (WebViewController webViewController) async {
+                              controller.webcontroller.complete(webViewController);
+                            },
+                            onPageStarted: (String page) async {
+
+                            },
+                            onPageFinished: (finish) {
+                              print(finish);
+
+                              controller.isLoaded.value = true;
+                            },
+                            onWebResourceError: (error) {
+                              print(error.description);
+                            },
+                          ),
+                        ),
+
+                      )
+
+                  );
+                },
+              );
+
+              return NavigationDecision.prevent;
+            } else {
+              return NavigationDecision.navigate;
+            }
+
+
+            },
               onWebViewCreated: (WebViewController webViewController) async {
                 controller.webcontroller.complete(webViewController);
               },
-              onPageStarted: (String string) async {},
+              onPageStarted: (String page) async {
+                if(page.contains("terms-conditions.php")){
+                  print("going to term and condition");
+
+
+                }
+              },
               onPageFinished: (finish) {
                 print(finish);
 

@@ -20,6 +20,7 @@ class UserModel {
   String? password;
   // String? operator_id;
   String? nid_front;
+  String? org_image;
   String? nid_back;
   String? trade_license;
   String? trade_license2;
@@ -41,6 +42,7 @@ class UserModel {
     this.post_code,
     this.openingTime,
     this.closingTime,
+    this.org_image,
     this.nid,
     this.dob,
     this.imei,
@@ -67,6 +69,7 @@ class UserModel {
     districts = json['districts'];
     thana = json['thana'];
     union = json['union'];
+    org_image = json['org_image']??"";
     openingTime = json['opening_time'];
     closingTime = json['closing_time'];
     nid = json['nid'];
@@ -85,6 +88,7 @@ class UserModel {
     data['business_type'] = this.businessType;
     data['districts'] = this.districts;
     data['thana'] = this.thana;
+    data['org_image'] = this.org_image;
     data['union'] = this.union;
     data['post_code'] = this.post_code;
     data['opening_time'] = this.openingTime;

@@ -1,8 +1,9 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_share/flutter_share.dart';
 import 'package:get/get.dart';
 import 'package:paystation/app/models/transaction_report_model.dart';
 import 'package:paystation/app/models/user_model.dart';
-import 'package:paystation/app/modules/forget_password/forget_password.dart';
+
 import 'package:paystation/app/modules/payment_collection/widgets/card.dart';
 import 'package:paystation/app/modules/payment_collection/widgets/mobile_bank.dart';
 import 'package:paystation/app/modules/payment_collection/widgets/net_bank.dart';
@@ -25,7 +26,7 @@ class PaymentCollectionController extends GetxController {
   final paymentUrl = ''.obs;
   final paymentURlLoaded = false.obs;
   final userDataModel = UserModel().obs;
-  final tabSelect = 0.obs;
+  final tabSelect = 1.obs;
   final radioSelect = true.obs;
   final grpValue = 0.obs;
 
@@ -53,7 +54,11 @@ class PaymentCollectionController extends GetxController {
   void changePage(int page) {
     currentIndex.value = page;
   }
+  void copyToClipboard(String text) {
+    Clipboard.setData(ClipboardData(text: text));
+    Get.showSnackbar(Ui.SuccessSnackBar(message: 'Payment link Copied'.tr, title: 'Success'.tr));
 
+  }
   getPaymentCollectionUrl(bool isShare) async {
     if (paymentFormKey.currentState!.validate()) {
       Ui.customLoaderDialog();
@@ -86,6 +91,7 @@ class PaymentCollectionController extends GetxController {
         if (resp['status'] == 'success') {
           paymentUrl.value = resp['payment_url'];
           paymentURlLoaded.value = true;
+          copyToClipboard(paymentUrl.value);
           refresh();
 
           share();
@@ -93,7 +99,24 @@ class PaymentCollectionController extends GetxController {
       });
     }
   }
+  copyPaymentCollectionUrl(bool isShare) async {
+    if (paymentFormKeyShare.currentState!.validate()) {
+      Ui.customLoaderDialog();
+      PaymentCollectionRepository()
+          .getPaymentCollectionUrl(amountController.text, nameController.text, phoneController.text, emailController.text, descController.text, grpValue.value.toString())
+          .then((resp) {
+        Get.back();
+        if (resp['status'] == 'success') {
+          paymentUrl.value = resp['payment_url'];
+          paymentURlLoaded.value = true;
+          copyToClipboard(paymentUrl.value);
+        //  refresh();
 
+
+        }
+      });
+    }
+  }
   Future<void> share() async {
     await FlutterShare.share(
       title: 'Payment Collection Link from ${Get.find<AuthService>().currentUser.value.outletName}',

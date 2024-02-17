@@ -128,10 +128,10 @@ class PhoneVerificationWtihOTPController extends GetxController {
         } else {
           Get.back();
 
-          // Get.offAllNamed(Routes.SIGNUP, arguments: [
-          //   mobileNumber.value,
-          //   serviceTypeID.value,
-          // ]);
+          Get.offAllNamed(Routes.SIGNUP, arguments: [
+            mobileNumber.value,
+            serviceTypeID.value,
+          ]);
 
           //  Get.offAllNamed(Routes.SIGNUP, arguments: mobileNumber.value);
           // RegistartionPaymentRepository().RegPaymentInfo(mobileNumber.value).then((resp) {

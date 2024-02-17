@@ -52,20 +52,44 @@ class BillerList extends GetView {
                           "images": billerList[index]['image'],
                           "bill_no": '',
                         };
-                        print('BillerList.build 1:${billerList[index]['bill_code']}');
-                        if (billerList[index]['bill_code'] == 'desco_postpaid') {
-                          Get.toNamed(Routes.Desco_Postpaid_List_View, arguments: data);
-                        } else if (billerList[index]['bill_code'] == 'dpdc_postpaid') {
-                          Get.toNamed(Routes.DPDC_Postpaid_From_View, arguments: data);
+                        print(
+                            'BillerList.build 1:${billerList[index]['bill_code']}');
+                        if (billerList[index]['bill_code'] ==
+                            'desco_postpaid') {
+                          Get.toNamed(Routes.Desco_Postpaid_List_View,
+                              arguments: data);
                         } else if (billerList[index]['bill_code'] == 'desco_prepaid') {
+                          Get.toNamed(Routes.Desco_Prepaid_From_View, arguments: data);
+                        }else if (billerList[index]['bill_code'] ==
+                            'dpdc_postpaid') {
+                          Get.toNamed(Routes.DPDC_Postpaid_From_View,
+                              arguments: data);
+                        } else if (billerList[index]['bill_code'] ==
+                            'desco_prepaid') {
                           // Get.toNamed(Routes.Desco_Prepaid_From_View,
                           //     arguments: data);
-                          Get.showSnackbar(Ui.ErrorSnackBar(message: 'We will add this feature soon.', title: 'Coming Soon'));
-                        } else if (billerList[index]['bill_code'] == 'west_zone_postpaid') {
-                          Get.toNamed(Routes.Westzone_Postpaid_From_View, arguments: data);
-                        } else {
+                          Get.showSnackbar(Ui.ErrorSnackBar(
+                              message: 'We will add this feature soon.',
+                              title: 'Coming Soon'));
+                        } else if (billerList[index]['bill_code'] ==
+                            'west_zone_postpaid') {
+                          Get.toNamed(Routes.Westzone_Postpaid_From_View,
+                              arguments: data);
+                        } else if (billerList[index]['bill_code'] ==
+                            'west_zone_postpaid') {
+                          Get.toNamed(Routes.Westzone_Postpaid_From_View,
+                              arguments: data);
+                        } else if (billerList[index]['bill_code'] ==
+                            'palli_bidyut_postpaid') {
+                          Get.toNamed(Routes.Reb_Postpaid_Form_View,
+                              arguments: data);
+                        } else if (billerList[index]['bill_code'] == 'nesco_postpaid') {
+                          Get.toNamed(Routes.nesco_From_View, arguments: data);
+                        }else {
                           print('BillerList.build 2');
-                          Get.showSnackbar(Ui.ErrorSnackBar(message: 'We will add this feature soon.', title: 'Coming Soon'));
+                          Get.showSnackbar(Ui.ErrorSnackBar(
+                              message: 'We will add this feature soon.',
+                              title: 'Coming Soon'));
                         }
                         // else if (billerList[index]['bill_code'] ==
                         //     'dhaka_wasa') {
@@ -76,7 +100,8 @@ class BillerList extends GetView {
                         // Get.toNamed(Routes.Desco_Postpaid_List_View);
                       },
                       child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 10),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 10.0, vertical: 10),
                         child: Container(
                           width: _size.width,
                           decoration: Ui.getBoxDecoration(
@@ -145,7 +170,8 @@ class BillerList extends GetView {
 
     // var body = json.encode(data);
 
-    var response = await http.post(Uri.parse(url), headers: headers, body: data);
+    var response =
+        await http.post(Uri.parse(url), headers: headers, body: data);
     var resp = json.decode(response.body);
     print('Bill List : $resp');
     return resp;

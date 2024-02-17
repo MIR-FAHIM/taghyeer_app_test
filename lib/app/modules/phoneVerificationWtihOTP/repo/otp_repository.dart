@@ -5,7 +5,11 @@ import 'package:paystation/app/modules/phoneVerificationWtihOTP/repo/interface.d
 class OTPRepository extends OTPRepositoryInterface{
   @override
   Future otpSend(String mobileNumber) async {
-    Map number = {'number': '$mobileNumber'};
+    Map number = {
+      'number': '$mobileNumber',
+      'remark': "Merchant",
+
+    };
 
     var headers = {
       'token':

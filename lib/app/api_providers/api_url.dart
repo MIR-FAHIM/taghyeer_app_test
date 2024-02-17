@@ -3,20 +3,13 @@ class ApiClient {
   static const String baseUrl = 'https://shl.com.bd/';
   // 'http://103.219.160.237/paystationnew/public/';
   // 'http://103.219.160.235:8989/paystation/public/';
-
   static const String login = '${baseUrl}api/ApiLogin';
-
   static const String appInfo = 'https://shl.com.bd/api/appapi/appUpdateCheck/merchant/';
-
   static const String loginWithImei = '${baseUrl}api/appapi/login';
-
   static const String registration = '${baseUrl}api/appapi/agent-registration';
   static const String numberDuplicacyCheck = '${baseUrl}api/appapi/numberDuplicacyCheck';
-
   static const String otpSend = '${baseUrl}api/appapi/sendOTP';
-
   static const String verifyOTP = '${baseUrl}api/appapi/OTPVerify';
-
   static const String verifyOTPwithNID = '${baseUrl}api/appapi/check-otp-nid-dob';
 
   static const String businessType = '${baseUrl}api/appapi/businessType';
@@ -72,13 +65,16 @@ class ApiClient {
   static const String bankList = '${baseUrl}api/appapi/bank-list/';
 
   static const String bankInfoSave = '${baseUrl}api/appapi/save-bank-information';
+  static const String updateBankInfo = '${baseUrl}api/appapi/update-bank-information';
+  static const String deleteBankInfo = '${baseUrl}api/appapi/delete-bank-information';
+  static const String uploadOrgImage = '${baseUrl}api/appapi/upload-org-image';
 
   static const String getBankInformation = '${baseUrl}api/appapi/get-bank-information';
 
   static const String withdrawMoneyApi = '${baseUrl}api/appapi/withdraw-request';
 
   static const String withdrawHistory = '${baseUrl}api/appapi/withdraw-history';
-
+  static const String moneyTransfer = '${baseUrl}api/appapi/mbanking/money-transfer';
   static const String paymentCollectionUrl = '${baseUrl}api/appapi/payment-collection';
 
   static const String divisionUrl = '${baseUrl}api/appapi/divisions';
