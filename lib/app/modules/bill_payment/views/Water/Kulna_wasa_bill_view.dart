@@ -1,9 +1,8 @@
-import 'dart:convert';
-
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
+import 'dart:convert';
 import 'package:http/http.dart' as http;
+import 'package:get/get.dart';
 import 'package:paystation/app/modules/bill_payment/controllers/bill_payment_controller.dart';
 import 'package:paystation/app/modules/bill_payment/widgets/bill_payment-success_view.dart';
 import 'package:paystation/app/modules/global_widgets/block_button_widget.dart';
@@ -370,8 +369,8 @@ class KhulnaWasaBillView extends GetView<BillPaymentController> {
                                         service_charge = data['service_charge'],
                                         charge_for_online_balance_received = data['charge_for_online_balance_received'],
                                         grand_total_amount = data['grand_total_amount'],
-                                        openBottomSheetBill(current_balance, bill_amount, service_charge, charge_for_online_balance_received, grand_total_amount, _bllr_accno, _title, _images,
-                                            bill_payment_id, bill_refer_id)
+                                        openBottomSheetBill(current_balance, bill_amount, service_charge, charge_for_online_balance_received,
+                                            grand_total_amount, _bllr_accno, _title, _images, bill_payment_id, bill_refer_id)
                                       }
                                     else
                                       Get.showSnackbar(Ui.ErrorSnackBar(message: value['message'], title: 'error'.tr))
@@ -414,7 +413,8 @@ class KhulnaWasaBillView extends GetView<BillPaymentController> {
     return resp;
   }
 
-  Future<Map<dynamic, dynamic>> BillPayment(int billPaymentID, String billRefId, String billAmount, String serviceCharge, String onlineCharge, String totalAmount, dynamic pin) async {
+  Future<Map<dynamic, dynamic>> BillPayment(
+      int billPaymentID, String billRefId, String billAmount, String serviceCharge, String onlineCharge, String totalAmount, dynamic pin) async {
     print('pinnnnnnnn: $pin');
     Map data = {
       'bill_payment_id': billPaymentID.toString(),
@@ -440,8 +440,8 @@ class KhulnaWasaBillView extends GetView<BillPaymentController> {
     return resp;
   }
 
-  void openBottomSheetBill(String currentBalance, String billAmount, String serviceCharge, String onlineCharge, String totalAmount, dynamic accountNumber, dynamic title, dynamic image,
-      dynamic paymentId, dynamic referId) {
+  void openBottomSheetBill(String currentBalance, String billAmount, String serviceCharge, String onlineCharge, String totalAmount,
+      dynamic accountNumber, dynamic title, dynamic image, dynamic paymentId, dynamic referId) {
     Get.bottomSheet(
       SingleChildScrollView(
         child: Column(

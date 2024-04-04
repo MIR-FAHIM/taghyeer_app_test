@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+
 import 'package:get/get.dart';
 import 'package:paystation/app/modules/global_widgets/block_button_widget.dart';
 import 'package:paystation/app/routes/app_pages.dart';
@@ -278,7 +279,10 @@ class RajshahiWasaBillView extends GetView {
                         children: [
                           Text(
                             "Total : ",
-                            style: TextStyle(fontSize: 16, color: AppColors.homeTextColor1, fontWeight: FontWeight.bold),
+                            style: TextStyle(
+                                fontSize: 16,
+                                color: AppColors.homeTextColor1,
+                                fontWeight: FontWeight.bold),
                           ),
                           Text(
                             bll_amnt_ttl,

@@ -2,8 +2,8 @@ import 'dart:convert';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
+import 'package:get/get.dart';
 import 'package:paystation/app/modules/bill_payment/controllers/bill_form_controller.dart';
 import 'package:paystation/app/modules/bill_payment/views/Water/Kulna_wasa_bill_view.dart';
 import 'package:paystation/app/modules/global_widgets/block_button_widget.dart';
@@ -102,7 +102,9 @@ class _KhulnaWasaFormViewState extends State<KhulnaWasaFormView> {
                             Image(
                               height: 40,
                               width: 50,
-                              image: NetworkImage(_images == null ? "https://shl.com.bd/uploads/billers/dwasa.png" : _images),
+                              image: NetworkImage(_images == null
+                                  ? "https://shl.com.bd/uploads/billers/dwasa.png"
+                                  : _images),
                             ),
                             SizedBox(
                               width: 10,
@@ -133,7 +135,8 @@ class _KhulnaWasaFormViewState extends State<KhulnaWasaFormView> {
                       height: 20,
                     ),
                     Padding(
-                      padding: const EdgeInsets.only(left: 30, right: 18, bottom: 8),
+                      padding:
+                          const EdgeInsets.only(left: 30, right: 18, bottom: 8),
                       child: Text(
                         'Biller Type'.tr,
                         style: Get.textTheme.bodyText1,
@@ -146,7 +149,8 @@ class _KhulnaWasaFormViewState extends State<KhulnaWasaFormView> {
                         // width: MediaQuery.of(context).size.width * 0.45,
                         padding: const EdgeInsets.all(5),
                         decoration: BoxDecoration(
-                          borderRadius: const BorderRadius.all(Radius.circular(10.0)),
+                          borderRadius:
+                              const BorderRadius.all(Radius.circular(10.0)),
                           border: Border.all(
                             color: Theme.of(context).primaryColor,
                             width: 1,
@@ -155,7 +159,8 @@ class _KhulnaWasaFormViewState extends State<KhulnaWasaFormView> {
                         child: DropdownButton<BoxOption>(
                           isExpanded: true,
                           underline: SizedBox(),
-                          icon: Icon(Icons.arrow_drop_down, color: Theme.of(context).accentColor),
+                          icon: Icon(Icons.arrow_drop_down,
+                              color: Colors.black),
                           value: _selectedbox,
                           items: _boxItems,
                           hint: Text('Select bill'),
@@ -218,10 +223,15 @@ class _KhulnaWasaFormViewState extends State<KhulnaWasaFormView> {
                         var data;
                         var datas;
                         var bill_ref;
-                        var Bill_No = bill_number == '' ? _bill_no : bill_number;
+                        var Bill_No =
+                            bill_number == '' ? _bill_no : bill_number;
                         print('bill numer:  $Bill_No');
 
-                        var res = getBillDetail(Bill_No, _selectedbox.key, billpayController.isChecked.value, billpayController.refName.value);
+                        var res = getBillDetail(
+                            Bill_No,
+                            _selectedbox.key,
+                            billpayController.isChecked.value,
+                            billpayController.refName.value);
                         Ui.customLoaderDialog();
 
                         _selectedbox.key == '1'
@@ -238,22 +248,28 @@ class _KhulnaWasaFormViewState extends State<KhulnaWasaFormView> {
                                       datas = {
                                         "title": _title,
                                         "images": _images,
-                                        "bill_payment_id": bill_ref['bill_payment_id'],
-                                        "bill_refer_id": bill_ref['bill_refer_id'],
+                                        "bill_payment_id":
+                                            bill_ref['bill_payment_id'],
+                                        "bill_refer_id":
+                                            bill_ref['bill_refer_id'],
                                         "bll_no": data['bill_no'],
                                         "bllr_accno": data['biller_acc_no'],
                                         "bll_dt_frm": data['bill_from'],
                                         "bll_dt_to": data['bill_to'],
                                         "bll_amnt": data['bill_amount'],
                                         "bll_vat": data['bill_vat'],
-                                        "bill_total_amount": data['bill_total_amount'],
+                                        "bill_total_amount":
+                                            data['bill_total_amount'],
                                         "is_bll_pd": data['is_bill_paid'],
                                         "ekpay_fee": data['ekpay_fee'],
                                       },
-                                      Get.to(KhulnaWasaBillView(), arguments: datas)
+                                      Get.to(KhulnaWasaBillView(),
+                                          arguments: datas)
                                     }
                                   else
-                                    Get.showSnackbar(Ui.ErrorSnackBar(message: value['message'], title: 'Failed'.tr))
+                                    Get.showSnackbar(Ui.ErrorSnackBar(
+                                        message: value['message'],
+                                        title: 'Failed'.tr))
                                 });
                       },
                       color: Color(0xFF652981),
@@ -270,7 +286,8 @@ class _KhulnaWasaFormViewState extends State<KhulnaWasaFormView> {
         }));
   }
 
-  Future<Map<dynamic, dynamic>> getBillDetail(String billNumber, String billType, dynamic isBillSave, String refName) async {
+  Future<Map<dynamic, dynamic>> getBillDetail(String billNumber,
+      String billType, dynamic isBillSave, String refName) async {
     print(billNumber);
     print(billType);
     print(isBillSave);
@@ -292,7 +309,8 @@ class _KhulnaWasaFormViewState extends State<KhulnaWasaFormView> {
 
     // var body = json.encode(data);
 
-    var response = await http.post(Uri.parse(url), headers: headers, body: data);
+    var response =
+        await http.post(Uri.parse(url), headers: headers, body: data);
     var resp = json.decode(response.body);
     print('Bill Detail : $resp');
     return resp;
@@ -300,7 +318,8 @@ class _KhulnaWasaFormViewState extends State<KhulnaWasaFormView> {
 
   ErrorBillerType() {
     Get.back();
-    Get.showSnackbar(Ui.ErrorSnackBar(message: 'Please Select Biller Type', title: 'Failed'.tr));
+    Get.showSnackbar(Ui.ErrorSnackBar(
+        message: 'Please Select Biller Type', title: 'Failed'.tr));
   }
 }
 

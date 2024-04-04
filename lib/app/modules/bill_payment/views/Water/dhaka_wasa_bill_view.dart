@@ -1,9 +1,9 @@
 import 'dart:convert';
-
+import 'package:http/http.dart' as http;
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+
 import 'package:get/get.dart';
-import 'package:http/http.dart' as http;
 import 'package:paystation/app/modules/bill_payment/controllers/bill_payment_controller.dart';
 import 'package:paystation/app/modules/bill_payment/widgets/bill_payment-success_view.dart';
 import 'package:paystation/app/modules/global_widgets/block_button_widget.dart';
@@ -60,7 +60,9 @@ class DhakaWasaBillView extends GetView<BillPaymentController> {
           },
           child: Obx(() {
             if (controller.billpayLoaded.isTrue) {
-              var _total = double.parse(bill_total_amount.toString()) + double.parse(controller.online_charge.value) + double.parse(controller.servic_fee.value);
+              var _total = double.parse(bill_total_amount.toString()) +
+                  double.parse(controller.online_charge.value) +
+                  double.parse(controller.servic_fee.value);
               return SingleChildScrollView(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -352,8 +354,8 @@ class DhakaWasaBillView extends GetView<BillPaymentController> {
                                         service_charge = data['service_charge'],
                                         charge_for_online_balance_received = data['charge_for_online_balance_received'],
                                         grand_total_amount = data['grand_total_amount'],
-                                        openBottomSheetBill(current_balance, bill_amount, service_charge, charge_for_online_balance_received, grand_total_amount, _bllr_accno, _title, _images,
-                                            bill_payment_id, bill_refer_id)
+                                        openBottomSheetBill(current_balance, bill_amount, service_charge, charge_for_online_balance_received,
+                                            grand_total_amount, _bllr_accno, _title, _images, bill_payment_id, bill_refer_id)
                                       }
                                     else
                                       Get.showSnackbar(Ui.ErrorSnackBar(message: value['message'], title: 'error'.tr))
@@ -444,7 +446,8 @@ class DhakaWasaBillView extends GetView<BillPaymentController> {
     return resp;
   }
 
-  Future<Map<dynamic, dynamic>> BillPayment(int billPaymentID, String billRefId, String billAmount, String serviceCharge, String onlineCharge, String totalAmount, dynamic pin) async {
+  Future<Map<dynamic, dynamic>> BillPayment(
+      int billPaymentID, String billRefId, String billAmount, String serviceCharge, String onlineCharge, String totalAmount, dynamic pin) async {
     print('pinnnnnnnn: $pin');
     Map data = {
       'bill_payment_id': billPaymentID.toString(),
@@ -470,8 +473,8 @@ class DhakaWasaBillView extends GetView<BillPaymentController> {
     return resp;
   }
 
-  void openBottomSheetBill(String currentBalance, String billAmount, String serviceCharge, String onlineCharge, String totalAmount, dynamic accountNumber, dynamic title, dynamic image,
-      dynamic paymentId, dynamic referId) {
+  void openBottomSheetBill(String currentBalance, String billAmount, String serviceCharge, String onlineCharge, String totalAmount,
+      dynamic accountNumber, dynamic title, dynamic image, dynamic paymentId, dynamic referId) {
     Get.bottomSheet(
       SingleChildScrollView(
         child: Column(

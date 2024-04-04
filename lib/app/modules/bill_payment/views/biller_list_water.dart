@@ -2,9 +2,8 @@ import 'dart:convert';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
-import 'package:paystation/app/api_providers/api_url.dart';
+import 'package:get/get.dart';
 import 'package:paystation/app/modules/bill_payment/views/Water/khulna_wasa_form_view.dart';
 import 'package:paystation/app/modules/bill_payment/views/Water/rajshahi_wasa_form_view.dart';
 import 'package:paystation/app/routes/app_pages.dart';
@@ -13,8 +12,8 @@ import 'package:paystation/common/ui.dart';
 
 class WaterBillerList extends GetView {
   final _size = Get.size;
-  final _id = Get.arguments['id'];
-  final _title = Get.arguments['title'];
+  var _id = Get.arguments['id'];
+  var _title = Get.arguments['title'];
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -51,7 +50,6 @@ class WaterBillerList extends GetView {
                       children: List.generate(billerList.length, (index) {
                         return GestureDetector(
                           onTap: () {
-                            print('WaterBillerList.build');
                             var data = {
                               "title": billerList[index]['name'],
                               "images": billerList[index]['image'],
@@ -63,8 +61,6 @@ class WaterBillerList extends GetView {
                               Get.to(KhulnaWasaFormView(), arguments: data);
                             } else if (billerList[index]['bill_code'] == 'rajshahi_wasa') {
                               Get.to(RajshahiWasaFormView(), arguments: data);
-                            } else {
-                              Get.showSnackbar(Ui.notificationSnackBar(message: 'We will add this feature soon.', title: 'Coming Soon'));
                             }
                             // Get.toNamed(Routes.Desco_Postpaid_List_View);
                           },
@@ -134,7 +130,7 @@ class WaterBillerList extends GetView {
     // var url =
     //     'http://103.219.160.235:8989/paystation/public/api/appapi/billpay/biller-list';
 
-    var url = '${ApiClient.baseUrl}api/appapi/billpay/biller-list';
+    var url = 'https://shl.com.bd/api/appapi/billpay/biller-list';
 
     // var body = json.encode(data);
 

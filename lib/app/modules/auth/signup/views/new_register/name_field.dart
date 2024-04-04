@@ -2,9 +2,9 @@
 // import 'package:flutter/cupertino.dart';
 // import 'package:flutter/material.dart';
 // import 'package:get/get.dart';
-// import 'package:latest_payplus_agent/app/modules/Auth/signup/views/new_register/address_field.dart';
-// import 'package:latest_payplus_agent/app/routes/app_pages.dart';
-// import 'package:latest_payplus_agent/common/ui.dart';
+// import 'package:paystation/app/modules/Auth/signup/views/new_register/address_field.dart';
+// import 'package:paystation/app/routes/app_pages.dart';
+// import 'package:paystation/common/ui.dart';
 //
 // import '../../../../global_widgets/text_field_widget.dart';
 //

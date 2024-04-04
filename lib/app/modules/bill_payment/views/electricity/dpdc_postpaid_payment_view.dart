@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+
 import 'package:get/get.dart';
 import 'package:paystation/app/modules/bill_payment/views/bill_payment_view.dart';
 import 'package:paystation/app/modules/bill_payment/widgets/bill_payment_pdf.dart';
@@ -386,8 +387,8 @@ class DPDCPostpaidPaymentView extends GetView {
                 padding: const EdgeInsets.all(15.0),
                 child: InkWell(
                   onTap: () async {
-                    final pdfFile = await BillPaymentPdf.generateCenteredText(
-                        _title, _images, _bllr_accno, _bll_no, _bll_mobno, _bll_dt_frm, _bll_dt_to, _bll_dt_due, charge, transaction_id, bll_amnt_ttl, payment_date);
+                    final pdfFile = await BillPaymentPdf.generateCenteredText(_title, _images, _bllr_accno, _bll_no, _bll_mobno, _bll_dt_frm,
+                        _bll_dt_to, _bll_dt_due, charge, transaction_id, bll_amnt_ttl, payment_date);
 
                     // BillPaymentPdf.openFile(pdfFile);
                   },

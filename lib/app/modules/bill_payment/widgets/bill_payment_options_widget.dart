@@ -1,14 +1,15 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:get/get.dart';
+
 import 'package:http/http.dart' as http;
 import 'package:paystation/app/api_providers/api_url.dart';
 import 'package:paystation/app/modules/bill_payment/widgets/billpay_card_widget.dart';
 import 'package:paystation/app/routes/app_pages.dart';
 import 'package:paystation/app/services/auth_service.dart';
-import 'package:paystation/common/ui.dart';
 
 class BillPaymentOptionWidget extends GetWidget {
   // BillFormController billpayController = Get.put(BillFormController());
@@ -26,7 +27,6 @@ class BillPaymentOptionWidget extends GetWidget {
           builder: (ctx, snapshot) {
             if (snapshot.hasData) {
               final datas = snapshot.data as Map;
-              print('BillPaymentOptionWidget.build:${datas['data']}');
 
               var billType = datas['data'];
               // print(billType[0]['image']);
@@ -89,20 +89,20 @@ class BillPaymentOptionWidget extends GetWidget {
                     );
                   });
             } else {
-              return Center(
-                child: Ui.customLoader(),
+              return const Center(
+                child: CircularProgressIndicator(),
               );
             }
           }),
     );
   }
-
+//1002036521355
   Future<Map<dynamic, dynamic>> postRequest() async {
     String token = Get.find<AuthService>().currentUser.value.token!;
 
     var headers = {'token': token};
 
-    var url = ApiClient.billlist;
+    var url = '${ApiClient.baseUrl}api/appapi/billpay/bill-type';
 
     // var url =
     //     'http://103.219.160.235:8989/paystation/public/api/appapi/billpay/bill-type';

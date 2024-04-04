@@ -1,9 +1,9 @@
 import 'dart:convert';
-
+import 'package:http/http.dart' as http;
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+
 import 'package:get/get.dart';
-import 'package:http/http.dart' as http;
 import 'package:paystation/app/modules/bill_payment/controllers/bill_payment_controller.dart';
 import 'package:paystation/app/modules/bill_payment/views/bill_payment_view.dart';
 import 'package:paystation/app/modules/bill_payment/widgets/bill_payment-success_view.dart';
@@ -210,13 +210,13 @@ class DescoPostpaidBillView extends GetView<BillPaymentController> {
                                     color: AppColors.primaryColor,
                                   ),
                                 ),
-                                Text(
-                                  _bll_dt_frm + " to " + _bll_dt_to,
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                    color: AppColors.homeTextColor3,
-                                  ),
-                                ),
+                                // Text(
+                                //   _bll_dt_frm + " to " + _bll_dt_to,
+                                //   style: TextStyle(
+                                //     fontSize: 16,
+                                //     color: AppColors.homeTextColor3,
+                                //   ),
+                                // ),
                               ],
                             ),
                           ),
@@ -452,8 +452,8 @@ class DescoPostpaidBillView extends GetView<BillPaymentController> {
                                         service_charge = data['service_charge'],
                                         charge_for_online_balance_received = data['charge_for_online_balance_received'],
                                         grand_total_amount = data['grand_total_amount'],
-                                        openBottomSheetBill(current_balance, bill_amount, service_charge, charge_for_online_balance_received, grand_total_amount, _bllr_accno, _title, _images,
-                                            _bill_payment_id, _bill_refer_id)
+                                        openBottomSheetBill(current_balance, bill_amount, service_charge, charge_for_online_balance_received,
+                                            grand_total_amount, _bllr_accno, _title, _images, _bill_payment_id, _bill_refer_id)
                                       }
                                     else
                                       Get.showSnackbar(Ui.ErrorSnackBar(message: value['message'], title: 'error'.tr))
@@ -466,65 +466,6 @@ class DescoPostpaidBillView extends GetView<BillPaymentController> {
                             ),
                           ).paddingSymmetric(vertical: 10, horizontal: 20),
 
-                    //  BlockButtonWidget(
-                    //                       onPressed: () {
-                    //                         var result;
-                    //                         var data;
-                    //                         var datas;
-                    //                         print(_bill_payment_id);
-                    //                         print(_bill_refer_id);
-                    //                         var res = BillPayment(_bill_payment_id, _bill_refer_id);
-                    //                         Ui.customLoaderDialog();
-                    //                         res.then((value) => {
-                    //                               Get.back(),
-                    //                               result = value['result'],
-                    //                               data = value['data'],
-                    //                               if (value['result'] == 'success')
-                    //                                 {
-                    //                                   data = value['data'],
-                    //                                   datas = {
-                    //                                     "title": _title,
-                    //                                     "images": _images,
-                    //                                     "bll_no": data['bill_no'],
-                    //                                     "bllr_accno": data['biller_acc_no'],
-                    //                                     "bll_mobno": data['biller_mobile'],
-                    //                                     "bll_dt_frm": data['bill_from'],
-                    //                                     "bll_dt_to": data['bill_to'],
-                    //                                     "bill_due_date": data['bill_due_date'],
-                    //                                     "bill_total_amount":
-                    //                                         data['bill_total_amount'],
-                    //                                     "charge": data['charge'],
-                    //                                     "transaction_id": data['transaction_id'],
-                    //                                     "payment_date": data['payment_date'],
-                    //                                   },
-                    //                                   Get.offAll(BillPaymentSuccessView(),
-                    //                                       arguments: datas)
-                    //                                   // print(data['bllr_accno'])
-                    //                                 }
-                    //                               else
-                    //                                 Get.showSnackbar(Ui.ErrorSnackBar(
-                    //                                     message: value['message'],
-                    //                                     title: 'error'.tr))
-                    //                             });
-                    //                       },
-                    //                       color: Color(0xFF652981),
-                    //                       text: Text(
-                    //                         "Pay Bill".tr,
-                    //                         style: TextStyle(color: Colors.white, fontSize: 16),
-                    //                       ),
-                    //                     ).paddingSymmetric(vertical: 10, horizontal: 20),
-
-                    // BlockButtonWidget(
-                    //   onPressed: () {
-                    //     print('bill pay');
-                    //     openBottomSheet();
-                    //   },
-                    //   color: Color(0xFF652981),
-                    //   text: Text(
-                    //     "Pay Bill".tr,
-                    //     style: TextStyle(color: Colors.white, fontSize: 16),
-                    //   ),
-                    // ).paddingSymmetric(vertical: 10, horizontal: 20),
                   ],
                 ),
               );
@@ -556,7 +497,8 @@ class DescoPostpaidBillView extends GetView<BillPaymentController> {
     return resp;
   }
 
-  Future<Map<dynamic, dynamic>> BillPayment(int billPaymentID, String billRefId, String billAmount, String serviceCharge, String onlineCharge, String totalAmount, dynamic pin) async {
+  Future<Map<dynamic, dynamic>> BillPayment(
+      int billPaymentID, String billRefId, String billAmount, String serviceCharge, String onlineCharge, String totalAmount, dynamic pin) async {
     // print(billNumber);
     Map data = {
       'bill_payment_id': billPaymentID.toString(),
@@ -582,8 +524,8 @@ class DescoPostpaidBillView extends GetView<BillPaymentController> {
     return resp;
   }
 
-  void openBottomSheetBill(String currentBalance, String billAmount, String serviceCharge, String onlineCharge, String totalAmount, dynamic accountNumber, dynamic title, dynamic image,
-      dynamic paymentId, dynamic referId) {
+  void openBottomSheetBill(String currentBalance, String billAmount, String serviceCharge, String onlineCharge, String totalAmount,
+      dynamic accountNumber, dynamic title, dynamic image, dynamic paymentId, dynamic referId) {
     Get.bottomSheet(
       SingleChildScrollView(
         child: Column(

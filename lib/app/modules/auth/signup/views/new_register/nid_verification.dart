@@ -3,8 +3,8 @@
 // import 'package:flutter/material.dart';
 // import 'package:get/get.dart';
 // import 'package:image_picker/image_picker.dart';
-// import 'package:latest_payplus_agent/app/modules/Auth/signup/controllers/signup_controller.dart';
-// import 'package:latest_payplus_agent/common/ui.dart';
+// import 'package:paystation/app/modules/Auth/signup/controllers/signup_controller.dart';
+// import 'package:paystation/common/ui.dart';
 // import 'package:permission_handler/permission_handler.dart';
 //
 // import '../../../../../../common/Color.dart';

@@ -2,10 +2,10 @@
 // import 'package:flutter/cupertino.dart';
 // import 'package:flutter/material.dart';
 // import 'package:get/get.dart';
-// import 'package:latest_payplus_agent/app/modules/Auth/signup/controllers/signup_controller.dart';
-// import 'package:latest_payplus_agent/app/modules/global_widgets/text_field_widget.dart';
-// import 'package:latest_payplus_agent/app/routes/app_pages.dart';
-// import 'package:latest_payplus_agent/common/ui.dart';
+// import 'package:paystation/app/modules/Auth/signup/controllers/signup_controller.dart';
+// import 'package:paystation/app/modules/global_widgets/text_field_widget.dart';
+// import 'package:paystation/app/routes/app_pages.dart';
+// import 'package:paystation/common/ui.dart';
 //
 //
 //

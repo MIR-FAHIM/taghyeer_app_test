@@ -82,6 +82,7 @@ class TradeLVerificationWidget extends GetWidget<SignupController> {
               ],
             ),
           ),
+
           Container(
             padding: const EdgeInsets.only(top: 10, bottom: 14, left: 20, right: 20),
             margin: const EdgeInsets.only(left: 15, right: 15, top: 10, bottom: 10),
@@ -96,14 +97,25 @@ class TradeLVerificationWidget extends GetWidget<SignupController> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text(
-                  "Second Page of Trade License".tr,
-                  style: Get.textTheme.bodyText1,
-                  textAlign: TextAlign.start,
+
+                Row(
+                  children: [
+                    Text(
+                      "Second Page of Trade License".tr,
+                      style: Get.textTheme.bodyText1,
+                      textAlign: TextAlign.start,
+                    ),
+                    Checkbox(
+                        value: controller.secondTrade.value,
+                        onChanged: (e){
+                          controller.secondTrade.value = e!;
+                        })
+                  ],
                 ),
                 const SizedBox(
                   height: 10,
                 ),
+                controller.secondTrade.value == false ? Container():
                 GestureDetector(
                   onTap: () {
                     //controller.getImage(ImageSource.camera, 'nid_back');

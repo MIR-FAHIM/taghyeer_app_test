@@ -2,18 +2,17 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:paystation/app/api_providers/api_url.dart';
-import 'package:paystation/app/modules/bill_payment/controllers/bill_form_controller.dart';
+
+import 'package:get/get.dart';
 import 'package:paystation/app/modules/bill_payment/controllers/bill_payment_controller.dart';
+import 'package:paystation/app/modules/bill_payment/views/electricity/WestZone_Postpaid/westzone_pdf_preview.dart';
+import 'package:paystation/app/modules/bill_payment/views/electricity/reb/reb_pdf_preview.dart';
 import 'package:paystation/app/modules/bill_payment/widgets/bill_payment-success_view.dart';
 import 'package:paystation/app/modules/global_widgets/block_button_widget.dart';
-import 'package:paystation/app/modules/global_widgets/text_field_widget.dart';
 import 'package:paystation/app/routes/app_pages.dart';
 import 'package:paystation/app/services/auth_service.dart';
 import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';
-import 'package:get/get.dart';
-
 
 class RebPostpaidBillView extends GetView<BillPaymentController> {
   final _size = Get.size;
@@ -92,6 +91,7 @@ class RebPostpaidBillView extends GetView<BillPaymentController> {
                     //     ),
                     //   ),
                     // ),
+                    //1023115691667
                     SizedBox(
                       height: 10,
                     ),
@@ -320,7 +320,7 @@ class RebPostpaidBillView extends GetView<BillPaymentController> {
                                   ),
                                 ),
                                 Text(
-                                  '৳ ' + controller.online_charge.value,
+                                  '৳ ' + controller.servic_fee.value,
                                   style: TextStyle(
                                     fontSize: 16,
                                     color: AppColors.homeTextColor3,
@@ -335,14 +335,14 @@ class RebPostpaidBillView extends GetView<BillPaymentController> {
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 Text(
-                                  "Service Fee",
+                                  "Online Balance Charge",
                                   style: TextStyle(
                                     fontSize: 16,
                                     color: AppColors.primaryColor,
                                   ),
                                 ),
                                 Text(
-                                  '৳ ' + controller.servic_fee.value,
+                                  '৳ ' + controller.online_charge.value,
                                   style: TextStyle(
                                     fontSize: 16,
                                     color: AppColors.homeTextColor3,
@@ -835,7 +835,7 @@ class RebPostpaidBillView extends GetView<BillPaymentController> {
                     data = value['data'],
                     if (value['result'] == 'success')
                       {
-                        controller.disable.value = false,
+                      controller.disable.value = false,
                         data = value['data'],
                         datas = {
                           "title": title,
@@ -857,9 +857,9 @@ class RebPostpaidBillView extends GetView<BillPaymentController> {
                       }
                     else
                       controller.disable.value = false,
-                    Get.showSnackbar(Ui.ErrorSnackBar(
-                        message: value['message'],
-                        title: 'error'.tr))
+                      Get.showSnackbar(Ui.ErrorSnackBar(
+                          message: value['message'],
+                          title: 'error'.tr))
                   });
                 }
               },

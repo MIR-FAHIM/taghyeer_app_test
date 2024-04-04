@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 import 'package:paystation/app/modules/EMI/binding/emi_binding.dart';
+import 'package:paystation/app/modules/EMI/view/emi_calculator.dart';
 import 'package:paystation/app/modules/EMI/view/emi_details.dart';
 import 'package:paystation/app/modules/auth/change_password/bindings/change_password_binding.dart';
 import 'package:paystation/app/modules/auth/change_password/views/change_password_view.dart';
@@ -14,10 +15,15 @@ import 'package:paystation/app/modules/auth/signup/views/signup_view.dart';
 import 'package:paystation/app/modules/auth/signup/views/start_after_registration.dart';
 import 'package:paystation/app/modules/bank_information/views/change_bank_info.dart';
 import 'package:paystation/app/modules/bank_information/views/change_mobile_info.dart';
+import 'package:paystation/app/modules/bill_payment/views/akash/akash_form.dart';
+import 'package:paystation/app/modules/bill_payment/views/akash/binding/akash_payment_binding.dart';
 import 'package:paystation/app/modules/bill_payment/views/electricity/Nesco/nesco_form.dart';
 import 'package:paystation/app/modules/bill_payment/views/electricity/Nesco/nesco_postpaid_view.dart';
-import 'package:paystation/app/modules/bill_payment/views/electricity/reb/reb_postpaid_bill_view.dart';
-import 'package:paystation/app/modules/bill_payment/views/electricity/reb/reb_postpaid_form_view.dart';
+import 'package:paystation/app/modules/bill_payment/views/electricity/bpdb/bpdb_prepaid_bill_view.dart';
+import 'package:paystation/app/modules/bill_payment/views/electricity/bpdb/bpdb_prepaid_form_view.dart';
+import 'package:paystation/app/modules/bill_payment/views/electricity/reb/reb_post_bill_view.dart';
+import 'package:paystation/app/modules/bill_payment/views/electricity/reb/reb_post_form.dart';
+
 
 import 'package:paystation/app/modules/notification_list/bindings/notification_list_binding.dart';
 import 'package:paystation/app/modules/notification_list/views/notification_list_view.dart';
@@ -62,7 +68,6 @@ import '../modules/bill_payment/views/electricity/desco-prepaid/desco_prepaid_bi
 import '../modules/bill_payment/views/electricity/desco-prepaid/desco_prepaid_form_view.dart';
 import '../modules/bill_payment/views/electricity/desco_postpaid_bill_view.dart';
 import '../modules/bill_payment/views/electricity/desco_postpaid_form_view.dart';
-import '../modules/bill_payment/views/electricity/desco_prepaid_form_view.dart';
 import '../modules/bill_payment/views/electricity/dpdc_postpaid_bill_view.dart';
 import '../modules/bill_payment/views/electricity/dpdc_postpaid_form_view.dart';
 import '../modules/billpay_report/bindings/billpay_report_binding.dart';
@@ -281,6 +286,22 @@ class AppPages {
       page: () => DhakaWasaFormView(),
       binding: BillPaymentBinding(),
     ),
+
+    GetPage(
+      name: _Paths.BPDBBILLVIEW,
+      page: () => BPDBPrepaidBillView(),
+      binding: BillPaymentBinding(),
+    ),
+    GetPage(
+      name: _Paths.BPDBFORMVIEW,
+      page: () => BPDBPrepaidFormView(),
+      binding: BillPaymentBinding(),
+    ),
+    GetPage(
+      name: _Paths.akash_From_View,
+      page: () => AkashFormView(),
+      binding: AkashBillPaymentBinding(),
+    ),
     // GetPage(
     //   name: _Paths.ELECTRICITY_BILL,
     //   page: () => ElectricityBillView(),
@@ -476,6 +497,11 @@ class AppPages {
       name: _Paths.RECHARGE_REPORT,
       page: () => RechargeReportView(),
       binding: RechargeReportBinding(),
+    ),
+    GetPage(
+      name: _Paths.CALCULATOREMI,
+      page: () => EMICalculator(),
+      binding: EMIBinding(),
     ),
     GetPage(
       name: _Paths.NUMBER_CHECK,

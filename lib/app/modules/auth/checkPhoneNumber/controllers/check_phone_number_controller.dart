@@ -90,7 +90,7 @@ class CheckPhoneNumberController extends GetxController
             Get.back();
             print(
                 'CheckPhoneNumberController.checkNumberDuplicacy:${Get.find<AuthService>().alreadyLogged.isTrue}');
-            //01789691101
+            //01789691101-
 
             // bypass otp isFalse
             if (Get.find<AuthService>().alreadyLogged.isTrue) {

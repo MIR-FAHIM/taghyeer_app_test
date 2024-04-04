@@ -13,7 +13,6 @@ import 'package:paystation/app/services/auth_service.dart';
 import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';
 
-
 class DescoPrepaidBillView extends GetView<BillPaymentController> {
   final _size = Get.size;
   @override
@@ -328,28 +327,28 @@ class DescoPrepaidBillView extends GetView<BillPaymentController> {
                             // color: AppColors.SectionHighLightCardBg,
                           ),
 
-                          Padding(
-                            padding: const EdgeInsets.only(top: 8, bottom: 8),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Text(
-                                  "Vat",
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                    color: AppColors.primaryColor,
-                                  ),
-                                ),
-                                Text(
-                                  '৳ ' + bll_vat.toString(),
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                    color: AppColors.homeTextColor3,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
+                          // Padding(
+                          //   padding: const EdgeInsets.only(top: 8, bottom: 8),
+                          //   child: Row(
+                          //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          //     children: [
+                          //       Text(
+                          //         "Vat",
+                          //         style: TextStyle(
+                          //           fontSize: 16,
+                          //           color: AppColors.primaryColor,
+                          //         ),
+                          //       ),
+                          //       Text(
+                          //         '৳ ' + bll_vat.toString(),
+                          //         style: TextStyle(
+                          //           fontSize: 16,
+                          //           color: AppColors.homeTextColor3,
+                          //         ),
+                          //       ),
+                          //     ],
+                          //   ),
+                          // ),
                           Padding(
                             padding: const EdgeInsets.only(top: 8, bottom: 8),
                             child: Row(
@@ -463,20 +462,14 @@ class DescoPrepaidBillView extends GetView<BillPaymentController> {
   }
 
   Future<Map<dynamic, dynamic>> BillPaymentChargePreview(int billPaymentID, String billRefId) async {
-    // print(billNumber);
+
     Map data = {
       'bill_payment_id': billPaymentID.toString(),
       'bill_refer_id': billRefId,
     };
-
     String token = Get.find<AuthService>().currentUser.value.token!;
-
     var headers = {'token': token};
-
     var url = 'https://shl.com.bd/api/appapi/billpay/charge/preview';
-
-    // var body = json.encode(data);
-
     var response = await http.post(Uri.parse(url), headers: headers, body: data);
     var resp = json.decode(response.body);
     print('Bill Charge : $resp');

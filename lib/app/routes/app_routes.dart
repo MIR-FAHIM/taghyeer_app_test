@@ -29,6 +29,7 @@ abstract class Routes {
   static const WITHDRAW_AMOUNT = _Paths.WITHDRAW_AMOUNT;
   static const WITHDRAW_SUCCESS = _Paths.WITHDRAW_SUCCESS;
   static const CHANGEACCOUNT = _Paths.CHANGEACCOUNT;
+  static const akash_From_View = _Paths.akash_From_View;
 
 
   static const INBOX = _Paths.INBOX;
@@ -100,6 +101,10 @@ abstract class Routes {
   static const nesco_From_View = _Paths.nesco_From_View;
   static const Nesco_Bill_View = _Paths.Nesco_Bill_View;
   static const DESCOPREPAIDDETAILS = _Paths.DESCOPREPAIDDETAILS;
+  static const CALCULATOREMI = _Paths.CALCULATOREMI;
+  static const BPDBFORMVIEW = _Paths.BPDBFORMVIEW;
+  static const BPDBBILLVIEW = _Paths.BPDBBILLVIEW;
+
 }
 
 abstract class _Paths {
@@ -122,6 +127,7 @@ abstract class _Paths {
   static const RECHARGEPIN = '/recharge/pin';
   static const RECHARGESUCCESS = '/recharge/success';
   static const START_AFTER_REGISTRATION = '/start-after-registration';
+  static const akash_From_View = '/akash_From_View';
   static const PAYMENT_COLLECTION = '/payment-collection';
   static const MAKE_BILL_FOR_PAYMENT_COLLECTION = '/payment-collection/make_bill';
   static const LINK_SHARE_FOR_PAYMENT_COLLECTION = '/payment-collection/share_link';
@@ -138,8 +144,11 @@ abstract class _Paths {
   static const WITHDRAW_AMOUNT = '/withdraw/withdraw_amount';
   static const WITHDRAW_SUCCESS = '/withdraw/success';
   static const INBOX = '/inbox';
+  static const BPDBBILLVIEW = '/BPDBBILLVIEW';
   static const SETTINGS = '/settings';
   static const CREATEEMI = '/create-emi';
+  static const CALCULATOREMI = '/calculator-emi';
+  static const BPDBFORMVIEW = '/BPDBFORMVIEW';
 
   static const ELECTRICITY_BILL = '/electricity_bill';
   static const ELECTRICITY_BILL_FORM = '/electricity_bill_form';

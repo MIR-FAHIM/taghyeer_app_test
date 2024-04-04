@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 class LocationService extends GetxService {
   final currentLocation = {}.obs;
   final imei = ''.obs;
+  final model = ''.obs;
   final imeiLoaded = false.obs;
   @override
   void onInit() async {
@@ -22,17 +23,18 @@ class LocationService extends GetxService {
     try {
       var status = Permission.phone;
       if (await Permission.phone.request().isGranted) {
-        print('imei: ${imei.value}');
+        //print('imei: ${imei.value}');
         imei.value = await DeviceInformation.deviceIMEINumber;
 
-        print('imei: ${imei.value}');
+        //print('imei: ${imei.value}');
       } else {
         Permission.phone.request();
         imei.value = await DeviceInformation.deviceIMEINumber;
+        model.value = await DeviceInformation.deviceModel;
 
         imei.update((val) {});
 
-        print('imei: ${imei.value}');
+        //print('imei: ${imei.value}');
       }
     } on PlatformException catch (e) {
       // Permission.phone.request();

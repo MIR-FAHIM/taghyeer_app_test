@@ -2,8 +2,8 @@ import 'dart:convert';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+
 import 'package:get/get.dart';
-import 'package:http/http.dart' as http;
 import 'package:paystation/app/modules/bill_payment/widgets/bill_payment-success_view.dart';
 import 'package:paystation/app/modules/global_widgets/block_button_widget.dart';
 import 'package:paystation/app/routes/app_pages.dart';
@@ -11,6 +11,7 @@ import 'package:paystation/app/services/auth_service.dart';
 import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/custom_data.dart';
 import 'package:paystation/common/ui.dart';
+import 'package:http/http.dart' as http;
 
 class BakhrabadGasBillView extends GetView {
   @override
@@ -381,8 +382,8 @@ class BakhrabadGasBillView extends GetView {
                             service_charge = data['service_charge'],
                             charge_for_online_balance_received = data['charge_for_online_balance_received'],
                             grand_total_amount = data['grand_total_amount'],
-                            openBottomSheetBill(
-                                current_balance, bill_amount, service_charge, charge_for_online_balance_received, grand_total_amount, _bllr_accno, _title, _images, _bill_payment_id, _bill_refer_id)
+                            openBottomSheetBill(current_balance, bill_amount, service_charge, charge_for_online_balance_received, grand_total_amount,
+                                _bllr_accno, _title, _images, _bill_payment_id, _bill_refer_id)
                           }
                         else
                           Get.showSnackbar(Ui.ErrorSnackBar(message: value['message'], title: 'error'.tr))
@@ -437,7 +438,8 @@ class BakhrabadGasBillView extends GetView {
     return resp;
   }
 
-  Future<Map<dynamic, dynamic>> BillPayment(int billPaymentID, String billRefId, String billAmount, String serviceCharge, String onlineCharge, String totalAmount, dynamic pin) async {
+  Future<Map<dynamic, dynamic>> BillPayment(
+      int billPaymentID, String billRefId, String billAmount, String serviceCharge, String onlineCharge, String totalAmount, dynamic pin) async {
     // print(billNumber);
     Map data = {
       'bill_payment_id': billPaymentID.toString(),
@@ -463,8 +465,8 @@ class BakhrabadGasBillView extends GetView {
     return resp;
   }
 
-  void openBottomSheetBill(String currentBalance, String billAmount, String serviceCharge, String onlineCharge, String totalAmount, dynamic accountNumber, dynamic title, dynamic image,
-      dynamic paymentId, dynamic referId) {
+  void openBottomSheetBill(String currentBalance, String billAmount, String serviceCharge, String onlineCharge, String totalAmount,
+      dynamic accountNumber, dynamic title, dynamic image, dynamic paymentId, dynamic referId) {
     TextEditingController pinController = TextEditingController();
     Get.bottomSheet(
       SingleChildScrollView(

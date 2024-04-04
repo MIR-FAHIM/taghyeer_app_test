@@ -20,7 +20,7 @@ class MBankingFailedView extends GetView<WithdrawController> {
           automaticallyImplyLeading: false,
           backgroundColor: Color(0xFF652981),
           centerTitle: true,
-          title: Text('Money Out'.tr),
+          title: Text('Withdraw'.tr),
 
           elevation: 0,
           // leading: IconButton(

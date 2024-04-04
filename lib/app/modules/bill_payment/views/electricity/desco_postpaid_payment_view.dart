@@ -1,7 +1,9 @@
+import 'dart:convert';
 import 'dart:ui';
-
+import 'package:http/http.dart' as http;
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+
 import 'package:get/get.dart';
 import 'package:paystation/app/modules/bill_payment/views/bill_payment_view.dart';
 import 'package:paystation/common/Color.dart';
@@ -97,7 +99,10 @@ class DescoPostpaidPaymentView extends GetView {
               Center(
                 child: Text(
                   "Payment Successful",
-                  style: TextStyle(fontSize: 20, color: AppColors.greenTextColor, fontWeight: FontWeight.bold),
+                  style: TextStyle(
+                      fontSize: 20,
+                      color: AppColors.greenTextColor,
+                      fontWeight: FontWeight.bold),
                 ),
               ),
               SizedBox(
@@ -107,7 +112,8 @@ class DescoPostpaidPaymentView extends GetView {
               Padding(
                 padding: const EdgeInsets.only(left: 15, right: 15),
                 child: Container(
-                  decoration: Ui.getBoxDecoration(color: Colors.white, radius: 8),
+                  decoration:
+                      Ui.getBoxDecoration(color: Colors.white, radius: 8),
                   child: Padding(
                     padding: const EdgeInsets.all(15),
                     child: Column(
@@ -116,14 +122,19 @@ class DescoPostpaidPaymentView extends GetView {
                       children: [
                         Text(
                           "Bill Information : ",
-                          style: TextStyle(fontSize: 16, color: AppColors.homeTextColor1, fontWeight: FontWeight.bold),
+                          style: TextStyle(
+                              fontSize: 16,
+                              color: AppColors.homeTextColor1,
+                              fontWeight: FontWeight.bold),
                         ),
                         _bll_no == null || _bll_no == ""
                             ? Container()
                             : Padding(
-                                padding: const EdgeInsets.only(top: 12, bottom: 8),
+                                padding:
+                                    const EdgeInsets.only(top: 12, bottom: 8),
                                 child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
                                   children: [
                                     Text(
                                       "Bill No.",
@@ -152,9 +163,11 @@ class DescoPostpaidPaymentView extends GetView {
                                     color: AppColors.SectionHighLightCardBg,
                                   ),
                                   Padding(
-                                    padding: const EdgeInsets.only(top: 8, bottom: 8),
+                                    padding: const EdgeInsets.only(
+                                        top: 8, bottom: 8),
                                     child: Row(
-                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
                                       children: [
                                         Text(
                                           "Biller Acc No.",
@@ -164,7 +177,9 @@ class DescoPostpaidPaymentView extends GetView {
                                           ),
                                         ),
                                         Text(
-                                          _bllr_accno == null ? "" : _bllr_accno,
+                                          _bllr_accno == null
+                                              ? ""
+                                              : _bllr_accno,
                                           style: TextStyle(
                                             fontSize: 14,
                                             color: AppColors.homeTextColor3,
@@ -185,9 +200,11 @@ class DescoPostpaidPaymentView extends GetView {
                                     color: AppColors.SectionHighLightCardBg,
                                   ),
                                   Padding(
-                                    padding: const EdgeInsets.only(top: 8, bottom: 8),
+                                    padding: const EdgeInsets.only(
+                                        top: 8, bottom: 8),
                                     child: Row(
-                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
                                       children: [
                                         Text(
                                           "Biller Mobile No.",
@@ -218,9 +235,11 @@ class DescoPostpaidPaymentView extends GetView {
                                     color: AppColors.SectionHighLightCardBg,
                                   ),
                                   Padding(
-                                    padding: const EdgeInsets.only(top: 8, bottom: 8),
+                                    padding: const EdgeInsets.only(
+                                        top: 8, bottom: 8),
                                     child: Row(
-                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
                                       children: [
                                         Text(
                                           "Biller For",
@@ -251,9 +270,11 @@ class DescoPostpaidPaymentView extends GetView {
                                     color: AppColors.SectionHighLightCardBg,
                                   ),
                                   Padding(
-                                    padding: const EdgeInsets.only(top: 8, bottom: 8),
+                                    padding: const EdgeInsets.only(
+                                        top: 8, bottom: 8),
                                     child: Row(
-                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
                                       children: [
                                         Text(
                                           "Bill Due Date",
@@ -281,14 +302,18 @@ class DescoPostpaidPaymentView extends GetView {
                         ),
                         Text(
                           "Transaction Information :",
-                          style: TextStyle(fontSize: 16, color: AppColors.homeTextColor1, fontWeight: FontWeight.bold),
+                          style: TextStyle(
+                              fontSize: 16,
+                              color: AppColors.homeTextColor1,
+                              fontWeight: FontWeight.bold),
                         ),
                         transaction_id == null || transaction_id == ""
                             ? Container()
                             : Padding(
                                 padding: const EdgeInsets.only(top: 12),
                                 child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
                                   children: [
                                     Text(
                                       "Transaction Id",
@@ -312,7 +337,8 @@ class DescoPostpaidPaymentView extends GetView {
                             : Padding(
                                 padding: const EdgeInsets.only(top: 8),
                                 child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
                                   children: [
                                     Text(
                                       "Payment Date",
@@ -336,7 +362,8 @@ class DescoPostpaidPaymentView extends GetView {
                             : Padding(
                                 padding: const EdgeInsets.only(top: 8),
                                 child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
                                   children: [
                                     Text(
                                       "Charge",

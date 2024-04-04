@@ -2,8 +2,8 @@ import 'dart:convert';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
+import 'package:get/get.dart';
 import 'package:paystation/app/modules/bill_payment/controllers/bill_form_controller.dart';
 import 'package:paystation/app/modules/bill_payment/views/Water/Rajshahi_wasa_bill_view.dart';
 import 'package:paystation/app/modules/global_widgets/block_button_widget.dart';
@@ -130,7 +130,8 @@ class _RajshahiWasaFormViewState extends State<RajshahiWasaFormView> {
                     height: 20,
                   ),
                   Padding(
-                    padding: const EdgeInsets.only(left: 30, right: 18, bottom: 8),
+                    padding:
+                        const EdgeInsets.only(left: 30, right: 18, bottom: 8),
                     child: Text(
                       'Biller Type'.tr,
                       style: Get.textTheme.bodyText1,
@@ -143,7 +144,8 @@ class _RajshahiWasaFormViewState extends State<RajshahiWasaFormView> {
                       // width: MediaQuery.of(context).size.width * 0.45,
                       padding: const EdgeInsets.all(5),
                       decoration: BoxDecoration(
-                        borderRadius: const BorderRadius.all(Radius.circular(10.0)),
+                        borderRadius:
+                            const BorderRadius.all(Radius.circular(10.0)),
                         border: Border.all(
                           color: Theme.of(context).primaryColor,
                           width: 1,
@@ -152,7 +154,8 @@ class _RajshahiWasaFormViewState extends State<RajshahiWasaFormView> {
                       child: DropdownButton<BoxOption>(
                         isExpanded: true,
                         underline: SizedBox(),
-                        icon: Icon(Icons.arrow_drop_down, color: Theme.of(context).accentColor),
+                        icon: Icon(Icons.arrow_drop_down,
+                            color: Colors.black),
                         value: _selectedbox,
                         items: _boxItems,
                         hint: Text('Select bill'),
@@ -215,7 +218,11 @@ class _RajshahiWasaFormViewState extends State<RajshahiWasaFormView> {
                       var data;
                       var datas;
                       var Bill_No = bill_number == '' ? _bill_no : bill_number;
-                      var res = getBillDetail(Bill_No, _selectedbox.key, billpayController.isChecked.value, billpayController.refName.value);
+                      var res = getBillDetail(
+                          Bill_No,
+                          _selectedbox.key,
+                          billpayController.isChecked.value,
+                          billpayController.refName.value);
                       Ui.customLoaderDialog();
 
                       _selectedbox.key == '1'
@@ -241,10 +248,13 @@ class _RajshahiWasaFormViewState extends State<RajshahiWasaFormView> {
                                       "ekpay_fee": data['ekpay_fee'],
                                       "bllr_id": data['bllr_id'],
                                     },
-                                    Get.to(RajshahiWasaBillView(), arguments: datas)
+                                    Get.to(RajshahiWasaBillView(),
+                                        arguments: datas)
                                   }
                                 else
-                                  Get.showSnackbar(Ui.ErrorSnackBar(message: value['message'], title: 'Failed'.tr))
+                                  Get.showSnackbar(Ui.ErrorSnackBar(
+                                      message: value['message'],
+                                      title: 'Failed'.tr))
                               });
                     },
                     color: Color(0xFF652981),
@@ -260,7 +270,8 @@ class _RajshahiWasaFormViewState extends State<RajshahiWasaFormView> {
         }));
   }
 
-  Future<Map<dynamic, dynamic>> getBillDetail(String billNumber, String billType, dynamic isBillSave, String refName) async {
+  Future<Map<dynamic, dynamic>> getBillDetail(String billNumber,
+      String billType, dynamic isBillSave, String refName) async {
     print(billNumber);
     print(billType);
     print(isBillSave);
@@ -281,7 +292,8 @@ class _RajshahiWasaFormViewState extends State<RajshahiWasaFormView> {
 
     // var body = json.encode(data);
 
-    var response = await http.post(Uri.parse(url), headers: headers, body: data);
+    var response =
+        await http.post(Uri.parse(url), headers: headers, body: data);
     var resp = json.decode(response.body);
     print('Bill Detail : $resp');
     return resp;
@@ -289,7 +301,8 @@ class _RajshahiWasaFormViewState extends State<RajshahiWasaFormView> {
 
   ErrorBillerType() {
     Get.back();
-    Get.showSnackbar(Ui.ErrorSnackBar(message: 'Please Select Biller Type', title: 'Failed'.tr));
+    Get.showSnackbar(Ui.ErrorSnackBar(
+        message: 'Please Select Biller Type', title: 'Failed'.tr));
   }
 }
 

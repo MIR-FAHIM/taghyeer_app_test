@@ -1,19 +1,19 @@
 import 'dart:convert';
-
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:get/get.dart';
 import 'package:paystation/app/modules/bill_payment/controllers/bill_form_controller.dart';
+import 'package:paystation/app/modules/bill_payment/controllers/bill_payment_controller.dart';
 import 'package:paystation/app/modules/global_widgets/block_button_widget.dart';
 import 'package:paystation/app/modules/global_widgets/text_field_widget.dart';
 import 'package:paystation/app/routes/app_pages.dart';
 import 'package:paystation/app/services/auth_service.dart';
 import 'package:paystation/common/ui.dart';
 
-
 class DescoPrepaidFormView extends GetView {
   BillFormController billpayController = Get.put(BillFormController());
+  BillPaymentController billpaymentController = Get.put(BillPaymentController());
   @override
   Widget build(BuildContext context) {
     var _title = Get.arguments['title'];
@@ -28,14 +28,7 @@ class DescoPrepaidFormView extends GetView {
             centerTitle: true,
             title: Text("$_title".tr),
             elevation: 0,
-            // actions: [
-            //   IconButton(
-            //       onPressed: () {},
-            //       icon: Icon(
-            //         CupertinoIcons.bell,
-            //         color: Colors.white70,
-            //       )),
-            // ],
+
           ),
         ),
         body: GestureDetector(
@@ -124,11 +117,7 @@ class DescoPrepaidFormView extends GetView {
                     // validator: (input) => !input!.contains('@') ? "Should be a valid email".tr : null,
                     iconData: CupertinoIcons.device_phone_portrait,
                   ),
-                  // Container(
-                  //   child: CheckBoxWidget(
-                  //     title: 'Save the account'.tr,
-                  //   ),
-                  // ),
+
                   SizedBox(
                     height: 20,
                   ),
@@ -137,7 +126,6 @@ class DescoPrepaidFormView extends GetView {
                       //acc num - 21000135
                       //meter - 66110007244
                       //
-                      print("hi 111");
 
 
                       var result;
@@ -164,37 +152,48 @@ class DescoPrepaidFormView extends GetView {
                             print("hle bro+++++++ ${value['result']}"),
                             if (value['result'] == 'success')
                               {
-                                data = value['data'],
-                                bill_ref = value['bill_ref'],
-                                // Ui.SuccessSnackBar(message: value['result']),
-                                // print(data['bllr_accno']),
-                                datas = {
-                                  "title": _title,
-                                  "images": _images,
-                                  "bill_payment_id":
-                                  bill_ref['bill_payment_id'],
-                                  "bill_refer_id": bill_ref['bill_refer_id'],
-                                  "bll_no": data['bill_no'],
-                                  "bill_name": data['bill_name'],
-                                  "bllr_accno": data['biller_acc_no'],
-                                  "bll_mobno": data['biller_mobile'],
-                                  "charge": data['charge'],
-                                  "bll_vat": data['bill_vat'],
-                                  "bll_late_fee": data['bill_late_fee'],
-                                  "ekpay_fee": data['ekpay_fee'],
-                                  "is_bill_paid": data['is_bill_paid'],
-                                  "bll_amnt_ttl": data['bill_total_amount'],
-                                  "customer_name": data['customer_name'],
-                                  "meter_type": data['meter_type'],
-                                  "tariff_program": data['tariff_program'],
-                                },
-                                Get.toNamed(Routes.DESCOPREPAIDDETAILS,
-                                    arguments: datas)
-                              }
-                            else
+                                billpaymentController.billPaymentChargePreview(
+
+                                  bill_payment_id:value['bill_ref']['bill_payment_id'],
+
+                                  bill_refer_id: value['bill_ref']['bill_refer_id'],
+                                ),
+                                {
+                                  data = value['data'],
+                                  bill_ref = value['bill_ref'],
+                                  // Ui.SuccessSnackBar(message: value['result']),
+                                  // print(data['bllr_accno']),
+                                  datas = {
+                                    "title": _title,
+                                    "images": _images,
+                                    "bill_payment_id":
+                                    bill_ref['bill_payment_id'],
+                                    "bill_refer_id": bill_ref['bill_refer_id'],
+                                    "bll_no": data['bill_no'],
+                                    "bill_name": data['bill_name'],
+                                    "bllr_accno": data['biller_acc_no'],
+                                    "bll_mobno": data['biller_mobile'],
+                                    "charge": data['charge'],
+                                    "bll_vat": data['bill_vat'],
+                                    "bll_late_fee": data['bill_late_fee'],
+                                    "ekpay_fee": data['ekpay_fee'],
+                                    "is_bill_paid": data['is_bill_paid'],
+                                    "bll_amnt_ttl": data['bill_total_amount'],
+                                    "customer_name": data['customer_name'],
+                                    "meter_type": data['meter_type'],
+                                    "tariff_program": data['tariff_program'],
+                                  },
+                                  Get.toNamed(Routes.DESCOPREPAIDDETAILS,
+                                      arguments: datas)
+                                }
+                          }
+
+                            else{
                               Get.showSnackbar(Ui.ErrorSnackBar(
                                   message: "Please add more than 200 taka",
                                   title: 'Error'.tr))
+                            }
+
                           });
                         }
 

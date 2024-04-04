@@ -42,6 +42,7 @@ class SignupController extends GetxController {
   final SignupRepositoryInterface _signupRepositoryInterface = SignupRepository();
   final count = 0.obs;
   final hidePassword = true.obs;
+  final secondTrade = false.obs;
   final hideConfirmPassword = true.obs;
   final userData = UserModel().obs;
   final signupCompleted = true.obs;
@@ -494,6 +495,11 @@ class SignupController extends GetxController {
   void getImage(ImageSource imageSource, String type) async {
     selectedImagePath = ''.obs;
     selectedImageSize = ''.obs;
+
+
+
+
+    
 
     // Crop code
     cropImagePath = ''.obs;

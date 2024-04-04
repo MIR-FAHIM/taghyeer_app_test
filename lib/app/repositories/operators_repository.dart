@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:paystation/app/api_providers/api_manager.dart';
 import 'package:paystation/app/api_providers/api_url.dart';
+import 'package:paystation/app/models/emi/emi_calculator_tenure_model.dart';
 import 'package:paystation/app/models/operator_model.dart';
 
 import '../models/emi/bank_tenure_model.dart';
@@ -44,7 +45,21 @@ class OperatorRepository {
 
     return List.from(response["data"].map((item) => DatumTenure.fromJson(item)));
   }
-  Future<EmiBankCalculateModel> calculateEmi({String? bankId, String? tenureId, String? amount}) async {
+  Future<List<DatumTenureCal>> getBankTenureCalculatorList(id,merchantId) async {
+    APIManager _manager = APIManager();
+    final response = await _manager.postAPICall(
+        ApiClient.emiBankCalculatorTenure,
+        {
+          "id" :  id,
+          "merchant_id" :  merchantId,
+        }
+    );
+
+    print('tenure data for calculator: ${response}');
+
+    return List.from(response["data"].map((item) => DatumTenureCal.fromJson(item)));
+  }
+  Future<EmiBankCalculateModel> calculateEmi({String? bankId, String? tenureId, String? amount,}) async {
     APIManager _manager = APIManager();
     final response = await _manager.postAPICall(
         ApiClient.calculateEmi,
@@ -59,7 +74,26 @@ class OperatorRepository {
 
     return  EmiBankCalculateModel.fromJson(response);
   }
+  Future emiCalculator({String? bankId, String? tenureId, String? amount,String? emiCharge,String? emiRate, String? gateway_charge_bear, String? emi_charge_bear}) async {
+    APIManager _manager = APIManager();
+print("calculator data are +++++++++emi rate $emiRate, amount $amount");
+    final response = await _manager.postAPICall(
+        ApiClient.calculatorEMI,
+        {
+          "card_id" :  "1",
+          "merchant_id": "104",
+          "amount" : amount,
+          "emi_charge" :emiCharge,
+          "emi_rate" : emiRate,
+          "gateway_charge_bear": gateway_charge_bear,
+          "emi_charge_bear": emi_charge_bear
+        }
+    );
 
+    print('rmi calculator data: ${response}');
+
+    return response;
+  }
   Future<EmiBankPaymentModel> emiPayLink({String? bankId, String? tenureId, String? principle_amount,
     String? rate, String? interest, String? total_amount, String? intMonthly,
     String? interest_monthly, String? principle_amount_monthly}) async {

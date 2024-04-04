@@ -1,13 +1,14 @@
 import 'dart:convert';
 import 'dart:ui';
-
+import 'package:intl/date_symbol_data_local.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
+import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 //import 'package:month_picker_dialog/month_picker_dialog.dart';
 import 'package:paystation/app/modules/bill_payment/controllers/bill_form_controller.dart';
+import 'package:paystation/app/modules/bill_payment/controllers/bill_payment_controller.dart';
 import 'package:paystation/app/modules/global_widgets/block_button_widget.dart';
 import 'package:paystation/app/modules/global_widgets/text_field_widget.dart';
 import 'package:paystation/app/routes/app_pages.dart';
@@ -24,6 +25,8 @@ class DPDCPostpaidFormView extends StatefulWidget {
 
 class _DPDCPostpaidFormViewState extends State<DPDCPostpaidFormView> {
   BillFormController billpayController = Get.put(BillFormController());
+  BillPaymentController billpaymentController = Get.put(BillPaymentController());
+
   var bill_number = '';
 
   DateTime initialDate = DateTime.now();
@@ -52,21 +55,21 @@ class _DPDCPostpaidFormViewState extends State<DPDCPostpaidFormView> {
   //     });
   // }
 
-  // selectMonth(BuildContext context) {
-  //   showMonthPicker(
-  //     context: context,
-  //     firstDate: DateTime(DateTime.now().year - 1, 5),
-  //     lastDate: DateTime(DateTime.now().year + 1, 9),
-  //     initialDate: selectedDate ?? initialDate,
-  //     // locale: Locale("en"),
-  //   ).then((date) {
-  //     if (date != null) {
-  //       setState(() {
-  //         selectedDate = date;
-  //       });
-  //     }
-  //   });
-  // }
+  selectMonth(BuildContext context) {
+    // showMonthPicker(
+    //   context: context,
+    //   firstDate: DateTime(DateTime.now().year - 1, 5),
+    //   lastDate: DateTime(DateTime.now().year + 1, 9),
+    //   initialDate: selectedDate ?? initialDate,
+    //   // locale: Locale("en"),
+    // ).then((date) {
+    //   if (date != null) {
+    //     setState(() {
+    //       selectedDate = date;
+    //     });
+    //   }
+    // });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -172,50 +175,54 @@ class _DPDCPostpaidFormViewState extends State<DPDCPostpaidFormView> {
                         style: TextStyle(fontSize: 18, color: AppColors.primaryColor, fontWeight: FontWeight.bold),
                       ),
                     ),
-                    Padding(
-                      padding: const EdgeInsets.only(top: 5, bottom: 8, left: 20, right: 20),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                        children: [
-                          Text(
-                            monthName,
-                            style: TextStyle(
-                              fontSize: 16,
-                              color: AppColors.primaryColor,
-                            ),
+                    SizedBox(
+                      height: 20,
+                    ),
+
+                    InkWell(
+                      onTap: () {
+                        billpayController.openBottomSheetBill();
+                      },
+                      child: Padding(
+                        padding: const EdgeInsets.only(left: 20, right: 8,top: 8),
+                        child: Container(
+                          height: Get.height * .08,
+                          decoration: BoxDecoration(
+                            color: AppColors.primaryLightColor,
+                            borderRadius: BorderRadius.all(Radius.circular(10)),
+                            boxShadow: [
+                              BoxShadow(
+                                  color:
+                                  const Color(0xFF652981).withOpacity(0.2),
+                                  blurRadius: 2,
+                                  offset: const Offset(0, 2)),
+                            ],
+                            //   border: Border.all(color: Get.theme.focusColor.withOpacity(0.05))
                           ),
-                          Center(
-                            child: Padding(
-                              padding: const EdgeInsets.fromLTRB(0, 0, 0, 10),
-                              child: InkWell(
-                                onTap: (){
-                                 // selectMonth(context);
-                                },
-                                child: Container(
-                                  child: Row(
-                                    mainAxisSize: MainAxisSize.max,
-                                    children: [
-                                      Text(
-                                        'Select Month'.tr,
-                                        style: TextStyle(fontSize: 12),
-                                      ),
-                                      Icon(
-                                        Icons.arrow_drop_down,
-                                        color: Theme.of(context).primaryColor,
-                                        size: 15,
-                                      ),
-                                    ],
+                          child: Padding(
+                            padding: const EdgeInsets.all(8.0),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text(
+                                  '${billpayController.getMonthName(billpayController.selectedMonth.value)}, ${billpayController.selectedYear.value}',
+                                  style: TextStyle(
+                                      fontSize: 16,
+                                      color: AppColors.primaryColor,
+                                      fontWeight: FontWeight.w500
                                   ),
-
-                                  color: Colors.white,
-
                                 ),
-                              ),
+                                Icon(Icons.arrow_drop_down)
+                              ],
                             ),
                           ),
-                        ],
+                        ),
                       ),
                     ),
+                    SizedBox(
+                      height: 20,
+                    ),
+
                     SizedBox(
                       height: 10,
                     ),
@@ -291,7 +298,12 @@ class _DPDCPostpaidFormViewState extends State<DPDCPostpaidFormView> {
                                 {
                                   // Ui.SuccessSnackBar(message: value['result']),
                                   print(data['bllr_accno']),
+                                  billpaymentController.billPaymentChargePreview(
 
+                                    bill_payment_id:value['bill_ref']['bill_payment_id'],
+
+                                    bill_refer_id: value['bill_ref']['bill_refer_id'],
+                                  ),
                                   datas = {
                                     "title": _title,
                                     "images": _images,
@@ -310,8 +322,10 @@ class _DPDCPostpaidFormViewState extends State<DPDCPostpaidFormView> {
                                   },
                                   Get.toNamed(Routes.DPDC_Postpaid_Billview, arguments: datas)
                                 }
-                              else
+                              else{
                                 Get.showSnackbar(Ui.ErrorSnackBar(message: value['message'], title: 'error'.tr))
+                              }
+
                             });
                       },
                       color: Color(0xFF652981),
@@ -352,9 +366,34 @@ class _DPDCPostpaidFormViewState extends State<DPDCPostpaidFormView> {
     // var body = json.encode(data);
 
     var response = await http.post(Uri.parse(url), headers: headers, body: data);
-    print('_DPDCPostpaidFormViewState.getBillDetail:${response.statusCode}');
     var resp = json.decode(response.body);
     // print('Bill Detail : $resp');
     return resp;
+  }
+}
+class MonthList extends StatelessWidget {
+  final int selectedYear;
+
+  MonthList(this.selectedYear);
+
+  @override
+  Widget build(BuildContext context) {
+    List<String> months = List.generate(12, (index) {
+      DateTime date = DateTime(selectedYear, index + 1, 1);
+      return DateFormat('MMMM').format(date);
+    });
+
+    return Column(
+      children: [
+        Text('Months for $selectedYear:'),
+        Column(
+          children: months
+              .map((month) => ListTile(
+            title: Text(month),
+          ))
+              .toList(),
+        ),
+      ],
+    );
   }
 }

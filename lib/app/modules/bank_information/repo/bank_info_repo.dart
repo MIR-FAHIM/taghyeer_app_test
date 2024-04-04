@@ -59,7 +59,8 @@ class BankInfoRepository extends BankInfoRepositoryInterface {
 
     print('bank save: ${response}');
     return response;
-  } @override
+  }
+  @override
   Future deleteBankInfo(String accId) async {
     String token = Get.find<AuthService>().currentUser.value.token!;
 

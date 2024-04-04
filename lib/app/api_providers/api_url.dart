@@ -18,8 +18,10 @@ class ApiClient {
   //emi
   static const String emiBankList = '${baseUrl}api/appapi/emi/bank-list';
   static const String emiBankTenure = '${baseUrl}api/appapi/emi/tenure-list';
+  static const String emiBankCalculatorTenure = 'http://merchant.paystation.com.bd/api/appapi/getTenure';
   static const String emiRate = '${baseUrl}api/appapi/emi/tenure-rate';
   static const String calculateEmi = '${baseUrl}api/appapi/emi/calculate';
+  static const String calculatorEMI = 'https://merchant.paystation.com.bd/api/appapi/getGatewayChargeAmount';
   static const String emiPayLink = '${baseUrl}api/appapi/emi/payment-link';
 
 

@@ -2,9 +2,8 @@ import 'dart:convert';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
-import 'package:paystation/app/api_providers/api_url.dart';
+import 'package:get/get.dart';
 import 'package:paystation/app/modules/bill_payment/views/Gas/Jalalabad_form_view.dart';
 import 'package:paystation/app/modules/bill_payment/views/Gas/bakhrabad_gas_form_view.dart';
 import 'package:paystation/app/modules/bill_payment/views/Gas/paschimanchal_gas_form_view.dart';
@@ -13,16 +12,16 @@ import 'package:paystation/common/ui.dart';
 
 class GasBillerList extends GetView {
   final _size = Get.size;
-  final _id = Get.arguments['id'];
-  final _title = Get.arguments['title'];
+  var _id = Get.arguments['id'];
+  var _title = Get.arguments['title'];
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.purple.shade50,
       appBar: PreferredSize(
-        preferredSize: const Size(65, 65),
+        preferredSize: Size(65, 65),
         child: AppBar(
-          backgroundColor: const Color(0xFF652981),
+          backgroundColor: Color(0xFF652981),
           centerTitle: true,
           title: Text(_title),
           elevation: 0,
@@ -49,7 +48,6 @@ class GasBillerList extends GetView {
                   children: List.generate(billerList.length, (index) {
                     return GestureDetector(
                       onTap: () {
-                        print('GasBillerList.build');
                         var data = {"title": billerList[index]['name'], "images": billerList[index]['image']};
                         if (billerList[index]['bill_code'] == 'jalalabad_gas') {
                           Get.to(JalalabadGasFormView(), arguments: data);
@@ -61,8 +59,6 @@ class GasBillerList extends GetView {
                           Get.to(PashchimanchalFormView(), arguments: data);
 
                           // Get.toNamed(Routes.Desco_Postpaid_List_View);
-                        } else {
-                          Get.showSnackbar(Ui.notificationSnackBar(message: 'We will add this feature soon.', title: 'Coming Soon'));
                         }
                       },
                       child: Padding(
@@ -128,7 +124,7 @@ class GasBillerList extends GetView {
     var headers = {'token': token};
     // var url =
     //     'http://103.219.160.235:8989/paystation/public/api/appapi/billpay/biller-list';
-    var url = '${ApiClient.baseUrl}api/appapi/billpay/biller-list';
+    var url = 'https://shl.com.bd/api/appapi/billpay/biller-list';
 
     // var body = json.encode(data);
 

@@ -7,10 +7,10 @@
 // import 'package:image_picker/image_picker.dart';
 // import 'package:intl/intl.dart';
 // import 'package:syncfusion_flutter_datepicker/datepicker.dart';
-// import 'package:latest_payplus_agent/app/modules/Auth/signup/controllers/signup_controller.dart';
-// import 'package:latest_payplus_agent/app/modules/global_widgets/text_field_widget.dart';
+// import 'package:paystation/app/modules/Auth/signup/controllers/signup_controller.dart';
+// import 'package:paystation/app/modules/global_widgets/text_field_widget.dart';
 //
-// import 'package:latest_payplus_agent/common/ui.dart';
+// import 'package:paystation/common/ui.dart';
 //
 // class NewNIDInputWidget extends GetWidget<SignupController> {
 //   @override

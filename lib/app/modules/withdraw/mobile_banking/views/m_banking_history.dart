@@ -1,8 +1,8 @@
 // import 'package:flutter/material.dart';
 //
 // import 'package:get/get.dart';
-// import 'package:latest_payplus_agent/common/custom_data.dart';
-// import 'package:latest_payplus_agent/common/ui.dart';
+// import 'package:paystation/common/custom_data.dart';
+// import 'package:paystation/common/ui.dart';
 //
 // import '../controllers/mobile_bank_transaction_history_controller.dart';
 //

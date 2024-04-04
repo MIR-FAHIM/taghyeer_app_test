@@ -2,9 +2,10 @@ import 'dart:convert';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
+import 'package:get/get.dart';
 import 'package:paystation/app/modules/bill_payment/controllers/bill_form_controller.dart';
+import 'package:paystation/app/modules/bill_payment/controllers/bill_payment_controller.dart';
 import 'package:paystation/app/modules/global_widgets/block_button_widget.dart';
 import 'package:paystation/app/modules/global_widgets/text_field_widget.dart';
 import 'package:paystation/app/routes/app_pages.dart';
@@ -13,6 +14,8 @@ import 'package:paystation/common/ui.dart';
 
 class WestZonePostpaidFormView extends GetView {
   BillFormController billpayController = Get.put(BillFormController());
+  BillPaymentController billpaymentController = Get.put(BillPaymentController());
+
   @override
   Widget build(BuildContext context) {
     final _size = Get.size;
@@ -77,7 +80,9 @@ class WestZonePostpaidFormView extends GetView {
                             Image(
                               height: 40,
                               width: 50,
-                              image: NetworkImage(_images == null ? "https://shl.com.bd/uploads/billers/dwasa.png" : _images),
+                              image: NetworkImage(_images == null
+                                  ? "https://shl.com.bd/uploads/billers/dwasa.png"
+                                  : _images),
                             ),
                             SizedBox(
                               width: 10,
@@ -153,9 +158,13 @@ class WestZonePostpaidFormView extends GetView {
                         var data;
                         var datas;
                         var bill_ref;
-                        var Bill_No = bill_number == '' ? _bill_no : bill_number;
+                        var Bill_No =
+                            bill_number == '' ? _bill_no : bill_number;
 
-                        var res = getBillDetail(Bill_No, billpayController.isChecked.value, billpayController.refName.value);
+                        var res = getBillDetail(
+                            Bill_No,
+                            billpayController.isChecked.value,
+                            billpayController.refName.value);
                         Ui.customLoaderDialog();
                         res.then((value) => {
                               Get.back(),
@@ -164,12 +173,19 @@ class WestZonePostpaidFormView extends GetView {
                               bill_ref = value['bill_ref'],
                               if (value['result'] == 'success')
                                 {
+                                  billpaymentController.billPaymentChargePreview(
+
+                                    bill_payment_id:value['bill_ref']['bill_payment_id'],
+
+                                    bill_refer_id: value['bill_ref']['bill_refer_id'],
+                                  ),
                                   Ui.SuccessSnackBar(message: value['result']),
                                   print(data['bllr_accno']),
                                   datas = {
                                     "title": _title,
                                     "images": _images,
-                                    "bill_payment_id": bill_ref['bill_payment_id'],
+                                    "bill_payment_id":
+                                        bill_ref['bill_payment_id'],
                                     "bill_refer_id": bill_ref['bill_refer_id'],
                                     "bll_no": data['bill_no'],
                                     "bllr_accno": data['biller_acc_no'],
@@ -181,10 +197,16 @@ class WestZonePostpaidFormView extends GetView {
                                     "bll_amnt_ttl": data['bill_total_amount'],
                                     "is_bill_paid": data['is_bill_paid'],
                                   },
-                                  Get.toNamed(Routes.Westzone_Postpaid_Bill_View, arguments: datas)
+                                  Get.toNamed(
+                                      Routes.Westzone_Postpaid_Bill_View,
+                                      arguments: datas)
                                 }
-                              else
-                                Get.showSnackbar(Ui.ErrorSnackBar(message: value['message'], title: 'Failed'.tr))
+                              else{
+                                Get.showSnackbar(Ui.ErrorSnackBar(
+                                    message: value['message'],
+                                    title: 'Failed'.tr))
+                              }
+
                             });
                       },
                       color: Color(0xFF652981),
@@ -201,7 +223,8 @@ class WestZonePostpaidFormView extends GetView {
         }));
   }
 
-  Future<Map<dynamic, dynamic>> getBillDetail(String billNumber, dynamic isBillSave, String refName) async {
+  Future<Map<dynamic, dynamic>> getBillDetail(
+      String billNumber, dynamic isBillSave, String refName) async {
     print(billNumber);
     print(isBillSave);
     print(refName);
@@ -218,11 +241,13 @@ class WestZonePostpaidFormView extends GetView {
 
     // var headers = {'token': 'IMBkVG1UFCE8VABPg5TI14yY44StEfWqF341OAlh'};
 
-    var url = 'https://shl.com.bd/api/appapi/billpay/fetch/westzonepower-postpaid';
+    var url =
+        'https://shl.com.bd/api/appapi/billpay/fetch/westzonepower-postpaid';
 
     // var body = json.encode(data);
 
-    var response = await http.post(Uri.parse(url), headers: headers, body: data);
+    var response =
+        await http.post(Uri.parse(url), headers: headers, body: data);
     var resp = json.decode(response.body);
     print('Bill Detail : $resp');
     return resp;

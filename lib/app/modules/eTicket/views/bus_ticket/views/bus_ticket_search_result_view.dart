@@ -3,9 +3,9 @@
 //
 // import 'package:get/get.dart';
 // import 'package:intl/intl.dart';
-// import 'package:latest_payplus_agent/app/modules/eTicket/bus_ticket/views/bus_seat_book_view.dart';
-// import 'package:latest_payplus_agent/common/custom_data.dart';
-// import 'package:latest_payplus_agent/common/ui.dart';
+// import 'package:paystation/app/modules/eTicket/bus_ticket/views/bus_seat_book_view.dart';
+// import 'package:paystation/common/custom_data.dart';
+// import 'package:paystation/common/ui.dart';
 //
 //
 // import '../../bus_ticket/controllers/bus_ticket_controller.dart';

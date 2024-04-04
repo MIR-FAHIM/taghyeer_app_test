@@ -2,10 +2,10 @@
 // import 'package:flutter/material.dart';
 //
 // import 'package:get/get.dart';
-// import 'package:latest_payplus_agent/app/modules/global_widgets/block_button_widget.dart';
-// import 'package:latest_payplus_agent/app/modules/mobile_banking/controllers/mobile_banking_controller.dart';
-// import 'package:latest_payplus_agent/app/routes/app_pages.dart';
-// import 'package:latest_payplus_agent/common/Color.dart';
+// import 'package:paystation/app/modules/global_widgets/block_button_widget.dart';
+// import 'package:paystation/app/modules/mobile_banking/controllers/mobile_banking_controller.dart';
+// import 'package:paystation/app/routes/app_pages.dart';
+// import 'package:paystation/common/Color.dart';
 // import 'package:paystation/app/modules/global_widgets/block_button_widget.dart';
 // import 'package:paystation/app/modules/withdraw/mobile_banking/controllers/mobile_banking_controller.dart';
 // import 'package:paystation/app/routes/app_pages.dart';

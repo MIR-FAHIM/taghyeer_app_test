@@ -5,15 +5,15 @@
 //
 // import 'package:get/get.dart';
 // import 'package:intl/intl.dart';
-// import 'package:latest_payplus_agent/app/modules/eTicket/bus_ticket/controllers/bus_ticket_controller.dart';
-// import 'package:latest_payplus_agent/app/modules/eTicket/bus_ticket/views/book_ticket_form.dart';
-// import 'package:latest_payplus_agent/app/modules/eTicket/bus_ticket/views/ticket_preview.dart';
-// import 'package:latest_payplus_agent/app/modules/global_widgets/text_field_widget.dart';
-// import 'package:latest_payplus_agent/app/routes/app_pages.dart';
-// import 'package:latest_payplus_agent/common/Color.dart';
+// import 'package:paystation/app/modules/eTicket/bus_ticket/controllers/bus_ticket_controller.dart';
+// import 'package:paystation/app/modules/eTicket/bus_ticket/views/book_ticket_form.dart';
+// import 'package:paystation/app/modules/eTicket/bus_ticket/views/ticket_preview.dart';
+// import 'package:paystation/app/modules/global_widgets/text_field_widget.dart';
+// import 'package:paystation/app/routes/app_pages.dart';
+// import 'package:paystation/common/Color.dart';
 //
-// import 'package:latest_payplus_agent/common/custom_data.dart';
-// import 'package:latest_payplus_agent/common/ui.dart';
+// import 'package:paystation/common/custom_data.dart';
+// import 'package:paystation/common/ui.dart';
 //
 // class BookTicketFormView extends GetView<BusTicketController> {
 //   @override

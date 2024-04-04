@@ -2,8 +2,8 @@ import 'dart:convert';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
+import 'package:get/get.dart';
 import 'package:paystation/app/modules/bill_payment/controllers/bill_form_controller.dart';
 import 'package:paystation/app/modules/bill_payment/views/Water/dhaka_wasa_bill_view.dart';
 import 'package:paystation/app/modules/global_widgets/block_button_widget.dart';
@@ -75,7 +75,9 @@ class DhakaWasaFormView extends GetView {
                             Image(
                               height: 40,
                               width: 50,
-                              image: NetworkImage(_images == null ? "https://shl.com.bd/uploads/billers/dwasa.png" : _images),
+                              image: NetworkImage(_images == null
+                                  ? "https://shl.com.bd/uploads/billers/dwasa.png"
+                                  : _images),
                             ),
                             SizedBox(
                               width: 10,
@@ -148,9 +150,13 @@ class DhakaWasaFormView extends GetView {
                         var data;
                         var datas;
                         var bill_ref;
-                        var Bill_No = bill_number == '' ? _bill_no : bill_number;
+                        var Bill_No =
+                            bill_number == '' ? _bill_no : bill_number;
                         print('bill numer:  $Bill_No');
-                        var res = getBillDetail(Bill_No, billpayController.isChecked.value, billpayController.refName.value);
+                        var res = getBillDetail(
+                            Bill_No,
+                            billpayController.isChecked.value,
+                            billpayController.refName.value);
                         Ui.customLoaderDialog();
                         res.then((value) => {
                               Get.back(),
@@ -164,19 +170,23 @@ class DhakaWasaFormView extends GetView {
                                   datas = {
                                     "title": _title,
                                     "images": _images,
-                                    "bill_payment_id": bill_ref['bill_payment_id'],
+                                    "bill_payment_id":
+                                        bill_ref['bill_payment_id'],
                                     "bill_refer_id": bill_ref['bill_refer_id'],
                                     "bll_no": data['bill_no'],
                                     "bll_amount": data['bill_amount'],
                                     "bill_vat": data['bill_vat'],
                                     "is_bll_pd": data['is_bill_paid'],
                                     "ekpay_fee": data['ekpay_fee'],
-                                    "bill_total_amount": data['bill_total_amount'],
+                                    "bill_total_amount":
+                                        data['bill_total_amount'],
                                   },
                                   Get.to(DhakaWasaBillView(), arguments: datas)
                                 }
                               else
-                                Get.showSnackbar(Ui.ErrorSnackBar(message: value['message'], title: 'Failed'.tr))
+                                Get.showSnackbar(Ui.ErrorSnackBar(
+                                    message: value['message'],
+                                    title: 'Failed'.tr))
                             });
                       },
                       color: Color(0xFF652981),
@@ -193,7 +203,8 @@ class DhakaWasaFormView extends GetView {
         }));
   }
 
-  Future<Map<dynamic, dynamic>> getBillDetail(String billNumber, dynamic isBillSave, String refName) async {
+  Future<Map<dynamic, dynamic>> getBillDetail(
+      String billNumber, dynamic isBillSave, String refName) async {
     print(billNumber);
     print(isBillSave);
     print(refName);
@@ -213,7 +224,8 @@ class DhakaWasaFormView extends GetView {
 
     // var body = json.encode(data);
 
-    var response = await http.post(Uri.parse(url), headers: headers, body: data);
+    var response =
+        await http.post(Uri.parse(url), headers: headers, body: data);
     var resp = json.decode(response.body);
     print('Bill Detail : $resp');
     return resp;

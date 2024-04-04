@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import 'package:get/get.dart';
 import 'package:paystation/app/modules/bill_payment/controllers/bill_form_controller.dart';
 import 'package:paystation/app/modules/bill_payment/views/Water/khulna_wasa_form_view.dart';
@@ -35,11 +36,11 @@ class FavouriteBillerView extends GetView<BillFormController> {
 
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: const Color(0xFF652981),
+        backgroundColor: Color(0xFF652981),
         title: Text('Favourite Biller'.tr),
         centerTitle: true,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios),
+          icon: Icon(Icons.arrow_back_ios),
           onPressed: () => Get.offAllNamed(Routes.BILL_PAYMENT),
         ),
       ),
@@ -60,7 +61,9 @@ class FavouriteBillerView extends GetView<BillFormController> {
                 if (billpayController.favBillerLoaded.isTrue) {
                   if (billpayController.favBillList.value.result == 'success') {
                     return Column(
-                      children: List.generate(billpayController.favBillList.value.data!.length, (index) {
+                      children: List.generate(
+                          billpayController.favBillList.value.data!.length,
+                          (index) {
                         return Padding(
                           padding: const EdgeInsets.all(8.0),
                           child: Card(
@@ -68,26 +71,66 @@ class FavouriteBillerView extends GetView<BillFormController> {
                             child: InkWell(
                               onTap: () {
                                 var data = {
-                                  "title": billpayController.favBillList.value.data![index].name.toString(),
-                                  "images": billpayController.favBillList.value.data![index].image.toString(),
-                                  "bill_no": billpayController.favBillList.value.data![index].saved_bill_no.toString(),
+                                  "title": billpayController
+                                      .favBillList.value.data![index].name
+                                      .toString(),
+                                  "images": billpayController
+                                      .favBillList.value.data![index].image
+                                      .toString(),
+                                  "bill_no": billpayController.favBillList.value
+                                      .data![index].saved_bill_no
+                                      .toString(),
                                   // "nick_name": billpayController.favBillList.value
                                   //     .data![index].saved_nick_name
                                   //     .toString(),
                                 };
 
-                                if (billpayController.favBillList.value.data![index].bill_code.toString() == 'desco_postpaid') {
-                                  Get.toNamed(Routes.Desco_Postpaid_List_View, arguments: data);
-                                } else if (billpayController.favBillList.value.data![index].bill_code.toString() == 'dpdc_postpaid') {
-                                  Get.toNamed(Routes.DPDC_Postpaid_From_View, arguments: data);
-                                } else if (billpayController.favBillList.value.data![index].bill_code.toString() == 'west_zone_postpaid') {
-                                  Get.toNamed(Routes.Westzone_Postpaid_From_View, arguments: data);
-                                } else if (billpayController.favBillList.value.data![index].bill_code.toString() == 'dhaka_wasa') {
-                                  Get.toNamed(Routes.Dhaka_Wasa_From_View, arguments: data);
-                                } else if (billpayController.favBillList.value.data![index].bill_code.toString() == 'khulna_wasa') {
+                                if (billpayController.favBillList.value
+                                        .data![index].bill_code
+                                        .toString() ==
+                                    'desco_postpaid') {
+                                  Get.toNamed(Routes.Desco_Postpaid_List_View,
+                                      arguments: data);
+                                } else if (billpayController.favBillList.value
+                                        .data![index].bill_code
+                                        .toString() ==
+                                    'dpdc_postpaid') {
+                                  Get.toNamed(Routes.DPDC_Postpaid_From_View,
+                                      arguments: data);
+                                }  else if (billpayController.favBillList.value
+                                    .data![index].bill_code
+                                    .toString() ==
+                                    'bpdb_prepaid') {
+
+                                  billpayController.meterNo.value = billpayController.favBillList.value
+                                      .data![index].saved_bill_no;
+                                  print("saved bill is ${billpayController.meterNo.value}");
+                                  Get.toNamed(Routes.BPDBFORMVIEW,
+                                      arguments: data);
+                                } else if (billpayController.favBillList.value
+                                        .data![index].bill_code
+                                        .toString() ==
+                                    'west_zone_postpaid') {
+                                  Get.toNamed(
+                                      Routes.Westzone_Postpaid_From_View,
+                                      arguments: data);
+                                } else if (billpayController.favBillList.value
+                                        .data![index].bill_code
+                                        .toString() ==
+                                    'dhaka_wasa') {
+                                  Get.toNamed(Routes.Dhaka_Wasa_From_View,
+                                      arguments: data);
+                                } else if (billpayController.favBillList.value
+                                        .data![index].bill_code
+                                        .toString() ==
+                                    'khulna_wasa') {
                                   Get.to(KhulnaWasaFormView(), arguments: data);
-                                } else if (billpayController.favBillList.value.data![index].bill_code.toString() == 'rajshahi_wasa') {
-                                  Get.to(RajshahiWasaFormView(), arguments: data);
+                                } else if (billpayController.favBillList.value
+                                        .data![index].bill_code
+                                        .toString() ==
+                                    'rajshahi_wasa') {
+                                  Get.to(RajshahiWasaFormView(),
+                                      arguments: data);
                                 }
                               },
                               child: Container(
@@ -96,7 +139,8 @@ class FavouriteBillerView extends GetView<BillFormController> {
                                 child: Padding(
                                   padding: const EdgeInsets.all(5.0),
                                   child: Row(
-                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
                                     children: [
                                       Expanded(
                                         flex: 4,
@@ -107,46 +151,82 @@ class FavouriteBillerView extends GetView<BillFormController> {
                                               Container(
                                                 decoration: BoxDecoration(
                                                   color: Colors.grey.shade100,
-                                                  borderRadius: BorderRadius.circular(50),
+                                                  borderRadius:
+                                                      BorderRadius.circular(50),
                                                 ),
                                                 child: Padding(
-                                                  padding: const EdgeInsets.all(8.0),
+                                                  padding:
+                                                      const EdgeInsets.all(8.0),
                                                   child: Image.network(
-                                                    billpayController.favBillList.value.data![index].image,
+                                                    billpayController
+                                                        .favBillList
+                                                        .value
+                                                        .data![index]
+                                                        .image,
                                                     height: 45,
                                                     width: 45,
                                                   ),
                                                 ),
                                               ),
-                                              const SizedBox(
+                                              SizedBox(
                                                 width: 10,
                                               ),
                                               Column(
-                                                crossAxisAlignment: CrossAxisAlignment.start,
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.start,
                                                 children: [
                                                   Text(
-                                                    billpayController.favBillList.value.data![index].name == null ? '' : billpayController.favBillList.value.data![index].name,
-                                                    style: const TextStyle(
+                                                    billpayController
+                                                                .favBillList
+                                                                .value
+                                                                .data![index]
+                                                                .name ==
+                                                            null
+                                                        ? ''
+                                                        : billpayController
+                                                            .favBillList
+                                                            .value
+                                                            .data![index]
+                                                            .name,
+                                                    style: TextStyle(
                                                       fontSize: 16,
                                                     ),
                                                   ),
-                                                  const SizedBox(
+                                                  SizedBox(
                                                     height: 3,
                                                   ),
                                                   Text(
-                                                    "Acc No : " + billpayController.favBillList.value.data![index].saved_bill_no.toString() == null
+                                                    "Acc No : " +
+                                                                billpayController
+                                                                    .favBillList
+                                                                    .value
+                                                                    .data![
+                                                                        index]
+                                                                    .saved_bill_no
+                                                                    .toString() ==
+                                                            null
                                                         ? ''
-                                                        : billpayController.favBillList.value.data![index].saved_bill_no.toString(),
-                                                    style: const TextStyle(
+                                                        : billpayController
+                                                            .favBillList
+                                                            .value
+                                                            .data![index]
+                                                            .saved_bill_no
+                                                            .toString(),
+                                                    style: TextStyle(
                                                       fontSize: 12,
                                                     ),
                                                   ),
-                                                  const SizedBox(
+                                                  SizedBox(
                                                     height: 5,
                                                   ),
                                                   Text(
-                                                    "Ref : " + billpayController.favBillList.value.data![index].saved_nick_name,
-                                                    style: const TextStyle(
+                                                    "Ref : " +
+                                                        billpayController
+                                                            .favBillList
+                                                            .value
+                                                            .data![index]
+                                                            .saved_nick_name,
+                                                    style: TextStyle(
                                                       fontSize: 12,
                                                     ),
                                                   ),
@@ -160,7 +240,13 @@ class FavouriteBillerView extends GetView<BillFormController> {
                                           flex: 1,
                                           child: GestureDetector(
                                             onTap: () {
-                                              billpayController.bill_id.value = billpayController.favBillList.value.data![index].saved_bill_id.toString();
+                                              billpayController.bill_id.value =
+                                                  billpayController
+                                                      .favBillList
+                                                      .value
+                                                      .data![index]
+                                                      .saved_bill_id
+                                                      .toString();
 
                                               billpayController.DeleteBiller();
                                             },
@@ -196,9 +282,11 @@ class FavouriteBillerView extends GetView<BillFormController> {
                             SizedBox(height: Get.size.height * 0.05),
                             Text(
                               'Your favorites list is empty'.tr,
-                              style: TextStyle(fontSize: 16, color: AppColors.homeTextColor3),
+                              style: TextStyle(
+                                  fontSize: 16,
+                                  color: AppColors.homeTextColor3),
                             ),
-                            const SizedBox(
+                            SizedBox(
                               height: 10,
                             ),
                             GestureDetector(
@@ -207,7 +295,7 @@ class FavouriteBillerView extends GetView<BillFormController> {
                                 },
                                 child: Text(
                                   'Back To Home'.tr,
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 14,
                                     color: Color(0xFF652981),
                                   ),

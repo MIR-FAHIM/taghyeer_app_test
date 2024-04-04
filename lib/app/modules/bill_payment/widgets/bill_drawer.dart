@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_switch/flutter_switch.dart';
 import 'package:get/get.dart';
 import 'package:paystation/app/modules/global_widgets/drawer_link_widget.dart';
 import 'package:paystation/app/routes/app_pages.dart';
@@ -15,9 +16,9 @@ class BillDrawer extends StatelessWidget {
               child: Center(
             child: Text(
               'Pay Plus'.tr,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 35,
-                color: const Color(0xFF652981),
+                color: Color(0xFF652981),
               ),
             ),
           )),
@@ -45,7 +46,7 @@ class BillDrawer extends StatelessWidget {
           //     Get.offAndToNamed(Routes.CHECK_PHONE_NUMBER);
           //   },
           // ),
-          const SizedBox(
+          SizedBox(
             height: 5,
           ),
         ],

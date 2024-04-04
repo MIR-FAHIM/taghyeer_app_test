@@ -21,7 +21,7 @@ class SettingsService extends GetxService {
         floatingActionButtonTheme: FloatingActionButtonThemeData(elevation: 0, foregroundColor: Color(0xFF652981)),
         scaffoldBackgroundColor: Colors.white,
         brightness: Brightness.light,
-        accentColor: Color(0xFF652981),
+
         dividerColor: Colors.grey.shade800,
         focusColor: Color(0xFF652981),
         hintColor: Colors.grey,

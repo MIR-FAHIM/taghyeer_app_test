@@ -7,16 +7,19 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:paystation/app/api_providers/api_url.dart';
 import 'package:paystation/app/modules/bill_payment/controllers/bill_form_controller.dart';
+import 'package:paystation/app/modules/bill_payment/controllers/bill_payment_controller.dart';
 import 'package:paystation/app/modules/global_widgets/block_button_widget.dart';
 import 'package:paystation/app/modules/global_widgets/text_field_widget.dart';
 import 'package:paystation/app/routes/app_pages.dart';
 import 'package:paystation/app/services/auth_service.dart';
+import 'package:paystation/app/services/settings_service.dart';
 import 'package:paystation/common/Color.dart';
+import 'package:paystation/common/loader/full_screen_loader.dart';
 import 'package:paystation/common/ui.dart';
-
 
 class RebPostpaidFormView extends GetView {
   BillFormController billpayController = Get.put(BillFormController());
+  BillPaymentController billpaymentController = Get.put(BillPaymentController());
   @override
   Widget build(BuildContext context) {
     final _size = Get.size;
@@ -184,10 +187,10 @@ class RebPostpaidFormView extends GetView {
                       hintText: "Enter Mobile No".tr,
                       onChanged: (value) {
 
-                        mobile_number = value;
+                          mobile_number = value;
 
-                        billpayController.mobileController.value.text =
-                            mobile_number;
+                          billpayController.mobileController.value.text =
+                              mobile_number;
 
 
                       },
@@ -228,17 +231,17 @@ class RebPostpaidFormView extends GetView {
                     //     : Container(),
                     billpayController.isChecked.value == true
                         ? TextFieldWidget(
-                      // keyboardType: numberFormatSymbols,
-                      labelText: "Reference Name".tr,
-                      hintText: "Enter Reference Name".tr,
-                      onChanged: (value) {
-                        billpayController.refName.value = value;
-                      },
+                            // keyboardType: numberFormatSymbols,
+                            labelText: "Reference Name".tr,
+                            hintText: "Enter Reference Name".tr,
+                            onChanged: (value) {
+                              billpayController.refName.value = value;
+                            },
 
-                      // keyboardType: TextInputType.,
-                      iconData: null,
-                      imageData: 'assets/bill/Rosid.png',
-                    )
+                            // keyboardType: TextInputType.,
+                            iconData: null,
+                            imageData: 'assets/bill/Rosid.png',
+                          )
                         : Container(),
 
 
@@ -306,26 +309,33 @@ class RebPostpaidFormView extends GetView {
                           print('bill numer:  $Bill_No');
                           var res = getBillDetail(
                             mobile: mobile_number,
-                            billNumber: bill_number,
+                            billNumber:  bill_number, //1023115691667
                             isBillSave: billpayController.isChecked.value,
                             refName: billpayController.refName.value,
                           );
-                          Ui.customLoaderDialog();
+                          CustomFullScreenLoader.openLoadingDialog(
+                              "Loading....", "assets/animation/docer_processing.json");
                           res.then((value) => {
-                            Get.back(),
+
+                            CustomFullScreenLoader.stoploader(),
                             result = value['result'],
                             print("hle bro+++++++ ${value['result']}"),
                             if (value['result'] == 'success')
+
                               {
+                                billpaymentController.billPaymentChargePreview(
+
+                                  bill_payment_id:value['bill_ref']['bill_payment_id'],
+
+                                  bill_refer_id: value['bill_ref']['bill_refer_id'],
+                                ),
                                 data = value['data'],
                                 bill_ref = value['bill_ref'],
-                                // Ui.SuccessSnackBar(message: value['result']),
-                                // print(data['bllr_accno']),
                                 datas = {
                                   "title": _title,
                                   "images": _images,
                                   "bill_payment_id":
-                                  bill_ref['bill_payment_id'],
+                                   bill_ref['bill_payment_id'],
                                   "bill_refer_id": bill_ref['bill_refer_id'],
                                   "bll_no": data['bill_no'],
                                   "bllr_accno": Bill_No,
@@ -342,11 +352,13 @@ class RebPostpaidFormView extends GetView {
                                 },
                                 Get.toNamed(Routes.Reb_Postpaid_Bill_View,
                                     arguments: datas)
-                              }
-                            else
+                              } else {
                               Get.showSnackbar(Ui.ErrorSnackBar(
                                   message: value['message'],
                                   title: 'error'.tr))
+                          }
+
+
                           });
                         }else{
                           Get.showSnackbar(Ui.ErrorSnackBar(
@@ -371,14 +383,13 @@ class RebPostpaidFormView extends GetView {
 
   Future<Map<dynamic, dynamic>> getBillDetail(
       {String? mobile,
-        String? billNumber,
-        dynamic isBillSave,
-        String? refName}) async {
+      String? billNumber,
+      dynamic isBillSave,
+      String? refName}) async {
     Map data = {
       'bill_no': billpayController.billAccountController.value.text,
       'bill_month': billpayController.selectedMonth.value.toString(),
       'bill_year': billpayController.selectedYear.value.toString(),
-
       "biller_mobile_no": billpayController.mobileController.value.text,
     };
     print("my bill details ${data.toString()}");
@@ -396,7 +407,7 @@ class RebPostpaidFormView extends GetView {
     // var body = json.encode(data);
 
     var response =
-    await http.post(Uri.parse(url), headers: headers, body: data);
+        await http.post(Uri.parse(url), headers: headers, body: data);
     var resp = json.decode(response.body);
     print('Bill Detail : $resp');
     return resp;
@@ -421,8 +432,8 @@ class MonthList extends StatelessWidget {
         Column(
           children: months
               .map((month) => ListTile(
-            title: Text(month),
-          ))
+                    title: Text(month),
+                  ))
               .toList(),
         ),
       ],

@@ -13,7 +13,6 @@ import 'package:paystation/app/services/auth_service.dart';
 import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';
 
-
 class NescoPostpaidBillView extends GetView<BillPaymentController> {
   final _size = Get.size;
   @override
