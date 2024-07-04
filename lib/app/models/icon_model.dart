@@ -9,7 +9,8 @@ import 'package:paystation/app/modules/Sales/views/fast_sale.dart';
 import 'package:paystation/app/modules/contacts_list/contact_list_view.dart';
 import 'package:paystation/app/modules/eTicket/views/bus_ticket/views/bus_ticket_web_view.dart';
 import 'package:paystation/app/modules/expense/expense_dashboard.dart';
-import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
+import 'package:paystation/common/ui.dart';
 
 class IconModel {
   String? title;
@@ -28,14 +29,14 @@ List<IconModel> iconButtonData = [
       }),
   IconModel(
       title: 'Mobile Recharge',
-      image: "assets/images/phone.png",
+      image: "assets/device.png",
       press: () {
         // Get.offNamed(Routes.RECHARGE);
         Get.toNamed(Routes.RECHARGE);
       }),
   IconModel(
       title: 'Bill Payment',
-      image: "assets/images/list.png",
+      image: "assets/bill.png",
       press: () {
         Get.toNamed(Routes.BILL_PAYMENT);
       }),
@@ -47,14 +48,16 @@ List<IconModel> iconButtonData = [
       }),
   IconModel(
       title: 'Sales',
-      image: "assets/images/cart.png",
+      image: "assets/sell.png",
       press: () {
-        Get.toNamed(Routes.SALES);
+        Get.showSnackbar(Ui.ErrorSnackBar(
+            message: "Upcoming....", title: 'Error'.tr));
+       // Get.toNamed(Routes.SALES);
         // Get.to(SalePage());
       }),
   IconModel(
       title: 'EMI',
-      image: "assets/images/taka.png",
+      image: "assets/emi.png",
       press: () {
         Get.toNamed(Routes.CREATEEMI);
         // Get.to(SalePage());
@@ -63,6 +66,8 @@ List<IconModel> iconButtonData = [
       title: 'My shop',
       image: "assets/images/shop.png",
       press: () {
+        Get.showSnackbar(Ui.ErrorSnackBar(
+            message: "Upcoming....", title: 'Error'.tr));
         // Get.toNamed(Routes.Due_DashBoard);
       }),
 ];
@@ -173,7 +178,7 @@ List<IconModel> eticket = [
   }),
   IconModel(title: 'Launch', image: "assets/eticket/ship.png", press: () {}),
   IconModel(title: 'Movie', image: "assets/eticket/movie.png", press: () {}),
-  IconModel(title: 'Train', image: "assets/eticket/train.png", press: () {}),
+ // IconModel(title: 'Train', image: "assets/eticket/train.png", press: () {}),
 ];
 
 List<IconModel> waterBill = [

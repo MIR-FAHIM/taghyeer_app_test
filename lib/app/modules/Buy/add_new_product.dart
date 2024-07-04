@@ -24,7 +24,7 @@ class AddNewProduct extends GetWidget<SignupController> {
         appBar: PreferredSize(
           preferredSize: const Size(65, 65),
           child: AppBar(
-            backgroundColor: const Color(0xFF652981),
+            backgroundColor:  AppColors.themeAppColor,
             centerTitle: true,
             title: Text('Product Description'.tr),
             elevation: 0,
@@ -148,7 +148,7 @@ class AddNewProduct extends GetWidget<SignupController> {
                                 //   }
                                 // },
 
-                                cursorColor: const Color(0xFF652981),
+                                cursorColor:  AppColors.themeAppColor,
                                 decoration: InputDecoration(
                                     hintText: "Enter Product Name".tr,
                                     border: InputBorder.none),
@@ -199,7 +199,7 @@ class AddNewProduct extends GetWidget<SignupController> {
                                 //   }
                                 // },
 
-                                cursorColor: const Color(0xFF652981),
+                                cursorColor:  AppColors.themeAppColor,
                                 decoration: InputDecoration(
                                     hintText: "Enter Stock Amount".tr,
                                     border: InputBorder.none),
@@ -250,7 +250,7 @@ class AddNewProduct extends GetWidget<SignupController> {
                                 //   }
                                 // },
 
-                                cursorColor: const Color(0xFF652981),
+                                cursorColor:  AppColors.themeAppColor,
                                 decoration: InputDecoration(
                                     hintText: "Enter Sell Price".tr,
                                     border: InputBorder.none),
@@ -301,7 +301,7 @@ class AddNewProduct extends GetWidget<SignupController> {
                                 //   }
                                 // },
 
-                                cursorColor: const Color(0xFF652981),
+                                cursorColor:  AppColors.themeAppColor,
                                 decoration: InputDecoration(
                                     hintText: "Enter Buy Price".tr,
                                     border: InputBorder.none),
@@ -374,7 +374,7 @@ class AddNewProduct extends GetWidget<SignupController> {
                                       borderRadius: BorderRadius.circular(10),
                                       boxShadow: [
                                         BoxShadow(
-                                            color: const Color(0xFF652981)
+                                            color:  AppColors.themeAppColor
                                                 .withOpacity(0.2),
                                             blurRadius: 2,
                                             offset: const Offset(0, 2)),
@@ -441,7 +441,7 @@ class AddNewProduct extends GetWidget<SignupController> {
                                       borderRadius: BorderRadius.circular(10),
                                       boxShadow: [
                                         BoxShadow(
-                                            color: const Color(0xFF652981)
+                                            color:  AppColors.themeAppColor
                                                 .withOpacity(0.2),
                                             blurRadius: 2,
                                             offset: const Offset(0, 2)),
@@ -506,7 +506,7 @@ class AddNewProduct extends GetWidget<SignupController> {
                                       borderRadius: BorderRadius.circular(10),
                                       boxShadow: [
                                         BoxShadow(
-                                            color: const Color(0xFF652981)
+                                            color:  AppColors.themeAppColor
                                                 .withOpacity(0.2),
                                             blurRadius: 2,
                                             offset: const Offset(0, 2)),
@@ -572,7 +572,7 @@ class AddNewProduct extends GetWidget<SignupController> {
                                       borderRadius: BorderRadius.circular(10),
                                       boxShadow: [
                                         BoxShadow(
-                                            color: const Color(0xFF652981)
+                                            color:  AppColors.themeAppColor
                                                 .withOpacity(0.4),
                                             blurRadius: 2,
                                             offset: const Offset(1, 2)),
@@ -623,7 +623,7 @@ class AddNewProduct extends GetWidget<SignupController> {
                                           //   }
                                           // },
 
-                                          cursorColor: const Color(0xFF652981),
+                                          cursorColor:  AppColors.themeAppColor,
                                           decoration: InputDecoration(
                                               hintText:
                                                   "Enter Minimum Stock Alert"
@@ -651,7 +651,7 @@ class AddNewProduct extends GetWidget<SignupController> {
                                       borderRadius: BorderRadius.circular(10),
                                       boxShadow: [
                                         BoxShadow(
-                                            color: const Color(0xFF652981)
+                                            color:  AppColors.themeAppColor
                                                 .withOpacity(0.4),
                                             blurRadius: 2,
                                             offset: const Offset(1, 2)),
@@ -702,7 +702,7 @@ class AddNewProduct extends GetWidget<SignupController> {
                                           //   }
                                           // },
 
-                                          cursorColor: const Color(0xFF652981),
+                                          cursorColor:  AppColors.themeAppColor,
                                           decoration: InputDecoration(
                                               hintText:
                                                   "Enter Vat Percentage".tr,
@@ -826,7 +826,7 @@ class AddNewProduct extends GetWidget<SignupController> {
                                 width: _size.width,
                                 height: _size.width * .1,
                                 decoration: Ui.getBoxDecoration(
-                                    color: const Color(0xFF652981), radius: 10),
+                                    color:  AppColors.themeAppColor, radius: 10),
                                 child: Center(
                                   child: Padding(
                                     padding: const EdgeInsets.only(left: 5),

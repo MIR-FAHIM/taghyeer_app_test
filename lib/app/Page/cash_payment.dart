@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:paystation/common/Color.dart';
 
 class CashPayPage extends StatelessWidget {
   final _size = Get.size;
@@ -11,7 +12,7 @@ class CashPayPage extends StatelessWidget {
         appBar: PreferredSize(
           preferredSize: Size(65, 65),
           child: AppBar(
-            backgroundColor: Color(0xFF652981),
+            backgroundColor: AppColors.themeAppColor,
             centerTitle: true,
             title: Text('Hand Cash'.tr),
             elevation: 0,

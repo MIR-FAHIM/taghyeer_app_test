@@ -29,7 +29,7 @@ class TransactionWidget extends GetWidget<InboxController> {
                       child: Container(
                         width: Get.size.width * .18,
                         decoration: Ui.getBoxDecoration(
-                          color: controller.selectedType.value == 0 ? const Color(0xFF652981) : Colors.white,
+                          color: controller.selectedType.value == 0 ?  AppColors.themeAppColor : Colors.white,
                           radius: 8,
                         ),
                         child: Center(
@@ -59,7 +59,7 @@ class TransactionWidget extends GetWidget<InboxController> {
                             child: Container(
                               width: Get.size.width * .45,
                               decoration: Ui.getBoxDecoration(
-                                color: controller.selectedType.value == controller.transactionType[index].id! ? Color(0xFF652981) : Colors.white,
+                                color: controller.selectedType.value == controller.transactionType[index].id! ? AppColors.themeAppColor : Colors.white,
                                 radius: 8,
                               ),
                               child: Center(

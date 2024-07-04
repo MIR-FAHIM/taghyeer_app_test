@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/custom_data.dart';
 import 'package:paystation/common/ui.dart';
 
@@ -11,7 +12,7 @@ class BillDetailsView extends GetView<BillDetailsController> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: const Color(0xFF652981),
+        backgroundColor:  AppColors.themeAppColor,
         title: Text('Bill Details'.tr),
         centerTitle: true,
       ),

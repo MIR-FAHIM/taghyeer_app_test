@@ -54,6 +54,7 @@ class AuthService extends GetxService {
       currentUser.value = CustomerModel.fromJson(await _box.read('current_user'));
     }
     print('customer data: ${currentUser.value.customerName}');
+    print('customer data: ${currentUser.value.id}');
   }
 
   Future removeCurrentUser() async {

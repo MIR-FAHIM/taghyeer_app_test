@@ -4,8 +4,8 @@ import 'package:paystation/app/modules/auth/signup/controllers/signup_controller
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:paystation/common/Color.dart';
 import 'package:permission_handler/permission_handler.dart';
-
 
 class NidVerificationWidget extends GetWidget<SignupController> {
   RangeValues _currentRangeValues = const RangeValues(0, 12);
@@ -15,13 +15,18 @@ class NidVerificationWidget extends GetWidget<SignupController> {
       return Column(
         children: [
           Container(
-            padding: const EdgeInsets.only(top: 10, bottom: 14, left: 20, right: 20),
-            margin: const EdgeInsets.only(left: 15, right: 15, top: 10, bottom: 10),
+            padding:
+                const EdgeInsets.only(top: 10, bottom: 14, left: 20, right: 20),
+            margin:
+                const EdgeInsets.only(left: 15, right: 15, top: 10, bottom: 10),
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(10),
               boxShadow: [
-                BoxShadow(color: const Color(0xFF652981).withOpacity(0.2), blurRadius: 2, offset: const Offset(0, 2)),
+                BoxShadow(
+                    color: AppColors.themeAppColor.withOpacity(0.2),
+                    blurRadius: 2,
+                    offset: const Offset(0, 2)),
               ],
               //   border: Border.all(color: Get.theme.focusColor.withOpacity(0.05))
             ),
@@ -38,19 +43,7 @@ class NidVerificationWidget extends GetWidget<SignupController> {
                 ),
                 GestureDetector(
                   onTap: () async {
-
-
-
-
-                      showPopup(context, 'nid_front');
-
-
-
-
-
-
-
-
+                    showPopup(context, 'nid_front');
                   },
                   child: controller.userData.value.nid_front != null
                       ? ClipRRect(
@@ -76,7 +69,9 @@ class NidVerificationWidget extends GetWidget<SignupController> {
                                 bottom: 10,
                                 right: 80,
                                 child: Container(
-                                  decoration: BoxDecoration(color: const Color(0xFF652981), borderRadius: BorderRadius.circular(50)),
+                                  decoration: BoxDecoration(
+                                      color: AppColors.themeAppColor,
+                                      borderRadius: BorderRadius.circular(50)),
                                   child: const Padding(
                                     padding: EdgeInsets.all(8.0),
                                     child: Icon(
@@ -92,13 +87,18 @@ class NidVerificationWidget extends GetWidget<SignupController> {
             ),
           ),
           Container(
-            padding: const EdgeInsets.only(top: 10, bottom: 14, left: 20, right: 20),
-            margin: const EdgeInsets.only(left: 15, right: 15, top: 10, bottom: 10),
+            padding:
+                const EdgeInsets.only(top: 10, bottom: 14, left: 20, right: 20),
+            margin:
+                const EdgeInsets.only(left: 15, right: 15, top: 10, bottom: 10),
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(10),
               boxShadow: [
-                BoxShadow(color: const Color(0xFF652981).withOpacity(0.2), blurRadius: 2, offset: const Offset(0, 2)),
+                BoxShadow(
+                    color: AppColors.themeAppColor.withOpacity(0.2),
+                    blurRadius: 2,
+                    offset: const Offset(0, 2)),
               ],
               //   border: Border.all(color: Get.theme.focusColor.withOpacity(0.05))
             ),
@@ -143,7 +143,9 @@ class NidVerificationWidget extends GetWidget<SignupController> {
                                 bottom: 10,
                                 right: 80,
                                 child: Container(
-                                  decoration: BoxDecoration(color: const Color(0xFF652981), borderRadius: BorderRadius.circular(50)),
+                                  decoration: BoxDecoration(
+                                      color: AppColors.themeAppColor,
+                                      borderRadius: BorderRadius.circular(50)),
                                   child: const Padding(
                                     padding: EdgeInsets.all(8.0),
                                     child: Icon(
@@ -165,7 +167,7 @@ class NidVerificationWidget extends GetWidget<SignupController> {
           //     color: Colors.white,
           //     borderRadius: BorderRadius.circular(10),
           //     boxShadow: [
-          //       BoxShadow(color: const Color(0xFF652981).withOpacity(0.2), blurRadius: 2, offset: const Offset(0, 2)),
+          //       BoxShadow(color: const AppColors.themeAppColor.withOpacity(0.2), blurRadius: 2, offset: const Offset(0, 2)),
           //     ],
           //     //   border: Border.all(color: Get.theme.focusColor.withOpacity(0.05))
           //   ),
@@ -210,7 +212,7 @@ class NidVerificationWidget extends GetWidget<SignupController> {
           //                       bottom: 10,
           //                       right: 80,
           //                       child: Container(
-          //                         decoration: BoxDecoration(color: const Color(0xFF652981), borderRadius: BorderRadius.circular(50)),
+          //                         decoration: BoxDecoration(color: const AppColors.themeAppColor, borderRadius: BorderRadius.circular(50)),
           //                         child: const Padding(
           //                           padding: EdgeInsets.all(8.0),
           //                           child: Icon(
@@ -236,7 +238,8 @@ class NidVerificationWidget extends GetWidget<SignupController> {
         width: double.infinity,
         decoration: BoxDecoration(
           color: Get.theme.scaffoldBackgroundColor,
-          borderRadius: const BorderRadius.only(topLeft: Radius.circular(30), topRight: Radius.circular(30)),
+          borderRadius: const BorderRadius.only(
+              topLeft: Radius.circular(30), topRight: Radius.circular(30)),
         ),
         child: Wrap(
           children: <Widget>[
@@ -316,7 +319,9 @@ class NidVerificationWidget extends GetWidget<SignupController> {
               width: double.infinity,
               decoration: BoxDecoration(
                 color: Get.theme.scaffoldBackgroundColor,
-                borderRadius: const BorderRadius.only(topLeft: Radius.circular(30), topRight: Radius.circular(30)),
+                borderRadius: const BorderRadius.only(
+                    topLeft: Radius.circular(30),
+                    topRight: Radius.circular(30)),
               ),
               child: Wrap(
                 children: <Widget>[
@@ -324,14 +329,8 @@ class NidVerificationWidget extends GetWidget<SignupController> {
                       leading: const Icon(Icons.photo_library),
                       title: Text('Photo Library'.tr),
                       onTap: () {
-
-
-
-                          controller.getImageAndroid13(ImageSource.gallery, type);
-                          Get.back();
-
-
-
+                        controller.getImageAndroid13(ImageSource.gallery, type);
+                        Get.back();
                       }),
                   ListTile(
                     leading: const Icon(Icons.photo_camera),

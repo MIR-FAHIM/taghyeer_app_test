@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
+import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/helper.dart';
 import 'package:paystation/common/ui.dart';
 
@@ -13,7 +14,7 @@ class NumberCheckView extends GetView<NumberCheckController> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: const Color(0xFF652981),
+        backgroundColor:  AppColors.themeAppColor,
         title: Text('Number Check'.tr),
         centerTitle: true,
       ),
@@ -51,7 +52,7 @@ class NumberCheckView extends GetView<NumberCheckController> {
                                           'assets/images/user.png',
                                           height: 50,
                                           width: 50,
-                                          color: const Color(0xFF652981),
+                                          color:  AppColors.themeAppColor,
                                         ),
                                         Container(
                                           width: _size.width * .5,
@@ -62,20 +63,20 @@ class NumberCheckView extends GetView<NumberCheckController> {
                                               controller.number.value = input;
                                             },
                                             validator: (input) => input!.length < 11 ? 'Please provide valid phone number' : null,
-                                            style: const TextStyle(
+                                            style:  TextStyle(
                                               fontSize: 20.0,
-                                              color: const Color(0xFF652981),
+                                              color:  AppColors.themeAppColor,
                                             ),
                                             obscureText: false,
                                             textAlign: TextAlign.start,
-                                            cursorColor: const Color(0xFF652981),
-                                            decoration: const InputDecoration(
+                                            cursorColor:  AppColors.themeAppColor,
+                                            decoration:  InputDecoration(
                                               hintText: '01xxxxxxxxx',
                                               hintStyle: TextStyle(
                                                 fontSize: 20,
                                                 color: Colors.grey,
                                               ),
-                                              focusColor: Color(0xFF652981),
+                                              focusColor: AppColors.themeAppColor,
                                               border: OutlineInputBorder(borderSide: BorderSide.none),
                                               focusedBorder: OutlineInputBorder(borderSide: BorderSide.none),
                                               enabledBorder: OutlineInputBorder(borderSide: BorderSide.none),
@@ -90,10 +91,10 @@ class NumberCheckView extends GetView<NumberCheckController> {
                                       onPressed: () {
                                         controller.getRechargeReport(controller.number.value);
                                       },
-                                      icon: const Icon(
+                                      icon:  Icon(
                                         Icons.arrow_forward,
                                         size: 30,
-                                        color: Color(0xFF652981),
+                                        color: AppColors.themeAppColor,
                                       ),
                                     ),
                                   )
@@ -196,9 +197,9 @@ class NumberCheckView extends GetView<NumberCheckController> {
                                             controller.rechargeReport.value.data![index].status!.toLowerCase() == 'failed'
                                                 ? '- ৳ ${controller.rechargeReport.value.data![index].rechargeAmount!}'
                                                 : '৳ ${controller.rechargeReport.value.data![index].rechargeAmount!}',
-                                            style: const TextStyle(
+                                            style:  TextStyle(
                                               fontSize: 18,
-                                              color: const Color(0xFF652981),
+                                              color:  AppColors.themeAppColor,
                                             ),
                                           ),
                                           Text(

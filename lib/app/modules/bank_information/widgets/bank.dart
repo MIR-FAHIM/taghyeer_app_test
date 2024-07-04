@@ -4,6 +4,7 @@ import 'package:paystation/app/modules/bank_information/controllers/bank_informa
 import 'package:paystation/app/modules/global_widgets/drop_down_search_widget.dart';
 import 'package:paystation/app/modules/global_widgets/text_field_widget.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/custom_data.dart';
 
 class BankWidget extends GetWidget<BankInformationController> {
@@ -13,17 +14,17 @@ class BankWidget extends GetWidget<BankInformationController> {
       return Column(
         children: [
           Padding(
-            padding: const EdgeInsets.all(15.0),
+            padding: const EdgeInsets.all(4.0),
             child: Card(
               elevation: 2,
               child: SizedBox(
-                height: size.width * .26,
+                height: size.width * .22,
                 width: size.width,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Padding(
-                      padding: const EdgeInsets.only(left: 10.0, top: 8),
+                      padding: const EdgeInsets.only(left: 10.0, top: 4),
                       child: Text(
                         "Account Holder Name".tr,
                         style: const TextStyle(
@@ -36,16 +37,16 @@ class BankWidget extends GetWidget<BankInformationController> {
                       width: size.width,
                       child: TextFormField(
                         keyboardType: TextInputType.text,
-                        controller: controller.bankAccountController,
+                        controller: controller.bankAccountController.value,
                         autofocus: true,
                         validator: (input) => input!.isNotEmpty ? "This field is required".tr : null,
                         obscureText: false,
                         textAlign: TextAlign.start,
-                        cursorColor: const Color(0xFF652981),
+                        cursorColor:  AppColors.themeAppColor,
                         decoration: InputDecoration(
                           hintText: "Enter Account Holder Name".tr,
                           hintStyle: TextStyle(fontSize: 13),
-                          focusColor: const Color(0xFF652981),
+                          focusColor:  AppColors.themeAppColor,
                           border: const OutlineInputBorder(borderSide: BorderSide.none),
                           focusedBorder: const OutlineInputBorder(borderSide: BorderSide.none),
                           enabledBorder: const OutlineInputBorder(borderSide: BorderSide.none),
@@ -58,11 +59,11 @@ class BankWidget extends GetWidget<BankInformationController> {
             ),
           ),
           Padding(
-            padding: const EdgeInsets.all(15.0),
+            padding: const EdgeInsets.all(4.0),
             child: Card(
               elevation: 2,
               child: SizedBox(
-                height: size.width * .24,
+                height: size.width * .22,
                 width: size.width,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -80,17 +81,17 @@ class BankWidget extends GetWidget<BankInformationController> {
                     SizedBox(
                       width: size.width,
                       child: TextFormField(
-                        keyboardType: TextInputType.phone,
-                        controller: controller.accountNoController,
+                        keyboardType: TextInputType.number,
+                        controller: controller.accountNoController.value,
                         autofocus: true,
                         validator: (input) => input!.isNotEmpty ? "This field is required".tr : null,
                         obscureText: false,
                         textAlign: TextAlign.start,
-                        cursorColor: const Color(0xFF652981),
+                        cursorColor:  AppColors.themeAppColor,
                         decoration: InputDecoration(
                           hintText: "Enter Account No".tr,
                           hintStyle: TextStyle(fontSize: 13),
-                          focusColor: const Color(0xFF652981),
+                          focusColor:  AppColors.themeAppColor,
                           border: const OutlineInputBorder(borderSide: BorderSide.none),
                           focusedBorder: const OutlineInputBorder(borderSide: BorderSide.none),
                           enabledBorder: const OutlineInputBorder(borderSide: BorderSide.none),
@@ -118,11 +119,11 @@ class BankWidget extends GetWidget<BankInformationController> {
             iconData: null,
           ),
           Padding(
-            padding: const EdgeInsets.all(15.0),
+            padding: const EdgeInsets.all(4.0),
             child: Card(
               elevation: 2,
               child: SizedBox(
-                height: size.width * .24,
+                height: size.width * .22,
                 width: size.width,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -140,17 +141,17 @@ class BankWidget extends GetWidget<BankInformationController> {
                     SizedBox(
                       width: size.width,
                       child: TextFormField(
-                        keyboardType: TextInputType.phone,
+                        keyboardType: TextInputType.number,
                         controller: controller.routingController,
                         autofocus: true,
                         validator: (input) => input!.isNotEmpty ? "This field is required".tr : null,
                         obscureText: false,
                         textAlign: TextAlign.start,
-                        cursorColor: const Color(0xFF652981),
+                        cursorColor:  AppColors.themeAppColor,
                         decoration: InputDecoration(
                           hintText: "Enter Bank Routing No".tr,
                           hintStyle: const TextStyle(fontSize: 13),
-                          focusColor: const Color(0xFF652981),
+                          focusColor:  AppColors.themeAppColor,
                           border: const OutlineInputBorder(borderSide: BorderSide.none),
                           focusedBorder: const OutlineInputBorder(borderSide: BorderSide.none),
                           enabledBorder: const OutlineInputBorder(borderSide: BorderSide.none),

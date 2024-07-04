@@ -82,7 +82,7 @@ class FastSaleWidget extends StatelessWidget {
                 //       width: _size.width,
                 //       height: _size.width * .12,
                 //       decoration: Ui.getBoxDecoration(
-                //           color: Color(0xFF652981), radius: 10),
+                //           color: AppColors.themeAppColor, radius: 10),
                 //       child: Padding(
                 //         padding: const EdgeInsets.all(10.0),
                 //         child: Center(
@@ -120,14 +120,14 @@ class FastSaleWidget extends StatelessWidget {
                       width: _size.width,
                       height: _size.width * .12,
                       decoration: Ui.getBoxDecoration(
-                          color: Color(0xFF652981), radius: 10),
+                          color: AppColors.themeAppColor, radius: 10),
                       child: Stack(
                         children: [
                           Container(
                             width: Get.size.width,
                             height: 60,
                             decoration: Ui.getBoxDecoration(
-                                color: Color(0xFF652981), radius: 10),
+                                color: AppColors.themeAppColor, radius: 10),
                           ),
                           Align(
                               alignment: Alignment.center,
@@ -170,7 +170,7 @@ class FastSaleWidget extends StatelessWidget {
                     borderRadius: BorderRadius.circular(10),
                     boxShadow: [
                       BoxShadow(
-                          color: Color(0xFF652981).withOpacity(0.4),
+                          color: AppColors.themeAppColor.withOpacity(0.4),
                           blurRadius: 2,
                           offset: Offset(1, 2)),
                     ],
@@ -196,7 +196,7 @@ class FastSaleWidget extends StatelessWidget {
                         //     return null;
                         //   }
                         // },
-                        cursorColor: Color(0xFF652981),
+                        cursorColor: AppColors.themeAppColor,
                         decoration: Ui.getInputDecoration(
                           hintText: "Enter Product Name".tr,
                           iconData: null,
@@ -216,7 +216,7 @@ class FastSaleWidget extends StatelessWidget {
                     borderRadius: BorderRadius.circular(10),
                     boxShadow: [
                       BoxShadow(
-                          color: Color(0xFF652981).withOpacity(0.4),
+                          color: AppColors.themeAppColor.withOpacity(0.4),
                           blurRadius: 2,
                           offset: Offset(1, 2)),
                     ],
@@ -242,7 +242,7 @@ class FastSaleWidget extends StatelessWidget {
                         //     return null;
                         //   }
                         // },
-                        cursorColor: Color(0xFF652981),
+                        cursorColor: AppColors.themeAppColor,
                         decoration: Ui.getInputDecoration(
                           hintText: "Enter Price".tr,
                           iconData: null,
@@ -266,7 +266,7 @@ class FastSaleWidget extends StatelessWidget {
                     width: 120,
                     height: _size.width * .10,
                     decoration: Ui.getBoxDecoration(
-                        color: Color(0xFF652981), radius: 10),
+                        color: AppColors.themeAppColor, radius: 10),
                     child: Padding(
                       padding: const EdgeInsets.all(10.0),
                       child: Center(

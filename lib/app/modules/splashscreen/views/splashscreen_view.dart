@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';
 
 import '../controllers/splashscreen_controller.dart';
@@ -10,7 +11,7 @@ class SplashscreenView extends GetView<SplashscreenController> {
   Widget build(BuildContext context) {
     Get.find<SplashscreenController>();
     return Scaffold(
-      backgroundColor: Color(0xFF652981),
+      backgroundColor: AppColors.themeAppColor,
       body: Container(
         height: _size.height,
         width: _size.width,

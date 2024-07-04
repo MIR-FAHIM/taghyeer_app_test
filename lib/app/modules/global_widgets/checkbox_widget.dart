@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:paystation/common/Color.dart';
 
 class CheckBoxWidget extends StatelessWidget {
   final title;
@@ -12,7 +13,7 @@ class CheckBoxWidget extends StatelessWidget {
         Container(
           height: 15,
           width: 15,
-          color: Color(0xFF652981),
+          color: AppColors.themeAppColor,
         ),
         SizedBox(
           width: 10,

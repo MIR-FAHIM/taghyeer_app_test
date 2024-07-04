@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
+import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/helper.dart';
 import 'package:paystation/common/ui.dart';
 
@@ -13,7 +14,7 @@ class RechargeReportView extends GetView<RechargeReportController> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Color(0xFF652981),
+        backgroundColor: AppColors.themeAppColor,
         title: Text('Recharge Report'.tr),
         centerTitle: true,
       ),
@@ -114,7 +115,7 @@ class RechargeReportView extends GetView<RechargeReportController> {
                                         : '৳ ${controller.rechargeReport.value.data![index].rechargeAmount!}',
                                     style: TextStyle(
                                       fontSize: 18,
-                                      color: Color(0xFF652981),
+                                      color: AppColors.themeAppColor,
                                     ),
                                   ),
                                   Text(

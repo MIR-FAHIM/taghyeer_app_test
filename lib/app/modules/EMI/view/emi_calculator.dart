@@ -11,7 +11,7 @@ import 'package:paystation/app/models/emi/emi_calculator_model.dart';
 import 'package:paystation/app/models/emi/emi_calculator_tenure_model.dart';
 import 'package:paystation/app/modules/EMI/controller/emi_controller.dart';
 import 'package:paystation/app/modules/global_widgets/square_card_widget.dart';
-import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/Color.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:paystation/common/ui.dart';
@@ -29,7 +29,7 @@ class EMICalculator extends GetView<EMIController> {
         appBar: PreferredSize(
           preferredSize: Size(65, 65),
           child: AppBar(
-            backgroundColor: Color(0xFF652981),
+            backgroundColor: AppColors.themeAppColor,
             centerTitle: true,
             title: Text('EMI Calculator'.tr),
             elevation: 0,
@@ -59,7 +59,7 @@ class EMICalculator extends GetView<EMIController> {
                               crossAxisAlignment: CrossAxisAlignment.stretch,
                               children: [
                                 Text(
-                                  "EMI Amount".tr,
+                                  "Product Amount".tr,
                                   style: TextStyle(
                                       color: AppColors.primaryColor,
                                       fontSize: 16,
@@ -71,7 +71,7 @@ class EMICalculator extends GetView<EMIController> {
                                   style: Get.textTheme.bodyText2,
                                   obscureText: false,
                                   textAlign: TextAlign.start,
-                                  cursorColor: const Color(0xFF652981),
+                                  cursorColor:  AppColors.themeAppColor,
                                   decoration: Ui.getInputDecoration(
                                     hintText: "Enter EMI amount".tr,
                                     iconData: null,
@@ -188,43 +188,51 @@ class EMICalculator extends GetView<EMIController> {
                                 SizedBox(
                                   height: 10,
                                 ),
-                                Text(
-                                  'Select Card',
-                                  style: TextStyle(
-                                      color: AppColors.primaryColor,
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.bold),
-                                ),
-                                SizedBox(
-                                  height: 10,
-                                ),
-
+                                controller.selectedBank.value == "The City" ?
                                 Container(
-                                  width: _size.width * .43,
-                                  height: _size.height * .08,
-                                  decoration: Ui.getBoxDecoration(
-                                      color: Colors.white, radius: 10),
-                                  child: Padding(
-                                    padding: const EdgeInsets.all(16.0),
-                                    child: DropdownSearch(
-                                      mode: Mode.MENU,
-                                      dropdownSearchDecoration:
-                                      Ui.getInputDecorationWithIcon(
-                                        hintText: 'mastercard',
-                                        // iconData:
-                                        //     CupertinoIcons.location_solid,
+                                  child: Column(
+                                    children: [
+                                      Text(
+                                        'Select Card',
+                                        style: TextStyle(
+                                            color: AppColors.primaryColor,
+                                            fontSize: 16,
+                                            fontWeight: FontWeight.bold),
                                       ),
-                                      showSelectedItems: false,
-                                      items: [
-                                        CardModel("mastercard", 1),
-                                        CardModel("visa card", 2),
-                                        CardModel("amex card", 3),
-                                        CardModel("nexus pay", 4),
-                                      ].map((item) => item!.name).toList(),
-                                      onChanged: (input) {},
-                                      selectedItem:
-                                      controller.selectedCard.value,
-                                    ),),),
+                                      SizedBox(
+                                        height: 10,
+                                      ),
+
+                                      Container(
+                                        width: _size.width * .43,
+                                        height: _size.height * .08,
+                                        decoration: Ui.getBoxDecoration(
+                                            color: Colors.white, radius: 10),
+                                        child: Padding(
+                                          padding: const EdgeInsets.all(16.0),
+                                          child: DropdownSearch(
+                                            mode: Mode.MENU,
+                                            dropdownSearchDecoration:
+                                            Ui.getInputDecorationWithIcon(
+                                              hintText: 'mastercard',
+                                              // iconData:
+                                              //     CupertinoIcons.location_solid,
+                                            ),
+                                            showSelectedItems: false,
+                                            items: [
+                                              CardModel("mastercard", 1),
+                                              CardModel("visa card", 2),
+                                              CardModel("amex card", 3),
+                                              CardModel("nexus pay", 4),
+                                            ].map((item) => item!.name).toList(),
+                                            onChanged: (input) {},
+                                            selectedItem:
+                                            controller.selectedCard.value,
+                                          ),),),
+                                    ],
+                                  ),
+                                ) : Container(),
+
 
                                 SizedBox(
                                   height: 10,
@@ -241,9 +249,13 @@ class EMICalculator extends GetView<EMIController> {
                                         ),
                                       )),
                                 ),
+
+                                SizedBox(
+                                  height: 20,
+                                ),
                                 Text("Payment gateway charge bear by"),
                                 Container(
-                                  color: AppColors.primaryLightColor,
+                                  color: AppColors.themeAppColor.withOpacity(.2),
                                   width: Get.width  * .9,
                                   height: Get.height * .1,
                                   child: Row(
@@ -303,7 +315,7 @@ class EMICalculator extends GetView<EMIController> {
                                 ),
                                 Text("Emi charge bear by"),
                                 Container(
-                                  color: AppColors.primaryLightColor,
+                                  color: AppColors.themeAppColor.withOpacity(.2),
                                   width: Get.width  * .9,
                                   height: Get.height * .1,
                                   child: Row(
@@ -388,7 +400,7 @@ class EMICalculator extends GetView<EMIController> {
 
                         // controller.getPaymentCollectionUrl(false);
                       },
-                      color: const Color(0xFF652981),
+                      color:  AppColors.themeAppColor,
                       text: Text(
                         "Calculate EMI".tr,
                         style: Get.textTheme.headline6!

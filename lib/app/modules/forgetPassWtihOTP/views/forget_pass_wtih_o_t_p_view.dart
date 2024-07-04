@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
 import 'package:paystation/app/modules/global_widgets/text_field_widget.dart';
-import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
 
 import 'package:paystation/common/ui.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
@@ -19,7 +19,7 @@ class ForgetPassWtihOTPView extends GetView<ForgetPassWtihOTPController> {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
-        backgroundColor: Color(0xFF652981),
+        backgroundColor: AppColors.themeAppColor,
         centerTitle: true,
         title: Text('Identity Verification'.tr),
         elevation: 0,
@@ -59,7 +59,7 @@ class ForgetPassWtihOTPView extends GetView<ForgetPassWtihOTPController> {
                                     controller.verifyTimeStart();
                                   },
                                   style: ElevatedButton.styleFrom(
-                                    primary: Color(0xFF652981),
+                                    primary: AppColors.themeAppColor,
                                   ),
                                   child: Text(
                                     'Resend Code'.tr,
@@ -82,7 +82,7 @@ class ForgetPassWtihOTPView extends GetView<ForgetPassWtihOTPController> {
                           //           controller.verifyTimeStart();
                           //         },
                           //         style: ElevatedButton.styleFrom(
-                          //           primary: Color(0xFF652981),
+                          //           primary: AppColors.themeAppColor,
                           //         ),
                           //         child: Text(
                           //           'Resend Code'.tr,
@@ -120,10 +120,10 @@ class ForgetPassWtihOTPView extends GetView<ForgetPassWtihOTPController> {
                             fieldWidth: 40,
                             inactiveFillColor: Colors.white,
                             inactiveColor: Colors.grey,
-                            selectedColor: Color(0xFF652981),
+                            selectedColor: AppColors.themeAppColor,
                             selectedFillColor: Colors.white,
                             activeFillColor: Colors.white,
-                            activeColor: Color(0xFF652981),
+                            activeColor: AppColors.themeAppColor,
                           ),
                           cursorColor: Colors.black,
                           animationDuration: Duration(milliseconds: 300),
@@ -132,7 +132,7 @@ class ForgetPassWtihOTPView extends GetView<ForgetPassWtihOTPController> {
                           keyboardType: TextInputType.number,
                           enabled: true,
                           textStyle: TextStyle(
-                            color: Color(0xFF652981),
+                            color: AppColors.themeAppColor,
                           ),
                           boxShadows: [
                             BoxShadow(
@@ -173,7 +173,7 @@ class ForgetPassWtihOTPView extends GetView<ForgetPassWtihOTPController> {
                           text: ' ( Change Number ) '.tr,
                           style: TextStyle(
                             fontWeight: FontWeight.bold,
-                            color: Color(0xFF652981),
+                            color: AppColors.themeAppColor,
                           ),
                           recognizer: TapGestureRecognizer()
                             ..onTap = () {
@@ -274,7 +274,7 @@ class ForgetPassWtihOTPView extends GetView<ForgetPassWtihOTPController> {
                       style: TextStyle(
                         fontWeight: FontWeight.bold,
                         fontSize: 24,
-                        color: Color(0xFF652981),
+                        color: AppColors.themeAppColor,
                       ),
                     ),
                   )),
@@ -288,7 +288,7 @@ class ForgetPassWtihOTPView extends GetView<ForgetPassWtihOTPController> {
                       padding: const EdgeInsets.all(8.0),
                       child: Icon(
                         Icons.arrow_forward,
-                        color: Color(0xFF652981),
+                        color: AppColors.themeAppColor,
                         size: 40,
                       ),
                     ),

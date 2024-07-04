@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:paystation/app/modules/bill_payment/controllers/bill_payment_controller.dart';
 import 'package:paystation/app/modules/global_widgets/block_button_widget.dart';
-import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/Color.dart';
 
 class ErrorViewBill extends GetView<BillPaymentController> {

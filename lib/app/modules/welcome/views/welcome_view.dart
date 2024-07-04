@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
-import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
 import 'package:paystation/app/services/auth_service.dart';
 
 import '../controllers/welcome_controller.dart';
@@ -44,7 +44,7 @@ class WelcomeView extends GetView<WelcomeController> {
                     padding: const EdgeInsets.only(left: 20.0, right: 20, bottom: 120),
                     child: Container(
                       width: Get.size.width,
-                      decoration: BoxDecoration(color: Color(0xFF652981), borderRadius: BorderRadius.circular(8)),
+                      decoration: BoxDecoration(color: AppColors.themeAppColor, borderRadius: BorderRadius.circular(8)),
                       child: Padding(
                         padding: const EdgeInsets.only(top: 10.0, bottom: 10),
                         child: Text(

@@ -8,7 +8,7 @@ import 'package:get/get.dart';
 import 'package:paystation/app/modules/global_widgets/block_button_widget.dart';
 import 'package:paystation/app/modules/global_widgets/text_field_widget.dart';
 
-import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
 
 import 'package:paystation/common/ui.dart';
 
@@ -32,7 +32,7 @@ class _ForgetPasswordState extends State<ForgetPassword> {
         appBar: PreferredSize(
           preferredSize: Size(65, 65),
           child: AppBar(
-            backgroundColor: Color(0xFF652981),
+            backgroundColor: AppColors.themeAppColor,
             centerTitle: true,
             title: Text('Enter New Password'.tr),
             elevation: 0,
@@ -72,7 +72,7 @@ class _ForgetPasswordState extends State<ForgetPassword> {
                   //     // controller.hidePassword.value =
                   //     // !controller.hidePassword.value;
                   //   },
-                  //   color: Color(0xFF652981),
+                  //   color: AppColors.themeAppColor,
                   //   icon: Icon(Icons.visibility_off_outlined),
                   // ),
                 ),
@@ -103,7 +103,7 @@ class _ForgetPasswordState extends State<ForgetPassword> {
                   //       // controller.hidePassword.value =
                   //       // !controller.hidePassword.value;
                   //     },
-                  //     color: Color(0xFF652981),
+                  //     color: AppColors.themeAppColor,
                   //     icon: Icon(Icons.visibility_off_outlined),
                   //   ),
                   // ),
@@ -142,7 +142,7 @@ class _ForgetPasswordState extends State<ForgetPassword> {
                       print("not right");
                     }
                   },
-                  color: Color(0xFF652981),
+                  color: AppColors.themeAppColor,
                   text: Text(
                     "Register".tr,
                     style: Get.textTheme.headline6!

@@ -1,6 +1,7 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 
@@ -12,7 +13,7 @@ class PhoneVerificationWtihOTPView extends GetView<PhoneVerificationWtihOTPContr
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF652981),
+        backgroundColor:  AppColors.themeAppColor,
         centerTitle: true,
         title: Text('Mobile Number Verification'.tr),
         elevation: 0,
@@ -27,26 +28,48 @@ class PhoneVerificationWtihOTPView extends GetView<PhoneVerificationWtihOTPContr
                 const SizedBox(
                   height: 20,
                 ),
-                Center(
-                  child: SizedBox(
-                    height: Get.size.width * .3,
-                    width: Get.size.width * .4,
-                    child: const Image(
-                      image: AssetImage('assets/Logow.png'),
-                      color: Color(0xFF652981),
+                Stack(
+                  children: [
+                    Center(
+                      child: SizedBox(
+                        height: Get.size.width * .5,
+                        width: Get.size.width * .6,
+                        child:  Image(
+                          image: AssetImage('assets/Logow.png'),
+                          color: AppColors.themeAppColor,
+                        ),
+                      ),
+
+
+
                     ),
-                  ),
+                    Positioned(
+                      top: 140,
+                      left: 220,
+                      right: 10,
+                      bottom: 10,
+                      child:   Text(
+                        'Merchant'.tr,
+                        style:  TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 25,
+                          color: AppColors.primaryColor,
+                        ),
+                        textAlign: TextAlign.start,
+                      ),
+                    )
+                  ],
                 ),
                 Padding(
                   padding: const EdgeInsets.all(
                     20.0,
                   ),
                   child: Text(
-                    'Verify Your Mobile\n Number'.tr,
-                    style: const TextStyle(
+                    'Verify Your Mobile Number'.tr,
+                    style:  TextStyle(
                       fontWeight: FontWeight.bold,
-                      fontSize: 30,
-                      color: Color(0xFF652981),
+                      fontSize: 18,
+                      color: AppColors.themeAppColor,
                     ),
                     textAlign: TextAlign.start,
                   ),
@@ -77,7 +100,7 @@ class PhoneVerificationWtihOTPView extends GetView<PhoneVerificationWtihOTPContr
                                       controller.verifyTimeStart();
                                     },
                                     style: ElevatedButton.styleFrom(
-                                      primary: const Color(0xFF652981),
+                                      primary:  AppColors.themeAppColor,
                                     ),
                                     child: Text(
                                       'Resend Code'.tr,
@@ -99,7 +122,7 @@ class PhoneVerificationWtihOTPView extends GetView<PhoneVerificationWtihOTPContr
                             //           controller.verifyTimeStart();
                             //         },
                             //         style: ElevatedButton.styleFrom(
-                            //           primary: Color(0xFF652981),
+                            //           primary: AppColors.themeAppColor,
                             //         ),
                             //         child: Text(
                             //           'Resend Code'.tr,
@@ -170,10 +193,10 @@ class PhoneVerificationWtihOTPView extends GetView<PhoneVerificationWtihOTPContr
                         //       fieldWidth: 40,
                         //       inactiveFillColor: Colors.white,
                         //       inactiveColor: Colors.grey,
-                        //       selectedColor: const Color(0xFF652981),
+                        //       selectedColor: const AppColors.themeAppColor,
                         //       selectedFillColor: Colors.white,
                         //       activeFillColor: Colors.white,
-                        //       activeColor: const Color(0xFF652981),
+                        //       activeColor: const AppColors.themeAppColor,
                         //     ),
                         //     cursorColor: Colors.black,
                         //     animationDuration: const Duration(milliseconds: 300),
@@ -182,7 +205,7 @@ class PhoneVerificationWtihOTPView extends GetView<PhoneVerificationWtihOTPContr
                         //     keyboardType: TextInputType.number,
                         //     enabled: true,
                         //     textStyle: const TextStyle(
-                        //       color: Color(0xFF652981),
+                        //       color: AppColors.themeAppColor,
                         //     ),
                         //     boxShadows: [
                         //       BoxShadow(
@@ -218,9 +241,9 @@ class PhoneVerificationWtihOTPView extends GetView<PhoneVerificationWtihOTPContr
                         children: <TextSpan>[
                           TextSpan(
                             text: ' ( Change Number ) '.tr,
-                            style: const TextStyle(
+                            style:  TextStyle(
                               fontWeight: FontWeight.bold,
-                              color: Color(0xFF652981),
+                              color: AppColors.themeAppColor,
                             ),
                             recognizer: TapGestureRecognizer()
                               ..onTap = () {
@@ -230,30 +253,30 @@ class PhoneVerificationWtihOTPView extends GetView<PhoneVerificationWtihOTPContr
                         ],
                       ),
                     )),
-                Padding(
-                  padding: const EdgeInsets.all(20.0),
-                  child: Container(
-                    //height: 100,
-                    width: Get.size.width,
-                    decoration: BoxDecoration(
-                      color: const Color(0xFF652981),
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: Center(
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 15),
-                        child: Text(
-                          "Don't share your pin and verification code with anyone.".tr,
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 20,
-                          ),
-                          textAlign: TextAlign.center,
-                        ),
-                      ),
-                    ),
-                  ),
-                )
+                // Padding(
+                //   padding: const EdgeInsets.all(20.0),
+                //   child: Container(
+                //     //height: 100,
+                //     width: Get.size.width,
+                //     decoration: BoxDecoration(
+                //       color:  AppColors.themeAppColor,
+                //       borderRadius: BorderRadius.circular(20),
+                //     ),
+                //     child: Center(
+                //       child: Padding(
+                //         padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 15),
+                //         child: Text(
+                //           "Don't share your pin and verification code with anyone.".tr,
+                //           style: const TextStyle(
+                //             color: Colors.white,
+                //             fontSize: 20,
+                //           ),
+                //           textAlign: TextAlign.center,
+                //         ),
+                //       ),
+                //     ),
+                //   ),
+                // )
               ],
             ),
           ),
@@ -279,10 +302,10 @@ class PhoneVerificationWtihOTPView extends GetView<PhoneVerificationWtihOTPContr
                     padding: const EdgeInsets.all(8.0),
                     child: Text(
                       'Confirm'.tr,
-                      style: const TextStyle(
+                      style:  TextStyle(
                         fontWeight: FontWeight.bold,
                         fontSize: 24,
-                        color: Color(0xFF652981),
+                        color: AppColors.themeAppColor,
                       ),
                     ),
                   )),
@@ -292,11 +315,11 @@ class PhoneVerificationWtihOTPView extends GetView<PhoneVerificationWtihOTPContr
                     onTap: () {
                       controller.verifyOTP();
                     },
-                    child: const Padding(
+                    child:  Padding(
                       padding: EdgeInsets.all(8.0),
                       child: Icon(
                         Icons.arrow_forward,
-                        color: Color(0xFF652981),
+                        color: AppColors.themeAppColor,
                         size: 40,
                       ),
                     ),

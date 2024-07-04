@@ -8,6 +8,7 @@ import 'package:get/get.dart';
 import 'package:paystation/app/Page/sale_page.dart';
 import 'package:paystation/app/Page/sale_payment_system.dart';
 import 'package:paystation/app/modules/Sales/widgets/sales_options_widget.dart';
+import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';
 
 import '../controllers/sales_controller.dart';
@@ -21,7 +22,7 @@ class FastSalesView extends GetView<SalesController> {
       appBar: PreferredSize(
         preferredSize: Size(65, 65),
         child: AppBar(
-          backgroundColor: Color(0xFF652981),
+          backgroundColor: AppColors.themeAppColor,
           centerTitle: true,
           title: Text('Fast Sale'.tr),
           elevation: 0,
@@ -48,7 +49,7 @@ class FastSalesView extends GetView<SalesController> {
                   width: _size.width,
                   height: _size.width * .1,
                   decoration:
-                      Ui.getBoxDecoration(color: Color(0xFF652981), radius: 10),
+                      Ui.getBoxDecoration(color: AppColors.themeAppColor, radius: 10),
                   child: Padding(
                     padding: const EdgeInsets.all(10.0),
                     child: Center(
@@ -219,7 +220,7 @@ class FastSalesView extends GetView<SalesController> {
                                         height: 20.0,
                                         width: 20.0,
                                         decoration: BoxDecoration(
-                                            color: Color(0xFF652981),
+                                            color: AppColors.themeAppColor,
                                             borderRadius: BorderRadius.all(
                                                 Radius.circular(5.0))),
                                         child: Center(
@@ -399,7 +400,7 @@ class FastSalesView extends GetView<SalesController> {
                                         height: 20.0,
                                         width: 20.0,
                                         decoration: BoxDecoration(
-                                            color: Color(0xFF652981),
+                                            color: AppColors.themeAppColor,
                                             borderRadius: BorderRadius.all(
                                                 Radius.circular(5.0))),
                                         child: Center(
@@ -666,7 +667,7 @@ class FastSalesView extends GetView<SalesController> {
                             //             height: 20.0,
                             //             width: 20.0,
                             //             decoration: BoxDecoration(
-                            //                 color: Color(0xFF652981),
+                            //                 color: AppColors.themeAppColor,
                             //                 borderRadius: BorderRadius.all(
                             //                     Radius.circular(5.0))),
                             //             child: Center(
@@ -854,7 +855,7 @@ class FastSalesView extends GetView<SalesController> {
                             //             height: 20.0,
                             //             width: 20.0,
                             //             decoration: BoxDecoration(
-                            //                 color: Color(0xFF652981),
+                            //                 color: AppColors.themeAppColor,
                             //                 borderRadius: BorderRadius.all(
                             //                     Radius.circular(5.0))),
                             //             child: Center(
@@ -1043,7 +1044,7 @@ class FastSalesView extends GetView<SalesController> {
                             //             height: 20.0,
                             //             width: 20.0,
                             //             decoration: BoxDecoration(
-                            //                 color: Color(0xFF652981),
+                            //                 color: AppColors.themeAppColor,
                             //                 borderRadius: BorderRadius.all(
                             //                     Radius.circular(5.0))),
                             //             child: Center(

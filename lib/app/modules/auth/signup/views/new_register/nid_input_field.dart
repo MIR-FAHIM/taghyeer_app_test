@@ -46,7 +46,7 @@
 //                     width: _size.width,
 //                     height: _size.width * .1,
 //                     decoration: Ui.getBoxDecoration(
-//                         color: Color(0xFF652981), radius: 10),
+//                         color: AppColors.themeAppColor, radius: 10),
 //                     child: Center(
 //                       child: Padding(
 //                         padding: const EdgeInsets.only(left: 5),
@@ -105,7 +105,7 @@
 //                     color: Colors.white,
 //                     borderRadius: BorderRadius.circular(10),
 //                     boxShadow: [
-//                       BoxShadow(color: const Color(0xFF652981).withOpacity(0.2), blurRadius: 2, offset: const Offset(0, 2)),
+//                       BoxShadow(color: const AppColors.themeAppColor.withOpacity(0.2), blurRadius: 2, offset: const Offset(0, 2)),
 //                     ],
 //                     //   border: Border.all(color: Get.theme.focusColor.withOpacity(0.05))
 //                   ),
@@ -147,7 +147,7 @@
 //                           },
 //                           style: Get.textTheme.bodyText2,
 //                           textAlign: TextAlign.start,
-//                           cursorColor: const Color(0xFF652981),
+//                           cursorColor: const AppColors.themeAppColor,
 //                           decoration: Ui.getInputDecorationWithoutCounter(
 //                             hintText: 'yyyy-mm-dd',
 //                             imageData: 'assets/images/dob.png',
@@ -165,7 +165,7 @@
 //                     borderRadius: BorderRadius.circular(10),
 //                     boxShadow: [
 //                       BoxShadow(
-//                           color: const Color(0xFF652981).withOpacity(0.2),
+//                           color: const AppColors.themeAppColor.withOpacity(0.2),
 //                           blurRadius: 2,
 //                           offset: const Offset(0, 2)),
 //                     ],
@@ -191,7 +191,7 @@
 //                                 borderRadius: BorderRadius.circular(100),
 //                                 border: Border.all(
 //                                   width: 2,
-//                                   color: Color(0xFF652981),
+//                                   color: AppColors.themeAppColor,
 //                                 )),
 //                             child: GestureDetector(
 //                               onTap: () {
@@ -211,7 +211,7 @@
 //                               )
 //                                   : Icon(
 //                                 Icons.camera_alt_outlined,
-//                                 color: Color(0xFF652981),
+//                                 color: AppColors.themeAppColor,
 //                                 size: 30,
 //                               ),
 //                             ),
@@ -237,7 +237,7 @@
 //                 //           'Skip Trade License for now'.tr,
 //                 //           style: const TextStyle(
 //                 //             fontSize: 16,
-//                 //             color: Color(0xFF652981),
+//                 //             color: AppColors.themeAppColor,
 //                 //           ),
 //                 //         ),
 //                 //       ),
@@ -260,7 +260,7 @@
 //                 //           'Sign up with trade license'.tr,
 //                 //           style: const TextStyle(
 //                 //             fontSize: 16,
-//                 //             color: Color(0xFF652981),
+//                 //             color: AppColors.themeAppColor,
 //                 //           ),
 //                 //         ),
 //                 //       ),

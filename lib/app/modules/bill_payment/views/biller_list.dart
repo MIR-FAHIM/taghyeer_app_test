@@ -6,7 +6,7 @@ import 'package:http/http.dart' as http;
 import 'package:get/get.dart';
 import 'package:paystation/app/api_providers/api_url.dart';
 import 'package:paystation/app/modules/bill_payment/widgets/bill_drawer.dart';
-import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
 import 'package:paystation/app/services/auth_service.dart';
 import 'package:paystation/common/ui.dart';
 
@@ -21,7 +21,7 @@ class BillerList extends GetView {
       appBar: PreferredSize(
         preferredSize: Size(65, 65),
         child: AppBar(
-          backgroundColor: Color(0xFF652981),
+          backgroundColor: AppColors.themeAppColor,
           centerTitle: true,
           title: Text(_title),
           elevation: 0,

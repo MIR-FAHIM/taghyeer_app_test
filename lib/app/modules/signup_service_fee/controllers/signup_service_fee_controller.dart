@@ -5,7 +5,7 @@ import 'package:paystation/app/modules/account_setting/repo/account_setting_repo
 import 'package:paystation/app/modules/account_setting/repo/interface.dart';
 import 'package:paystation/app/modules/signup_service_fee_confirm/repo/interface.dart';
 import 'package:paystation/app/modules/signup_service_fee_confirm/repo/registartion_payment_repository.dart';
-import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';
 
 class SignupServiceFeeController extends GetxController {

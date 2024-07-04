@@ -6,13 +6,10 @@ import 'package:paystation/app/models/user_model.dart';
 import 'package:paystation/app/modules/auth/checkPhoneNumber/controllers/interface.dart';
 import 'package:paystation/app/modules/auth/checkPhoneNumber/repo/interface.dart';
 import 'package:paystation/app/modules/auth/checkPhoneNumber/repo/number_check_repositories.dart';
-
-import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
 import 'package:paystation/app/services/auth_service.dart';
 import 'package:paystation/app/services/location_service.dart';
 import 'package:paystation/common/ui.dart';
-
-  // import 'package:sms_autofill/sms_autofill.dart';
 
 class CheckPhoneNumberController extends GetxController
     implements CheckPhoneNumberControllerInterface {
@@ -90,7 +87,7 @@ class CheckPhoneNumberController extends GetxController
             Get.back();
             print(
                 'CheckPhoneNumberController.checkNumberDuplicacy:${Get.find<AuthService>().alreadyLogged.isTrue}');
-            //01789691101-
+            //01789691101
 
             // bypass otp isFalse
             if (Get.find<AuthService>().alreadyLogged.isTrue) {

@@ -7,7 +7,7 @@ import 'package:paystation/app/modules/bank_information/controllers/bank_informa
 import 'package:paystation/app/modules/global_widgets/block_button_widget.dart';
 import 'package:paystation/app/modules/global_widgets/main_drawer_widget.dart';
 import 'package:paystation/app/modules/withdraw/widgets/withdraw_drawer.dart';
-import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';
 
 import '../controllers/withdraw_controller.dart';
@@ -22,7 +22,7 @@ class ChangeAccountView extends GetView<WithdrawController> {
       appBar: PreferredSize(
         preferredSize: const Size(65, 65),
         child: AppBar(
-          backgroundColor: const Color(0xFF652981),
+          backgroundColor:  AppColors.themeAppColor,
           centerTitle: true,
           title: Text('Change Account'.tr),
           leading: IconButton(
@@ -65,7 +65,7 @@ class ChangeAccountView extends GetView<WithdrawController> {
       //                     controller.bodyPageIndex.value++;
       //                   }
       //                 },
-      //                 color: Color(0xFF652981),
+      //                 color: AppColors.themeAppColor,
       //                 text: Text(
       //                   "Next".tr,
       //                   style: Get.textTheme.headline6!.merge(TextStyle(color: Colors.white)),
@@ -78,7 +78,7 @@ class ChangeAccountView extends GetView<WithdrawController> {
       // })
 
       body: Obx(() {
-        if (controller.userBankInfoLoaded.isTrue) {
+        if (controller.userBankInformation.isNotEmpty) {
           return SingleChildScrollView(
             scrollDirection: Axis.vertical,
             child: Column(
@@ -157,7 +157,7 @@ class ChangeAccountView extends GetView<WithdrawController> {
             ),
           );
         } else {
-          return const Center(child: CircularProgressIndicator());
+          return  Center(child: Ui.noDataFound());
         }
       }),
     );

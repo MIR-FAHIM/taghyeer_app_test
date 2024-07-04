@@ -8,6 +8,7 @@ import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:paystation/app/modules/auth/signup/controllers/signup_controller.dart';
 import 'package:paystation/app/modules/global_widgets/text_field_widget.dart';
+import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';
 import 'package:permission_handler/permission_handler.dart';
 
@@ -41,6 +42,14 @@ class UserDetailsWidget extends GetWidget<SignupController> {
             iconData: null,
             imageData: 'assets/images/shop.png',
           ),
+          TextFieldWidget(
+            labelText: "Name (As NID)".tr,
+            hintText: "Enter Outlet Name".tr,
+            onChanged: (input) => controller.userData.value.name = input,
+            validator: (input) => input!.length < 1 ? 'Please provide name'.tr : null,
+            iconData: null,
+            imageData: 'assets/images/shop.png',
+          ),
           Obx(() {
             controller.userData.value.outletAddress = 'Bangladesh';
             print("object");
@@ -55,7 +64,7 @@ class UserDetailsWidget extends GetWidget<SignupController> {
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(10),
                     boxShadow: [
-                      BoxShadow(color: Color(0xFF652981).withOpacity(0.2), blurRadius: 2, offset: Offset(0, 2)),
+                      BoxShadow(color: AppColors.themeAppColor.withOpacity(0.2), blurRadius: 2, offset: Offset(0, 2)),
                     ],
                     //   border: Border.all(color: Get.theme.focusColor.withOpacity(0.05))
                   ),
@@ -104,7 +113,7 @@ class UserDetailsWidget extends GetWidget<SignupController> {
                 //     borderRadius: BorderRadius.circular(10),
                 //     boxShadow: [
                 //       BoxShadow(
-                //           color: Color(0xFF652981).withOpacity(0.2),
+                //           color: AppColors.themeAppColor.withOpacity(0.2),
                 //           blurRadius: 2,
                 //           offset: Offset(0, 2)),
                 //     ],

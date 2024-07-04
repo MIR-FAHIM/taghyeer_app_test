@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:paystation/app/modules/global_widgets/main_drawer_widget.dart';
 import 'package:paystation/app/modules/inbox/widgets/transactions_widget.dart';
-import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/custom_data.dart';
 import 'package:paystation/common/ui.dart';
 
@@ -19,7 +19,7 @@ class InboxView extends GetView<InboxController> {
       appBar: PreferredSize(
         preferredSize: const Size(65, 65),
         child: AppBar(
-          backgroundColor: const Color(0xFF652981),
+          backgroundColor:  AppColors.themeAppColor,
           centerTitle: true,
           title: Text('Inbox'.tr),
           automaticallyImplyLeading: false,
@@ -43,7 +43,7 @@ class InboxView extends GetView<InboxController> {
         ),
       ),
       body: RefreshIndicator(
-        color: const Color(0xFF652981),
+        color:  AppColors.themeAppColor,
         onRefresh: () async {
           await controller.getTransactionTypes();
         },
@@ -85,13 +85,13 @@ class InboxView extends GetView<InboxController> {
                                       //     onPressed: () {},
                                       //     icon: const Icon(
                                       //       Icons.arrow_back_ios,
-                                      //       color: Color(0xFF652981),
+                                      //       color: AppColors.themeAppColor,
                                       //     )),
                                       Center(
                                         child: Text(
                                           'From ${controller.fromDate.value}',
-                                          style: const TextStyle(
-                                            color: Color(0xFF652981),
+                                          style:  TextStyle(
+                                            color: AppColors.themeAppColor,
                                           ),
                                         ),
                                       ),
@@ -99,7 +99,7 @@ class InboxView extends GetView<InboxController> {
                                       //     onPressed: () {},
                                       //     icon: const Icon(
                                       //       Icons.arrow_forward_ios,
-                                      //       color: Color(0xFF652981),
+                                      //       color: AppColors.themeAppColor,
                                       //     )),
                                     ],
                                   ),
@@ -130,13 +130,13 @@ class InboxView extends GetView<InboxController> {
                                       //     onPressed: () {},
                                       //     icon: const Icon(
                                       //       Icons.arrow_back_ios,
-                                      //       color: Color(0xFF652981),
+                                      //       color: AppColors.themeAppColor,
                                       //     )),
                                       Center(
                                         child: Text(
                                           'To ${controller.toDate.value}',
-                                          style: const TextStyle(
-                                            color: Color(0xFF652981),
+                                          style:  TextStyle(
+                                            color: AppColors.themeAppColor,
                                           ),
                                         ),
                                       ),
@@ -144,7 +144,7 @@ class InboxView extends GetView<InboxController> {
                                       //     onPressed: () {},
                                       //     icon: const Icon(
                                       //       Icons.arrow_forward_ios,
-                                      //       color: Color(0xFF652981),
+                                      //       color: AppColors.themeAppColor,
                                       //     )),
                                     ],
                                   ),
@@ -170,7 +170,7 @@ class InboxView extends GetView<InboxController> {
                     //         child: Container(
                     //           width: Get.size.width * .45,
                     //           decoration: Ui.getBoxDecoration(
-                    //             color: controller.selectedIndex.value == 0 ? const Color(0xFF652981) : Colors.white,
+                    //             color: controller.selectedIndex.value == 0 ? const AppColors.themeAppColor : Colors.white,
                     //             radius: 10,
                     //           ),
                     //           child: Center(
@@ -179,7 +179,7 @@ class InboxView extends GetView<InboxController> {
                     //             child: Text(
                     //               'Notification'.tr,
                     //               style: TextStyle(
-                    //                 color: controller.selectedIndex.value == 0 ? Colors.white : const Color(0xFF652981),
+                    //                 color: controller.selectedIndex.value == 0 ? Colors.white : const AppColors.themeAppColor,
                     //               ),
                     //             ),
                     //           )),
@@ -193,7 +193,7 @@ class InboxView extends GetView<InboxController> {
                     //         child: Container(
                     //           width: Get.size.width * .45,
                     //           decoration: Ui.getBoxDecoration(
-                    //             color: controller.selectedIndex.value == 1 ? const Color(0xFF652981) : Colors.white,
+                    //             color: controller.selectedIndex.value == 1 ? const AppColors.themeAppColor : Colors.white,
                     //             radius: 10,
                     //           ),
                     //           child: Center(
@@ -202,7 +202,7 @@ class InboxView extends GetView<InboxController> {
                     //             child: Text(
                     //               'Transactions'.tr,
                     //               style: TextStyle(
-                    //                 color: controller.selectedIndex.value == 1 ? Colors.white : const Color(0xFF652981),
+                    //                 color: controller.selectedIndex.value == 1 ? Colors.white : const AppColors.themeAppColor,
                     //               ),
                     //             ),
                     //           )),

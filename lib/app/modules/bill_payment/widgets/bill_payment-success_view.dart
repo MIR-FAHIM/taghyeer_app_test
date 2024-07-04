@@ -6,7 +6,7 @@ import 'package:paystation/app/modules/bill_payment/views/bill_payment_view.dart
 import 'package:paystation/app/modules/bill_payment/widgets/bill_payment_pdf.dart';
 import 'package:paystation/app/pdfexport/pdf/pdfexport.dart';
 import 'package:paystation/app/pdfexport/pdfpreview.dart';
-import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';
 
@@ -36,7 +36,7 @@ class BillPaymentSuccessView extends GetView {
         appBar: PreferredSize(
           preferredSize: const Size(65, 65),
           child: AppBar(
-            backgroundColor: const Color(0xFF652981),
+            backgroundColor:  AppColors.themeAppColor,
             centerTitle: true,
             title: Text(_title),
             leading: IconButton(
@@ -59,7 +59,7 @@ class BillPaymentSuccessView extends GetView {
               //     _title,
               //     style: TextStyle(
               //       fontSize: 18,
-              //       color: Color(0xFF652981),
+              //       color: AppColors.themeAppColor,
               //     ),
               //   ),
               // ),
@@ -447,7 +447,7 @@ class BillPaymentSuccessView extends GetView {
                     width: _size.width,
                     height: _size.width * .12,
                     decoration: Ui.getBoxDecoration(
-                        color: Color(0xFF652981), radius: 10),
+                        color: AppColors.themeAppColor, radius: 10),
                     child: Padding(
                       padding: const EdgeInsets.all(10.0),
                       child: Center(

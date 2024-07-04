@@ -7,6 +7,7 @@ import 'package:paystation/app/modules/global_widgets/block_button_widget.dart';
 import 'package:paystation/app/modules/global_widgets/main_drawer_widget.dart';
 import 'package:paystation/app/modules/home/controllers/home_controller.dart';
 import 'package:paystation/app/modules/withdraw/controllers/withdraw_controller.dart';
+import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/custom_data.dart';
 import 'package:paystation/common/ui.dart';
 
@@ -20,7 +21,7 @@ class WithdrawAmount extends GetView<WithdrawController> {
       appBar: PreferredSize(
         preferredSize: const Size(65, 65),
         child: AppBar(
-          backgroundColor: const Color(0xFF652981),
+          backgroundColor:  AppColors.themeAppColor,
           centerTitle: true,
           title: Text('Withdraw'.tr),
           leading: IconButton(
@@ -298,7 +299,7 @@ class WithdrawAmount extends GetView<WithdrawController> {
                                                         borderRadius:
                                                         BorderRadius
                                                             .circular(10)),
-                                                    child: const Center(
+                                                    child:  Center(
                                                         child: Padding(
                                                           padding:
                                                           EdgeInsets.all(3.0),
@@ -306,7 +307,7 @@ class WithdrawAmount extends GetView<WithdrawController> {
                                                             '৳ 500',
                                                             style: TextStyle(
                                                               color:
-                                                              Color(0xFF652981),
+                                                              AppColors.themeAppColor,
                                                             ),
                                                           ),
                                                         )),
@@ -333,7 +334,7 @@ class WithdrawAmount extends GetView<WithdrawController> {
                                                         borderRadius:
                                                         BorderRadius
                                                             .circular(10)),
-                                                    child: const Center(
+                                                    child: Center(
                                                         child: Padding(
                                                           padding:
                                                           EdgeInsets.all(3.0),
@@ -341,7 +342,7 @@ class WithdrawAmount extends GetView<WithdrawController> {
                                                             '৳ 1000',
                                                             style: TextStyle(
                                                               color:
-                                                              Color(0xFF652981),
+                                                              AppColors.themeAppColor,
                                                             ),
                                                           ),
                                                         )),
@@ -368,7 +369,7 @@ class WithdrawAmount extends GetView<WithdrawController> {
                                                         borderRadius:
                                                         BorderRadius
                                                             .circular(10)),
-                                                    child: const Center(
+                                                    child:  Center(
                                                         child: Padding(
                                                           padding:
                                                           EdgeInsets.all(3.0),
@@ -376,7 +377,7 @@ class WithdrawAmount extends GetView<WithdrawController> {
                                                             '৳ 2000',
                                                             style: TextStyle(
                                                               color:
-                                                              Color(0xFF652981),
+                                                              AppColors.themeAppColor,
                                                             ),
                                                           ),
                                                         )),
@@ -411,24 +412,24 @@ class WithdrawAmount extends GetView<WithdrawController> {
                                                   // controller.getCommission();
                                                 },
                                                 // validator: (input) => double.parse(input!.toString()) < 2 ? 'Minimum recharge amount is TK 2'.tr : null,
-                                                style: const TextStyle(
+                                                style:  TextStyle(
                                                   fontSize: 35.0,
-                                                  color: Color(0xFF652981),
+                                                  color: AppColors.themeAppColor,
                                                 ),
                                                 obscureText: false,
 
                                                 textAlign: TextAlign.center,
                                                 cursorColor:
-                                                const Color(0xFF652981),
+                                                 AppColors.themeAppColor,
                                                 decoration:
-                                                const InputDecoration(
+                                                 InputDecoration(
                                                   labelStyle:
                                                   TextStyle(fontSize: 35),
                                                   hintText: '৳ 0',
                                                   hintStyle:
                                                   TextStyle(fontSize: 35),
                                                   focusColor:
-                                                  const Color(0xFF652981),
+                                                   AppColors.themeAppColor,
                                                   border: OutlineInputBorder(
                                                       borderSide:
                                                       BorderSide.none),
@@ -464,7 +465,7 @@ class WithdrawAmount extends GetView<WithdrawController> {
                                           //       width: 35,
                                           //       image: AssetImage(
                                           //           'assets/images/arrow_for.png'),
-                                          //       color: Color(0xFF652981),
+                                          //       color: AppColors.themeAppColor,
                                           //     ),
                                           //   ),
                                           // )
@@ -482,12 +483,12 @@ class WithdrawAmount extends GetView<WithdrawController> {
                                         child:
                                         //  Text(
                                         //   'Your Balance: ৳ ${Get.find<HomeController>().balance.value}',
-                                        //   style: TextStyle(color: Color(0xFF652981)),
+                                        //   style: TextStyle(color: AppColors.themeAppColor),
                                         // ),
                                         Text(
                                           'Your Balance: ৳ ${Get.find<HomeController>().balance}',
-                                          style: const TextStyle(
-                                              color: Color(0xFF652981)),
+                                          style:  TextStyle(
+                                              color: AppColors.themeAppColor),
                                         ),
                                       ),
                                     ),
@@ -503,7 +504,7 @@ class WithdrawAmount extends GetView<WithdrawController> {
                               //     children: [
                               //       Icon(
                               //         Icons.add_circle_outline,
-                              //         color: Color(0xFF652981),
+                              //         color: AppColors.themeAppColor,
                               //         size: 30,
                               //       ),
                               //       SizedBox(
@@ -511,7 +512,7 @@ class WithdrawAmount extends GetView<WithdrawController> {
                               //       ),
                               //       Text(
                               //         'Add Another Number'.tr,
-                              //         style: TextStyle(color: Color(0xFF652981), fontSize: 16),
+                              //         style: TextStyle(color: AppColors.themeAppColor, fontSize: 16),
                               //       )
                               //     ],
                               //   ),
@@ -536,7 +537,7 @@ class WithdrawAmount extends GetView<WithdrawController> {
                       child: TextFormField(
                         obscureText: true,
                         controller: controller.pinController.value,
-                        cursorColor: const Color(0xFF652981),
+                        cursorColor:  AppColors.themeAppColor,
                         textAlign: TextAlign.center,
                         maxLength: 6,
 
@@ -546,10 +547,10 @@ class WithdrawAmount extends GetView<WithdrawController> {
                           fillColor: Colors.white,
                           border: InputBorder.none,
                           hintText: 'Enter PIN here'.tr,
-                          hintStyle: const TextStyle(color: Color(0xFF652981), fontSize: 15),
-                          prefixIcon: const Icon(
+                          hintStyle:  TextStyle(color: AppColors.themeAppColor, fontSize: 15),
+                          prefixIcon: Icon(
                             CupertinoIcons.lock,
-                            color: Color(0xFF652981),
+                            color: AppColors.themeAppColor,
                           ).marginOnly(right: 14),
 
                           suffixIcon: IconButton(
@@ -577,14 +578,14 @@ class WithdrawAmount extends GetView<WithdrawController> {
                                 Get.showSnackbar(Ui.ErrorSnackBar(message: 'Please enter valid withdraw amount'.tr, title: 'Error'.tr));
                               }
                             },
-                            icon: const Icon(
+                            icon:  Icon(
                               CupertinoIcons.arrow_right,
-                              color: Color(0xFF652981),
+                              color: AppColors.themeAppColor,
                               size: 35,
                             ).marginOnly(right: 14),
                           ),
                           // floatingLabelBehavior: FloatingLabelBehavior.never,
-                          focusColor: const Color(0xFF652981),
+                          focusColor:  AppColors.themeAppColor,
                         ),
                         focusNode: controller.pinFocusFocus.value,
                         keyboardType: TextInputType.phone,

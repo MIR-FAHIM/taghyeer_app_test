@@ -6,24 +6,24 @@ import 'package:paystation/app/modules/home/views/ps_button.dart';
 import 'package:paystation_ps/paystation_ps.dart';
 import 'dart:io';
 import 'dart:ui';
-
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
-
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:paystation/app/modules/home/widgets/AmountWidget.dart';
 import 'package:paystation/app/modules/home/widgets/home_option_widget.dart';
 import 'package:paystation/app/modules/home/widgets/home_slider_widget.dart';
 import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/common/Color.dart';
 import 'package:paystation/app/services/auth_service.dart';
 import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/custom_data.dart';
 import 'package:paystation/common/ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../controllers/home_controller.dart';
+
 class CustomException implements Exception {
   String? message;
   String? prefix;
@@ -47,6 +47,7 @@ class BadRequestException extends CustomException {
 class UnauthorisedException extends CustomException {
   UnauthorisedException([message]) : super(message, "Unauthorised: ");
 }
+
 class HomeView extends GetView<HomeController> {
   final _size = Get.size;
   Future callToken() async {
@@ -55,8 +56,9 @@ class HomeView extends GetView<HomeController> {
       'password': "J@yGA3087",
     };
 
-    final response =
-    await postAPICall("https://api.paystation.com.bd/grant-token",{},header: store);
+    final response = await postAPICall(
+        "https://api.paystation.com.bd/grant-token", {},
+        header: store);
     print("response token is ${response}");
     print("hlw bro ${response['status_code']}");
     if (response['status_code'] == "200") {
@@ -72,7 +74,7 @@ class HomeView extends GetView<HomeController> {
 
   Future callPsPayment(String? token) async {
     print("hlw bro 1111");
-    Map<String,dynamic>? payData = {
+    Map<String, dynamic>? payData = {
       'invoice_number': "46746555656",
       'currency': "BDT",
       'payment_amount': "200",
@@ -93,13 +95,13 @@ class HomeView extends GetView<HomeController> {
     return response;
   }
 
-  Future<dynamic> postAPICall(String url, var param, {Map<String,String>? header}) async {
+  Future<dynamic> postAPICall(String url, var param,
+      {Map<String, String>? header}) async {
     Map<String, dynamic>? responseJson;
-
 
     try {
       final response =
-      await http.post(Uri.parse(url), body: param, headers: header);
+          await http.post(Uri.parse(url), body: param, headers: header);
       responseJson = _response(response);
     } on SocketException catch (_) {
       throw FetchDataException('No Internet connection');
@@ -124,6 +126,7 @@ class HomeView extends GetView<HomeController> {
             'Error occurred while communicating with Server with StatusCode: ${response.statusCode}');
     }
   }
+
   @override
   HomeController controller = Get.put(HomeController());
   @override
@@ -139,7 +142,7 @@ class HomeView extends GetView<HomeController> {
           appBar: PreferredSize(
             preferredSize: const Size(65, 65),
             child: AppBar(
-              backgroundColor: const Color(0xFF652981),
+              backgroundColor: AppColors.themeAppColor,
               automaticallyImplyLeading: false,
               centerTitle: false,
               title: Padding(
@@ -155,14 +158,25 @@ class HomeView extends GetView<HomeController> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          Get.find<AuthService>().currentUser.value.outletName ?? '',
-                          style: const TextStyle(fontSize: 15, color: Colors.white, fontWeight: FontWeight.normal),
+                          Get.find<AuthService>()
+                                  .currentUser
+                                  .value
+                                  .outletName ??
+                              '',
+                          style: const TextStyle(
+                              fontSize: 15,
+                              color: Colors.white,
+                              fontWeight: FontWeight.normal),
                         ),
                         const SizedBox(
                           height: 5,
                         ),
                         Text(
-                          Get.find<AuthService>().currentUser.value.mobileNumber ?? '',
+                          Get.find<AuthService>()
+                                  .currentUser
+                                  .value
+                                  .mobileNumber ??
+                              '',
                           style: const TextStyle(
                             fontSize: 12,
                             color: Colors.white,
@@ -196,7 +210,7 @@ class HomeView extends GetView<HomeController> {
           body: Obx(() {
             // print(controller.balance.value);
             return RefreshIndicator(
-              color: const Color(0xFF652981),
+              color: AppColors.themeAppColor,
               onRefresh: () async {
                 controller.refreshHome();
               },
@@ -204,7 +218,6 @@ class HomeView extends GetView<HomeController> {
                 scrollDirection: Axis.vertical,
                 child: Column(
                   children: [
-
                     // SizedBox(height: 20,),
                     // PsPaymentButton(
                     //   successFunction: () async{
@@ -263,10 +276,12 @@ class HomeView extends GetView<HomeController> {
                             width: _size.width,
                             color: Colors.white,
                             child: Padding(
-                              padding: const EdgeInsets.only(top: 15, left: 20, right: 20, bottom: 10),
+                              padding: const EdgeInsets.only(
+                                  top: 15, left: 20, right: 20, bottom: 10),
                               child: Row(
                                 crossAxisAlignment: CrossAxisAlignment.center,
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
                                   Column(
                                     children: [
@@ -278,7 +293,7 @@ class HomeView extends GetView<HomeController> {
                                           height: 145,
                                           width: 145,
                                           decoration: Ui.getBoxDecoration(
-                                            color: const Color(0xFF652981),
+                                            color: AppColors.themeAppColor,
                                             radius: 100,
                                           ),
                                           child: Padding(
@@ -287,21 +302,33 @@ class HomeView extends GetView<HomeController> {
                                                 height: 145,
                                                 width: 145,
                                                 decoration: BoxDecoration(
-                                                    borderRadius: BorderRadius.circular(100),
-                                                    color: const Color(0xFF652981),
-                                                    border: Border.all(width: 2, color: Colors.white)),
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            100),
+                                                    color:
+                                                        AppColors.themeAppColor,
+                                                    border: Border.all(
+                                                        width: 2,
+                                                        color: Colors.white)),
                                                 child: Stack(
                                                   alignment: Alignment.center,
                                                   children: [
                                                     Column(
-                                                      crossAxisAlignment: CrossAxisAlignment.center,
-                                                      mainAxisAlignment: MainAxisAlignment.center,
+                                                      crossAxisAlignment:
+                                                          CrossAxisAlignment
+                                                              .center,
+                                                      mainAxisAlignment:
+                                                          MainAxisAlignment
+                                                              .center,
                                                       children: [
                                                         Center(
                                                           child: FittedBox(
-                                                            fit: BoxFit.fitWidth,
+                                                            fit:
+                                                                BoxFit.fitWidth,
                                                             child: Row(
-                                                              mainAxisAlignment: MainAxisAlignment.center,
+                                                              mainAxisAlignment:
+                                                                  MainAxisAlignment
+                                                                      .center,
                                                               children: [
                                                                 const SizedBox(
                                                                   width: 5,
@@ -313,15 +340,33 @@ class HomeView extends GetView<HomeController> {
                                                                 //   color: Colors.white,
                                                                 // ),
                                                                 Padding(
-                                                                  padding: const EdgeInsets.only(top: 2.0, right: 5),
-                                                                  child: FittedBox(
-                                                                    fit: BoxFit.fitWidth,
+                                                                  padding: const EdgeInsets
+                                                                          .only(
+                                                                      top: 2.0,
+                                                                      right: 5),
+                                                                  child:
+                                                                      FittedBox(
+                                                                    fit: BoxFit
+                                                                        .fitWidth,
                                                                     child: Text(
-                                                                      '$uniCodeTk ' + controller.balance.value.toString().replaceAll('tk', ''),
+                                                                      '$uniCodeTk ' +
+                                                                          controller
+                                                                              .balance
+                                                                              .value
+                                                                              .toString()
+                                                                              .replaceAll('tk', ''),
                                                                       style: const TextStyle(
-                                                                          color: Colors.white, fontSize: 17, fontWeight: FontWeight.bold),
-                                                                      maxLines: 2,
-                                                                      overflow: TextOverflow.ellipsis,
+                                                                          color: Colors
+                                                                              .white,
+                                                                          fontSize:
+                                                                              17,
+                                                                          fontWeight:
+                                                                              FontWeight.bold),
+                                                                      maxLines:
+                                                                          2,
+                                                                      overflow:
+                                                                          TextOverflow
+                                                                              .ellipsis,
                                                                     ),
                                                                   ),
                                                                 ),
@@ -335,10 +380,11 @@ class HomeView extends GetView<HomeController> {
                                                         Text(
                                                           'Balance'.tr,
                                                           style: TextStyle(
-                                                            color: AppColors.primarydeepLightColor,
+                                                            color: Colors.white,
                                                             fontSize: 12,
                                                           ),
-                                                          overflow: TextOverflow.ellipsis,
+                                                          overflow: TextOverflow
+                                                              .ellipsis,
                                                         )
                                                       ],
                                                     ),
@@ -360,12 +406,12 @@ class HomeView extends GetView<HomeController> {
                                       //         'Add Balance'.tr,
                                       //         style: const TextStyle(
                                       //           fontSize: 14,
-                                      //           color: Color(0xFF652981),
+                                      //           color: AppColors.themeAppColor,
                                       //         ),
                                       //       ),
                                       //       const Icon(
                                       //         Icons.arrow_forward_ios,
-                                      //         color: Color(0xFF652981),
+                                      //         color: AppColors.themeAppColor,
                                       //         size: 14,
                                       //       ),
                                       //     ],
@@ -375,35 +421,39 @@ class HomeView extends GetView<HomeController> {
                                   ),
                                   //Right Side 3 Item
                                   Column(
-                                    crossAxisAlignment: CrossAxisAlignment.center,
-                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.center,
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
                                     children: [
                                       AmountWidget(
                                           image: 'assets/images/hand.png',
-                                          amount: '${controller.dashboardReport.value.paymentCollection}',
-                                          colors: const Color(0xFF652981),
+                                          amount:
+                                              '${controller.dashboardReport.value.paymentCollection}',
+                                          colors: AppColors.themeAppColor,
                                           title: 'Collection'.tr,
                                           padding: "3"),
                                       const SizedBox(
                                         height: 30,
                                       ),
                                       AmountWidget(
-                                          image: 'assets/images/phone.png',
-                                          amount: '${controller.dashboardReport.value.rechargeAmount}',
-                                          title: 'Recharge'.tr,
-                                          padding: "10"
-                                          // colors: Colors.white,
-                                          ),
+                                        image: 'assets/device.png',
+                                        amount:
+                                            '${controller.dashboardReport.value.rechargeAmount}',
+                                        title: 'Recharge'.tr,
+                                        padding: "10",
+                                        colors: AppColors.themeAppColor,
+                                      ),
                                       const SizedBox(
                                         height: 30,
                                       ),
                                       AmountWidget(
-                                          image: 'assets/images/list.png',
-                                          amount: '${controller.dashboardReport.value.billPayment}',
-                                          colors: const Color(0xFF652981),
+                                          image: 'assets/bill.png',
+                                          amount:
+                                              '${controller.dashboardReport.value.billPayment}',
+                                          colors: AppColors.themeAppColor,
                                           title: 'Bill'.tr,
                                           padding: "10"),
-
                                     ],
                                   )
                                 ],
@@ -432,7 +482,7 @@ class HomeView extends GetView<HomeController> {
                     //   padding: const EdgeInsets.symmetric(horizontal: 15.0),
                     //   child: Container(
                     //     width: _size.width,
-                    //     color: Color(0xFF652981),
+                    //     color: AppColors.themeAppColor,
                     //     child: Image(
                     //       image: AssetImage('assets/banner.jpeg'),
                     //       fit: BoxFit.contain,
@@ -494,13 +544,14 @@ class HomeView extends GetView<HomeController> {
 
                     //Card Option Widget
                     Container(
-                      height: _size.height *.45,
+                      height: _size.height * .55,
                       child: AnimationConfiguration.staggeredList(
                           position: 2,
                           duration: const Duration(milliseconds: 375),
                           child: SlideAnimation(
                             horizontalOffset: 50.0,
-                            child: FadeInAnimation(child: HomeTopOptionWidget()),
+                            child:
+                                FadeInAnimation(child: HomeTopOptionWidget()),
                           )),
                     ),
 
@@ -582,56 +633,63 @@ class _ProfileImageState extends State<ProfileImage> {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: () {
-        showPopup(context);
+        Get.toNamed(Routes.ACCOUNT_SETTING);
       },
       child: Container(
           height: 40,
           width: 40,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(30),
+            borderRadius: BorderRadius.circular(100),
+            border: Border.all(
+              width: 2,
+              color: AppColors.themeAppColor,
+            ),
           ),
-          child: _imagepath != null
-              ? ClipOval(
-                  child: Image.file(
-                  File(_imagepath!),
-                  width: 130,
-                  height: 130,
-                  fit: BoxFit.cover,
-                ))
-              : (imageFile == null)
-                  ? ClipRRect(
-                      borderRadius: BorderRadius.circular(30),
-                      child: CachedNetworkImage(
-                        imageUrl: 'https://thumbs.dreamstime.com/b/default-avatar-profile-flat-icon-vector-contact-symbol-illustration-184752213.jpg',
-                        imageBuilder: (context, imageProvider) => Container(
-                          decoration: BoxDecoration(
-                            image: DecorationImage(
-                              image: imageProvider,
-                              fit: BoxFit.fill,
-                            ),
-                          ),
-                        ),
-                        placeholder: (context, url) => const Padding(
-                          padding: EdgeInsets.all(5.0),
-                          child: Image(
-                            image: AssetImage('assets/images/user2.png'),
-                          ),
-                        ),
-                        errorWidget: (context, url, error) => const Padding(
-                          padding: EdgeInsets.all(5.0),
-                          child: Image(
-                            image: AssetImage('assets/images/user2.png'),
-                          ),
-                        ),
-                      ),
-                    )
-                  : ClipOval(
-                      child: Image.file(
-                      File(_imagepath!),
-                      width: 130,
-                      height: 130,
-                      fit: BoxFit.cover,
-                    ))),
+          child: Get.find<AuthService>()
+              .currentUser
+              .value
+              .orgImage!
+              .isNotEmpty
+              ?
+          CachedNetworkImage(
+            imageUrl: Get.find<AuthService>().currentUser.value.orgImage!,
+            imageBuilder: (context, imageProvider) => Container(
+
+
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(100),
+                image: DecorationImage(
+                  image: imageProvider,
+
+                  fit: BoxFit.fill,
+                ),
+              ),
+            ),
+            placeholder: (context, url) => const Padding(
+              padding: EdgeInsets.all(5.0),
+              child: Image(
+                color: Colors.white,
+                image: AssetImage('assets/icons/user.png'),
+              ),
+            ),
+            errorWidget: (context, url, error) => const Padding(
+              padding: EdgeInsets.all(5.0),
+              child: Image(
+                color: Colors.white,
+                image: AssetImage('assets/icons/user.png'),
+              ),
+            ),
+          )
+              : Padding(
+            padding: const EdgeInsets.all(2.0),
+            child: ClipRRect(
+                borderRadius: BorderRadius.circular(30),
+                child: Center(child: Text("Add Logo",style: TextStyle(fontWeight: FontWeight.bold),))
+            ),
+          )
+
+
+      ),
     );
   }
 
@@ -646,7 +704,9 @@ class _ProfileImageState extends State<ProfileImage> {
               width: double.infinity,
               decoration: BoxDecoration(
                 color: Get.theme.scaffoldBackgroundColor,
-                borderRadius: const BorderRadius.only(topLeft: Radius.circular(30), topRight: Radius.circular(30)),
+                borderRadius: const BorderRadius.only(
+                    topLeft: Radius.circular(30),
+                    topRight: Radius.circular(30)),
               ),
               child: Wrap(
                 children: <Widget>[

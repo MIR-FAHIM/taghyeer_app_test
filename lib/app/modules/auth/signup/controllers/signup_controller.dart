@@ -31,7 +31,7 @@ import 'package:paystation/app/modules/auth/signup/widgets/tradeL_verification_w
 import 'package:paystation/app/modules/auth/signup/widgets/user_detail_address_widget.dart';
 import 'package:paystation/app/modules/auth/signup/widgets/user_details_widget.dart';
 
-import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
 import 'package:paystation/app/services/location_service.dart';
 import 'package:paystation/common/ui.dart';
 import 'package:paystation/service/sharedpref_service.dart';
@@ -495,12 +495,6 @@ class SignupController extends GetxController {
   void getImage(ImageSource imageSource, String type) async {
     selectedImagePath = ''.obs;
     selectedImageSize = ''.obs;
-
-
-
-
-    
-
     // Crop code
     cropImagePath = ''.obs;
     cropImageSize = ''.obs;
@@ -736,8 +730,6 @@ class SignupController extends GetxController {
   // }
 
   void register(num) async {
-
-
     Get.focusScope!.unfocus();
     if (Get.find<LocationService>().currentLocation['lat'] == null) {
       Get.find<LocationService>().determinePosition();
@@ -745,17 +737,15 @@ class SignupController extends GetxController {
     if (registerFormKey.currentState!.validate()) {
       registerFormKey.currentState!.save();
       signupCompleted.value = false;
-
       Ui.customLoaderDialog();
       print(userData.value.lati);
       print(userData.value.longi);
-
       var data = {
         // 'nid_front': userData.value.nid_front,
         // 'nid_back': userData.value.nid_front,
         //controller.userData.value.customerMobileNumber
         'mobile_no': num,
-        'customer_name': userData.value.name ?? 'n',
+        'customer_name': userData.value.name ?? 'No Data',
         'personal_mobile': userData.value.personalMobile,
         'nid': userData.value.nid,
         'dob': dateInput.text,

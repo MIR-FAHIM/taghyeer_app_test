@@ -8,6 +8,7 @@ import 'package:paystation/app/modules/bill_payment/views/Gas/Jalalabad_form_vie
 import 'package:paystation/app/modules/bill_payment/views/Gas/bakhrabad_gas_form_view.dart';
 import 'package:paystation/app/modules/bill_payment/views/Gas/paschimanchal_gas_form_view.dart';
 import 'package:paystation/app/services/auth_service.dart';
+import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';
 
 class GasBillerList extends GetView {
@@ -21,7 +22,7 @@ class GasBillerList extends GetView {
       appBar: PreferredSize(
         preferredSize: Size(65, 65),
         child: AppBar(
-          backgroundColor: Color(0xFF652981),
+          backgroundColor: AppColors.themeAppColor,
           centerTitle: true,
           title: Text(_title),
           elevation: 0,

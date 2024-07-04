@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:paystation/common/Color.dart';
 
 class DrawerLinkWidget extends StatelessWidget {
   final String? icon;
@@ -23,6 +24,7 @@ class DrawerLinkWidget extends StatelessWidget {
         child: Row(
           children: [
             Image(
+              color: AppColors.themeAppColor,
               image: AssetImage(icon!),
               height: 25,
               width: 25,

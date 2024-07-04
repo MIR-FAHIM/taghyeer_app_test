@@ -24,4 +24,29 @@ class DailyReportRepo extends DailyReportRepoInterface {
 
     return DailyReportModel.fromJson(response);
   }
+
+
+
+  @override
+  Future reportDetail(startDate, endDate) async {
+    String token = Get.find<AuthService>().currentUser.value.token!;
+
+    print(token);
+
+    Map data =
+    {
+      'startDate': startDate,
+      'endDate': endDate,
+
+    };
+
+    var headers = {'token': token};
+    final response = await _apiManagerInterface.postAPICallWithHeader(ApiClient.detailsPgwReportUrl, data, headers);
+
+    print('detail table report data ++++++++++++++++: ${response}');
+
+    return response;
+  }
+
+
 }

@@ -33,7 +33,7 @@ class NescoPostpaidPaymentView extends GetView {
         appBar: PreferredSize(
           preferredSize: Size(65, 65),
           child: AppBar(
-            backgroundColor: Color(0xFF652981),
+            backgroundColor: AppColors.themeAppColor,
             centerTitle: true,
             title: Text(_title),
             leading: IconButton(
@@ -65,7 +65,7 @@ class NescoPostpaidPaymentView extends GetView {
               //     _title,
               //     style: TextStyle(
               //       fontSize: 18,
-              //       color: Color(0xFF652981),
+              //       color: AppColors.themeAppColor,
               //     ),
               //   ),
               // ),
@@ -430,7 +430,7 @@ class NescoPostpaidPaymentView extends GetView {
               //     //             message: value['message'], title: 'error'.tr))
               //     //     });
               //   },
-              //   color: Color(0xFF652981),
+              //   color: AppColors.themeAppColor,
               //   text: Text(
               //     "Download Bill".tr,
               //     style: TextStyle(color: Colors.white, fontSize: 16),

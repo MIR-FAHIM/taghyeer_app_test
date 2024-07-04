@@ -6,7 +6,7 @@ import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:paystation/app/modules/home/controllers/home_controller.dart';
 import 'package:paystation/app/modules/settings/controllers/language_controller.dart';
-import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
 import 'package:paystation/app/services/auth_service.dart';
 import 'package:paystation/common/ui.dart';
 import 'drawer_link_widget.dart';
@@ -21,12 +21,37 @@ class MainDrawerWidget extends StatelessWidget {
         children: [
           DrawerHeader(
               child: Center(
-            child: Text(
-              'Pay Plus'.tr,
-              style: const TextStyle(
-                fontSize: 35,
-                color: Color(0xFF652981),
-              ),
+            child: Stack(
+              children: [
+                Center(
+                  child: SizedBox(
+                    height: Get.size.width * .12,
+                    width: Get.size.width * .3,
+                    child:  Image(
+                      image: AssetImage('assets/Logow.png'),
+                      color: AppColors.themeAppColor,
+                    ),
+                  ),
+
+
+
+                ),
+                Positioned(
+                  top: 90,
+                  left: 140,
+                  right: 10,
+                  bottom: 10,
+                  child:   Text(
+                    'Merchant'.tr,
+                    style:  TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 12,
+                      color: AppColors.primaryColor,
+                    ),
+                    textAlign: TextAlign.start,
+                  ),
+                )
+              ],
             ),
           )),
           // Obx(() {
@@ -39,7 +64,7 @@ class MainDrawerWidget extends StatelessWidget {
           //           width: _size.width * .25,
           //           height: _size.width * .09,
           //           decoration: Ui.getBoxDecoration(
-          //             color: Get.find<LanguageController>().locale.value == 'bn_BD' ? Color(0xFF652981) : Colors.white,
+          //             color: Get.find<LanguageController>().locale.value == 'bn_BD' ? AppColors.themeAppColor : Colors.white,
           //             radius: 5,
           //           ),
           //           child: Padding(
@@ -47,7 +72,7 @@ class MainDrawerWidget extends StatelessWidget {
           //             child: Center(
           //               child: Text(
           //                 'বাংলা',
-          //                 style: TextStyle(color: Get.find<LanguageController>().locale.value == 'bn_BD' ? Colors.white : Color(0xFF652981)),
+          //                 style: TextStyle(color: Get.find<LanguageController>().locale.value == 'bn_BD' ? Colors.white : AppColors.themeAppColor),
           //               ),
           //             ),
           //           ),
@@ -61,7 +86,7 @@ class MainDrawerWidget extends StatelessWidget {
           //             value: Get.find<HomeController>().status.value,
           //             borderRadius: 30.0,
           //             padding: 8.0,
-          //             activeColor: Color(0xFF652981),
+          //             activeColor: AppColors.themeAppColor,
           //             showOnOff: false,
           //             onToggle: (val) {
           //               Get.find<HomeController>().status.value = val;
@@ -81,7 +106,7 @@ class MainDrawerWidget extends StatelessWidget {
           //             width: _size.width * .25,
           //             height: _size.width * .09,
           //             decoration: Ui.getBoxDecoration(
-          //               color: Get.find<LanguageController>().locale.value == 'en_US' ? Color(0xFF652981) : Colors.white,
+          //               color: Get.find<LanguageController>().locale.value == 'en_US' ? AppColors.themeAppColor : Colors.white,
           //               radius: 5,
           //             ),
           //             child: Padding(
@@ -89,7 +114,7 @@ class MainDrawerWidget extends StatelessWidget {
           //               child: Center(
           //                 child: Text(
           //                   'English'.tr,
-          //                   style: TextStyle(color: Get.find<LanguageController>().locale.value == 'en_US' ? Colors.white : Color(0xFF652981)),
+          //                   style: TextStyle(color: Get.find<LanguageController>().locale.value == 'en_US' ? Colors.white : AppColors.themeAppColor),
           //                 ),
           //               ),
           //             ),
@@ -122,6 +147,7 @@ class MainDrawerWidget extends StatelessWidget {
                           child: Row(
                             children: [
                               Image(
+                                color: AppColors.themeAppColor,
                                 image: AssetImage('assets/drawer/7.png'),
                                 height: 25,
                                 width: 25,
@@ -146,7 +172,7 @@ class MainDrawerWidget extends StatelessWidget {
                           color: Colors.white,
                           border: Border.all(
                             width: 1,
-                            color: Color(0xFF652981),
+                            color: AppColors.themeAppColor,
                           ),
                           borderRadius: BorderRadius.circular(20),
                         ),
@@ -154,7 +180,7 @@ class MainDrawerWidget extends StatelessWidget {
                           child: Text(
                             GetStorage().read<String>('language') == 'en_US' ? 'বাংলা' : 'English',
                             style: TextStyle(
-                              color: Color(0xFF652981),
+                              color: AppColors.themeAppColor,
                             ),
                           ),
                         ),

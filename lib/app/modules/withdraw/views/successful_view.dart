@@ -7,6 +7,7 @@ import 'package:paystation/app/modules/global_widgets/block_button_widget.dart';
 import 'package:paystation/app/modules/global_widgets/main_drawer_widget.dart';
 import 'package:paystation/app/modules/withdraw/controllers/withdraw_controller.dart';
 import 'package:paystation/app/modules/withdraw/widgets/withdraw_drawer.dart';
+import 'package:paystation/common/Color.dart';
 
 class WithdrawSuccessView extends GetView<WithdrawController> {
   @override
@@ -23,7 +24,7 @@ class WithdrawSuccessView extends GetView<WithdrawController> {
         appBar: PreferredSize(
           preferredSize: Size(65, 65),
           child: AppBar(
-            backgroundColor: Color(0xFF652981),
+            backgroundColor: AppColors.themeAppColor,
             centerTitle: true,
             title: Text('Withdraw'.tr),
             leading: IconButton(
@@ -57,7 +58,7 @@ class WithdrawSuccessView extends GetView<WithdrawController> {
                       child: Center(
                         child: Text(
                           'Withdraw Successful'.tr,
-                          style: TextStyle(fontSize: 24, color: Color(0xFF652981)),
+                          style: TextStyle(fontSize: 24, color: AppColors.themeAppColor),
                           textAlign: TextAlign.center,
                         ),
                       ),
@@ -85,7 +86,7 @@ class WithdrawSuccessView extends GetView<WithdrawController> {
                        // Get.back();
                         controller.refresh();
                       },
-                      color: Color(0xFF652981),
+                      color: AppColors.themeAppColor,
                       text: Text(
                         "BACK".tr,
                         style: TextStyle(

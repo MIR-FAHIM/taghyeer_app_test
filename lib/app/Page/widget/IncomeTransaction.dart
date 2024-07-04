@@ -32,7 +32,7 @@ class Income extends StatelessWidget {
                           child: Text(
                             'Product Name'.tr + ' : ' + 'Mobile'.tr,
                             style: TextStyle(
-                                color: Color(0xFF652981),
+                                color: AppColors.themeAppColor,
                                 fontWeight: FontWeight.w500),
                           ),
                         ),
@@ -41,7 +41,7 @@ class Income extends StatelessWidget {
                           child: Icon(
                             Icons.edit,
                             size: 16,
-                            color: Color(0xFF652981),
+                            color: AppColors.themeAppColor,
                           ),
                         )
                       ],
@@ -81,7 +81,7 @@ class Income extends StatelessWidget {
                           child: Text(
                             'Product Name'.tr + ' : ' + 'Battery'.tr,
                             style: TextStyle(
-                                color: Color(0xFF652981),
+                                color: AppColors.themeAppColor,
                                 fontWeight: FontWeight.w500),
                           ),
                         ),
@@ -90,7 +90,7 @@ class Income extends StatelessWidget {
                           child: Icon(
                             Icons.edit,
                             size: 16,
-                            color: Color(0xFF652981),
+                            color: AppColors.themeAppColor,
                           ),
                         )
                       ],
@@ -130,7 +130,7 @@ class Income extends StatelessWidget {
                           child: Text(
                             'Product Name'.tr + ' : ' + 'Charger'.tr,
                             style: TextStyle(
-                                color: Color(0xFF652981),
+                                color: AppColors.themeAppColor,
                                 fontWeight: FontWeight.w500),
                           ),
                         ),
@@ -139,7 +139,7 @@ class Income extends StatelessWidget {
                           child: Icon(
                             Icons.edit,
                             size: 16,
-                            color: Color(0xFF652981),
+                            color: AppColors.themeAppColor,
                           ),
                         )
                       ],
@@ -179,7 +179,7 @@ class Income extends StatelessWidget {
                           child: Text(
                             'Product Name'.tr + ' : ' + 'Charger'.tr,
                             style: TextStyle(
-                                color: Color(0xFF652981),
+                                color: AppColors.themeAppColor,
                                 fontWeight: FontWeight.w500),
                           ),
                         ),
@@ -188,7 +188,7 @@ class Income extends StatelessWidget {
                           child: Icon(
                             Icons.edit,
                             size: 16,
-                            color: Color(0xFF652981),
+                            color: AppColors.themeAppColor,
                           ),
                         )
                       ],
@@ -250,7 +250,7 @@ class Income extends StatelessWidget {
                               child: Icon(
                                 Icons.arrow_forward,
                                 size: 25,
-                                color: Color(0xFF652981),
+                                color: AppColors.themeAppColor,
                               ),
                             )
                           ],

@@ -6,7 +6,7 @@ import 'package:paystation/app/modules/global_widgets/block_button_widget.dart';
 import 'package:paystation/app/modules/global_widgets/drop_down_search_widget.dart';
 import 'package:paystation/app/modules/global_widgets/text_field_widget.dart';
 import 'package:paystation/app/modules/payment_collection/widgets/payment_collect_drawer.dart';
-import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';
 
 import '../controllers/payment_collection_controller.dart';
@@ -19,7 +19,7 @@ class MakeBillPaymentCollectionView extends GetView<PaymentCollectionController>
       appBar: PreferredSize(
         preferredSize: const Size(65, 65),
         child: AppBar(
-          backgroundColor: const Color(0xFF652981),
+          backgroundColor:  AppColors.themeAppColor,
           automaticallyImplyLeading: false,
           centerTitle: true,
           title: Text('Make the bill'.tr),
@@ -61,7 +61,7 @@ class MakeBillPaymentCollectionView extends GetView<PaymentCollectionController>
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(10),
                   boxShadow: [
-                    BoxShadow(color: const Color(0xFF652981).withOpacity(0.2), blurRadius: 2, offset: const Offset(0, 2)),
+                    BoxShadow(color:  AppColors.themeAppColor.withOpacity(0.2), blurRadius: 2, offset: const Offset(0, 2)),
                   ],
                 ),
                 child: Column(
@@ -78,7 +78,7 @@ class MakeBillPaymentCollectionView extends GetView<PaymentCollectionController>
                       style: Get.textTheme.bodyText2,
                       obscureText: false,
                       textAlign: TextAlign.start,
-                      cursorColor: const Color(0xFF652981),
+                      cursorColor:  AppColors.themeAppColor,
                       decoration: Ui.getInputDecoration(
                         hintText: "Enter Product Description".tr,
                         iconData: null,
@@ -95,7 +95,7 @@ class MakeBillPaymentCollectionView extends GetView<PaymentCollectionController>
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(10),
                   boxShadow: [
-                    BoxShadow(color: const Color(0xFF652981).withOpacity(0.2), blurRadius: 2, offset: const Offset(0, 2)),
+                    BoxShadow(color:  AppColors.themeAppColor.withOpacity(0.2), blurRadius: 2, offset: const Offset(0, 2)),
                   ],
                 ),
                 child: Column(
@@ -121,7 +121,7 @@ class MakeBillPaymentCollectionView extends GetView<PaymentCollectionController>
                       },
                       obscureText: false,
                       textAlign: TextAlign.start,
-                      cursorColor: const Color(0xFF652981),
+                      cursorColor:  AppColors.themeAppColor,
                       decoration: Ui.getInputDecoration(
                         hintText: "Enter Amount".tr,
                         iconData: null,
@@ -138,7 +138,7 @@ class MakeBillPaymentCollectionView extends GetView<PaymentCollectionController>
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(10),
                   boxShadow: [
-                    BoxShadow(color: const Color(0xFF652981).withOpacity(0.2), blurRadius: 2, offset: const Offset(0, 2)),
+                    BoxShadow(color:  AppColors.themeAppColor.withOpacity(0.2), blurRadius: 2, offset: const Offset(0, 2)),
                   ],
                 ),
                 child: Column(
@@ -162,7 +162,7 @@ class MakeBillPaymentCollectionView extends GetView<PaymentCollectionController>
                           return null;
                         }
                       },
-                      cursorColor: const Color(0xFF652981),
+                      cursorColor:  AppColors.themeAppColor,
                       decoration: Ui.getInputDecoration(
                         hintText: "Enter Customer Name".tr,
                         iconData: null,
@@ -179,7 +179,7 @@ class MakeBillPaymentCollectionView extends GetView<PaymentCollectionController>
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(10),
                   boxShadow: [
-                    BoxShadow(color: const Color(0xFF652981).withOpacity(0.2), blurRadius: 2, offset: const Offset(0, 2)),
+                    BoxShadow(color:  AppColors.themeAppColor.withOpacity(0.2), blurRadius: 2, offset: const Offset(0, 2)),
                   ],
                 ),
                 child: Column(
@@ -196,7 +196,7 @@ class MakeBillPaymentCollectionView extends GetView<PaymentCollectionController>
                       style: Get.textTheme.bodyText2,
                       obscureText: false,
                       textAlign: TextAlign.start,
-                      cursorColor: const Color(0xFF652981),
+                      cursorColor:  AppColors.themeAppColor,
                       decoration: Ui.getInputDecoration(
                         hintText: "Enter Customer Email Address".tr,
                         iconData: CupertinoIcons.mail,
@@ -212,7 +212,7 @@ class MakeBillPaymentCollectionView extends GetView<PaymentCollectionController>
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(10),
                   boxShadow: [
-                    BoxShadow(color: const Color(0xFF652981).withOpacity(0.2), blurRadius: 2, offset: const Offset(0, 2)),
+                    BoxShadow(color:  AppColors.themeAppColor.withOpacity(0.2), blurRadius: 2, offset: const Offset(0, 2)),
                   ],
                 ),
                 child: Column(
@@ -236,7 +236,7 @@ class MakeBillPaymentCollectionView extends GetView<PaymentCollectionController>
                       },
                       obscureText: false,
                       textAlign: TextAlign.start,
-                      cursorColor: const Color(0xFF652981),
+                      cursorColor:  AppColors.themeAppColor,
                       decoration: Ui.getInputDecoration(
                         hintText: "Enter Customer Mobile No.".tr,
                         iconData: CupertinoIcons.device_phone_portrait,
@@ -250,7 +250,7 @@ class MakeBillPaymentCollectionView extends GetView<PaymentCollectionController>
                   Get.focusScope!.unfocus();
                   controller.sharePaymentCollectionUrl(true);
                 },
-                color: const Color(0xFF652981),
+                color:  AppColors.themeAppColor,
                 text: Text(
                   "Share Link".tr,
                   style: Get.textTheme.headline6!.merge(const TextStyle(color: Colors.white)),

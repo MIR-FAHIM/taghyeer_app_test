@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
 import 'package:paystation/app/modules/global_widgets/block_button_widget.dart';
-import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/Color.dart';
 
 class RajshahiWasaBillView extends GetView {
@@ -28,7 +28,7 @@ class RajshahiWasaBillView extends GetView {
         appBar: PreferredSize(
           preferredSize: Size(65, 65),
           child: AppBar(
-            backgroundColor: Color(0xFF652981),
+            backgroundColor: AppColors.themeAppColor,
             centerTitle: true,
             title: Text(_title),
             elevation: 0,
@@ -59,7 +59,7 @@ class RajshahiWasaBillView extends GetView {
               //     _title,
               //     style: TextStyle(
               //       fontSize: 18,
-              //       color: Color(0xFF652981),
+              //       color: AppColors.themeAppColor,
               //     ),
               //   ),
               // ),
@@ -318,7 +318,7 @@ class RajshahiWasaBillView extends GetView {
                   //             message: value['message'], title: 'error'.tr))
                   //     });
                 },
-                color: Color(0xFF652981),
+                color: AppColors.themeAppColor,
                 text: Text(
                   "Pay Bill".tr,
                   style: TextStyle(color: Colors.white, fontSize: 16),

@@ -56,7 +56,7 @@
 //                         // },
 //                         obscureText: false,
 //                         textAlign: TextAlign.start,
-//                         cursorColor: Color(0xFF652981),
+//                         cursorColor: AppColors.themeAppColor,
 //                         decoration: Ui.getInputDecoration(
 //                           hintText: "Enter Address".tr,
 //                           iconData:
@@ -74,7 +74,7 @@
 //                         borderRadius: BorderRadius.circular(10),
 //                         boxShadow: [
 //                           BoxShadow(
-//                               color: Color(0xFF652981).withOpacity(0.2),
+//                               color: AppColors.themeAppColor.withOpacity(0.2),
 //                               blurRadius: 2,
 //                               offset: Offset(0, 2)),
 //                         ],
@@ -127,7 +127,7 @@
 //                         borderRadius: BorderRadius.circular(10),
 //                         boxShadow: [
 //                           BoxShadow(
-//                               color: Color(0xFF652981).withOpacity(0.2),
+//                               color: AppColors.themeAppColor.withOpacity(0.2),
 //                               blurRadius: 2,
 //                               offset: Offset(0, 2)),
 //                         ],
@@ -177,7 +177,7 @@
 //                         borderRadius: BorderRadius.circular(10),
 //                         boxShadow: [
 //                           BoxShadow(
-//                               color: Color(0xFF652981).withOpacity(0.2),
+//                               color: AppColors.themeAppColor.withOpacity(0.2),
 //                               blurRadius: 2,
 //                               offset: Offset(0, 2)),
 //                         ],
@@ -235,7 +235,7 @@
 //                       child: Container(
 //                         width: Get.width,
 //                         decoration: BoxDecoration(
-//                           color: const Color(0xFF652981),
+//                           color: const AppColors.themeAppColor,
 //                           borderRadius: BorderRadius.circular(8),
 //                         ),
 //                         child: Padding(

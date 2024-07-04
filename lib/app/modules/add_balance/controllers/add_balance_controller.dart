@@ -3,7 +3,7 @@ import 'package:paystation/app/models/mfsPaymentType.dart';
 import 'package:paystation/app/modules/add_balance/controllers/interface.dart';
 import 'package:paystation/app/modules/add_balance/repo/interface.dart';
 import 'package:paystation/app/modules/add_balance/repo/mfsPayment_type_repositoy.dart';
-import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';
 
 class AddbalanceController extends GetxController implements AddbalanceControllerInterface {

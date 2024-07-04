@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:paystation/app/modules/auth/signup/controllers/signup_controller.dart';
 import 'package:paystation/app/modules/global_widgets/block_button_widget.dart';
 
-import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';
 
 class StartAfterRegistrationComplete extends GetView<SignupController> {
@@ -43,7 +43,7 @@ class StartAfterRegistrationComplete extends GetView<SignupController> {
                     child: Text(
                       'Welcome to Pay Station App'.tr,
                       style: TextStyle(
-                        color: Color(0xFF652981),
+                        color: AppColors.themeAppColor,
                         fontSize: 24,
                       ),
                       textAlign: TextAlign.center,
@@ -67,7 +67,7 @@ class StartAfterRegistrationComplete extends GetView<SignupController> {
                   onPressed: () {
                     Get.offAllNamed(Routes.LOGIN);
                   },
-                  color: Color(0xFF652981),
+                  color: AppColors.themeAppColor,
                   text: Text(
                     "Start".tr,
                     style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.normal),

@@ -4,11 +4,11 @@
 // import 'package:get/get.dart';
 // import 'package:paystation/app/modules/global_widgets/block_button_widget.dart';
 // import 'package:paystation/app/modules/mobile_banking/controllers/mobile_banking_controller.dart';
-// import 'package:paystation/app/routes/app_pages.dart';
+// import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
 // import 'package:paystation/common/Color.dart';
 // import 'package:paystation/app/modules/global_widgets/block_button_widget.dart';
 // import 'package:paystation/app/modules/withdraw/mobile_banking/controllers/mobile_banking_controller.dart';
-// import 'package:paystation/app/routes/app_pages.dart';
+// import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
 //
 // class MBankingFailedView extends GetView<MobileBankingController> {
 //   final _size = Get.size;
@@ -21,7 +21,7 @@
 //         preferredSize: Size(65, 65),
 //         child: AppBar(
 //           automaticallyImplyLeading: false,
-//           backgroundColor: Color(0xFF652981),
+//           backgroundColor: AppColors.themeAppColor,
 //           centerTitle: true,
 //           title: controller.currentTabIndex.value == 0
 //               ? Text('Cash In'.tr)
@@ -67,7 +67,7 @@
 //                   //     child: Text(
 //                   //       'Your application has been accepted, please wait..'.tr,
 //                   //       style:
-//                   //           TextStyle(fontSize: 24, color: Color(0xFF652981)),
+//                   //           TextStyle(fontSize: 24, color: AppColors.themeAppColor),
 //                   //     ),
 //                   //   ),
 //                   // ),
@@ -132,7 +132,7 @@
 //
 //                       // controller.amountFocusFocus.requestFocus();
 //                     },
-//                     color: Color(0xFF652981),
+//                     color: AppColors.themeAppColor,
 //                     text: Text(
 //                       "BACK TO Mobile Banking".tr,
 //                       style: TextStyle(

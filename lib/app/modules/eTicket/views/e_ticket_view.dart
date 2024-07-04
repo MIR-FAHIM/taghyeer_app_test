@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
-import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';
 
 import '../controllers/e_ticket_controller.dart';
@@ -17,7 +17,7 @@ class ETicketView extends GetView<ETicketController> {
       appBar: PreferredSize(
         preferredSize: Size(65, 65),
         child: AppBar(
-          backgroundColor: Color(0xFF652981),
+          backgroundColor: AppColors.themeAppColor,
           centerTitle: true,
           title: Text('E-ticketing'.tr),
           leading: IconButton(
@@ -83,13 +83,28 @@ class ETicketView extends GetView<ETicketController> {
                               eticket[index].image!,
                               height: 50,
                               width: 50,
-                              color: Color(0xFF652981),
+                              color: AppColors.themeAppColor,
                             ),
                             SizedBox(
                               width: 15,
                             ),
-                            Text(
-                              eticket[index].title!.tr,
+                            Row(
+                              children: [
+                                Container(
+                                  width: Get.width*.15,
+                                  child: Text(
+                                    "${eticket[index].title!.tr}", style: TextStyle(fontWeight: FontWeight.bold),
+                                  ),
+                                ),
+                                SizedBox(width: 50,),
+                                eticket[index].title == "Bus"?
+                                Text(
+                                  "Purchase Ticket Now",style: TextStyle(fontSize: 12, color: Colors.green),
+                                )
+                       : Text(
+                        "(Upcoming...)",style: TextStyle(fontSize: 12, color: Colors.redAccent),
+                      ),
+                              ],
                             )
                           ],
                         ),

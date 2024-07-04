@@ -7,7 +7,7 @@ import 'package:get/get.dart';
 import 'package:paystation/app/modules/bill_payment/views/Gas/paschimanchal_gas_bill_view.dart';
 import 'package:paystation/app/modules/global_widgets/block_button_widget.dart';
 import 'package:paystation/app/modules/global_widgets/text_field_widget.dart';
-import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
 import 'package:paystation/app/services/auth_service.dart';
 import 'package:paystation/common/ui.dart';
 
@@ -51,7 +51,7 @@ class _PashchimanchalFormViewState extends State<PashchimanchalFormView> {
         appBar: PreferredSize(
           preferredSize: const Size(65, 65),
           child: AppBar(
-            backgroundColor: const Color(0xFF652981),
+            backgroundColor:  AppColors.themeAppColor,
             centerTitle: true,
             title: Text(_title),
             elevation: 0,
@@ -78,9 +78,9 @@ class _PashchimanchalFormViewState extends State<PashchimanchalFormView> {
                 padding: const EdgeInsets.all(8.0),
                 child: Text(
                   _title,
-                  style: const TextStyle(
+                  style:  TextStyle(
                     fontSize: 18,
-                    color: const Color(0xFF652981),
+                    color:  AppColors.themeAppColor,
                   ),
                 ),
               ),
@@ -229,7 +229,7 @@ class _PashchimanchalFormViewState extends State<PashchimanchalFormView> {
 
 
                 },
-                color: const Color(0xFF652981),
+                color:  AppColors.themeAppColor,
                 text: Text(
                   "SHOW BILL".tr,
                   style: const TextStyle(color: Colors.white, fontSize: 16),

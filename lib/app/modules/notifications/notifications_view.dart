@@ -44,7 +44,7 @@ class _NotificationsViewState extends State<NotificationsView2> with TickerProvi
         appBar: PreferredSize(
           preferredSize: Size(65, 65),
           child: AppBar(
-            backgroundColor: Color(0xFF652981),
+            backgroundColor: AppColors.themeAppColor,
             centerTitle: true,
             title: Text('Notification'.tr),
             elevation: 0,
@@ -274,7 +274,7 @@ class _NotificationsViewState extends State<NotificationsView2> with TickerProvi
                                         "assets/collection/1.png",
                                         height: 35,
                                         width: 35,
-                                        color: Color(0xFF652981),
+                                        color: AppColors.themeAppColor,
                                       ),
                                       SizedBox(
                                         width: 8,

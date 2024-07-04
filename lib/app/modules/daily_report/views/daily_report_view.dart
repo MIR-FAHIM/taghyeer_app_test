@@ -5,7 +5,7 @@ import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 
 import 'package:get/get.dart';
 import 'package:paystation/app/modules/global_widgets/square_card_widget.dart';
-import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/custom_data.dart';
 import 'package:paystation/common/ui.dart';
 
@@ -21,7 +21,7 @@ class DailyReportView extends GetView<DailyReportController> {
       appBar: PreferredSize(
         preferredSize: Size(65, 65),
         child: AppBar(
-          backgroundColor: Color(0xFF652981),
+          backgroundColor: AppColors.themeAppColor,
           centerTitle: true,
           title: Text('Daily & Period'.tr),
           elevation: 0,
@@ -58,7 +58,7 @@ class DailyReportView extends GetView<DailyReportController> {
                           Text(
                             '${controller.dateTime.value}',
                             style: TextStyle(
-                              color: Color(0xFF652981),
+                              color: AppColors.themeAppColor,
                             ),
                           ),
                         ],
@@ -116,13 +116,13 @@ class DailyReportView extends GetView<DailyReportController> {
                                           Text(
                                             '৳ ${controller.dailyReport[index]['balance']}',
                                             style: TextStyle(
-                                              color: Color(0xFF652981),
+                                              color: AppColors.themeAppColor,
                                             ),
                                           ),
                                           Text(
                                             controller.dailyReport[index]['title'],
                                             style: TextStyle(
-                                              color: Color(0xFF652981),
+                                              color: AppColors.themeAppColor,
                                             ),
                                             textAlign: TextAlign.center,
                                           ),

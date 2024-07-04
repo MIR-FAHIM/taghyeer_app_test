@@ -6,6 +6,7 @@ import 'package:paystation/app/modules/global_widgets/block_button_widget.dart';
 import 'package:paystation/app/modules/global_widgets/text_field_widget.dart';
 import 'package:paystation/app/modules/transaction_charge/controllers/transaction_charge_controller.dart';
 import 'package:paystation/app/services/auth_service.dart';
+import 'package:paystation/common/Color.dart';
 
 class TransactionVerifyForm extends GetView<TransactionChargeController> {
   TransactionVerifyForm({Key? key}) : super(key: key);
@@ -18,7 +19,7 @@ class TransactionVerifyForm extends GetView<TransactionChargeController> {
           appBar: PreferredSize(
             preferredSize: const Size(65, 65),
             child: AppBar(
-              backgroundColor: const Color(0xFF652981),
+              backgroundColor:  AppColors.themeAppColor,
               centerTitle: true,
               title: Text(controller.selectedMethod.value.name ?? '' + " - Transaction Verify".tr),
               elevation: 0,
@@ -130,7 +131,7 @@ class TransactionVerifyForm extends GetView<TransactionChargeController> {
                         onPressed: () {
                           controller.verifyTransaction();
                         },
-                        color: const Color(0xFF652981),
+                        color:  AppColors.themeAppColor,
                         text: Padding(
                           padding: const EdgeInsets.only(left: 20, right: 20),
                           child: Text(

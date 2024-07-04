@@ -3,7 +3,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
-import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';
 
@@ -19,7 +19,7 @@ class SalePaymentSystem extends StatelessWidget {
       appBar: PreferredSize(
         preferredSize: Size(65, 65),
         child: AppBar(
-          backgroundColor: Color(0xFF652981),
+          backgroundColor: AppColors.themeAppColor,
           centerTitle: true,
           title: Text('Payment Method'.tr),
           leading: IconButton(
@@ -135,7 +135,7 @@ class SalePaymentSystem extends StatelessWidget {
                         'assets/collection/2.png',
                         height: 25,
                         width: 25,
-                        color: Color(0xFF652981),
+                        color: AppColors.themeAppColor,
                       ),
                       SizedBox(
                         width: 5,
@@ -195,7 +195,7 @@ class SalePaymentSystem extends StatelessWidget {
                                       paymentMethod[index].image!,
                                       height: 50,
                                       width: 50,
-                                      color: Color(0xFF652981),
+                                      color: AppColors.themeAppColor,
                                     ),
                                     SizedBox(
                                       width: 15,
@@ -211,7 +211,7 @@ class SalePaymentSystem extends StatelessWidget {
                                 child: Icon(
                                   Icons.arrow_forward,
                                   size: 25,
-                                  color: Color(0xFF652981),
+                                  color: AppColors.themeAppColor,
                                 ),
                               )
                             ],

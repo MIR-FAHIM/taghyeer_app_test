@@ -1,9 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:paystation/app/api_providers/api_manager.dart';
 import 'package:paystation/app/api_providers/api_url.dart';
 import 'package:paystation/app/models/emi/emi_calculator_tenure_model.dart';
 import 'package:paystation/app/models/operator_model.dart';
-
 import '../models/emi/bank_tenure_model.dart';
 import '../models/emi/emi_bank_list_model.dart';
 import '../models/emi/emi_calculate_model.dart';
@@ -13,125 +11,153 @@ class OperatorRepository {
   Future<List<OperatorModel>> getOperators() async {
     APIManager _manager = APIManager();
     final response = await _manager.get(ApiClient.operators);
-
     print('operators number: ${response}');
-
     return List.from(response.map((item) => OperatorModel.fromJson(item)));
   }
 
-
   Future<List<DatumEmiBank>> getEmiBankList() async {
     APIManager _manager = APIManager();
-    final response = await _manager.postAPICall(
-        ApiClient.emiBankList,
-      {}
-    );
-
+    final response = await _manager.postAPICall(ApiClient.emiBankList, {});
     print('operators number: ${response}');
-
-    return List.from(response["data"].map((item) => DatumEmiBank.fromJson(item)));
+    return List.from(
+        response["data"].map((item) => DatumEmiBank.fromJson(item)));
   }
 
   Future<List<DatumTenure>> getBankTenureList(bankId) async {
     APIManager _manager = APIManager();
-    final response = await _manager.postAPICall(
-        ApiClient.emiBankTenure,
-        {
-          "bank_id" :  bankId,
-        }
-    );
-
+    final response = await _manager.postAPICall(ApiClient.emiBankTenure, {
+      "bank_id": bankId,
+    });
     print('tenure data: ${response}');
-
-    return List.from(response["data"].map((item) => DatumTenure.fromJson(item)));
+    return List.from(
+        response["data"].map((item) => DatumTenure.fromJson(item)));
   }
-  Future<List<DatumTenureCal>> getBankTenureCalculatorList(id,merchantId) async {
-    APIManager _manager = APIManager();
-    final response = await _manager.postAPICall(
-        ApiClient.emiBankCalculatorTenure,
-        {
-          "id" :  id,
-          "merchant_id" :  merchantId,
-        }
-    );
 
+  Future<List<DatumTenureCal>> getBankTenureCalculatorList(
+      id, merchantId) async {
+    APIManager _manager = APIManager();
+    final response =
+        await _manager.postAPICall(ApiClient.emiBankCalculatorTenure, {
+      "id": id,
+      "merchant_id": merchantId,
+    });
     print('tenure data for calculator: ${response}');
-
-    return List.from(response["data"].map((item) => DatumTenureCal.fromJson(item)));
+    return List.from(
+        response["data"].map((item) => DatumTenureCal.fromJson(item)));
   }
-  Future<EmiBankCalculateModel> calculateEmi({String? bankId, String? tenureId, String? amount,}) async {
-    APIManager _manager = APIManager();
-    final response = await _manager.postAPICall(
-        ApiClient.calculateEmi,
-        {
-          "bank_id" :  bankId,
-          "tenure_id": tenureId,
-          "amount" : amount,
-        }
-    );
 
+  Future<EmiBankCalculateModel> calculateEmi({
+    String? bankId,
+    String? tenureId,
+    String? amount,
+  }) async {
+    APIManager _manager = APIManager();
+    final response = await _manager.postAPICall(ApiClient.calculateEmi, {
+      "bank_id": bankId,
+      "tenure_id": tenureId,
+      "amount": amount,
+    });
     print('tenure data: ${response}');
-
-    return  EmiBankCalculateModel.fromJson(response);
+    return EmiBankCalculateModel.fromJson(response);
   }
-  Future emiCalculator({String? bankId, String? tenureId, String? amount,String? emiCharge,String? emiRate, String? gateway_charge_bear, String? emi_charge_bear}) async {
+
+  Future emiCalculator(
+      {String? bankId,
+      String? tenureId,
+      String? amount,
+      String? emiCharge,
+      String? emiRate,
+        String? cardId,
+      String? gateway_charge_bear,
+      String? emi_charge_bear}) async {
     APIManager _manager = APIManager();
-print("calculator data are +++++++++emi rate $emiRate, amount $amount");
-    final response = await _manager.postAPICall(
-        ApiClient.calculatorEMI,
-        {
-          "card_id" :  "1",
-          "merchant_id": "104",
-          "amount" : amount,
-          "emi_charge" :emiCharge,
-          "emi_rate" : emiRate,
-          "gateway_charge_bear": gateway_charge_bear,
-          "emi_charge_bear": emi_charge_bear
-        }
-    );
+    print("calculator data are +++++++++emi rate $emiRate, amount $amount");
+    final response = await _manager.postAPICall(ApiClient.calculatorEMI, {
+      "card_id": "1",
+      "merchant_id": "104",
+      "amount": amount,
+      "emi_charge": emiCharge,
+      "emi_rate": emiRate,
+      "gateway_charge_bear": gateway_charge_bear,
+      "emi_charge_bear": emi_charge_bear
+    });
 
     print('rmi calculator data: ${response}');
 
     return response;
   }
-  Future<EmiBankPaymentModel> emiPayLink({String? bankId, String? tenureId, String? principle_amount,
-    String? rate, String? interest, String? total_amount, String? intMonthly,
-    String? interest_monthly, String? principle_amount_monthly}) async {
+
+  Future<EmiBankPaymentModel> emiPayLink(
+      {String? bankId,
+      String? tenureId,
+      String? principle_amount,
+      String? rate,
+      String? interest,
+      String? total_amount,
+      String? intMonthly,
+      String? interest_monthly,
+      String? principle_amount_monthly}) async {
     APIManager _manager = APIManager();
-    final response = await _manager.postAPICall(
-        ApiClient.emiPayLink,
-        {
-          "bank_id" :  bankId,
-          "tenure_id": tenureId,
-          "principle_amount" : principle_amount,
-          "rate" :  rate,
-          "interest": interest,
-          "principle_amount_monthly" : principle_amount_monthly,
-          "interest_monthly" :  interest_monthly,
-          "emi_monthly": intMonthly,
-          "total_amount" : total_amount,
+    final response = await _manager.postAPICall(ApiClient.emiPayLink, {
+      "bank_id": bankId,
+      "tenure_id": tenureId,
+      "principle_amount": principle_amount,
+      "rate": rate,
+      "interest": interest,
+      "principle_amount_monthly": principle_amount_monthly,
+      "interest_monthly": interest_monthly,
+      "emi_monthly": intMonthly,
+      "total_amount": total_amount,
 
-        }
-    );
+    });
+    return response;
 
-    print('tenure data: ${response}');
-
-    return  EmiBankPaymentModel.fromJson(response);
   }
+
+
+    Future newEmiPayLink(
+      {String? amount,
+        String? name,
+        String?  mobile,
+        String? remark,
+        String?  email,
+        String?  bank_name,
+        String?  tenure,
+        String?  emi_charge_on,
+        String?  charge,
+        String?   send_method,
+        String?   rate,
+        String?   merchant_id,}) async {
+    APIManager _manager = APIManager();
+    final response = await _manager.postAPICall(ApiClient.newEmiPayLink, {
+    "amount": amount,
+    "name": name,
+    "mobile": mobile,
+    "remark":  remark,
+    "email": email,
+    "bank_name": bank_name,
+    "tenure": tenure,
+    "emi_charge_on": emi_charge_on,
+    "charge": charge,
+    "send_method": send_method,
+    "rate": rate,
+    "merchant_id": "104"
+    });
+
+    print('pay link emi data: ${response}');
+
+    return response;
+  }
+
   Future getBankRate({String? bankId, String? tenureId, String? amount}) async {
     APIManager _manager = APIManager();
-    final response = await _manager.postAPICall(
-        ApiClient.emiRate,
-        {
-          "bank_id" :  bankId,
-          "tenure_id": tenureId,
-
-        }
-    );
+    final response = await _manager.postAPICall(ApiClient.emiRate, {
+      "bank_id": bankId,
+      "tenure_id": tenureId,
+    });
 
     print('rate data: ${response}');
 
     return response;
   }
-
 }

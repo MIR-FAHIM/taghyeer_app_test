@@ -7,7 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:paystation/app/modules/global_widgets/block_button_widget.dart';
-import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/Color.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -36,7 +36,7 @@ class _ProfileImageViewState extends State<ProfileImageView> {
       appBar: PreferredSize(
         preferredSize: Size(65, 65),
         child: AppBar(
-          backgroundColor: Color(0xFF652981),
+          backgroundColor: AppColors.themeAppColor,
           centerTitle: true,
           title: Text('Add New Picture'.tr),
           elevation: 0,
@@ -103,7 +103,7 @@ class _ProfileImageViewState extends State<ProfileImageView> {
                                 // SaveImage(imageFile!.path);
                                 SaveImage();
                               },
-                              color: Color(0xFF652981),
+                              color: AppColors.themeAppColor,
                               text: Text(
                                 "save".tr,
                                 style: Get.textTheme.headline6!.merge(TextStyle(color: Colors.white)),
@@ -113,7 +113,7 @@ class _ProfileImageViewState extends State<ProfileImageView> {
                               onPressed: () {
                                 DeleteIamge();
                               },
-                              color: Color(0xFF652981),
+                              color: AppColors.themeAppColor,
                               text: Text(
                                 "delete".tr,
                                 style: Get.textTheme.headline6!.merge(TextStyle(color: Colors.white)),

@@ -17,12 +17,14 @@ import 'package:paystation/app/modules/bank_information/views/change_bank_info.d
 import 'package:paystation/app/modules/bank_information/views/change_mobile_info.dart';
 import 'package:paystation/app/modules/bill_payment/views/akash/akash_form.dart';
 import 'package:paystation/app/modules/bill_payment/views/akash/binding/akash_payment_binding.dart';
+import 'package:paystation/app/modules/bill_payment/views/bill_pay_web.dart';
 import 'package:paystation/app/modules/bill_payment/views/electricity/Nesco/nesco_form.dart';
 import 'package:paystation/app/modules/bill_payment/views/electricity/Nesco/nesco_postpaid_view.dart';
 import 'package:paystation/app/modules/bill_payment/views/electricity/bpdb/bpdb_prepaid_bill_view.dart';
 import 'package:paystation/app/modules/bill_payment/views/electricity/bpdb/bpdb_prepaid_form_view.dart';
 import 'package:paystation/app/modules/bill_payment/views/electricity/reb/reb_post_bill_view.dart';
 import 'package:paystation/app/modules/bill_payment/views/electricity/reb/reb_post_form.dart';
+import 'package:paystation/app/modules/daily_report/views/report_details.dart';
 
 
 import 'package:paystation/app/modules/notification_list/bindings/notification_list_binding.dart';
@@ -31,6 +33,7 @@ import 'package:paystation/app/modules/payment_collection_history/bindings/payme
 import 'package:paystation/app/modules/payment_collection_history/views/payment_collection_history_view.dart';
 import 'package:paystation/app/modules/qr/bindings/qr_binding.dart';
 import 'package:paystation/app/modules/qr/qr_screen.dart';
+import 'package:paystation/app/modules/recharge/widgets/recharge_web_view.dart';
 import 'package:paystation/app/modules/withdraw/views/change_account_view.dart';
 import 'package:paystation/app/modules/withdraw/views/failed_page_transfer.dart';
 import 'package:paystation/app/modules/withdraw_history/bindings/withdraw_history_binding.dart';
@@ -286,6 +289,11 @@ class AppPages {
       page: () => DhakaWasaFormView(),
       binding: BillPaymentBinding(),
     ),
+    GetPage(
+      name: _Paths.BILLPAYWEB,
+      page: () => BillPayWebviewView(),
+      binding: BillPaymentBinding(),
+    ),
 
     GetPage(
       name: _Paths.BPDBBILLVIEW,
@@ -514,6 +522,11 @@ class AppPages {
       binding: ETicketBinding(),
     ),
     GetPage(
+      name: _Paths.RECHARGEWEBVIEW,
+      page: () => RechargeWebviewView(),
+      binding: WebviewBinding(),
+    ),
+    GetPage(
       name: _Paths.TRANSACTION_HISTORY,
       page: () => TransactionHistoryView(),
       binding: TransactionHistoryBinding(),
@@ -530,7 +543,7 @@ class AppPages {
     ),
     GetPage(
       name: _Paths.DAILY_REPORT,
-      page: () => DailyReportView(),
+      page: () => DetailReportView(),
       binding: DailyReportBinding(),
     ),
     GetPage(

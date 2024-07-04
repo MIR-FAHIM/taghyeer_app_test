@@ -8,7 +8,7 @@ import 'package:paystation/app/modules/global_widgets/block_button_widget.dart';
 import 'package:paystation/app/modules/global_widgets/drop_down_search_widget.dart';
 import 'package:paystation/app/modules/global_widgets/text_field_widget.dart';
 import 'package:paystation/app/modules/payment_collection/widgets/payment_collect_drawer.dart';
-import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';
 
 class FastSaleViewScreen extends StatelessWidget {
@@ -21,7 +21,7 @@ class FastSaleViewScreen extends StatelessWidget {
       appBar: PreferredSize(
         preferredSize: Size(65, 65),
         child: AppBar(
-          backgroundColor: Color(0xFF652981),
+          backgroundColor: AppColors.themeAppColor,
           automaticallyImplyLeading: false,
           centerTitle: true,
           title: Text('Fast Sale'.tr),
@@ -65,7 +65,7 @@ class FastSaleViewScreen extends StatelessWidget {
                   borderRadius: BorderRadius.circular(10),
                   boxShadow: [
                     BoxShadow(
-                        color: Color(0xFF652981).withOpacity(0.2),
+                        color: AppColors.themeAppColor.withOpacity(0.2),
                         blurRadius: 2,
                         offset: Offset(0, 2)),
                   ],
@@ -84,7 +84,7 @@ class FastSaleViewScreen extends StatelessWidget {
                       style: Get.textTheme.bodyText2,
                       obscureText: false,
                       textAlign: TextAlign.start,
-                      cursorColor: Color(0xFF652981),
+                      cursorColor: AppColors.themeAppColor,
                       decoration: Ui.getInputDecoration(
                         hintText: "Enter Product Name".tr,
                         iconData: null,
@@ -107,7 +107,7 @@ class FastSaleViewScreen extends StatelessWidget {
                       borderRadius: BorderRadius.circular(10),
                       boxShadow: [
                         BoxShadow(
-                            color: Color(0xFF652981).withOpacity(0.2),
+                            color: AppColors.themeAppColor.withOpacity(0.2),
                             blurRadius: 2,
                             offset: Offset(0, 2)),
                       ],
@@ -137,7 +137,7 @@ class FastSaleViewScreen extends StatelessWidget {
                           // },
                           obscureText: false,
                           textAlign: TextAlign.start,
-                          cursorColor: Color(0xFF652981),
+                          cursorColor: AppColors.themeAppColor,
                           decoration: Ui.getInputDecoration(
                             hintText: "Enter Amount".tr,
                             iconData: null,
@@ -158,7 +158,7 @@ class FastSaleViewScreen extends StatelessWidget {
                       borderRadius: BorderRadius.circular(10),
                       boxShadow: [
                         BoxShadow(
-                            color: Color(0xFF652981).withOpacity(0.2),
+                            color: AppColors.themeAppColor.withOpacity(0.2),
                             blurRadius: 2,
                             offset: Offset(0, 2)),
                       ],
@@ -188,7 +188,7 @@ class FastSaleViewScreen extends StatelessWidget {
                           // },
                           obscureText: false,
                           textAlign: TextAlign.start,
-                          cursorColor: Color(0xFF652981),
+                          cursorColor: AppColors.themeAppColor,
                           decoration: Ui.getInputDecoration(
                             hintText: "Enter Unit Price".tr,
                             iconData: null,
@@ -205,7 +205,7 @@ class FastSaleViewScreen extends StatelessWidget {
                   Get.offAll(TransactionSuccessful());
                   // controller.getPaymentCollectionUrl(false);
                 },
-                color: Color(0xFF652981),
+                color: AppColors.themeAppColor,
                 text: Text(
                   "Add".tr,
                   style: Get.textTheme.headline6!

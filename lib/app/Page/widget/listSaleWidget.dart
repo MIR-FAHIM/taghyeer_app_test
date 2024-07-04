@@ -156,7 +156,7 @@ class ListSaleWidget extends StatelessWidget {
                                       height: 20.0,
                                       width: 20.0,
                                       decoration: BoxDecoration(
-                                          color: Color(0xFF652981),
+                                          color: AppColors.themeAppColor,
                                           borderRadius: BorderRadius.all(
                                               Radius.circular(5.0))),
                                       child: Center(
@@ -334,7 +334,7 @@ class ListSaleWidget extends StatelessWidget {
                                       height: 20.0,
                                       width: 20.0,
                                       decoration: BoxDecoration(
-                                          color: Color(0xFF652981),
+                                          color: AppColors.themeAppColor,
                                           borderRadius: BorderRadius.all(
                                               Radius.circular(5.0))),
                                       child: Center(
@@ -386,14 +386,14 @@ class ListSaleWidget extends StatelessWidget {
                 width: _size.width,
                 height: _size.width * .12,
                 decoration:
-                    Ui.getBoxDecoration(color: Color(0xFF652981), radius: 10),
+                    Ui.getBoxDecoration(color: AppColors.themeAppColor, radius: 10),
                 child: Stack(
                   children: [
                     Container(
                       width: Get.size.width,
                       height: 45,
                       decoration: Ui.getBoxDecoration(
-                          color: Color(0xFF652981), radius: 10),
+                          color: AppColors.themeAppColor, radius: 10),
                     ),
                     Align(
                         alignment: Alignment.center,
@@ -621,7 +621,7 @@ class ListSaleWidget extends StatelessWidget {
                           //             height: 20.0,
                           //             width: 20.0,
                           //             decoration: BoxDecoration(
-                          //                 color: Color(0xFF652981),
+                          //                 color: AppColors.themeAppColor,
                           //                 borderRadius: BorderRadius.all(
                           //                     Radius.circular(5.0))),
                           //             child: Center(
@@ -807,7 +807,7 @@ class ListSaleWidget extends StatelessWidget {
                           //             height: 20.0,
                           //             width: 20.0,
                           //             decoration: BoxDecoration(
-                          //                 color: Color(0xFF652981),
+                          //                 color: AppColors.themeAppColor,
                           //                 borderRadius: BorderRadius.all(
                           //                     Radius.circular(5.0))),
                           //             child: Center(
@@ -994,7 +994,7 @@ class ListSaleWidget extends StatelessWidget {
                           //             height: 20.0,
                           //             width: 20.0,
                           //             decoration: BoxDecoration(
-                          //                 color: Color(0xFF652981),
+                          //                 color: AppColors.themeAppColor,
                           //                 borderRadius: BorderRadius.all(
                           //                     Radius.circular(5.0))),
                           //             child: Center(

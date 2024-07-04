@@ -6,6 +6,7 @@ import 'package:paystation/app/modules/add_balance/controllers/add_balance_contr
 import 'package:paystation/app/modules/global_widgets/block_button_widget.dart';
 import 'package:paystation/app/modules/global_widgets/text_field_widget.dart';
 import 'package:paystation/app/services/auth_service.dart';
+import 'package:paystation/common/Color.dart';
 
 class AddBalanceFormView extends GetView<AddbalanceController> {
   @override
@@ -23,7 +24,7 @@ class AddBalanceFormView extends GetView<AddbalanceController> {
         appBar: PreferredSize(
           preferredSize: Size(65, 65),
           child: AppBar(
-            backgroundColor: Color(0xFF652981),
+            backgroundColor: AppColors.themeAppColor,
             centerTitle: true,
             title: Text(_name + " - Add Balance".tr),
             elevation: 0,
@@ -62,7 +63,7 @@ class AddBalanceFormView extends GetView<AddbalanceController> {
                   //       _name,
                   //       style: TextStyle(
                   //         fontSize: 18,
-                  //         color: Color(0xFF652981),
+                  //         color: AppColors.themeAppColor,
                   //       ),
                   //     ),
                   //   ),
@@ -141,7 +142,7 @@ class AddBalanceFormView extends GetView<AddbalanceController> {
                       print(_code);
                       controller.getAddPaymentUrl();
                     },
-                    color: Color(0xFF652981),
+                    color: AppColors.themeAppColor,
                     text: Padding(
                       padding: const EdgeInsets.only(left: 20, right: 20),
                       child: Text(

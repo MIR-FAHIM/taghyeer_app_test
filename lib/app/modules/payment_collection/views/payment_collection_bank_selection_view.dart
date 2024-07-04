@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:paystation/app/modules/payment_collection/controllers/payment_collection_controller.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';
 
 class PaymentCollectionBankSelectionView extends GetView<PaymentCollectionController> {
@@ -14,7 +15,7 @@ class PaymentCollectionBankSelectionView extends GetView<PaymentCollectionContro
       // appBar: PreferredSize(
       //   preferredSize: Size(65, 65),
       //   child: AppBar(
-      //     backgroundColor: Color(0xFF652981),
+      //     backgroundColor: AppColors.themeAppColor,
       //     centerTitle: true,
       //     elevation: 0,
       //   ),
@@ -31,9 +32,9 @@ class PaymentCollectionBankSelectionView extends GetView<PaymentCollectionContro
                     height: 180,
                     width: Get.width,
                     decoration: BoxDecoration(
-                      color: Color(0xFF652981),
+                      color: AppColors.themeAppColor,
                       boxShadow: [
-                        BoxShadow(color: Color(0xFF652981).withOpacity(0.2), blurRadius: 10, offset: Offset(0, 5)),
+                        BoxShadow(color: AppColors.themeAppColor.withOpacity(0.2), blurRadius: 10, offset: Offset(0, 5)),
                       ],
                     ),
                     margin: EdgeInsets.only(bottom: 50),
@@ -92,7 +93,7 @@ class PaymentCollectionBankSelectionView extends GetView<PaymentCollectionContro
                       'Pay Station'.tr,
                       style: TextStyle(
                         fontSize: 25,
-                        color: Color(0xFF652981),
+                        color: AppColors.themeAppColor,
                       ),
                     ),
                   ),
@@ -115,7 +116,7 @@ class PaymentCollectionBankSelectionView extends GetView<PaymentCollectionContro
                         child: Container(
                           width: _size.width * .3,
                           decoration: Ui.getBoxDecoration(
-                            color: controller.currentIndex == 0 ? Color(0xFF652981) : Colors.white,
+                            color: controller.currentIndex == 0 ? AppColors.themeAppColor : Colors.white,
                             radius: 5,
                           ),
                           child: Padding(
@@ -142,7 +143,7 @@ class PaymentCollectionBankSelectionView extends GetView<PaymentCollectionContro
                         child: Container(
                           width: _size.width * .3,
                           decoration: Ui.getBoxDecoration(
-                            color: controller.currentIndex == 1 ? Color(0xFF652981) : Colors.white,
+                            color: controller.currentIndex == 1 ? AppColors.themeAppColor : Colors.white,
                             radius: 5,
                           ),
                           child: Padding(
@@ -169,7 +170,7 @@ class PaymentCollectionBankSelectionView extends GetView<PaymentCollectionContro
                         child: Container(
                           width: _size.width * .3,
                           decoration: Ui.getBoxDecoration(
-                            color: controller.currentIndex == 2 ? Color(0xFF652981) : Colors.white,
+                            color: controller.currentIndex == 2 ? AppColors.themeAppColor : Colors.white,
                             radius: 5,
                           ),
                           child: Padding(

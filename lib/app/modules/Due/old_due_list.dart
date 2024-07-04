@@ -43,7 +43,7 @@ class _OldDueListViewState extends State<OldDueListView> {
       appBar: PreferredSize(
         preferredSize: Size(65, 65),
         child: AppBar(
-          backgroundColor: Color(0xFF652981),
+          backgroundColor: AppColors.themeAppColor,
           centerTitle: true,
           title: Text('Old Due'.tr),
           elevation: 0,
@@ -402,7 +402,7 @@ class _OldDueListViewState extends State<OldDueListView> {
                       width: _size.width,
                       height: _size.width * .1,
                       decoration: Ui.getBoxDecoration(
-                          color: Color(0xFF652981), radius: 10),
+                          color: AppColors.themeAppColor, radius: 10),
                       child: Padding(
                         padding: const EdgeInsets.all(10.0),
                         child: Center(

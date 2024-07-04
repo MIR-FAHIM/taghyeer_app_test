@@ -8,7 +8,7 @@ import 'package:paystation/app/modules/global_widgets/block_button_widget.dart';
 import 'package:paystation/app/modules/global_widgets/drop_down_search_widget.dart';
 import 'package:paystation/app/modules/global_widgets/main_drawer_widget.dart';
 import 'package:paystation/app/modules/global_widgets/text_field_widget.dart';
-import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/custom_data.dart';
 import 'package:paystation/common/ui.dart';
 
@@ -23,7 +23,7 @@ class ChangeBankInformationView extends GetView<BankInformationController> {
         appBar: PreferredSize(
           preferredSize: Size(65, 65),
           child: AppBar(
-            backgroundColor: Color(0xFF652981),
+            backgroundColor: AppColors.themeAppColor,
             centerTitle: true,
             title: Text('Bank Information'.tr),
             leading: IconButton(
@@ -83,16 +83,16 @@ class ChangeBankInformationView extends GetView<BankInformationController> {
                                   width: size.width,
                                   child: TextFormField(
                                     keyboardType: TextInputType.text,
-                                    controller: controller.bankAccountController,
+                                    controller: controller.bankAccountController.value,
                                     autofocus: true,
                                     validator: (input) => input!.isNotEmpty ? "This field is required".tr : null,
                                     obscureText: false,
                                     textAlign: TextAlign.start,
-                                    cursorColor: const Color(0xFF652981),
+                                    cursorColor:  AppColors.themeAppColor,
                                     decoration: InputDecoration(
                                       hintText: Get.arguments[0].accName,
                                       hintStyle: TextStyle(fontSize: 13),
-                                      focusColor: const Color(0xFF652981),
+                                      focusColor:  AppColors.themeAppColor,
                                       border: const OutlineInputBorder(borderSide: BorderSide.none),
                                       focusedBorder: const OutlineInputBorder(borderSide: BorderSide.none),
                                       enabledBorder: const OutlineInputBorder(borderSide: BorderSide.none),
@@ -128,16 +128,16 @@ class ChangeBankInformationView extends GetView<BankInformationController> {
                                   width: size.width,
                                   child: TextFormField(
                                     keyboardType: TextInputType.phone,
-                                    controller: controller.accountNoController,
+                                    controller: controller.accountNoController.value,
                                     autofocus: true,
                                     validator: (input) => input!.isNotEmpty ? "This field is required".tr : null,
                                     obscureText: false,
                                     textAlign: TextAlign.start,
-                                    cursorColor: const Color(0xFF652981),
+                                    cursorColor:  AppColors.themeAppColor,
                                     decoration: InputDecoration(
                                       hintText: Get.arguments[0].accNo,
                                       hintStyle: TextStyle(fontSize: 13),
-                                      focusColor: const Color(0xFF652981),
+                                      focusColor:  AppColors.themeAppColor,
                                       border: const OutlineInputBorder(borderSide: BorderSide.none),
                                       focusedBorder: const OutlineInputBorder(borderSide: BorderSide.none),
                                       enabledBorder: const OutlineInputBorder(borderSide: BorderSide.none),
@@ -193,11 +193,11 @@ class ChangeBankInformationView extends GetView<BankInformationController> {
                                     validator: (input) => input!.isNotEmpty ? "This field is required".tr : null,
                                     obscureText: false,
                                     textAlign: TextAlign.start,
-                                    cursorColor: const Color(0xFF652981),
+                                    cursorColor:  AppColors.themeAppColor,
                                     decoration: InputDecoration(
                                       hintText: Get.arguments[0].routingNo,
                                       hintStyle: const TextStyle(fontSize: 13),
-                                      focusColor: const Color(0xFF652981),
+                                      focusColor:  AppColors.themeAppColor,
                                       border: const OutlineInputBorder(borderSide: BorderSide.none),
                                       focusedBorder: const OutlineInputBorder(borderSide: BorderSide.none),
                                       enabledBorder: const OutlineInputBorder(borderSide: BorderSide.none),
@@ -226,7 +226,7 @@ class ChangeBankInformationView extends GetView<BankInformationController> {
                         controller.editBankDetails(Get.arguments[0].id.toString());
                       }
                     },
-                    color: const Color(0xFF652981),
+                    color:  AppColors.themeAppColor,
                     text: Text(
                       "Next".tr,
                       style: Get.textTheme.headline6!.merge(TextStyle(color: Colors.white)),

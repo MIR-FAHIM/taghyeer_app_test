@@ -27,7 +27,7 @@ class Income extends StatelessWidget {
                     Text(
                       'Product Name'.tr + ' : ' + 'Mobile'.tr,
                       style: TextStyle(
-                          color: Color(0xFF652981),
+                          color: AppColors.themeAppColor,
                           fontWeight: FontWeight.w500),
                     ),
                     Padding(
@@ -59,7 +59,7 @@ class Income extends StatelessWidget {
                     Text(
                       'Product Name'.tr + ' : ' + 'Battery'.tr,
                       style: TextStyle(
-                          color: Color(0xFF652981),
+                          color: AppColors.themeAppColor,
                           fontWeight: FontWeight.w500),
                     ),
                     Padding(
@@ -91,7 +91,7 @@ class Income extends StatelessWidget {
                     Text(
                       'Product Name'.tr + ' : ' + 'Battery'.tr,
                       style: TextStyle(
-                          color: Color(0xFF652981),
+                          color: AppColors.themeAppColor,
                           fontWeight: FontWeight.w500),
                     ),
                     Padding(
@@ -123,7 +123,7 @@ class Income extends StatelessWidget {
                     Text(
                       'Product Name'.tr + ' : ' + 'Charger'.tr,
                       style: TextStyle(
-                          color: Color(0xFF652981),
+                          color: AppColors.themeAppColor,
                           fontWeight: FontWeight.w500),
                     ),
                     Padding(
@@ -183,7 +183,7 @@ class Income extends StatelessWidget {
                               child: Icon(
                                 Icons.arrow_forward,
                                 size: 25,
-                                color: Color(0xFF652981),
+                                color: AppColors.themeAppColor,
                               ),
                             )
                           ],

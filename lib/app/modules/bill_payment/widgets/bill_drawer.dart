@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_switch/flutter_switch.dart';
 import 'package:get/get.dart';
 import 'package:paystation/app/modules/global_widgets/drawer_link_widget.dart';
-import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
 
 class BillDrawer extends StatelessWidget {
   final _size = Get.size;
@@ -18,7 +18,7 @@ class BillDrawer extends StatelessWidget {
               'Pay Plus'.tr,
               style: TextStyle(
                 fontSize: 35,
-                color: Color(0xFF652981),
+                color: AppColors.themeAppColor,
               ),
             ),
           )),

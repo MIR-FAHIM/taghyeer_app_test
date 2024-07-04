@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:paystation/app/models/icon_model.dart';
 import 'package:paystation/app/modules/global_widgets/square_card_widget.dart';
 import 'package:paystation/app/modules/payment_collection/controllers/payment_collection_controller.dart';
+import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';
 
 class CardForPayment extends GetWidget<PaymentCollectionController> {
@@ -56,7 +57,7 @@ class CardForPayment extends GetWidget<PaymentCollectionController> {
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(5.0),
                 child: TextFormField(
-                  cursorColor: Color(0xFF652981),
+                  cursorColor: AppColors.themeAppColor,
                   textAlign: TextAlign.start,
 
                   decoration: InputDecoration(
@@ -64,10 +65,10 @@ class CardForPayment extends GetWidget<PaymentCollectionController> {
                     fillColor: Colors.white,
                     border: InputBorder.none,
                     hintText: 'Enter Card Number'.tr,
-                    hintStyle: TextStyle(color: Color(0xFF652981), fontSize: 15),
+                    hintStyle: TextStyle(color: AppColors.themeAppColor, fontSize: 15),
 
                     // floatingLabelBehavior: FloatingLabelBehavior.never,
-                    focusColor: Color(0xFF652981),
+                    focusColor: AppColors.themeAppColor,
                   ),
                   keyboardType: TextInputType.phone,
                   // validator: (String? value) {
@@ -89,7 +90,7 @@ class CardForPayment extends GetWidget<PaymentCollectionController> {
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(5.0),
                     child: TextFormField(
-                      cursorColor: Color(0xFF652981),
+                      cursorColor: AppColors.themeAppColor,
                       textAlign: TextAlign.center,
 
                       decoration: InputDecoration(
@@ -97,10 +98,10 @@ class CardForPayment extends GetWidget<PaymentCollectionController> {
                         fillColor: Colors.white,
                         border: InputBorder.none,
                         hintText: 'MM/YY'.tr,
-                        hintStyle: TextStyle(color: Color(0xFF652981), fontSize: 15),
+                        hintStyle: TextStyle(color: AppColors.themeAppColor, fontSize: 15),
 
                         // floatingLabelBehavior: FloatingLabelBehavior.never,
-                        focusColor: Color(0xFF652981),
+                        focusColor: AppColors.themeAppColor,
                       ),
                       keyboardType: TextInputType.phone,
                       // validator: (String? value) {
@@ -119,7 +120,7 @@ class CardForPayment extends GetWidget<PaymentCollectionController> {
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(5.0),
                     child: TextFormField(
-                      cursorColor: Color(0xFF652981),
+                      cursorColor: AppColors.themeAppColor,
                       textAlign: TextAlign.start,
 
                       decoration: InputDecoration(
@@ -127,15 +128,15 @@ class CardForPayment extends GetWidget<PaymentCollectionController> {
                         fillColor: Colors.white,
                         border: InputBorder.none,
                         hintText: 'CVC/CVV'.tr,
-                        hintStyle: TextStyle(color: Color(0xFF652981), fontSize: 15),
+                        hintStyle: TextStyle(color: AppColors.themeAppColor, fontSize: 15),
 
                         // floatingLabelBehavior: FloatingLabelBehavior.never,
-                        focusColor: Color(0xFF652981),
+                        focusColor: AppColors.themeAppColor,
                         suffixIcon: IconButton(
                           onPressed: () {},
                           icon: Icon(
                             CupertinoIcons.creditcard,
-                            color: Color(0xFF652981),
+                            color: AppColors.themeAppColor,
                             size: 35,
                           ).marginOnly(right: 14),
                         ),
@@ -159,7 +160,7 @@ class CardForPayment extends GetWidget<PaymentCollectionController> {
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(5.0),
                 child: TextFormField(
-                  cursorColor: Color(0xFF652981),
+                  cursorColor: AppColors.themeAppColor,
                   textAlign: TextAlign.start,
 
                   decoration: InputDecoration(
@@ -167,10 +168,10 @@ class CardForPayment extends GetWidget<PaymentCollectionController> {
                     fillColor: Colors.white,
                     border: InputBorder.none,
                     hintText: 'Card Holder Name'.tr,
-                    hintStyle: TextStyle(color: Color(0xFF652981), fontSize: 15),
+                    hintStyle: TextStyle(color: AppColors.themeAppColor, fontSize: 15),
 
                     // floatingLabelBehavior: FloatingLabelBehavior.never,
-                    focusColor: Color(0xFF652981),
+                    focusColor: AppColors.themeAppColor,
                   ),
                   keyboardType: TextInputType.phone,
                   // validator: (String? value) {
@@ -190,7 +191,7 @@ class CardForPayment extends GetWidget<PaymentCollectionController> {
                 decoration: BoxDecoration(
                     border: Border.all(
                   width: 2,
-                  color: Color(0xFF652981),
+                  color: AppColors.themeAppColor,
                 )),
               ),
               SizedBox(

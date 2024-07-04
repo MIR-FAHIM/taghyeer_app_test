@@ -8,7 +8,7 @@ import 'package:paystation/app/modules/bill_payment/controllers/bill_payment_con
 import 'package:paystation/app/modules/bill_payment/views/bill_payment_view.dart';
 import 'package:paystation/app/modules/bill_payment/widgets/bill_payment-success_view.dart';
 import 'package:paystation/app/modules/global_widgets/block_button_widget.dart';
-import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
 import 'package:paystation/app/services/auth_service.dart';
 import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';
@@ -44,7 +44,7 @@ class NescoPrepaidBillView extends GetView<BillPaymentController> {
         appBar: PreferredSize(
           preferredSize: Size(65, 65),
           child: AppBar(
-            backgroundColor: Color(0xFF652981),
+            backgroundColor: AppColors.themeAppColor,
             centerTitle: true,
             title: Text(_title),
             elevation: 0,
@@ -85,7 +85,7 @@ class NescoPrepaidBillView extends GetView<BillPaymentController> {
                     //     _title,
                     //     style: TextStyle(
                     //       fontSize: 18,
-                    //       color: Color(0xFF652981),
+                    //       color: AppColors.themeAppColor,
                     //     ),
                     //   ),
                     // ),
@@ -443,7 +443,7 @@ class NescoPrepaidBillView extends GetView<BillPaymentController> {
                             Get.showSnackbar(Ui.ErrorSnackBar(message: value['message'], title: 'error'.tr))
                         });
                       },
-                      color: Color(0xFF652981),
+                      color: AppColors.themeAppColor,
                       text: Text(
                         "Pay Bill".tr,
                         style: TextStyle(color: Colors.white, fontSize: 16),
@@ -679,7 +679,7 @@ class NescoPrepaidBillView extends GetView<BillPaymentController> {
                     borderRadius: BorderRadius.circular(5.0),
                     child: TextFormField(
                       // controller: controller.pinController,
-                      cursorColor: Color(0xFF652981),
+                      cursorColor: AppColors.themeAppColor,
                       textAlign: TextAlign.center,
                       maxLength: 6,
                       obscureText: true,
@@ -689,12 +689,12 @@ class NescoPrepaidBillView extends GetView<BillPaymentController> {
                         fillColor: Colors.white,
                         border: InputBorder.none,
                         hintText: 'Enter PIN here'.tr,
-                        hintStyle: TextStyle(color: Color(0xFF652981), fontSize: 15),
+                        hintStyle: TextStyle(color: AppColors.themeAppColor, fontSize: 15),
                         prefixIcon: Icon(
                           CupertinoIcons.lock,
-                          color: Color(0xFF652981),
+                          color: AppColors.themeAppColor,
                         ),
-                        focusColor: Color(0xFF652981),
+                        focusColor: AppColors.themeAppColor,
                       ),
                       // focusNode: controller.pinFocusFocus,
                       keyboardType: TextInputType.phone,
@@ -713,7 +713,7 @@ class NescoPrepaidBillView extends GetView<BillPaymentController> {
               onPressed: () {
                 Get.toNamed(Routes.Add_Balance_Dashboard_View);
               },
-              color: Color(0xFF652981),
+              color: AppColors.themeAppColor,
               text: Text(
                 "Add Your Balance".tr,
                 style: TextStyle(
@@ -771,7 +771,7 @@ class NescoPrepaidBillView extends GetView<BillPaymentController> {
                   });
                 }
               },
-              color: double.parse(totalAmount) > double.parse(currentBalance) ? Colors.grey : Color(0xFF652981),
+              color: double.parse(totalAmount) > double.parse(currentBalance) ? Colors.grey : AppColors.themeAppColor,
               text: double.parse(totalAmount) > double.parse(currentBalance)
                   ? Text(
                 "insufficient Funds".tr,
@@ -794,7 +794,7 @@ class NescoPrepaidBillView extends GetView<BillPaymentController> {
             //       width: _size.width * 0.6,
             //       height: _size.width * .12,
             //       decoration:
-            //           Ui.getBoxDecoration(color: Color(0xFF652981), radius: 10),
+            //           Ui.getBoxDecoration(color: AppColors.themeAppColor, radius: 10),
             //       child: Row(
             //         mainAxisAlignment: MainAxisAlignment.center,
             //         children: [

@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 import 'package:paystation/app/models/icon_model.dart';
 import 'package:paystation/app/modules/global_widgets/square_card_widget.dart';
 import 'package:paystation/app/modules/home/controllers/home_controller.dart';
+import 'package:paystation/common/Color.dart';
 
 class HomeTopOptionWidget extends GetWidget<HomeController> {
   final _size = Get.size;
@@ -38,6 +39,7 @@ class HomeTopOptionWidget extends GetWidget<HomeController> {
                       child: SquareCardWidget(
                         width: 35,
                         aspectRetio: 1.2,
+                        colors: AppColors.themeAppColor,
                         image: iconButtonData[index].image,
                         allpadding: 0.0,
                         name: iconButtonData[index].title!.tr,

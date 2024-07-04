@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
@@ -19,7 +19,7 @@ class WebviewView extends GetView<WebviewController> {
       appBar: PreferredSize(
         preferredSize: Size(65, 65),
         child: AppBar(
-          backgroundColor: Color(0xFF652981),
+          backgroundColor: AppColors.themeAppColor,
           automaticallyImplyLeading: false,
           centerTitle: true,
           title: Text(controller.title.value.tr),

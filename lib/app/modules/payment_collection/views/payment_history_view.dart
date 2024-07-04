@@ -4,8 +4,8 @@ import 'package:http/http.dart' as http;
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:paystation/app/services/auth_service.dart';
-import 'package:paystation/common/helper.dart';
-import 'package:paystation/common/ui.dart';
+import 'package:paystation/common/Color.dart';
+
 
 class PaymentHistoryView extends StatefulWidget {
   @override
@@ -51,7 +51,7 @@ class _PaymentHistoryViewState extends State<PaymentHistoryView> {
 
     return Scaffold(
         appBar: AppBar(
-          backgroundColor: const Color(0xFF652981),
+          backgroundColor:  AppColors.themeAppColor,
           title: Text('Transaction History'.tr),
           centerTitle: true,
         ),
@@ -88,7 +88,7 @@ class _PaymentHistoryViewState extends State<PaymentHistoryView> {
                                           'assets/images/user.png',
                                           height: 50,
                                           width: 50,
-                                          color: const Color(0xFF652981),
+                                          color:  AppColors.themeAppColor,
                                         ),
                                         SizedBox(
                                           width: _size.width * .4,
@@ -99,20 +99,20 @@ class _PaymentHistoryViewState extends State<PaymentHistoryView> {
                                               searchValue = input;
                                             },
                                             validator: (input) => input!.length < 11 ? 'Please provide valid phone number'.tr : null,
-                                            style: const TextStyle(
+                                            style:  TextStyle(
                                               fontSize: 20.0,
-                                              color: Color(0xFF652981),
+                                              color: AppColors.themeAppColor,
                                             ),
                                             obscureText: false,
                                             textAlign: TextAlign.start,
-                                            cursorColor: const Color(0xFF652981),
-                                            decoration: const InputDecoration(
+                                            cursorColor:  AppColors.themeAppColor,
+                                            decoration:  InputDecoration(
                                               hintText: '01xxxxxxxxx',
                                               hintStyle: TextStyle(
                                                 fontSize: 20,
                                                 color: Colors.grey,
                                               ),
-                                              focusColor: Color(0xFF652981),
+                                              focusColor: AppColors.themeAppColor,
                                               border: OutlineInputBorder(borderSide: BorderSide.none),
                                               focusedBorder: OutlineInputBorder(borderSide: BorderSide.none),
                                               enabledBorder: OutlineInputBorder(borderSide: BorderSide.none),
@@ -127,10 +127,10 @@ class _PaymentHistoryViewState extends State<PaymentHistoryView> {
                                       onPressed: () {
                                         getPaymentHistory(searchController.text);
                                       },
-                                      icon: const Icon(
+                                      icon:  Icon(
                                         Icons.arrow_forward,
                                         size: 30,
-                                        color: Color(0xFF652981),
+                                        color: AppColors.themeAppColor,
                                       ),
                                     ),
                                   )
@@ -199,9 +199,9 @@ class _PaymentHistoryViewState extends State<PaymentHistoryView> {
                                                           children: [
                                                             Text(
                                                               paymentDetail[index]['cust_name'],
-                                                              style: const TextStyle(
+                                                              style:  TextStyle(
                                                                 fontSize: 16,
-                                                                color: Color(0xFF652981),
+                                                                color: AppColors.themeAppColor,
                                                               ),
                                                             ),
                                                             const SizedBox(
@@ -280,9 +280,9 @@ class _PaymentHistoryViewState extends State<PaymentHistoryView> {
                                                       ),
                                                       Text(
                                                         paymentDetail[index]['amount'],
-                                                        style: const TextStyle(
+                                                        style:  TextStyle(
                                                           fontSize: 18,
-                                                          color: Color(0xFF652981),
+                                                          color: AppColors.themeAppColor,
                                                         ),
                                                       ),
                                                     ],

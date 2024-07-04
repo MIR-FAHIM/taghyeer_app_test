@@ -8,7 +8,7 @@ import 'package:paystation/app/modules/bill_payment/controllers/bill_form_contro
 import 'package:paystation/app/modules/bill_payment/controllers/bill_payment_controller.dart';
 import 'package:paystation/app/modules/global_widgets/block_button_widget.dart';
 import 'package:paystation/app/modules/global_widgets/text_field_widget.dart';
-import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
 import 'package:paystation/app/services/auth_service.dart';
 import 'package:paystation/common/ui.dart';
 
@@ -31,7 +31,7 @@ class NescoPostpaidFormView extends GetView {
         appBar: PreferredSize(
           preferredSize: Size(65, 65),
           child: AppBar(
-            backgroundColor: Color(0xFF652981),
+            backgroundColor: AppColors.themeAppColor,
             centerTitle: true,
             title: Text(_title),
             elevation: 0,
@@ -65,7 +65,7 @@ class NescoPostpaidFormView extends GetView {
                     //     _title,
                     //     style: TextStyle(
                     //       fontSize: 18,
-                    //       color: Color(0xFF652981),
+                    //       color: AppColors.themeAppColor,
                     //     ),
                     //   ),
                     // ),
@@ -202,7 +202,7 @@ class NescoPostpaidFormView extends GetView {
                             Get.showSnackbar(Ui.ErrorSnackBar(message: value['message'], title: 'error'.tr))
                         });
                       },
-                      color: Color(0xFF652981),
+                      color: AppColors.themeAppColor,
                       text: Text(
                         "SHOW BILL".tr,
                         style: TextStyle(color: Colors.white, fontSize: 16),

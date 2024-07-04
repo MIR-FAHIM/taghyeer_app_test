@@ -5,8 +5,9 @@ import 'package:get/get.dart';
 import 'package:paystation/app/modules/global_widgets/block_button_widget.dart';
 import 'package:paystation/app/modules/global_widgets/main_drawer_widget.dart';
 import 'package:paystation/app/modules/global_widgets/text_field_widget.dart';
-import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
 import 'package:paystation/app/services/auth_service.dart';
+import 'package:paystation/common/Color.dart';
 
 import '../controllers/change_password_controller.dart';
 
@@ -18,7 +19,7 @@ class ChangePasswordView extends GetView<ChangePasswordController> {
         appBar: PreferredSize(
           preferredSize: Size(65, 65),
           child: AppBar(
-            backgroundColor: Color(0xFF652981),
+            backgroundColor: AppColors.themeAppColor,
             centerTitle: true,
             title: Text(
               'Change Password'.tr,
@@ -78,7 +79,7 @@ class ChangePasswordView extends GetView<ChangePasswordController> {
                       // color: Theme.of(context).focusColor,
                       icon: Icon(
                         !controller.hideOldPin.value ? Icons.visibility_outlined : Icons.visibility_off_outlined,
-                        color: !controller.hideOldPin.value ? Color(0xFF652981) : Colors.grey,
+                        color: !controller.hideOldPin.value ? AppColors.themeAppColor : Colors.grey,
                       ),
                     ),
                     imageData: null,
@@ -106,7 +107,7 @@ class ChangePasswordView extends GetView<ChangePasswordController> {
                       // color: Theme.of(context).focusColor,
                       icon: Icon(
                         !controller.hideNewPIN.value ? Icons.visibility_outlined : Icons.visibility_off_outlined,
-                        color: !controller.hideNewPIN.value ? Color(0xFF652981) : Colors.grey,
+                        color: !controller.hideNewPIN.value ? AppColors.themeAppColor : Colors.grey,
                       ),
                     ),
                     imageData: null,
@@ -131,7 +132,7 @@ class ChangePasswordView extends GetView<ChangePasswordController> {
                       // color: Theme.of(context).focusColor,
                       icon: Icon(
                         !controller.hideConfirmPIN.value ? Icons.visibility_outlined : Icons.visibility_off_outlined,
-                        color: !controller.hideConfirmPIN.value ? Color(0xFF652981) : Colors.grey,
+                        color: !controller.hideConfirmPIN.value ? AppColors.themeAppColor : Colors.grey,
                       ),
                     ),
                     imageData: null,
@@ -146,7 +147,7 @@ class ChangePasswordView extends GetView<ChangePasswordController> {
                         // Get.offAndToNamed(Routes.CHECK_PHONE_NUMBER);
                       }
                     },
-                    color: Color(0xFF652981),
+                    color: AppColors.themeAppColor,
                     text: Text(
                       "UPDATE PIN".tr,
                       style: Get.textTheme.headline6!.merge(TextStyle(color: Colors.white)),

@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:paystation/app/modules/inbox/controllers/inbox_controller.dart';
-import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';
 
 class NotificationWidget extends GetWidget<InboxController> {
@@ -115,7 +115,7 @@ class NotificationWidget extends GetWidget<InboxController> {
                         'Back To Home'.tr,
                         style: TextStyle(
                           fontSize: 16,
-                          color: Color(0xFF652981),
+                          color: AppColors.themeAppColor,
                         ),
                       )),
                 ],

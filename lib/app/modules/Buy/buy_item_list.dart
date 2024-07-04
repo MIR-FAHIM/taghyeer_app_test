@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:paystation/app/modules/Buy/buy_item_detail.dart';
-import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/Color.dart';
 
 import 'package:paystation/common/ui.dart';
@@ -16,7 +16,7 @@ class BuyListItem extends StatelessWidget {
       appBar: PreferredSize(
         preferredSize: Size(65, 65),
         child: AppBar(
-          backgroundColor: Color(0xFF652981),
+          backgroundColor: AppColors.themeAppColor,
           centerTitle: true,
           title: Text('Buy'.tr),
           elevation: 0,
@@ -488,7 +488,7 @@ class BuyListItem extends StatelessWidget {
                   width: _size.width,
                   height: _size.width * .1,
                   decoration:
-                      Ui.getBoxDecoration(color: Color(0xFF652981), radius: 10),
+                      Ui.getBoxDecoration(color: AppColors.themeAppColor, radius: 10),
                   child: Center(
                     child: Padding(
                       padding: const EdgeInsets.only(left: 5),

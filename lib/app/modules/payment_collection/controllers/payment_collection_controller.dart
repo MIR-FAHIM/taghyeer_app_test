@@ -10,7 +10,7 @@ import 'package:paystation/app/modules/payment_collection/widgets/net_bank.dart'
 import 'package:flutter/material.dart';
 import 'package:paystation/app/modules/notification_list/repo/notification_repository.dart';
 import 'package:paystation/app/modules/payment_collection/repo/payment_collection.dart';
-import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
 import 'package:paystation/app/services/auth_service.dart';
 import 'package:paystation/common/ui.dart';
 

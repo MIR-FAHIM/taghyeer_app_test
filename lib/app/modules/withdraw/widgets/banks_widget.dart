@@ -37,7 +37,7 @@ class BanksWidget extends GetWidget<WithdrawController> {
                       child: SquareCardWidget(
                         width: 85,
                         aspectRetio: 1.2,
-                        // colors: Color(0xFF652981),
+                        // colors: AppColors.themeAppColor,
                         image: banks[index].image,
                         allpadding: 0.0,
                         name: null,

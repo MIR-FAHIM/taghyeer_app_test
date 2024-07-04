@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:paystation/app/modules/auth/signup/controllers/signup_controller.dart';
 import 'package:paystation/app/modules/global_widgets/text_field_widget.dart';
+import 'package:paystation/common/Color.dart';
 
 import 'package:paystation/common/ui.dart';
 
@@ -29,7 +30,7 @@ class UserDetailsAddressWidget extends GetWidget<SignupController> {
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(10),
                   boxShadow: [
-                    BoxShadow(color: Color(0xFF652981).withOpacity(0.2), blurRadius: 2, offset: Offset(0, 2)),
+                    BoxShadow(color: AppColors.themeAppColor.withOpacity(0.2), blurRadius: 2, offset: Offset(0, 2)),
                   ],
                   //   border: Border.all(color: Get.theme.focusColor.withOpacity(0.05))
                 ),
@@ -77,7 +78,7 @@ class UserDetailsAddressWidget extends GetWidget<SignupController> {
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(10),
                   boxShadow: [
-                    BoxShadow(color: Color(0xFF652981).withOpacity(0.2), blurRadius: 2, offset: Offset(0, 2)),
+                    BoxShadow(color: AppColors.themeAppColor.withOpacity(0.2), blurRadius: 2, offset: Offset(0, 2)),
                   ],
                   //   border: Border.all(color: Get.theme.focusColor.withOpacity(0.05))
                 ),
@@ -124,7 +125,7 @@ class UserDetailsAddressWidget extends GetWidget<SignupController> {
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(10),
                   boxShadow: [
-                    BoxShadow(color: Color(0xFF652981).withOpacity(0.2), blurRadius: 2, offset: Offset(0, 2)),
+                    BoxShadow(color: AppColors.themeAppColor.withOpacity(0.2), blurRadius: 2, offset: Offset(0, 2)),
                   ],
                   //   border: Border.all(color: Get.theme.focusColor.withOpacity(0.05))
                 ),

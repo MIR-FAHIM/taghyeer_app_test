@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:paystation/app/modules/signup_service_fee_confirm/controllers/signup_service_fee_confirm_controller.dart';
+import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
@@ -33,7 +34,7 @@ class SignupWebviewView extends GetView<SignupWebviewController> {
         appBar: PreferredSize(
           preferredSize: Size(65, 65),
           child: AppBar(
-            backgroundColor: Color(0xFF652981),
+            backgroundColor: AppColors.themeAppColor,
             automaticallyImplyLeading: false,
             centerTitle: true,
             title: Text("Registration Payment".tr),

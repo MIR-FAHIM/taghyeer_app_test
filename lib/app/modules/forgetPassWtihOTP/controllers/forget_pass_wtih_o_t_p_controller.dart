@@ -7,7 +7,7 @@ import 'package:intl/intl.dart';
 import 'package:otp_autofill/otp_autofill.dart';
 
 import 'package:paystation/app/modules/phoneVerificationWtihOTP/repo/otp_repository.dart';
-import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';
 
 class ForgetPassWtihOTPController extends GetxController {

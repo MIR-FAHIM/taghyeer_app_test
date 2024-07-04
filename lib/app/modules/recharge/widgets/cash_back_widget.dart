@@ -24,7 +24,7 @@ class CashBackPackageWidget extends GetWidget<RechargeController> {
 
                     print(opa);
 
-                    controller.amountController.text = controller.cashBackOffer.value.data![index].offerAmount!.toString();
+                    controller.amountController.value.text = controller.cashBackOffer.value.data![index].offerAmount!.toString();
                     controller.cashBackPackageName.value = controller.cashBackOffer.value.data![index].packageName!;
 
                     controller.cashBackValidaity.value = controller.cashBackOffer.value.data![index].packageValidity!;
@@ -136,7 +136,7 @@ class CashBackPackageWidget extends GetWidget<RechargeController> {
                                         ),
                                         Icon(
                                           Icons.arrow_forward_ios,
-                                          color: Color(0xFF652981),
+                                          color: AppColors.themeAppColor,
                                           size: 14,
                                         ),
                                       ],
@@ -148,7 +148,7 @@ class CashBackPackageWidget extends GetWidget<RechargeController> {
                               //   children: [
                               //     Icon(
                               //       Icons.access_time_sharp,
-                              //       color: Color(0xFF652981),
+                              //       color: AppColors.themeAppColor,
                               //     ),
                               //     SizedBox(
                               //       width: 4,
@@ -159,7 +159,7 @@ class CashBackPackageWidget extends GetWidget<RechargeController> {
                               // ),
                               // Container(
                               //   decoration: Ui.getBoxDecoration(
-                              //       color: Color(0xFF652981), radius: 8),
+                              //       color: AppColors.themeAppColor, radius: 8),
                               //   child: Padding(
                               //     padding: const EdgeInsets.only(
                               //         left: 8.0, right: 8, top: 4, bottom: 4),

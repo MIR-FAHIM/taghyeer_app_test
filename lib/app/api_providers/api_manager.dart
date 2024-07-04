@@ -91,7 +91,6 @@ class APIManager extends APIManagerInterface {
     print("Calling API: $url");
     headerData["remark"] = "Agent";
     print("Calling header: $headerData");
-
     var responseJson;
     try {
       final response = await http.post(Uri.parse(url), headers: headerData);

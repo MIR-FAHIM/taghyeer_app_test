@@ -23,7 +23,7 @@ class _CustomerPaymentUpdateState extends State<CustomerPaymentUpdate> {
         appBar: PreferredSize(
           preferredSize: Size(65, 65),
           child: AppBar(
-            backgroundColor: Color(0xFF652981),
+            backgroundColor: AppColors.themeAppColor,
             centerTitle: true,
             title: Text('Total due'.tr),
             elevation: 0,

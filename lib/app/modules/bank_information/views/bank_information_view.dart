@@ -8,7 +8,7 @@ import 'package:paystation/app/modules/global_widgets/block_button_widget.dart';
 import 'package:paystation/app/modules/global_widgets/drop_down_search_widget.dart';
 import 'package:paystation/app/modules/global_widgets/main_drawer_widget.dart';
 import 'package:paystation/app/modules/global_widgets/text_field_widget.dart';
-import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';
 
 import '../controllers/bank_information_controller.dart';
@@ -22,7 +22,7 @@ class BankInformationView extends GetView<BankInformationController> {
         appBar: PreferredSize(
           preferredSize: Size(65, 65),
           child: AppBar(
-            backgroundColor: Color(0xFF652981),
+            backgroundColor: AppColors.themeAppColor,
             centerTitle: true,
             title: Text('Bank Information'.tr),
             leading: IconButton(
@@ -55,23 +55,80 @@ class BankInformationView extends GetView<BankInformationController> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  DropDownWidget(
-                    labelText: "Provide Bank Information".tr,
-                    hintText: "Bank".tr,
-                    items: ['Bank', 'Mobile Banking'],
-                    onChanged: (input) {
-                      controller.paymentMethod.value = input;
+                  DefaultTabController(
+                      length: 2,
+                      child: SafeArea(
+                        child: Container(
+                          color: AppColors.backgroundColor,
+                          child: Column(
+                            children: [
+                              Padding(
+                                padding: const EdgeInsets.symmetric(horizontal: 10.0),
+                                child: Row(
+                                  children: [
+                                    Expanded(
+                                      child: TabBar(
+                                        onTap: (i){
+                                          if(i == 0){
+                                            controller.paymentMethod.value = "Bank";
 
-                      controller.selectedBankId.value = '';
-                      controller.selectedBankId.update((val) {});
+                                            controller.selectedBankId.value = '';
+                                            controller.selectedBankId.update((val) {});
 
-                      controller.bankAccountController.text = '';
-                      controller.accountNoController.text = '';
-                      controller.routingController.text = '';
-                    },
-                    iconData: null,
-                  ),
-                  controller.paymentMethod.value == 'Bank' ? BankWidget() : MobileBankingWidget(),
+                                            controller.bankAccountController.value.text = '';
+                                            controller.accountNoController.value.text = '';
+                                            controller.routingController.text = '';
+                                          }else{
+                                            controller.paymentMethod.value = "Mobile Banking";
+
+                                            controller.selectedBankId.value = '';
+                                            controller.selectedBankId.update((val) {});
+
+                                            controller.bankAccountController.value.text = '';
+                                            controller.accountNoController.value.text = '';
+                                            controller.routingController.text = '';
+                                          }
+                                        },
+                                        indicatorColor: AppColors.themeAppColor,
+                                        labelColor: Colors.black,
+                                        unselectedLabelColor: Colors.black,
+                                        isScrollable: true,
+                                        labelStyle: TextStyle(
+                                            fontSize: 18, fontWeight: FontWeight.w600),
+                                        unselectedLabelStyle: TextStyle(
+                                            fontSize: 14, fontWeight: FontWeight.w400),
+                                        tabs: [
+                                          Tab(
+                                            text: 'Bank',
+                                          ),
+                                          Tab(
+                                            text: 'Mobile Banking',
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                    // Expanded(child: Container())
+                                  ],
+                                ),
+                              ),
+                              Container(
+                                height: Get.height*.67,
+                                child: TabBarView(children: [
+                                  Padding(
+                                    padding: EdgeInsets.symmetric(horizontal: 10.0),
+                                    child: BankWidget(),
+                                  ),
+                                  Padding(
+                                    padding: EdgeInsets.symmetric(horizontal: 10.0),
+                                    child: MobileBankingWidget(),
+                                  ),
+                                ]),
+                              ),
+                            ],
+                          ),
+                        ),
+                      )),
+
                   SizedBox(
                     height: 20,
                   ),
@@ -87,7 +144,7 @@ class BankInformationView extends GetView<BankInformationController> {
                         controller.saveBankDetails();
                       }
                     },
-                    color: const Color(0xFF652981),
+                    color:  AppColors.themeAppColor,
                     text: Text(
                       "Next".tr,
                       style: Get.textTheme.headline6!.merge(TextStyle(color: Colors.white)),

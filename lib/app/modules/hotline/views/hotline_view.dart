@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
+import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';
 
 import '../controllers/hotline_controller.dart';
@@ -13,7 +14,7 @@ class HotlineView extends GetView<HotlineController> {
         appBar: PreferredSize(
           preferredSize: Size(65, 65),
           child: AppBar(
-            backgroundColor: Color(0xFF652981),
+            backgroundColor: AppColors.themeAppColor,
             centerTitle: true,
             title: Text(
               'Hotline'.tr,
@@ -42,7 +43,7 @@ class HotlineView extends GetView<HotlineController> {
                     'Welcome to Pay Station App'.tr,
                     style: TextStyle(
                       fontSize: 20,
-                      color: Color(0xFF652981),
+                      color: AppColors.themeAppColor,
                     ),
                     maxLines: 2,
                   ),
@@ -65,7 +66,7 @@ class HotlineView extends GetView<HotlineController> {
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(10),
                       boxShadow: [
-                        BoxShadow(color: Color(0xFF652981).withOpacity(0.2), blurRadius: 2, offset: Offset(0, 2)),
+                        BoxShadow(color: AppColors.themeAppColor.withOpacity(0.2), blurRadius: 2, offset: Offset(0, 2)),
                       ],
                       //   border: Border.all(color: Get.theme.focusColor.withOpacity(0.05))
                     ),
@@ -115,7 +116,7 @@ class HotlineView extends GetView<HotlineController> {
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(10),
                       boxShadow: [
-                        BoxShadow(color: Color(0xFF652981).withOpacity(0.2), blurRadius: 2, offset: Offset(0, 2)),
+                        BoxShadow(color: AppColors.themeAppColor.withOpacity(0.2), blurRadius: 2, offset: Offset(0, 2)),
                       ],
                       //   border: Border.all(color: Get.theme.focusColor.withOpacity(0.05))
                     ),
@@ -165,7 +166,7 @@ class HotlineView extends GetView<HotlineController> {
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(10),
                       boxShadow: [
-                        BoxShadow(color: Color(0xFF652981).withOpacity(0.2), blurRadius: 2, offset: Offset(0, 2)),
+                        BoxShadow(color: AppColors.themeAppColor.withOpacity(0.2), blurRadius: 2, offset: Offset(0, 2)),
                       ],
                       //   border: Border.all(color: Get.theme.focusColor.withOpacity(0.05))
                     ),
@@ -215,7 +216,7 @@ class HotlineView extends GetView<HotlineController> {
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(10),
                       boxShadow: [
-                        BoxShadow(color: Color(0xFF652981).withOpacity(0.2), blurRadius: 2, offset: Offset(0, 2)),
+                        BoxShadow(color: AppColors.themeAppColor.withOpacity(0.2), blurRadius: 2, offset: Offset(0, 2)),
                       ],
                       //   border: Border.all(color: Get.theme.focusColor.withOpacity(0.05))
                     ),
@@ -261,7 +262,7 @@ class HotlineView extends GetView<HotlineController> {
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(10),
                       boxShadow: [
-                        BoxShadow(color: Color(0xFF652981).withOpacity(0.2), blurRadius: 2, offset: Offset(0, 2)),
+                        BoxShadow(color: AppColors.themeAppColor.withOpacity(0.2), blurRadius: 2, offset: Offset(0, 2)),
                       ],
                       //   border: Border.all(color: Get.theme.focusColor.withOpacity(0.05))
                     ),

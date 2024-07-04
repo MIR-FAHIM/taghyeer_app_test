@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:paystation/app/modules/Buy/Widget/product_detail_widget.dart';
-import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
 
 import 'package:paystation/common/Color.dart';
 
@@ -21,7 +21,7 @@ class BuyItemDetail extends StatelessWidget {
       appBar: PreferredSize(
         preferredSize: Size(65, 65),
         child: AppBar(
-          backgroundColor: Color(0xFF652981),
+          backgroundColor: AppColors.themeAppColor,
           centerTitle: true,
           title: Text('Product Detail'.tr),
           elevation: 0,
@@ -262,7 +262,7 @@ class BuyItemDetail extends StatelessWidget {
                   child: Container(
                     width: _size.width,
                     decoration: Ui.getBoxDecoration(
-                        color: Color(0xFF652981), radius: 10),
+                        color: AppColors.themeAppColor, radius: 10),
                     child: Center(
                       child: Padding(
                         padding: const EdgeInsets.only(left: 5),
@@ -409,7 +409,7 @@ class BuyItemDetail extends StatelessWidget {
                       width: _size.width * 0.4,
                       height: _size.width * .12,
                       decoration: Ui.getBoxDecoration(
-                          color: Color(0xFF652981), radius: 10),
+                          color: AppColors.themeAppColor, radius: 10),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
@@ -444,7 +444,7 @@ class BuyItemDetail extends StatelessWidget {
                       width: _size.width * 0.4,
                       height: _size.width * .12,
                       decoration: Ui.getBoxDecoration(
-                          color: Color(0xFF652981), radius: 10),
+                          color: AppColors.themeAppColor, radius: 10),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [

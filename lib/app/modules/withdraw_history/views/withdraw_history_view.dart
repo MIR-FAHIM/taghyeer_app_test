@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
+import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/custom_data.dart';
 import 'package:paystation/common/ui.dart';
 
@@ -12,7 +13,7 @@ class WithdrawHistoryView extends GetView<WithdrawHistoryController> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: const Color(0xFF652981),
+        backgroundColor:  AppColors.themeAppColor,
         title: Text('Withdraw History'.tr),
         centerTitle: true,
       ),
@@ -81,9 +82,9 @@ class WithdrawHistoryView extends GetView<WithdrawHistoryController> {
                                       children: [
                                         Text(
                                           '৳ ${controller.withdrawReport.value.data![index].amount!}',
-                                          style: const TextStyle(
+                                          style:  TextStyle(
                                             fontSize: 18,
-                                            color: const Color(0xFF652981),
+                                            color:  AppColors.themeAppColor,
                                           ),
                                         ),
                                         Text(

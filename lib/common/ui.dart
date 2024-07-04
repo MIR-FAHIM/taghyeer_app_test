@@ -101,7 +101,7 @@ class Ui {
       color: color ?? Get.theme.primaryColor,
       borderRadius: BorderRadius.all(Radius.circular(radius ?? 10)),
       boxShadow: [
-        BoxShadow(color: const Color(0xFF652981).withOpacity(0.3), blurRadius: 2, offset: const Offset(0, 2)),
+        BoxShadow(color:  AppColors.themeAppColor.withOpacity(0.3), blurRadius: 2, offset: const Offset(0, 2)),
       ],
       //  border: border ?? Border.all(color: Get.theme.focusColor.withOpacity(0.05)),
       gradient: gradient,
@@ -254,17 +254,17 @@ class Ui {
           ? iconData != null
               ? Icon(
                   iconData,
-                  color: const Color(0xFF652981),
+                  color:  AppColors.themeAppColor,
                 ).marginOnly(right: 14)
               : Wrap()
           : Image.asset(
               imageData,
-              color: const Color(0xFF652981),
+              color:  AppColors.themeAppColor,
             ).marginOnly(right: 14),
       prefixIconConstraints: const BoxConstraints.expand(width: 38, height: 38),
       floatingLabelBehavior: FloatingLabelBehavior.never,
       contentPadding: const EdgeInsets.all(0),
-      focusColor: const Color(0xFF652981),
+      focusColor:  AppColors.themeAppColor,
       border: const OutlineInputBorder(borderSide: BorderSide.none),
       focusedBorder: const OutlineInputBorder(borderSide: BorderSide.none),
       enabledBorder: const OutlineInputBorder(borderSide: BorderSide.none),
@@ -280,7 +280,7 @@ class Ui {
       hintStyle: Get.textTheme.caption,
       floatingLabelBehavior: FloatingLabelBehavior.never,
       contentPadding: const EdgeInsets.all(0),
-      focusColor: const Color(0xFF652981),
+      focusColor:  AppColors.themeAppColor,
       border: const OutlineInputBorder(borderSide: BorderSide.none),
       focusedBorder: const OutlineInputBorder(borderSide: BorderSide.none),
       enabledBorder: const OutlineInputBorder(borderSide: BorderSide.none),
@@ -319,7 +319,7 @@ class Ui {
         return DecoratedBox(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(0),
-            color: const Color(0xFF652981),
+            color:  AppColors.themeAppColor,
           ),
         );
       },
@@ -346,7 +346,7 @@ class Ui {
         return DecoratedBox(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(0),
-            color: const Color(0xFF652981),
+            color:  AppColors.themeAppColor,
           ),
         );
       },
@@ -442,17 +442,17 @@ class Ui {
           ? iconData != null
               ? Icon(
                   iconData,
-                  color: const Color(0xFF652981),
+                  color:  AppColors.themeAppColor,
                 ).marginOnly(right: 14)
               : Wrap()
           : Image.asset(
               imageData,
-              color: const Color(0xFF652981),
+              color:  AppColors.themeAppColor,
             ).marginOnly(right: 14),
       prefixIconConstraints: const BoxConstraints.expand(width: 38, height: 38),
       floatingLabelBehavior: FloatingLabelBehavior.never,
       contentPadding: const EdgeInsets.all(0),
-      focusColor: const Color(0xFF652981),
+      focusColor:  AppColors.themeAppColor,
       border: const OutlineInputBorder(borderSide: BorderSide.none),
       focusedBorder: const OutlineInputBorder(borderSide: BorderSide.none),
       enabledBorder: const OutlineInputBorder(borderSide: BorderSide.none),

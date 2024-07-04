@@ -5,7 +5,7 @@ import 'package:get/get.dart';
 import 'package:paystation/app/modules/global_widgets/block_button_widget.dart';
 
 import 'package:paystation/app/modules/payment_collection/widgets/payment_collect_drawer.dart';
-import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/Color.dart';
 
 import 'package:paystation/common/ui.dart';

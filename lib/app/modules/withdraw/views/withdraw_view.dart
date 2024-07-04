@@ -6,7 +6,7 @@ import 'package:get/get.dart';
 import 'package:paystation/app/modules/global_widgets/block_button_widget.dart';
 import 'package:paystation/app/modules/global_widgets/main_drawer_widget.dart';
 import 'package:paystation/app/modules/withdraw/widgets/withdraw_drawer.dart';
-import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';
 
 import '../controllers/withdraw_controller.dart';
@@ -21,7 +21,7 @@ class WithdrawView extends GetView<WithdrawController> {
       appBar: PreferredSize(
         preferredSize: const Size(65, 65),
         child: AppBar(
-          backgroundColor: const Color(0xFF652981),
+          backgroundColor:  AppColors.themeAppColor,
           centerTitle: true,
           title: Text('Withdraw'.tr),
           leading: IconButton(
@@ -64,7 +64,7 @@ class WithdrawView extends GetView<WithdrawController> {
       //                     controller.bodyPageIndex.value++;
       //                   }
       //                 },
-      //                 color: Color(0xFF652981),
+      //                 color: AppColors.themeAppColor,
       //                 text: Text(
       //                   "Next".tr,
       //                   style: Get.textTheme.headline6!.merge(TextStyle(color: Colors.white)),
@@ -77,7 +77,7 @@ class WithdrawView extends GetView<WithdrawController> {
       // })
 
       body: Obx(() {
-        if (controller.userBankInfoLoaded.isTrue) {
+        if (controller.userBankInformation.isNotEmpty) {
           return SingleChildScrollView(
             scrollDirection: Axis.vertical,
             child: Column(
@@ -137,7 +137,17 @@ class WithdrawView extends GetView<WithdrawController> {
             ),
           );
         } else {
-          return const Center(child: CircularProgressIndicator());
+          return  Center(child:  BlockButtonWidget(
+            onPressed: () {
+              Get.toNamed(Routes.BANK_INFORMATION);
+            },
+            color:  AppColors.themeAppColor,
+            text: Text(
+              "Please add a bank first.".tr,
+              style: Get.textTheme.headline6!
+                  .merge(const TextStyle(color: Colors.white)),
+            ),
+          ).paddingSymmetric(vertical: 10, horizontal: 20),);
         }
       }),
     );

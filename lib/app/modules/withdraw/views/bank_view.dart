@@ -6,7 +6,7 @@ import 'package:get/get.dart';
 import 'package:paystation/app/modules/global_widgets/block_button_widget.dart';
 import 'package:paystation/app/modules/global_widgets/main_drawer_widget.dart';
 import 'package:paystation/app/modules/withdraw/widgets/withdraw_drawer.dart';
-import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';
 
 import '../controllers/withdraw_controller.dart';
@@ -21,7 +21,7 @@ class BankView extends GetView<WithdrawController> {
       appBar: PreferredSize(
         preferredSize: Size(65, 65),
         child: AppBar(
-          backgroundColor: Color(0xFF652981),
+          backgroundColor: AppColors.themeAppColor,
           centerTitle: true,
           title: Text('Withdraw'.tr),
           leading: IconButton(
@@ -61,7 +61,7 @@ class BankView extends GetView<WithdrawController> {
               color: Colors.white,
               borderRadius: BorderRadius.circular(10),
               boxShadow: [
-                BoxShadow(color: Color(0xFF652981).withOpacity(0.2), blurRadius: 2, offset: Offset(0, 2)),
+                BoxShadow(color: AppColors.themeAppColor.withOpacity(0.2), blurRadius: 2, offset: Offset(0, 2)),
               ],
               //   border: Border.all(color: Get.theme.focusColor.withOpacity(0.05))
             ),
@@ -126,7 +126,7 @@ class BankView extends GetView<WithdrawController> {
               color: Colors.white,
               borderRadius: BorderRadius.circular(10),
               boxShadow: [
-                BoxShadow(color: Color(0xFF652981).withOpacity(0.2), blurRadius: 2, offset: Offset(0, 2)),
+                BoxShadow(color: AppColors.themeAppColor.withOpacity(0.2), blurRadius: 2, offset: Offset(0, 2)),
               ],
               //   border: Border.all(color: Get.theme.focusColor.withOpacity(0.05))
             ),
@@ -156,7 +156,7 @@ class BankView extends GetView<WithdrawController> {
               color: Colors.white,
               borderRadius: BorderRadius.circular(10),
               boxShadow: [
-                BoxShadow(color: Color(0xFF652981).withOpacity(0.2), blurRadius: 2, offset: Offset(0, 2)),
+                BoxShadow(color: AppColors.themeAppColor.withOpacity(0.2), blurRadius: 2, offset: Offset(0, 2)),
               ],
               //   border: Border.all(color: Get.theme.focusColor.withOpacity(0.05))
             ),
@@ -186,7 +186,7 @@ class BankView extends GetView<WithdrawController> {
               color: Colors.white,
               borderRadius: BorderRadius.circular(10),
               boxShadow: [
-                BoxShadow(color: Color(0xFF652981).withOpacity(0.2), blurRadius: 2, offset: Offset(0, 2)),
+                BoxShadow(color: AppColors.themeAppColor.withOpacity(0.2), blurRadius: 2, offset: Offset(0, 2)),
               ],
               //   border: Border.all(color: Get.theme.focusColor.withOpacity(0.05))
             ),
@@ -216,7 +216,7 @@ class BankView extends GetView<WithdrawController> {
               color: Colors.white,
               borderRadius: BorderRadius.circular(10),
               boxShadow: [
-                BoxShadow(color: Color(0xFF652981).withOpacity(0.2), blurRadius: 2, offset: Offset(0, 2)),
+                BoxShadow(color: AppColors.themeAppColor.withOpacity(0.2), blurRadius: 2, offset: Offset(0, 2)),
               ],
               //   border: Border.all(color: Get.theme.focusColor.withOpacity(0.05))
             ),
@@ -242,7 +242,7 @@ class BankView extends GetView<WithdrawController> {
             onPressed: () {
               Get.toNamed(Routes.WITHDRAW_AMOUNT);
             },
-            color: Color(0xFF652981),
+            color: AppColors.themeAppColor,
             text: Text(
               "Next".tr,
               style: Get.textTheme.headline6!.merge(TextStyle(color: Colors.white)),

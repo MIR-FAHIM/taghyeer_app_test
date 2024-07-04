@@ -2,9 +2,11 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:paystation/app/models/package_model.dart';
+import 'package:paystation/app/modules/global_widgets/block_button_widget.dart';
 import 'package:paystation/app/modules/home/controllers/home_controller.dart';
 import 'package:paystation/app/modules/recharge/controllers/recharge_controller.dart';
 import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';
 
 class AmountRechargeWidget extends GetWidget<RechargeController> {
@@ -23,7 +25,8 @@ class AmountRechargeWidget extends GetWidget<RechargeController> {
                   Container(
                     height: _size.width * .5,
                     width: _size.width,
-                    decoration: Ui.getBoxDecoration(color: Colors.white, radius: 8),
+                    decoration:
+                        Ui.getBoxDecoration(color: Colors.white, radius: 8),
                     child: Center(
                         child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -33,7 +36,8 @@ class AmountRechargeWidget extends GetWidget<RechargeController> {
                             controller.amountOfferFound.isTrue
                                 ? GestureDetector(
                                     onTap: () {
-                                      buildOfferDialog(controller.amountOffer.value);
+                                      buildOfferDialog(
+                                          controller.amountOffer.value);
                                     },
                                     child: Padding(
                                       padding: const EdgeInsets.all(8.0),
@@ -43,16 +47,17 @@ class AmountRechargeWidget extends GetWidget<RechargeController> {
                                         decoration: BoxDecoration(
                                             border: Border.all(
                                               width: 1,
-                                              color: const Color(0xFF652981),
+                                              color: AppColors.themeAppColor,
                                             ),
-                                            borderRadius: BorderRadius.circular(10)),
-                                        child: const Center(
+                                            borderRadius:
+                                                BorderRadius.circular(10)),
+                                        child: Center(
                                             child: Padding(
                                           padding: EdgeInsets.all(3.0),
                                           child: Text(
                                             'Offer',
                                             style: TextStyle(
-                                              color: Color(0xFF652981),
+                                              color: AppColors.themeAppColor,
                                             ),
                                           ),
                                         )),
@@ -62,7 +67,7 @@ class AmountRechargeWidget extends GetWidget<RechargeController> {
                                 : Wrap(),
                             GestureDetector(
                               onTap: () {
-                                controller.amountController.text = '30';
+                                controller.amountController.value.text = '30';
                                 controller.amountCheck();
                               },
                               child: Padding(
@@ -73,16 +78,16 @@ class AmountRechargeWidget extends GetWidget<RechargeController> {
                                   decoration: BoxDecoration(
                                       border: Border.all(
                                         width: 1,
-                                        color: const Color(0xFF652981),
+                                        color: AppColors.themeAppColor,
                                       ),
                                       borderRadius: BorderRadius.circular(10)),
-                                  child: const Center(
+                                  child: Center(
                                       child: Padding(
                                     padding: EdgeInsets.all(3.0),
                                     child: Text(
                                       '৳ 30',
                                       style: TextStyle(
-                                        color: Color(0xFF652981),
+                                        color: AppColors.themeAppColor,
                                       ),
                                     ),
                                   )),
@@ -91,7 +96,7 @@ class AmountRechargeWidget extends GetWidget<RechargeController> {
                             ),
                             GestureDetector(
                               onTap: () {
-                                controller.amountController.text = '50';
+                                controller.amountController.value.text = '50';
                                 controller.amountCheck();
                               },
                               child: Padding(
@@ -102,16 +107,16 @@ class AmountRechargeWidget extends GetWidget<RechargeController> {
                                   decoration: BoxDecoration(
                                       border: Border.all(
                                         width: 1,
-                                        color: const Color(0xFF652981),
+                                        color: AppColors.themeAppColor,
                                       ),
                                       borderRadius: BorderRadius.circular(10)),
-                                  child: const Center(
+                                  child: Center(
                                       child: Padding(
                                     padding: EdgeInsets.all(3.0),
                                     child: Text(
                                       '৳ 50',
                                       style: TextStyle(
-                                        color: Color(0xFF652981),
+                                        color: AppColors.themeAppColor,
                                       ),
                                     ),
                                   )),
@@ -120,7 +125,7 @@ class AmountRechargeWidget extends GetWidget<RechargeController> {
                             ),
                             GestureDetector(
                               onTap: () {
-                                controller.amountController.text = '100';
+                                controller.amountController.value.text = '100';
                                 controller.amountCheck();
                               },
                               child: Padding(
@@ -131,16 +136,16 @@ class AmountRechargeWidget extends GetWidget<RechargeController> {
                                   decoration: BoxDecoration(
                                       border: Border.all(
                                         width: 1,
-                                        color: const Color(0xFF652981),
+                                        color: AppColors.themeAppColor,
                                       ),
                                       borderRadius: BorderRadius.circular(10)),
-                                  child: const Center(
+                                  child: Center(
                                       child: Padding(
                                     padding: EdgeInsets.all(3.0),
                                     child: Text(
                                       '৳ 100',
                                       style: TextStyle(
-                                        color: Color(0xFF652981),
+                                        color: AppColors.themeAppColor,
                                       ),
                                     ),
                                   )),
@@ -155,33 +160,39 @@ class AmountRechargeWidget extends GetWidget<RechargeController> {
                             width: _size.width * .4,
                             child: TextField(
                               keyboardType: TextInputType.phone,
-                              controller: controller.amountController,
+                              controller: controller.amountController.value,
                               onTap: () {
                                 controller.keyboardText.value = 'amount';
                               },
-                              autofocus: controller.rechargeNumber.value.length == 11 ? true : false,
+                              autofocus:
+                                  controller.rechargeNumber.value.length == 11
+                                      ? true
+                                      : false,
                               onChanged: (input) {
                                 controller.amount.value = input;
                                 controller.amountCheck();
                                 // controller.getCommission();
                               },
                               // validator: (input) => double.parse(input!.toString()) < 2 ? 'Minimum recharge amount is TK 2'.tr : null,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 35.0,
-                                color: Color(0xFF652981),
+                                color: AppColors.themeAppColor,
                               ),
                               obscureText: false,
-                              focusNode: controller.amountFocusFocus,
+                              focusNode: controller.amountFocusFocus.value,
                               textAlign: TextAlign.center,
-                              cursorColor: const Color(0xFF652981),
-                              decoration: const InputDecoration(
+                              cursorColor: AppColors.themeAppColor,
+                              decoration: InputDecoration(
                                 labelStyle: TextStyle(fontSize: 35),
                                 hintText: '৳ 0',
                                 hintStyle: TextStyle(fontSize: 35),
-                                focusColor: const Color(0xFF652981),
-                                border: OutlineInputBorder(borderSide: BorderSide.none),
-                                focusedBorder: OutlineInputBorder(borderSide: BorderSide.none),
-                                enabledBorder: OutlineInputBorder(borderSide: BorderSide.none),
+                                focusColor: AppColors.themeAppColor,
+                                border: OutlineInputBorder(
+                                    borderSide: BorderSide.none),
+                                focusedBorder: OutlineInputBorder(
+                                    borderSide: BorderSide.none),
+                                enabledBorder: OutlineInputBorder(
+                                    borderSide: BorderSide.none),
                               ),
                             ),
                           );
@@ -189,7 +200,7 @@ class AmountRechargeWidget extends GetWidget<RechargeController> {
                         GestureDetector(
                           onTap: () {
                             // Get.to(TestPage());
-                            print(controller.amountController.text);
+                            print(controller.amountController.value.text);
                             print(homeController.balance.value);
 
                             // if (controller.rechargeNumber.value.length == 11 &&
@@ -201,8 +212,9 @@ class AmountRechargeWidget extends GetWidget<RechargeController> {
                             //   print("not done");
                             // }
 
-                            if (controller.amountController.text.isEmpty) {
-                              controller.amountController.text = '0';
+                            if (controller
+                                .amountController.value.text.isEmpty) {
+                              controller.amountController.value.text = '0';
                             }
 
                             if (controller.rechargeNumber.value.length == 11) {
@@ -211,19 +223,114 @@ class AmountRechargeWidget extends GetWidget<RechargeController> {
                               //         controller.amountController.text))
                               //          {
 
-                              if (double.parse(controller.amountController.text) <= double.parse(homeController.balance.value.toString())) {
-                                if (double.parse(controller.amountController.text) >= 2) {
-                                  controller.pinFocusFocus.requestFocus();
+                              if (double.parse(
+                                      controller.amountController.value.text) <=
+                                  double.parse(homeController.balance.value
+                                      .toString())) {
+                                if (double.parse(controller
+                                        .amountController.value.text) >=
+                                    2) {
+                                  controller.pinFocusFocus.value.requestFocus();
                                   controller.getCommission();
                                 } else {
-                                  if (double.parse(controller.amountController.text) == 0) {
-                                    Get.showSnackbar(Ui.ErrorSnackBar(message: 'Enter Recharge Amount'.tr, title: 'Error'.tr));
+                                  if (double.parse(controller
+                                          .amountController.value.text) ==
+                                      0) {
+                                    Get.showSnackbar(Ui.ErrorSnackBar(
+                                        message: 'Enter Recharge Amount'.tr,
+                                        title: 'Error'.tr));
                                   } else {
-                                    Get.showSnackbar(Ui.ErrorSnackBar(message: 'Minimum recharge amount is TK 2'.tr, title: 'Error'.tr));
+                                    Get.showSnackbar(Ui.ErrorSnackBar(
+                                        message:
+                                            'Minimum recharge amount is TK 2'
+                                                .tr,
+                                        title: 'Error'.tr));
                                   }
                                 }
                               } else {
-                                Get.showSnackbar(Ui.ErrorSnackBar(message: "You don't have sufficient balance".tr, title: 'Error'.tr));
+                                showDialog(
+                                    context: Get.context!,
+                                    builder: (BuildContext context) {
+                                      return AlertDialog(
+                                          contentPadding: EdgeInsets.zero,
+                                          content: SizedBox(
+                                            height: Get.size.width -100,
+                                            width: Get.size.width,
+                                            child: Padding(
+                                              padding: const EdgeInsets.all(8.0),
+                                              child: Column(
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.center,
+                                                children: [
+                                                  Text(
+                                                    "You don't have sufficient balance".tr,),
+                                                  Text(
+                                                    "Do you want to continue?".tr,),
+
+                                                  SizedBox(height: 30,),
+                                                  Text(
+                                                      "Your balance is ${Get.find<HomeController>().balance} Tk", style: TextStyle(fontWeight: FontWeight.bold),),
+                                                  SizedBox(
+                                                    height: 30,
+                                                  ),
+                                                  Row(
+                                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                    children: [
+                                                      Padding(
+                                                        padding: const EdgeInsets
+                                                            .symmetric(
+                                                          horizontal: 4.0,
+                                                          vertical: 4,
+                                                        ),
+                                                        child: BlockButtonWidget(
+                                                          width: Get.width*.3,
+                                                          onPressed: () {
+                                                            Get.back();
+                                                          },
+                                                          color: Colors.red,
+                                                          text: Text(
+                                                            'Cancel'.tr,
+                                                            style:
+                                                                const TextStyle(
+                                                              color: Colors.white,
+                                                            ),
+                                                          ),
+                                                        ),
+                                                      ),
+                                                      Padding(
+                                                        padding: const EdgeInsets
+                                                            .symmetric(
+                                                          horizontal: 4.0,
+                                                          vertical: 4
+                                                        ),
+                                                        child: BlockButtonWidget(
+                                                          width: Get.width*.3,
+                                                          onPressed: () {
+                                                           controller.getPaymentCollectionUrl();
+                                                          },
+                                                          color: Get
+                                                              .theme.primaryColor,
+                                                          text: Text(
+                                                            'Continue'.tr,
+                                                            style:
+                                                                const TextStyle(
+                                                              color: Colors.white,
+                                                            ),
+                                                          ),
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  )
+                                                ],
+                                              ),
+                                            ),
+                                          )
+                                          // actions: <Widget>[
+
+                                          // ],
+                                          );
+                                    });
+                                //  Get.showSnackbar(Ui.ErrorSnackBar(message: "You don't have sufficient balance".tr, title: 'Error'.tr));
                               }
 
                               //   print("done");
@@ -234,18 +341,20 @@ class AmountRechargeWidget extends GetWidget<RechargeController> {
                               //               .tr,
                               //       title: 'Low Balance'.tr));
                               // }
-
                             } else {
-                              Get.showSnackbar(Ui.ErrorSnackBar(message: 'Please provide valid phone number'.tr, title: 'Error'.tr));
+                              Get.showSnackbar(Ui.ErrorSnackBar(
+                                  message:
+                                      'Please provide valid phone number'.tr,
+                                  title: 'Error'.tr));
                             }
                           },
-                          child: const Padding(
+                          child: Padding(
                             padding: EdgeInsets.only(left: 8.0, right: 15),
                             child: Image(
                               height: 35,
                               width: 35,
                               image: AssetImage('assets/images/arrow_for.png'),
-                              color: Color(0xFF652981),
+                              color: AppColors.themeAppColor,
                             ),
                           ),
                         )
@@ -262,11 +371,11 @@ class AmountRechargeWidget extends GetWidget<RechargeController> {
                         child:
                             //  Text(
                             //   'Your Balance: ৳ ${Get.find<HomeController>().balance.value}',
-                            //   style: TextStyle(color: Color(0xFF652981)),
+                            //   style: TextStyle(color: AppColors.themeAppColor),
                             // ),
                             Text(
                           'Your Balance: ৳ ${homeController.balance.value}',
-                          style: const TextStyle(color: Color(0xFF652981)),
+                          style: TextStyle(color: AppColors.themeAppColor),
                         ),
                       ),
                     ),
@@ -308,14 +417,14 @@ class AmountRechargeWidget extends GetWidget<RechargeController> {
               //           borderRadius: BorderRadius.circular(8),
               //           border: Border.all(
               //             width: 2,
-              //             color: Color(0xFF652981),
+              //             color: AppColors.themeAppColor,
               //           )),
               //       child: Center(
               //         child: Padding(
               //           padding: const EdgeInsets.all(5.0),
               //           child: Text(
               //             'See Your Offer'.tr,
-              //             style: TextStyle(color: Color(0xFF652981), fontWeight: FontWeight.w600),
+              //             style: TextStyle(color: AppColors.themeAppColor, fontWeight: FontWeight.w600),
               //           ),
               //         ),
               //       ),
@@ -336,7 +445,8 @@ class AmountRechargeWidget extends GetWidget<RechargeController> {
         radius: 8,
         content: Container(
           width: Get.size.width,
-          decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(8)),
+          decoration: BoxDecoration(
+              color: Colors.white, borderRadius: BorderRadius.circular(8)),
           child: Padding(
             padding: const EdgeInsets.only(bottom: 20.0),
             child: Row(
@@ -361,8 +471,8 @@ class AmountRechargeWidget extends GetWidget<RechargeController> {
                       ),
                       Text(
                         offer.package!,
-                        style: const TextStyle(
-                          color: const Color(0xFF652981),
+                        style: TextStyle(
+                          color: AppColors.themeAppColor,
                         ),
                       )
                     ],
@@ -375,22 +485,24 @@ class AmountRechargeWidget extends GetWidget<RechargeController> {
                         'assets/images/clock.png',
                         height: 18,
                         width: 18,
-                        color: const Color(0xFF652981),
+                        color: AppColors.themeAppColor,
                       ),
                       const SizedBox(
                         width: 3,
                       ),
                       Text(
                         offer.offerValidity!,
-                        style: const TextStyle(
-                          color: Color(0xFF652981),
+                        style: TextStyle(
+                          color: AppColors.themeAppColor,
                         ),
                       )
                     ],
                   ),
                 ),
                 Container(
-                  decoration: BoxDecoration(borderRadius: BorderRadius.circular(5), color: const Color(0xFF652981)),
+                  decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(5),
+                      color: AppColors.themeAppColor),
                   child: Padding(
                     padding: const EdgeInsets.all(4.0),
                     child: Row(
@@ -424,14 +536,16 @@ class AmountRechargeWidget extends GetWidget<RechargeController> {
                   Get.back();
                 },
                 child: Container(
-                  decoration: Ui.getBoxDecoration(color: Colors.white, radius: 8),
+                  decoration:
+                      Ui.getBoxDecoration(color: Colors.white, radius: 8),
                   child: Padding(
-                    padding: const EdgeInsets.only(left: 8.0, right: 8, top: 2, bottom: 2),
+                    padding: const EdgeInsets.only(
+                        left: 8.0, right: 8, top: 2, bottom: 2),
                     child: Center(
                       child: Text(
                         'Change Amount'.tr,
-                        style: const TextStyle(
-                          color: Color(0xFF652981),
+                        style: TextStyle(
+                          color: AppColors.themeAppColor,
                         ),
                       ),
                     ),
@@ -443,13 +557,17 @@ class AmountRechargeWidget extends GetWidget<RechargeController> {
                   if (controller.rechargeNumber.value.length == 11) {
                     Get.toNamed(Routes.RECHARGEPIN);
                   } else {
-                    Get.showSnackbar(Ui.ErrorSnackBar(message: 'Please provide valid phone number'.tr, title: 'Error'.tr));
+                    Get.showSnackbar(Ui.ErrorSnackBar(
+                        message: 'Please provide valid phone number'.tr,
+                        title: 'Error'.tr));
                   }
                 },
                 child: Container(
-                  decoration: Ui.getBoxDecoration(color: const Color(0xFF652981), radius: 8),
+                  decoration: Ui.getBoxDecoration(
+                      color: AppColors.themeAppColor, radius: 8),
                   child: Padding(
-                    padding: const EdgeInsets.only(left: 8.0, right: 8, top: 2, bottom: 2),
+                    padding: const EdgeInsets.only(
+                        left: 8.0, right: 8, top: 2, bottom: 2),
                     child: Center(
                       child: Text(
                         'Done'.tr,
@@ -473,7 +591,8 @@ class AmountRechargeWidget extends GetWidget<RechargeController> {
         radius: 8,
         content: Container(
           width: Get.size.width,
-          decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(8)),
+          decoration: BoxDecoration(
+              color: Colors.white, borderRadius: BorderRadius.circular(8)),
           child: Padding(
               padding: const EdgeInsets.only(bottom: 20.0),
               child: Column(
@@ -483,11 +602,17 @@ class AmountRechargeWidget extends GetWidget<RechargeController> {
                     children: [
                       Text(
                         'Number'.tr,
-                        style: const TextStyle(color: Colors.black, fontWeight: FontWeight.w600, fontSize: 16),
+                        style: const TextStyle(
+                            color: Colors.black,
+                            fontWeight: FontWeight.w600,
+                            fontSize: 16),
                       ),
                       Text(
                         'Taka'.tr,
-                        style: const TextStyle(color: Colors.black, fontWeight: FontWeight.w600, fontSize: 16),
+                        style: const TextStyle(
+                            color: Colors.black,
+                            fontWeight: FontWeight.w600,
+                            fontSize: 16),
                       ),
                     ],
                   ),
@@ -503,7 +628,7 @@ class AmountRechargeWidget extends GetWidget<RechargeController> {
                             child: ClipRRect(
                               borderRadius: BorderRadius.circular(5.0),
                               child: TextFormField(
-                                cursorColor: const Color(0xFF652981),
+                                cursorColor: AppColors.themeAppColor,
                                 readOnly: true,
                                 initialValue: controller.rechargeNumber.value,
 
@@ -513,7 +638,8 @@ class AmountRechargeWidget extends GetWidget<RechargeController> {
                                   border: InputBorder.none,
                                   hintText: '017xxxxxxxx'.tr,
 
-                                  hintStyle: TextStyle(color: Get.theme.hintColor, fontSize: 15),
+                                  hintStyle: TextStyle(
+                                      color: Get.theme.hintColor, fontSize: 15),
                                   prefixIcon: Image.asset(
                                     'assets/images/phone1.png',
                                   ).marginOnly(
@@ -521,9 +647,11 @@ class AmountRechargeWidget extends GetWidget<RechargeController> {
                                     left: 8,
                                     top: 2,
                                   ),
-                                  prefixIconConstraints: const BoxConstraints.expand(width: 30, height: 30),
+                                  prefixIconConstraints:
+                                      const BoxConstraints.expand(
+                                          width: 30, height: 30),
                                   // floatingLabelBehavior: FloatingLabelBehavior.never,
-                                  focusColor: const Color(0xFF652981),
+                                  focusColor: AppColors.themeAppColor,
                                 ),
                                 keyboardType: TextInputType.phone,
                                 // validator: (String? value) {
@@ -542,7 +670,7 @@ class AmountRechargeWidget extends GetWidget<RechargeController> {
                             child: ClipRRect(
                               borderRadius: BorderRadius.circular(5.0),
                               child: TextFormField(
-                                cursorColor: const Color(0xFF652981),
+                                cursorColor: AppColors.themeAppColor,
                                 readOnly: true,
                                 initialValue: controller.amount.value,
 
@@ -551,8 +679,9 @@ class AmountRechargeWidget extends GetWidget<RechargeController> {
                                   fillColor: Colors.white,
                                   border: InputBorder.none,
                                   hintText: 'Amount'.tr,
-                                  hintStyle: TextStyle(color: Get.theme.hintColor, fontSize: 15),
-                                  focusColor: const Color(0xFF652981),
+                                  hintStyle: TextStyle(
+                                      color: Get.theme.hintColor, fontSize: 15),
+                                  focusColor: AppColors.themeAppColor,
                                 ),
                                 keyboardType: TextInputType.phone,
                                 // validator: (String? value) {
@@ -573,17 +702,18 @@ class AmountRechargeWidget extends GetWidget<RechargeController> {
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(5.0),
                         child: TextFormField(
-                          cursorColor: const Color(0xFF652981),
+                          cursorColor: AppColors.themeAppColor,
 
                           decoration: InputDecoration(
                             filled: true,
                             fillColor: Colors.white,
                             border: InputBorder.none,
                             hintText: 'Enter PIN here'.tr,
-                            hintStyle: const TextStyle(color: const Color(0xFF652981), fontSize: 15),
+                            hintStyle: TextStyle(
+                                color: AppColors.themeAppColor, fontSize: 15),
 
                             // floatingLabelBehavior: FloatingLabelBehavior.never,
-                            focusColor: const Color(0xFF652981),
+                            focusColor: AppColors.themeAppColor,
                           ),
                           keyboardType: TextInputType.phone,
                           // validator: (String? value) {
@@ -606,14 +736,16 @@ class AmountRechargeWidget extends GetWidget<RechargeController> {
                   Get.back();
                 },
                 child: Container(
-                  decoration: Ui.getBoxDecoration(color: Colors.white, radius: 8),
+                  decoration:
+                      Ui.getBoxDecoration(color: Colors.white, radius: 8),
                   child: Padding(
-                    padding: const EdgeInsets.only(left: 8.0, right: 8, top: 2, bottom: 2),
+                    padding: const EdgeInsets.only(
+                        left: 8.0, right: 8, top: 2, bottom: 2),
                     child: Center(
                       child: Text(
                         'Cancel'.tr,
-                        style: const TextStyle(
-                          color: Color(0xFF652981),
+                        style: TextStyle(
+                          color: AppColors.themeAppColor,
                         ),
                       ),
                     ),
@@ -627,9 +759,11 @@ class AmountRechargeWidget extends GetWidget<RechargeController> {
                   }
                 },
                 child: Container(
-                  decoration: Ui.getBoxDecoration(color: const Color(0xFF652981), radius: 8),
+                  decoration: Ui.getBoxDecoration(
+                      color: AppColors.themeAppColor, radius: 8),
                   child: Padding(
-                    padding: const EdgeInsets.only(left: 8.0, right: 8, top: 2, bottom: 2),
+                    padding: const EdgeInsets.only(
+                        left: 8.0, right: 8, top: 2, bottom: 2),
                     child: Center(
                       child: Text(
                         'Confirm'.tr,

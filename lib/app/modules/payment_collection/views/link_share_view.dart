@@ -4,6 +4,7 @@ import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 
 import 'package:get/get.dart';
 import 'package:paystation/app/models/icon_model.dart';
+import 'package:paystation/common/Color.dart';
 
 import 'package:paystation/common/ui.dart';
 
@@ -18,7 +19,7 @@ class ShareLinkPaymentCollectionView extends GetView<PaymentCollectionController
       appBar: PreferredSize(
         preferredSize: Size(65, 65),
         child: AppBar(
-          backgroundColor: Color(0xFF652981),
+          backgroundColor: AppColors.themeAppColor,
           automaticallyImplyLeading: false,
           centerTitle: true,
           title: Text('Make the bill'.tr),

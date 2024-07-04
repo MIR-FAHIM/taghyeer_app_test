@@ -4,7 +4,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:paystation/app/modules/expense/add_new_expense.dart';
 import 'package:paystation/app/modules/expense/expense_detail.dart';
 import 'package:paystation/app/modules/expense/widgets/piecart.dart';
-import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
 
 import 'package:paystation/common/Color.dart';
 
@@ -63,7 +63,7 @@ class _ExpenseDashBoardState extends State<ExpenseDashBoard>
         appBar: PreferredSize(
           preferredSize: Size(65, 65),
           child: AppBar(
-            backgroundColor: Color(0xFF652981),
+            backgroundColor: AppColors.themeAppColor,
             centerTitle: true,
             title: Text('Consumption'.tr),
             elevation: 0,
@@ -1150,7 +1150,7 @@ class _ExpenseDashBoardState extends State<ExpenseDashBoard>
                       //                               Icon(
                       //                                 Icons.arrow_forward,
                       //                                 size: 25,
-                      //                                 color: Color(0xFF652981),
+                      //                                 color: AppColors.themeAppColor,
                       //                               ),
                       //                             ],
                       //                           )
@@ -1211,7 +1211,7 @@ class _ExpenseDashBoardState extends State<ExpenseDashBoard>
                       //                               Icon(
                       //                                 Icons.arrow_forward,
                       //                                 size: 25,
-                      //                                 color: Color(0xFF652981),
+                      //                                 color: AppColors.themeAppColor,
                       //                               ),
                       //                             ],
                       //                           )
@@ -1269,7 +1269,7 @@ class _ExpenseDashBoardState extends State<ExpenseDashBoard>
                       //                               Icon(
                       //                                 Icons.arrow_forward,
                       //                                 size: 25,
-                      //                                 color: Color(0xFF652981),
+                      //                                 color: AppColors.themeAppColor,
                       //                               ),
                       //                             ],
                       //                           )
@@ -1327,7 +1327,7 @@ class _ExpenseDashBoardState extends State<ExpenseDashBoard>
                       //                               Icon(
                       //                                 Icons.arrow_forward,
                       //                                 size: 25,
-                      //                                 color: Color(0xFF652981),
+                      //                                 color: AppColors.themeAppColor,
                       //                               ),
                       //                             ],
                       //                           )

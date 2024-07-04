@@ -54,7 +54,7 @@
 //                     width: _size.width,
 //                     height: _size.width * .1,
 //                     decoration:
-//                         Ui.getBoxDecoration(color: Color(0xFF652981), radius: 10),
+//                         Ui.getBoxDecoration(color: AppColors.themeAppColor, radius: 10),
 //                     child: Center(
 //                       child: Padding(
 //                         padding: const EdgeInsets.only(left: 5),
@@ -86,7 +86,7 @@
 //                       borderRadius: BorderRadius.circular(10),
 //                       boxShadow: [
 //                         BoxShadow(
-//                             color: const Color(0xFF652981).withOpacity(0.2),
+//                             color: const AppColors.themeAppColor.withOpacity(0.2),
 //                             blurRadius: 2,
 //                             offset: const Offset(0, 2)),
 //                       ],
@@ -154,7 +154,7 @@
 //                                         right: 80,
 //                                         child: Container(
 //                                           decoration: BoxDecoration(
-//                                               color: const Color(0xFF652981),
+//                                               color: const AppColors.themeAppColor,
 //                                               borderRadius:
 //                                                   BorderRadius.circular(50)),
 //                                           child: const Padding(
@@ -181,7 +181,7 @@
 //                       borderRadius: BorderRadius.circular(10),
 //                       boxShadow: [
 //                         BoxShadow(
-//                             color: const Color(0xFF652981).withOpacity(0.2),
+//                             color: const AppColors.themeAppColor.withOpacity(0.2),
 //                             blurRadius: 2,
 //                             offset: const Offset(0, 2)),
 //                       ],
@@ -229,7 +229,7 @@
 //                                         right: 80,
 //                                         child: Container(
 //                                           decoration: BoxDecoration(
-//                                               color: const Color(0xFF652981),
+//                                               color: const AppColors.themeAppColor,
 //                                               borderRadius:
 //                                                   BorderRadius.circular(50)),
 //                                           child: const Padding(
@@ -254,7 +254,7 @@
 //                     padding: EdgeInsets.all(12.0),
 //                     child: Container(
 //                       decoration: BoxDecoration(
-//                           color: Color(0xFF652981).withOpacity(.1),
+//                           color: AppColors.themeAppColor.withOpacity(.1),
 //                           borderRadius: BorderRadius.circular(10)),
 //                       child: Padding(
 //                         padding: EdgeInsets.all(16.0),
@@ -272,7 +272,7 @@
 //                   //     color: Colors.white,
 //                   //     borderRadius: BorderRadius.circular(10),
 //                   //     boxShadow: [
-//                   //       BoxShadow(color: const Color(0xFF652981).withOpacity(0.2), blurRadius: 2, offset: const Offset(0, 2)),
+//                   //       BoxShadow(color: const AppColors.themeAppColor.withOpacity(0.2), blurRadius: 2, offset: const Offset(0, 2)),
 //                   //     ],
 //                   //     //   border: Border.all(color: Get.theme.focusColor.withOpacity(0.05))
 //                   //   ),
@@ -305,7 +305,7 @@
 //                   //                 bottom: 10,
 //                   //                 right: 80,
 //                   //                 child: Container(
-//                   //                   decoration: BoxDecoration(color: const Color(0xFF652981), borderRadius: BorderRadius.circular(50)),
+//                   //                   decoration: BoxDecoration(color: const AppColors.themeAppColor, borderRadius: BorderRadius.circular(50)),
 //                   //                   child: const Padding(
 //                   //                     padding: EdgeInsets.all(8.0),
 //                   //                     child: Icon(

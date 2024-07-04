@@ -18,7 +18,7 @@ class SpecialRatePackageWidget extends GetWidget<RechargeController> {
               onTap: () {
                 controller.cashBackAmount.value = '';
                 controller.cashBackPackageName.value = '';
-                controller.amountController.text = controller.specialRatePackage[index].offerAmount!.toString();
+                controller.amountController.value.text = controller.specialRatePackage[index].offerAmount!.toString();
                 controller.amountOffer.value = controller.specialRatePackage[index];
                 controller.getCommission();
                 // Get.toNamed(Routes.RECHARGEPIN);
@@ -93,7 +93,7 @@ class SpecialRatePackageWidget extends GetWidget<RechargeController> {
                                     ),
                                     Icon(
                                       Icons.arrow_forward_ios,
-                                      color: Color(0xFF652981),
+                                      color: AppColors.themeAppColor,
                                       size: 14,
                                     ),
                                   ],

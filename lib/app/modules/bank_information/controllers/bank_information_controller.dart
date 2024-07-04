@@ -5,7 +5,7 @@ import 'package:paystation/app/modules/bank_information/controllers/interface.da
 import 'package:paystation/app/modules/bank_information/repo/bank_info_repo.dart';
 import 'package:paystation/app/modules/bank_information/repo/interface.dart';
 import 'package:paystation/app/modules/withdraw/controllers/withdraw_controller.dart';
-import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
 import 'package:paystation/app/services/auth_service.dart';
 import 'package:paystation/common/ui.dart';
 
@@ -20,9 +20,9 @@ class BankInformationController extends GetxController implements BankInformatio
   // final bankAccountNo = ''.obs;
   // final bankRouting = ''.obs;
   //
-  TextEditingController bankAccountController = TextEditingController();
+  final bankAccountController = TextEditingController().obs;
 
-  TextEditingController accountNoController = TextEditingController();
+  final accountNoController = TextEditingController().obs;
 
   TextEditingController routingController = TextEditingController();
 
@@ -36,7 +36,8 @@ class BankInformationController extends GetxController implements BankInformatio
   @override
   void onInit() {
     formkey = GlobalKey<FormState>();
-    bankAccountController.text = Get.find<AuthService>().currentUser.value.customerName ?? '';
+    bankAccountController.value.text = Get.find<AuthService>().currentUser.value.customerName! ;
+
     getBankList();
     accountNameFocus = FocusNode();
     accountNoFocus = FocusNode();
@@ -73,7 +74,7 @@ class BankInformationController extends GetxController implements BankInformatio
   Future saveBankDetails() async {
     Get.focusScope!.unfocus();
     Ui.customLoaderDialog();
-    _bankInfoRepositoryInterface.saveBankInfo(selectedBankId.value, bankAccountController.text, accountNoController.text, routingController.text).then((resp) {
+    _bankInfoRepositoryInterface.saveBankInfo(selectedBankId.value, bankAccountController.value.text, accountNoController.value.text, routingController.text).then((resp) {
       Get.back();
       if (resp['result'] == 'success') {
         buildSuccessDialog();
@@ -86,7 +87,7 @@ class BankInformationController extends GetxController implements BankInformatio
   Future editBankDetails(String selectAcccountId) async {
     Get.focusScope!.unfocus();
     Ui.customLoaderDialog();
-    _bankInfoRepositoryInterface.editBankInfo(selectAcccountId.toString(), bankAccountController.text, accountNoController.text, routingController.text).then((resp) {
+    _bankInfoRepositoryInterface.editBankInfo(selectAcccountId.toString(), bankAccountController.value.text, accountNoController.value.text, routingController.text).then((resp) {
       Get.back();
       print("bank update response is ${resp['result']}");
       if (resp['result'] == 'success') {
@@ -125,9 +126,9 @@ class BankInformationController extends GetxController implements BankInformatio
             padding: const EdgeInsets.only(bottom: 20.0),
             child: Text(
               'Bank info success'.tr,
-              style: const TextStyle(
+              style:  TextStyle(
                 fontSize: 15,
-                color: Color(0xFF652981),
+                color: AppColors.themeAppColor,
               ),
               textAlign: TextAlign.center,
             ),
@@ -141,7 +142,7 @@ class BankInformationController extends GetxController implements BankInformatio
               Get.toNamed(Routes.WITHDRAW);
             },
             child: Container(
-              decoration: Ui.getBoxDecoration(color: const Color(0xFF652981), radius: 8),
+              decoration: Ui.getBoxDecoration(color:  AppColors.themeAppColor, radius: 8),
               child: Padding(
                 padding: const EdgeInsets.only(left: 8.0, right: 8, top: 5, bottom: 5),
                 child: Center(
@@ -163,8 +164,8 @@ class BankInformationController extends GetxController implements BankInformatio
     selectedBankId.value = '';
     selectedBankId.update((val) {});
 
-    bankAccountController.clear();
-    accountNoController.clear();
+    bankAccountController.value.clear();
+    accountNoController.value.clear();
     routingController.clear();
 
     super.refresh();

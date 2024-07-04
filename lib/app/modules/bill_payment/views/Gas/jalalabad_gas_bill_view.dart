@@ -6,7 +6,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:paystation/app/modules/bill_payment/widgets/bill_payment-success_view.dart';
 import 'package:paystation/app/modules/global_widgets/block_button_widget.dart';
-import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/modules/home/controllers/home_controller.dart';
+import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
 import 'package:paystation/app/services/auth_service.dart';
 import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/custom_data.dart';
@@ -38,7 +39,7 @@ class JalalabadBillView extends GetView {
         appBar: PreferredSize(
           preferredSize: const Size(65, 65),
           child: AppBar(
-            backgroundColor: const Color(0xFF652981),
+            backgroundColor:  AppColors.themeAppColor,
             centerTitle: true,
             title: Text(_title),
             elevation: 0,
@@ -67,7 +68,7 @@ class JalalabadBillView extends GetView {
               //     _title,
               //     style: TextStyle(
               //       fontSize: 18,
-              //       color: Color(0xFF652981),
+              //       color: AppColors.themeAppColor,
               //     ),
               //   ),
               // ),
@@ -360,7 +361,7 @@ class JalalabadBillView extends GetView {
                           Get.showSnackbar(Ui.ErrorSnackBar(message: value['message'], title: 'error'.tr))
                       });
                 },
-                color: const Color(0xFF652981),
+                color:  AppColors.themeAppColor,
                 text: Text(
                   "Pay Bill".tr,
                   style: const TextStyle(color: Colors.white, fontSize: 16),
@@ -607,7 +608,7 @@ class JalalabadBillView extends GetView {
                           borderRadius: BorderRadius.circular(5.0),
                           child: TextFormField(
                             controller: pinController,
-                            cursorColor: const Color(0xFF652981),
+                            cursorColor:  AppColors.themeAppColor,
                             textAlign: TextAlign.center,
                             maxLength: 6,
                             obscureText: true,
@@ -617,12 +618,12 @@ class JalalabadBillView extends GetView {
                               fillColor: Colors.white,
                               border: InputBorder.none,
                               hintText: 'Enter PIN here'.tr,
-                              hintStyle: const TextStyle(color: Color(0xFF652981), fontSize: 15),
-                              prefixIcon: const Icon(
+                              hintStyle:  TextStyle(color: AppColors.themeAppColor, fontSize: 15),
+                              prefixIcon:  Icon(
                                 CupertinoIcons.lock,
-                                color: const Color(0xFF652981),
+                                color:  AppColors.themeAppColor,
                               ),
-                              focusColor: const Color(0xFF652981),
+                              focusColor:  AppColors.themeAppColor,
                             ),
                             // focusNode: controller.pinFocusFocus,
                             keyboardType: TextInputType.phone,
@@ -633,9 +634,100 @@ class JalalabadBillView extends GetView {
             double.parse(totalAmount) > double.parse(currentBalance)
                 ? BlockButtonWidget(
                     onPressed: () {
-                      Get.toNamed(Routes.Add_Balance_Dashboard_View);
+                      showDialog(
+                          context: Get.context!,
+                          builder: (BuildContext context) {
+                            return AlertDialog(
+                                contentPadding: EdgeInsets.zero,
+                                content: SizedBox(
+                                  height: Get.size.width -100,
+                                  width: Get.size.width,
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(8.0),
+                                    child: Column(
+                                      crossAxisAlignment:
+                                      CrossAxisAlignment.center,
+                                      children: [
+                                        Text(
+                                          "You don't have sufficient balance".tr,),
+                                        Text(
+                                          "Do you want to continue?".tr,),
+
+                                        SizedBox(height: 30,),
+                                        Text(
+                                          "Your balance is ${Get.find<HomeController>().balance} Tk", style: TextStyle(fontWeight: FontWeight.bold),),
+                                        SizedBox(
+                                          height: 30,
+                                        ),
+                                        Row(
+                                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                          children: [
+                                            Padding(
+                                              padding: const EdgeInsets
+                                                  .symmetric(
+                                                horizontal: 4.0,
+                                                vertical: 4,
+                                              ),
+                                              child: BlockButtonWidget(
+                                                width: Get.width*.3,
+                                                onPressed: () {
+                                                  Get.back();
+                                                },
+                                                color: Colors.red,
+                                                text: Text(
+                                                  'Cancel'.tr,
+                                                  style:
+                                                  const TextStyle(
+                                                    color: Colors.white,
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
+                                            Padding(
+                                              padding: const EdgeInsets
+                                                  .symmetric(
+                                                  horizontal: 4.0,
+                                                  vertical: 4
+                                              ),
+                                              child: BlockButtonWidget(
+                                                width: Get.width*.3,
+                                                onPressed: () {
+                                                  controller.getPaymentCollectionUrl(
+                                                    billPaymentID: paymentId,
+                                                    billRefId: referId,
+                                                    billAmount: billAmount,
+                                                    serviceCharge: serviceCharge,
+                                                    onlineCharge:
+                                                    onlineCharge,
+                                                    totalAmount: totalAmount,
+                                                    pin: "123456",
+                                                  );
+                                                },
+                                                color: Get
+                                                    .theme.primaryColor,
+                                                text: Text(
+                                                  'Continue'.tr,
+                                                  style:
+                                                  const TextStyle(
+                                                    color: Colors.white,
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
+                                          ],
+                                        )
+                                      ],
+                                    ),
+                                  ),
+                                )
+                              // actions: <Widget>[
+
+                              // ],
+                            );
+                          });
+                    //  Get.toNamed(Routes.Add_Balance_Dashboard_View);
                     },
-                    color: const Color(0xFF652981),
+                    color:  AppColors.themeAppColor,
                     text: Text(
                       "Add Your Balance".tr,
                       style: const TextStyle(
@@ -697,7 +789,7 @@ class JalalabadBillView extends GetView {
                         }
                       }
                     },
-                    color: double.parse(totalAmount) > double.parse(currentBalance) ? Colors.grey : const Color(0xFF652981),
+                    color: double.parse(totalAmount) > double.parse(currentBalance) ? Colors.grey :  AppColors.themeAppColor,
                     text: double.parse(totalAmount) > double.parse(currentBalance)
                         ? Text(
                             "insufficient Funds".tr,
@@ -720,7 +812,7 @@ class JalalabadBillView extends GetView {
             //       width: _size.width * 0.6,
             //       height: _size.width * .12,
             //       decoration:
-            //           Ui.getBoxDecoration(color: Color(0xFF652981), radius: 10),
+            //           Ui.getBoxDecoration(color: AppColors.themeAppColor, radius: 10),
             //       child: Row(
             //         mainAxisAlignment: MainAxisAlignment.center,
             //         children: [

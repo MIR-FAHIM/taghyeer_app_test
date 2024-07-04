@@ -30,18 +30,18 @@ class ChartBalanceBoard extends GetView<EMIController> {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text("Your EMI is"),
+                      Text("Payable amount"),
                       SizedBox(height: 10),
                       Text(
-                       "BDT ${controller.emiDetails.value.data!.emiMonthly}",
+                       "BDT ${double.parse(controller.emiCalculatorModel.value.data!.totalPayableAmount).toStringAsFixed(2)}",
                         style: Theme.of(context).textTheme.subtitle1!.copyWith(
                           color: AppColors.primaryColor,
                           fontWeight: FontWeight.w600,
                           height: 0.5,
                         ),
                       ),
-                      SizedBox(height: 10),
-                      Text("Per Month")
+                      SizedBox(height: 10,),
+                      Text("Rate: ${controller.emiCalculatorModel.value.data!.emiRate}%"),
                     ],
                   ),
                 ),

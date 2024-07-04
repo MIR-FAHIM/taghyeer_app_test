@@ -24,7 +24,7 @@
 //           preferredSize: const Size(65, 65),
 //           child: AppBar(
 //             automaticallyImplyLeading: false,
-//             backgroundColor: const Color(0xFF652981),
+//             backgroundColor: const AppColors.themeAppColor,
 //             centerTitle: true,
 //             title: controller.currentTabIndex.value == 0 ? Text('Cash In'.tr): controller.currentTabIndex.value == 1 ? Text('Cash Out'.tr) : Text('Money Out'.tr),
 //             elevation: 0,
@@ -153,19 +153,19 @@
 //                                                   validator: (input) => input!.length < 11 ? 'Please provide valid phone number' : null,
 //                                                   style: const TextStyle(
 //                                                     fontSize: 20.0,
-//                                                     color: Color(0xFF652981),
+//                                                     color: AppColors.themeAppColor,
 //                                                   ),
 //                                                   obscureText: false,
 //                                                   textAlign: TextAlign.start,
 //                                                   readOnly: true,
-//                                                   cursorColor: const Color(0xFF652981),
+//                                                   cursorColor: const AppColors.themeAppColor,
 //                                                   decoration: const InputDecoration(
 //                                                     hintText: '01xxxxxxxxx',
 //                                                     hintStyle: TextStyle(
 //                                                       fontSize: 20,
 //                                                       color: Colors.grey,
 //                                                     ),
-//                                                     focusColor: Color(0xFF652981),
+//                                                     focusColor: AppColors.themeAppColor,
 //                                                     border: OutlineInputBorder(borderSide: BorderSide.none),
 //                                                     focusedBorder: OutlineInputBorder(borderSide: BorderSide.none),
 //                                                     enabledBorder: OutlineInputBorder(borderSide: BorderSide.none),
@@ -203,7 +203,7 @@
 //                                           child: Text(
 //                                             'Amount'.tr,
 //                                             style: const TextStyle(
-//                                               color: Color(0xFF652981),
+//                                               color: AppColors.themeAppColor,
 //                                             ),
 //                                           ),
 //                                         ),
@@ -238,7 +238,7 @@
 //                                           child: Text(
 //                                             'Commission'.tr,
 //                                             style: const TextStyle(
-//                                               color: Color(0xFF652981),
+//                                               color: AppColors.themeAppColor,
 //                                             ),
 //                                           ),
 //                                         ),
@@ -283,7 +283,7 @@
 //                             child: TextFormField(
 //                               obscureText: true,
 //                               controller: controller.pinController.value,
-//                               cursorColor: const Color(0xFF652981),
+//                               cursorColor: const AppColors.themeAppColor,
 //                               textAlign: TextAlign.center,
 //                               maxLength: 6,
 //
@@ -293,10 +293,10 @@
 //                                 fillColor: Colors.white,
 //                                 border: InputBorder.none,
 //                                 hintText: 'Enter PIN here'.tr,
-//                                 hintStyle: const TextStyle(color: Color(0xFF652981), fontSize: 15),
+//                                 hintStyle: const TextStyle(color: AppColors.themeAppColor, fontSize: 15),
 //                                 prefixIcon: const Icon(
 //                                   CupertinoIcons.lock,
-//                                   color: Color(0xFF652981),
+//                                   color: AppColors.themeAppColor,
 //                                 ).marginOnly(right: 14),
 //
 //                                 suffixIcon: IconButton(
@@ -319,12 +319,12 @@
 //                                   },
 //                                   icon: const Icon(
 //                                     CupertinoIcons.arrow_right,
-//                                     color: Color(0xFF652981),
+//                                     color: AppColors.themeAppColor,
 //                                     size: 35,
 //                                   ).marginOnly(right: 14),
 //                                 ),
 //                                 // floatingLabelBehavior: FloatingLabelBehavior.never,
-//                                 focusColor: const Color(0xFF652981),
+//                                 focusColor: const AppColors.themeAppColor,
 //                               ),
 //
 //                               keyboardType: TextInputType.phone,

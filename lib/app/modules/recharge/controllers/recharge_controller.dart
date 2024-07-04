@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:paystation/app/models/cashback_offer_model.dart';
 import 'package:paystation/app/models/package_model.dart';
+import 'package:paystation/app/modules/global_widgets/block_button_widget.dart';
 import 'package:paystation/app/modules/home/controllers/home_controller.dart';
 import 'package:paystation/app/modules/recharge/repo/interface.dart';
 import 'package:paystation/app/modules/recharge/repo/recharge_repository.dart';
@@ -15,12 +16,14 @@ import 'package:paystation/app/modules/recharge/widgets/internet_packages_widget
 import 'package:paystation/app/modules/recharge/widgets/minute_packages_widget.dart';
 import 'package:paystation/app/modules/recharge/widgets/special_rate_widget.dart';
 import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/services/auth_service.dart';import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';
 
 class RechargeController extends GetxController {
   //TODO: Implement RechargeController
   final RechargeRepositoryInterface _rechargeRepositoryInterface = RechargeRepository();
   final count = 1.obs;
+  final selectedOperator = 10.obs;
   final box = GetStorage().obs;
   final addNumberWidgets = [].obs;
   final contactListClicked = false.obs;
@@ -29,9 +32,10 @@ class RechargeController extends GetxController {
   final pinNumber = ''.obs;
   final simOperator = ''.obs;
   final simOperatorLogo = ''.obs;
-
+  final mobileNumberFocus = FocusNode().obs;
+  final amountFocusFocus = FocusNode().obs;
+  final pinFocusFocus = FocusNode().obs;
   final number_type = 'Prepaid'.obs;
-
   final internetPackage = <PackageModel>[].obs;
   final internetLoaded = false.obs;
   final minutePackage = <PackageModel>[].obs;
@@ -42,22 +46,18 @@ class RechargeController extends GetxController {
   final bundleLoaded = false.obs;
   final contactLoad = false.obs;
   final cashBackOffer = CashBackReportModel().obs;
-
+  final paymentUrl = ''.obs;
+  final paymentURlLoaded = false.obs;
   final cashBackPackageName = ''.obs;
   final cashBackValidaity = ''.obs;
   final cashBackAmount = ''.obs;
-
   final cashBackOfferLoaded = true.obs;
-
   final autoFocus = true.obs;
   final contacts = <Contact>[].obs;
   final contactsResult = <Contact>[].obs;
   final contactLoaded = false.obs;
-  late FocusNode mobileNumberFocus;
-  late FocusNode amountFocusFocus;
-  late FocusNode pinFocusFocus;
   final searchString = "".obs;
-  late TextEditingController amountController;
+  final  amountController  = TextEditingController().obs;
   final  rechargeNumberController =  TextEditingController().obs;
   late TextEditingController simLogoController;
   late TextEditingController pinController;
@@ -116,15 +116,13 @@ class RechargeController extends GetxController {
 
   @override
   void onInit() {
-    amountController = TextEditingController();
+
     rechargeNumberController.value = TextEditingController();
     simLogoController = TextEditingController();
     pinController = TextEditingController();
-    mobileNumberFocus = FocusNode();
-    amountFocusFocus = FocusNode();
-    pinFocusFocus = FocusNode();
+
     final searchString = "".obs;
-    getPhoneContact();
+   // getPhoneContact();
     //getContacts();
     getCashBackOffer();
     cashBackAmount.value = '';
@@ -140,9 +138,9 @@ class RechargeController extends GetxController {
   void dispose() {
     // TODO: implement dispose
 
-    mobileNumberFocus.dispose();
-    amountFocusFocus.dispose();
-    pinFocusFocus.dispose();
+    mobileNumberFocus.value.dispose();
+    amountFocusFocus.value.dispose();
+    pinFocusFocus.value.dispose();
     amountOfferListLoaded.value = false;
 
     rechargeNumberController.value.clear();
@@ -151,7 +149,7 @@ class RechargeController extends GetxController {
 
     rechargeNumber.value = '';
     rechargeNumber.update((val) {});
-    amountController.text = '';
+
     simOperator.value = '';
     simOperator.update((val) {});
     simOperatorLogo.value = '';
@@ -180,81 +178,84 @@ class RechargeController extends GetxController {
   void changePage(int page) {
     currentIndex.value = page;
   }
-  List<Contact> get filteredContacts {
-    return contactsResult.value.where((contact) {
-      final name = contact.displayName.toLowerCase();
-      final number = contact.phones.isEmpty
-          ? "000"
-          : contact.phones.first.toString().toLowerCase();
-      final searchTerm = searchString.value.toLowerCase();
-      if (searchString.value.isNum) {
-        return number.contains(searchTerm);
-      } else {
-        return name.contains(searchTerm);
-      }
-    }).toList();
-  }
-  getOfferList(String operatorId) async {
-    amountFocusFocus.requestFocus();
+  getPaymentCollectionUrl() async {
+    Map dataMap = {
+      "number": rechargeNumberController.value.text,
+      "amount": amountController.value.text,
+      "operator": simOperator.value,
+      "number_type": number_type.value,
+      "pin": "123456",
+      "remark": "Merchant"
+    };
     Ui.customLoaderDialog();
-    _rechargeRepositoryInterface.getAmountOffer(operatorId).then((resp) {
-      amountOfferList.value = resp;
-      amountOfferListLoaded.value = true;
+    RechargeRepository()
+        .getPaymentCollectionUrl(
+      amount:amountController.value.text,
+      name:Get.find<AuthService>().currentUser.value.customerName!,
+      phone:Get.find<AuthService>().currentUser.value.mobileNumber!,
+      email:Get.find<AuthService>().currentUser.value.customerName!,
+      desc: "Recharge from user guest payment link",
+      service: "Recharge",
+      charge:"0",
+      type:"Recharge",
+    )
+        .then((resp) {
       Get.back();
+      if (resp['status'] == 'success') {
+        paymentUrl.value = resp['payment_url'];
+        paymentURlLoaded.value = true;
+        refresh();
+
+        if (Uri.parse(paymentUrl.value).isAbsolute) {
+          Get.toNamed(Routes.RECHARGEWEBVIEW, arguments: {
+            'paymentURL': paymentUrl.value,
+            'title': 'Payment Collection',
+            "data": dataMap
+          });
+        }
+      } else if (resp["result"] == "failed") {
+        Get.showSnackbar(
+            Ui.ErrorSnackBar(message: resp["message"], title: 'Error'.tr));
+      }
     });
   }
 
-  amountCheck() {
-    amountOfferFound.value = false;
-    amountOffer.value = PackageModel();
-    for (var item in amountOfferList) {
-      if (item.offerAmount.toString() == amountController.text) {
-        amountOfferFound.value = true;
-        amountOffer.value = item;
-      }
-    }
-    print(amountOfferFound.value);
-  }
-  void setSearchText(String text) {
-    searchString.value = text;
-  }
-  addAlphabet() {
-    for (int index = 0; index < alphabetList.length; index++) {
-      for (var item in contacts) {
-        //  print(item);
-        if (item.displayName[0].toUpperCase() == alphabetList[index]) {
-          alphabetFoundList.add(alphabetList[index]);
-          break;
-        }
-      }
-    }
-  }
-  getCashBackOffer() async {
-    var oparetor = simOperator.value;
-    cashBackOfferLoaded.value = false;
-    _rechargeRepositoryInterface.getCashBackOffer(oparetor).then((resp) {
-      cashBackOffer.value = resp;
-      cashBackOfferLoaded.value = true;
-    });
-  }
+  rechargeFromWeb(
+      rechargeNumber, amount, simOperator, number_type, pinNumber) async {
+    print(rechargeNumber);
+    print(amount);
+    print(number_type);
+    print(simOperator);
+    print(pinNumber);
+    // Get.focusScope!.unfocus();
+    // pinFocusFocus.dispose();
+    Ui.customLoaderDialog();
 
-  getCommission() async {
-    _rechargeRepositoryInterface.getCommission(amountController.text, simOperator.value).then((resp) {
-      if (resp['result'] == 'success') {
-        commission.value = double.parse(resp['commission']).toStringAsFixed(2);
-        print("commission.value");
-        print(commission.value);
+    RechargeRepository()
+        .recharge(rechargeNumber, amount, simOperator, number_type, pinNumber)
+        .then((resp) {
+      print('Recharge Response :  $resp');
 
-        if (rechargeNumber.value.length == 11) {
-          if (double.parse(amountController.text) <= double.parse(Get.find<HomeController>().balance.value.toString())) {
-            Get.toNamed(Routes.RECHARGEPIN);
-          } else {
-            Get.showSnackbar(Ui.ErrorSnackBar(message: "You don't have sufficient balance".tr, title: 'Error'.tr));
-          }
-        } else {
-          Get.showSnackbar(Ui.ErrorSnackBar(message: 'Please provide valid phone number'.tr, title: 'Error'.tr));
-        }
+      if (resp['result'] == 'failed') {
+        Get.back();
+
+        // NotificationLocal.showBigTextNotification(title: "Recharge Failed", body: resp['message'], fln: flutterLocalNotificationsPlugin);
+
+        Get.showSnackbar(
+            Ui.ErrorSnackBar(message: resp['message'], title: 'Error'.tr));
+      } else {
+        // refresh();
+        Map data = {
+          "status_code": resp['status_code'].toString(),
+          "result": resp['result'],
+          "message": resp['message']
+        };
+        // NotificationLocal.showBigTextNotification(title: "Recharge Success", body: resp['message'], fln: flutterLocalNotificationsPlugin);
+        Get.offNamed(Routes.RECHARGESUCCESS, arguments: data);
       }
+
+      Get.find<HomeController>().getBalance();
+      Get.find<HomeController>().getDashBoardWithoutLoadReport();
     });
   }
   getPhoneContact() async {
@@ -278,8 +279,185 @@ class RechargeController extends GetxController {
           "hlw bro ***********************${GetStorage().read('contactbook')}");
       contactLoad.value = false;
 
+      contactListClicked.value = true;
     }
   }
+  List<Contact> get filteredContacts {
+    return contactsResult.value.where((contact) {
+      final name = contact.displayName.toLowerCase();
+      final number = contact.phones.isEmpty
+          ? "000"
+          : contact.phones.first.toString().toLowerCase();
+      final searchTerm = searchString.value.toLowerCase();
+      if (searchString.value.isNum) {
+        return number.contains(searchTerm);
+      } else {
+        return name.contains(searchTerm);
+      }
+    }).toList();
+  }
+  getOfferList(String operatorId) async {
+    amountFocusFocus.value.requestFocus();
+    Ui.customLoaderDialog();
+    _rechargeRepositoryInterface.getAmountOffer(operatorId).then((resp) {
+      amountOfferList.value = resp;
+      amountOfferListLoaded.value = true;
+      Get.back();
+    });
+  }
+
+  amountCheck() {
+    amountOfferFound.value = false;
+    amountOffer.value = PackageModel();
+    for (var item in amountOfferList) {
+      if (item.offerAmount.toString() == amountController.value.text) {
+        amountOfferFound.value = true;
+        amountOffer.value = item;
+      }
+    }
+    print(amountOfferFound.value);
+  }
+  void setSearchText(String text) {
+    searchString.value = text;
+  }
+  addAlphabet() {
+    for (int index = 0; index < alphabetList.length; index++) {
+      for (var item in contacts) {
+        //  print(item);
+        if (item.displayName[0].toUpperCase() == alphabetList[index]) {
+          alphabetFoundList.add(alphabetList[index]);
+          break;
+        }
+      }
+    }
+  }
+  getStoredData() {
+    print("hlw contact");
+    contactsResult.clear();
+    try {
+      contactsResult.value = GetStorage()
+          .read('contactbook')
+          .map((e) => Contact.fromJson(e))
+          .toList()
+          .cast<Contact>();
+    } catch (e) {
+      contactsResult.value = GetStorage().read('contactbook');
+    }
+
+    contactListClicked.value = true;
+  }
+  getCashBackOffer() async {
+    var oparetor = simOperator.value;
+    cashBackOfferLoaded.value = false;
+    _rechargeRepositoryInterface.getCashBackOffer(oparetor).then((resp) {
+      cashBackOffer.value = resp;
+      cashBackOfferLoaded.value = true;
+    });
+  }
+
+  getCommission() async {
+    _rechargeRepositoryInterface.getCommission(amountController.value.text, simOperator.value).then((resp) {
+      if (resp['result'] == 'success') {
+        commission.value = double.parse(resp['commission']).toStringAsFixed(2);
+        print("commission.value");
+        print(commission.value);
+
+        if (rechargeNumber.value.length == 11) {
+          if (double.parse(amountController.value.text) <= double.parse(Get.find<HomeController>().balance.value.toString())) {
+            Get.toNamed(Routes.RECHARGEPIN);
+          } else {
+
+            showDialog(
+                context: Get.context!,
+                builder: (BuildContext context) {
+                  return AlertDialog(
+                      contentPadding: EdgeInsets.zero,
+                      content: SizedBox(
+                        height: Get.size.width -100,
+                        width: Get.size.width,
+                        child: Padding(
+                          padding: const EdgeInsets.all(8.0),
+                          child: Column(
+                            crossAxisAlignment:
+                            CrossAxisAlignment.center,
+                            children: [
+                              Text(
+                                "You don't have sufficient balance".tr,),
+                              Text(
+                                "Do you want to continue?".tr,),
+
+                              SizedBox(height: 30,),
+                              Text(
+                                "Your balance is ${Get.find<HomeController>().balance} Tk", style: TextStyle(fontWeight: FontWeight.bold),),
+                              SizedBox(
+                                height: 30,
+                              ),
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Padding(
+                                    padding: const EdgeInsets
+                                        .symmetric(
+                                      horizontal: 4.0,
+                                      vertical: 4,
+                                    ),
+                                    child: BlockButtonWidget(
+                                      width: Get.width*.3,
+                                      onPressed: () {
+                                        Get.back();
+                                      },
+                                      color: Colors.red,
+                                      text: Text(
+                                        'Cancel'.tr,
+                                        style:
+                                        const TextStyle(
+                                          color: Colors.white,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                  Padding(
+                                    padding: const EdgeInsets
+                                        .symmetric(
+                                        horizontal: 4.0,
+                                        vertical: 4
+                                    ),
+                                    child: BlockButtonWidget(
+                                      width: Get.width*.3,
+                                      onPressed: () {
+                                        getPaymentCollectionUrl();
+                                      },
+                                      color: Get
+                                          .theme.primaryColor,
+                                      text: Text(
+                                        'Continue'.tr,
+                                        style:
+                                        const TextStyle(
+                                          color: Colors.white,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              )
+                            ],
+                          ),
+                        ),
+                      )
+                    // actions: <Widget>[
+
+                    // ],
+                  );
+                });
+           // Get.showSnackbar(Ui.ErrorSnackBar(message: "You don't have sufficient balance".tr, title: 'Error'.tr));
+          }
+        } else {
+          Get.showSnackbar(Ui.ErrorSnackBar(message: 'Please provide valid phone number'.tr, title: 'Error'.tr));
+        }
+      }
+    });
+  }
+
   getContacts() async {
     try {
       // Request contact permission
@@ -309,14 +487,14 @@ class RechargeController extends GetxController {
   recharge() async {
     print(number_type.value);
     print(rechargeNumberController.value.text);
-    print(amountController.text);
+    print(amountController.value.text);
     print(simOperator.value);
     print(pinNumber.value);
     // Get.focusScope!.unfocus();
     // pinFocusFocus.dispose();
     Ui.customLoaderDialog();
 
-    _rechargeRepositoryInterface.recharge(rechargeNumberController.value.text, amountController.text, simOperator.value, number_type.value, pinNumber.value).then((resp) {
+    _rechargeRepositoryInterface.recharge(rechargeNumberController.value.text, amountController.value.text, simOperator.value, number_type.value, pinNumber.value).then((resp) {
       print('Recharge Response :  $resp');
 
       if (resp['result'] == 'failed') {
@@ -377,7 +555,7 @@ class RechargeController extends GetxController {
     autoFocus.update((val) {});
     rechargeNumberController.value.clear();
 
-    amountController.text = '';
+    amountController.value.text = '';
     simOperator.value = '';
     simOperatorLogo.value = '';
     number_type.value = '';

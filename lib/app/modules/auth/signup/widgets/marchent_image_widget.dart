@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:paystation/app/modules/auth/signup/controllers/signup_controller.dart';
+import 'package:paystation/common/Color.dart';
 
 
 class MerchantImageWidget extends GetWidget<SignupController> {
@@ -16,7 +17,7 @@ class MerchantImageWidget extends GetWidget<SignupController> {
             color: Colors.white,
             borderRadius: BorderRadius.circular(10),
             boxShadow: [
-              BoxShadow(color: const Color(0xFF652981).withOpacity(0.2), blurRadius: 2, offset: const Offset(0, 2)),
+              BoxShadow(color:  AppColors.themeAppColor.withOpacity(0.2), blurRadius: 2, offset: const Offset(0, 2)),
             ],
             //   border: Border.all(color: Get.theme.focusColor.withOpacity(0.05))
           ),
@@ -40,7 +41,7 @@ class MerchantImageWidget extends GetWidget<SignupController> {
               //           borderRadius: BorderRadius.circular(100),
               //           border: Border.all(
               //             width: 2,
-              //             color: Color(0xFF652981),
+              //             color: AppColors.themeAppColor,
               //           )),
               //       child: GestureDetector(
               //         onTap: () {
@@ -60,7 +61,7 @@ class MerchantImageWidget extends GetWidget<SignupController> {
               //               )
               //             : Icon(
               //                 Icons.camera_alt_outlined,
-              //                 color: Color(0xFF652981),
+              //                 color: AppColors.themeAppColor,
               //                 size: 30,
               //               ),
               //       ),

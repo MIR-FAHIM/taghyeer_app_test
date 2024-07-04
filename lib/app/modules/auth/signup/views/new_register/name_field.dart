@@ -3,7 +3,7 @@
 // import 'package:flutter/material.dart';
 // import 'package:get/get.dart';
 // import 'package:paystation/app/modules/Auth/signup/views/new_register/address_field.dart';
-// import 'package:paystation/app/routes/app_pages.dart';
+// import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
 // import 'package:paystation/common/ui.dart';
 //
 // import '../../../../global_widgets/text_field_widget.dart';
@@ -57,7 +57,7 @@
 //                         // },
 //                         obscureText: false,
 //                         textAlign: TextAlign.start,
-//                         cursorColor: Color(0xFF652981),
+//                         cursorColor: AppColors.themeAppColor,
 //                         decoration: Ui.getInputDecoration(
 //                           hintText: "Enter Customer Mobile No.".tr,
 //                           iconData:
@@ -88,7 +88,7 @@
 //                         // },
 //                         obscureText: false,
 //                         textAlign: TextAlign.start,
-//                         cursorColor: Color(0xFF652981),
+//                         cursorColor: AppColors.themeAppColor,
 //                         decoration: Ui.getInputDecoration(
 //                           hintText: "Enter Outlet Name".tr,
 //                           iconData:
@@ -117,7 +117,7 @@
 //                       child: Container(
 //                         width: Get.width,
 //                         decoration: BoxDecoration(
-//                           color: const Color(0xFF652981),
+//                           color: const AppColors.themeAppColor,
 //                           borderRadius: BorderRadius.circular(8),
 //                         ),
 //                         child: Padding(

@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
+import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';
 
 import '../controllers/recharge_controller.dart';
@@ -23,7 +24,7 @@ class RechargePINView extends GetView<RechargeController> {
           preferredSize: const Size(65, 65),
           child: AppBar(
             automaticallyImplyLeading: false,
-            backgroundColor: const Color(0xFF652981),
+            backgroundColor:  AppColors.themeAppColor,
             centerTitle: true,
             title: Text('Mobile Recharge'.tr),
             elevation: 0,
@@ -58,7 +59,7 @@ class RechargePINView extends GetView<RechargeController> {
                     //     color: Colors.white,
                     //     borderRadius: BorderRadius.circular(5),
                     //     boxShadow: [
-                    //       BoxShadow(color: Color(0xFF652981).withOpacity(0.2), blurRadius: 2, offset: Offset(0, 2)),
+                    //       BoxShadow(color: AppColors.themeAppColor.withOpacity(0.2), blurRadius: 2, offset: Offset(0, 2)),
                     //     ],
                     //     //   border: Border.all(color: Get.theme.focusColor.withOpacity(0.05))
                     //   ),
@@ -97,7 +98,7 @@ class RechargePINView extends GetView<RechargeController> {
                     //               style: Get.textTheme.bodyText2,
                     //               obscureText: false,
                     //               textAlign: TextAlign.center,
-                    //               cursorColor: Color(0xFF652981),
+                    //               cursorColor: AppColors.themeAppColor,
                     //               decoration: Ui.getInputDecoration(
                     //                 hintText: 'Mobile Number'.tr,
                     //                 iconData: CupertinoIcons.device_phone_portrait,
@@ -167,21 +168,21 @@ class RechargePINView extends GetView<RechargeController> {
                                                   keyboardType: TextInputType.phone,
                                                   initialValue: controller.rechargeNumber.value,
                                                   validator: (input) => input!.length < 11 ? 'Please provide valid phone number' : null,
-                                                  style: const TextStyle(
+                                                  style:  TextStyle(
                                                     fontSize: 20.0,
-                                                    color: Color(0xFF652981),
+                                                    color: AppColors.themeAppColor,
                                                   ),
                                                   obscureText: false,
                                                   textAlign: TextAlign.start,
                                                   readOnly: true,
-                                                  cursorColor: const Color(0xFF652981),
-                                                  decoration: const InputDecoration(
+                                                  cursorColor:  AppColors.themeAppColor,
+                                                  decoration:  InputDecoration(
                                                     hintText: '01xxxxxxxxx',
                                                     hintStyle: TextStyle(
                                                       fontSize: 20,
                                                       color: Colors.grey,
                                                     ),
-                                                    focusColor: Color(0xFF652981),
+                                                    focusColor: AppColors.themeAppColor,
                                                     border: OutlineInputBorder(borderSide: BorderSide.none),
                                                     focusedBorder: OutlineInputBorder(borderSide: BorderSide.none),
                                                     enabledBorder: OutlineInputBorder(borderSide: BorderSide.none),
@@ -239,8 +240,8 @@ class RechargePINView extends GetView<RechargeController> {
                                         Center(
                                           child: Text(
                                             'Amount'.tr,
-                                            style: const TextStyle(
-                                              color: Color(0xFF652981),
+                                            style:  TextStyle(
+                                              color: AppColors.themeAppColor,
                                             ),
                                           ),
                                         ),
@@ -249,7 +250,7 @@ class RechargePINView extends GetView<RechargeController> {
                                         ),
                                         Center(
                                           child: Text(
-                                            '৳ ${controller.amountController.text}',
+                                            '৳ ${controller.amountController.value.text}',
                                             style: const TextStyle(
                                               color: Colors.black,
                                               fontSize: 16,
@@ -274,8 +275,8 @@ class RechargePINView extends GetView<RechargeController> {
                                         Center(
                                           child: Text(
                                             'Commission'.tr,
-                                            style: const TextStyle(
-                                              color: Color(0xFF652981),
+                                            style:  TextStyle(
+                                              color: AppColors.themeAppColor,
                                             ),
                                           ),
                                         ),
@@ -307,8 +308,8 @@ class RechargePINView extends GetView<RechargeController> {
                                               Center(
                                                 child: Text(
                                                   'CashBack'.tr,
-                                                  style: const TextStyle(
-                                                    color: Color(0xFF652981),
+                                                  style: TextStyle(
+                                                    color: AppColors.themeAppColor,
                                                   ),
                                                 ),
                                               ),
@@ -371,7 +372,7 @@ class RechargePINView extends GetView<RechargeController> {
                     //                       children: [
                     //                         Icon(
                     //                           Icons.access_time_sharp,
-                    //                           color: Color(0xFF652981),
+                    //                           color: AppColors.themeAppColor,
                     //                         ),
                     //                         SizedBox(
                     //                           width: 4,
@@ -420,7 +421,7 @@ class RechargePINView extends GetView<RechargeController> {
                     //                           children: [
                     //                             Icon(
                     //                               Icons.access_time_sharp,
-                    //                               color: Color(0xFF652981),
+                    //                               color: AppColors.themeAppColor,
                     //                             ),
                     //                             SizedBox(
                     //                               width: 4,
@@ -466,9 +467,9 @@ class RechargePINView extends GetView<RechargeController> {
                                         ),
                                         Row(
                                           children: [
-                                            const Icon(
+                                             Icon(
                                               Icons.access_time_sharp,
-                                              color: Color(0xFF652981),
+                                              color: AppColors.themeAppColor,
                                             ),
                                             const SizedBox(
                                               width: 4,
@@ -517,9 +518,9 @@ class RechargePINView extends GetView<RechargeController> {
                                           ),
                                           Row(
                                             children: [
-                                              const Icon(
+                                              Icon(
                                                 Icons.access_time_sharp,
-                                                color: Color(0xFF652981),
+                                                color: AppColors.themeAppColor,
                                                 size: 18,
                                               ),
                                               const SizedBox(
@@ -548,7 +549,7 @@ class RechargePINView extends GetView<RechargeController> {
                             //   child: Text(
                             //     'Select Type'.tr,
                             //     style: TextStyle(
-                            //       color: Color(0xFF652981),
+                            //       color: AppColors.themeAppColor,
                             //     ),
                             //   ),
                             // ),
@@ -562,14 +563,14 @@ class RechargePINView extends GetView<RechargeController> {
                                 },
                                 child: Container(
                                   decoration: Ui.getBoxDecoration(
-                                      color: controller.number_type.value == 'Prepaid' ? const Color(0xFF652981) : Colors.white, radius: 5),
+                                      color: controller.number_type.value == 'Prepaid' ?  AppColors.themeAppColor : Colors.white, radius: 5),
                                   child: Padding(
-                                    padding: const EdgeInsets.all(8.0),
+                                    padding:  EdgeInsets.all(8.0),
                                     child: Center(
                                       child: Text(
                                         'Prepaid'.tr,
                                         style: TextStyle(
-                                          color: controller.number_type.value != 'Prepaid' ? const Color(0xFF652981) : Colors.white,
+                                          color: controller.number_type.value != 'Prepaid' ?  AppColors.themeAppColor : Colors.white,
                                         ),
                                       ),
                                     ),
@@ -587,14 +588,14 @@ class RechargePINView extends GetView<RechargeController> {
                                 },
                                 child: Container(
                                   decoration: Ui.getBoxDecoration(
-                                      color: controller.number_type.value == 'Postpaid' ? const Color(0xFF652981) : Colors.white, radius: 5),
+                                      color: controller.number_type.value == 'Postpaid' ?  AppColors.themeAppColor : Colors.white, radius: 5),
                                   child: Padding(
                                     padding: const EdgeInsets.all(8.0),
                                     child: Center(
                                       child: Text(
                                         'Postpaid'.tr,
                                         style: TextStyle(
-                                          color: controller.number_type.value != 'Postpaid' ? const Color(0xFF652981) : Colors.white,
+                                          color: controller.number_type.value != 'Postpaid' ?  AppColors.themeAppColor : Colors.white,
                                         ),
                                       ),
                                     ),
@@ -613,14 +614,14 @@ class RechargePINView extends GetView<RechargeController> {
                                       },
                                       child: Container(
                                         decoration: Ui.getBoxDecoration(
-                                            color: controller.number_type.value == 'Skitto' ? const Color(0xFF652981) : Colors.white, radius: 5),
+                                            color: controller.number_type.value == 'Skitto' ?  AppColors.themeAppColor : Colors.white, radius: 5),
                                         child: Padding(
                                           padding: const EdgeInsets.all(8.0),
                                           child: Center(
                                             child: Text(
                                               'Skitto'.tr,
                                               style: TextStyle(
-                                                color: controller.number_type.value != 'Skitto' ? const Color(0xFF652981) : Colors.white,
+                                                color: controller.number_type.value != 'Skitto' ? AppColors.themeAppColor : Colors.white,
                                               ),
                                             ),
                                           ),
@@ -646,7 +647,7 @@ class RechargePINView extends GetView<RechargeController> {
                             child: TextFormField(
                               obscureText: true,
                               controller: controller.pinController,
-                              cursorColor: const Color(0xFF652981),
+                              cursorColor:  AppColors.themeAppColor,
                               textAlign: TextAlign.center,
                               maxLength: 6,
 
@@ -656,10 +657,10 @@ class RechargePINView extends GetView<RechargeController> {
                                 fillColor: Colors.white,
                                 border: InputBorder.none,
                                 hintText: 'Enter PIN here'.tr,
-                                hintStyle: const TextStyle(color: Color(0xFF652981), fontSize: 15),
-                                prefixIcon: const Icon(
+                                hintStyle:  TextStyle(color: AppColors.themeAppColor, fontSize: 15),
+                                prefixIcon:  Icon(
                                   CupertinoIcons.lock,
-                                  color: Color(0xFF652981),
+                                  color: AppColors.themeAppColor,
                                 ).marginOnly(right: 14),
 
                                 suffixIcon: IconButton(
@@ -668,16 +669,16 @@ class RechargePINView extends GetView<RechargeController> {
                                     print("sahed");
                                     controller.pinController.clear();
                                   },
-                                  icon: const Icon(
+                                  icon:  Icon(
                                     CupertinoIcons.arrow_right,
-                                    color: Color(0xFF652981),
+                                    color: AppColors.themeAppColor,
                                     size: 35,
                                   ).marginOnly(right: 14),
                                 ),
                                 // floatingLabelBehavior: FloatingLabelBehavior.never,
-                                focusColor: const Color(0xFF652981),
+                                focusColor:  AppColors.themeAppColor,
                               ),
-                              focusNode: controller.pinFocusFocus,
+                              focusNode: controller.pinFocusFocus.value,
                               keyboardType: TextInputType.phone,
                               // validator: (String? value) {
                               //

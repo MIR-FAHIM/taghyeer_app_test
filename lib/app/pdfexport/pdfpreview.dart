@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
+import 'package:paystation/common/Color.dart';
 import 'package:printing/printing.dart';
 import 'pdf/pdfexport.dart';
 
@@ -37,7 +38,7 @@ class PdfPreviewPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Color(0xFF652981),
+        backgroundColor: AppColors.themeAppColor,
         centerTitle: true,
         title: Text(title),
         elevation: 0,

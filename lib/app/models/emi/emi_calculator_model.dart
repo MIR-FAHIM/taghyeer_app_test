@@ -42,16 +42,16 @@ class Data {
   factory Data.fromJson(Map<String, dynamic> json) => Data(
     amountOne: json["amount_one"],
     totalPayableAmount: json["total_payable_amount"],
-    totalEmiCharge: json["total_emi_charge"],
-    totalPgCharge: json["total_pg_charge"],
+    totalEmiCharge: json["total_emi_charge_two"].toString(),
+    totalPgCharge: json["total_pgw_charge"].toString(),
     emiRate: json["emi_rate"],
   );
 
   Map<String, dynamic> toJson() => {
     "amount_one": amountOne,
     "total_payable_amount": totalPayableAmount,
-    "total_emi_charge": totalEmiCharge,
-    "total_pg_charge": totalPgCharge,
+    "total_emi_charge_two": totalEmiCharge,
+    "total_pgw_charge": totalPgCharge,
     "emi_rate": emiRate,
   };
 }

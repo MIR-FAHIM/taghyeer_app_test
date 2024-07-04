@@ -33,7 +33,7 @@ class _ThreeMonthReportState extends State<ThreeMonthReport> {
         appBar: PreferredSize(
           preferredSize: Size(65, 65),
           child: AppBar(
-            backgroundColor: Color(0xFF652981),
+            backgroundColor: AppColors.themeAppColor,
             centerTitle: true,
             title: Text('3 month due'.tr),
             elevation: 0,

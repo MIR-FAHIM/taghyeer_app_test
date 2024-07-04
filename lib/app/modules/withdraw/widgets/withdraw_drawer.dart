@@ -2,7 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:paystation/app/modules/global_widgets/drawer_link_widget.dart';
-import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
 
 class WithdrawDrawer extends StatelessWidget {
   final _size = Get.size;
@@ -15,9 +15,9 @@ class WithdrawDrawer extends StatelessWidget {
               child: Center(
             child: Text(
               'Pay Plus'.tr,
-              style: const TextStyle(
+              style:  TextStyle(
                 fontSize: 35,
-                color: Color(0xFF652981),
+                color: AppColors.themeAppColor,
               ),
             ),
           )),

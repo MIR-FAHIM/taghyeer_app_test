@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
+import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';
 
 import '../controllers/notification_list_controller.dart';
@@ -15,7 +16,7 @@ class NotificationListView extends GetView<NotificationListController> {
       appBar: PreferredSize(
         preferredSize: Size(65, 65),
         child: AppBar(
-          backgroundColor: Color(0xFF652981),
+          backgroundColor: AppColors.themeAppColor,
           centerTitle: true,
           title: Text('Notification'.tr),
           elevation: 0,
@@ -123,9 +124,9 @@ class NotificationListView extends GetView<NotificationListController> {
                         },
                         child: Text(
                           'Back To Home'.tr,
-                          style: const TextStyle(
+                          style:  TextStyle(
                             fontSize: 16,
-                            color: const Color(0xFF652981),
+                            color:  AppColors.themeAppColor,
                           ),
                         )),
                   ],

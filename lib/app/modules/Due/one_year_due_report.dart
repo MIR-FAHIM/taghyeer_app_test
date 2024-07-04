@@ -33,7 +33,7 @@ class _OneYearReportState extends State<OneYearReport> {
         appBar: PreferredSize(
           preferredSize: Size(65, 65),
           child: AppBar(
-            backgroundColor: Color(0xFF652981),
+            backgroundColor: AppColors.themeAppColor,
             centerTitle: true,
             title: Text('1 year due'.tr),
             elevation: 0,

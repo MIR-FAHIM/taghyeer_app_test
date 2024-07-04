@@ -71,7 +71,7 @@ class TextFieldWidget extends StatelessWidget {
         color: Colors.white,
         borderRadius: buildBorderRadius,
         boxShadow: [
-          BoxShadow(color: const Color(0xFF652981).withOpacity(0.2), blurRadius: 2, offset: const Offset(0, 2)),
+          BoxShadow(color:  AppColors.themeAppColor.withOpacity(0.2), blurRadius: 2, offset: const Offset(0, 2)),
         ],
         //   border: Border.all(color: Get.theme.focusColor.withOpacity(0.05))
       ),
@@ -104,7 +104,7 @@ class TextFieldWidget extends StatelessWidget {
                         style: style ?? Get.textTheme.bodyText2,
                         obscureText: obscureText ?? false,
                         textAlign: textAlign ?? TextAlign.start,
-                        cursorColor: const Color(0xFF652981),
+                        cursorColor:  AppColors.themeAppColor,
                         decoration: iconData == null && imageData == null
                             ? InputDecoration(
                                 counterText: "",
@@ -112,7 +112,7 @@ class TextFieldWidget extends StatelessWidget {
                                 hintStyle: Get.textTheme.caption,
                                 floatingLabelBehavior: FloatingLabelBehavior.never,
                                 contentPadding: const EdgeInsets.all(0),
-                                focusColor: const Color(0xFF652981),
+                                focusColor:  AppColors.themeAppColor,
                                 border: const OutlineInputBorder(borderSide: BorderSide.none),
                                 focusedBorder: const OutlineInputBorder(borderSide: BorderSide.none),
                                 enabledBorder: const OutlineInputBorder(borderSide: BorderSide.none),
@@ -181,7 +181,7 @@ class TextFieldWidget extends StatelessWidget {
                     style: style ?? Get.textTheme.bodyText2,
                     obscureText: obscureText ?? false,
                     textAlign: textAlign ?? TextAlign.start,
-                    cursorColor: const Color(0xFF652981),
+                    cursorColor:  AppColors.themeAppColor,
                     decoration: iconData == null && imageData == null
                         ? InputDecoration(
                             counterText: "",
@@ -189,7 +189,7 @@ class TextFieldWidget extends StatelessWidget {
                             hintStyle: Get.textTheme.caption,
                             floatingLabelBehavior: FloatingLabelBehavior.never,
                             contentPadding: const EdgeInsets.all(0),
-                            focusColor: const Color(0xFF652981),
+                            focusColor:  AppColors.themeAppColor,
                             border: const OutlineInputBorder(borderSide: BorderSide.none),
                             focusedBorder: const OutlineInputBorder(borderSide: BorderSide.none),
                             enabledBorder: const OutlineInputBorder(borderSide: BorderSide.none),

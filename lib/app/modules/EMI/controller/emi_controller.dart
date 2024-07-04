@@ -1,6 +1,8 @@
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_share/flutter_share.dart';
 import 'package:get/get.dart';
 import 'package:paystation/app/models/emi/bank_tenure_model.dart';
 import 'package:paystation/app/models/emi/emi_bank_list_model.dart';
@@ -11,7 +13,8 @@ import 'package:paystation/app/models/mfsPaymentType.dart';
 import 'package:paystation/app/modules/add_balance/controllers/interface.dart';
 import 'package:paystation/app/modules/add_balance/repo/interface.dart';
 import 'package:paystation/app/modules/add_balance/repo/mfsPayment_type_repositoy.dart';
-import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
+import 'package:paystation/app/services/auth_service.dart';
 import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -27,7 +30,12 @@ class EMIController extends GetxController {
   final selectedCard = 'mastercard'.obs;
   final grpPaymentbearByValueCus = 0.obs;
   final grpChargeBeer = 0.obs;
+  final selectedCardId = 0.obs;
+  final pgwCargeBeererCus = 0.obs;
   final grpValue = 0.obs;
+  final pgwCargeBeererMer = 0.obs;
+  final emiChargeBeererCus = 0.obs;
+  final emiChargeBeererMer = 0.obs;
   final selectedTenure = ''.obs;
   var firstNumber = '0'.obs;
   var secondNumber = '0'.obs;
@@ -38,6 +46,9 @@ class EMIController extends GetxController {
   final payWithCharge = false.obs;
   final payWithOutCharge = false.obs;
   final amountController = TextEditingController().obs;
+  final cusNameController = TextEditingController().obs;
+  final cusMobileController = TextEditingController().obs;
+  final cusEmailController = TextEditingController().obs;
   final dailyReportLoaded = false.obs;
   final bankID = "".obs;
   final cardID = "".obs;
@@ -56,6 +67,7 @@ class EMIController extends GetxController {
     CardModel("nexus pay", 4),
   ].obs;
   final emiDetails = EmiBankCalculateModel().obs;
+  final emiBankModel = DatumEmiBank().obs;
   final emiCalculatorModel = EmiCalculatorModel().obs;
   final emiPaymentModel = EmiBankPaymentModel().obs;
   final emiBankTenureList = <DatumTenure>[].obs;
@@ -105,10 +117,11 @@ class EMIController extends GetxController {
     _mfsPaymentTypeRepositoryInterface.getEmiBankList().then((resp) {
       emiBankList.value = resp;
 
-      print(emiBankList.value.length);
+      print("emi bank list are ${emiBankList.value.length}");
       // userData.value.businessType = businessTypes[0].id!.toString();
-      selectedBank.value = emiBankList[0].name;
+      selectedBank.value = "Select a bank";
       bankID.value = emiBankList[0].id!.toString();
+      emiBankModel.value = emiBankList[0];
       dailyReportLoaded.value = true;
     });
   }
@@ -152,7 +165,14 @@ class EMIController extends GetxController {
 
   calculateEmiController() async {
     _mfsPaymentTypeRepositoryInterface
-        .calculateEmi(
+        .emiCalculator(
+            emi_charge_bear:
+                emiChargeBeererCus.value == 0 ? "merchant" : "customer",
+            emiCharge: "1",
+            emiRate: "1",
+            cardId: selectedCardId.value.toString(),
+            gateway_charge_bear:
+                pgwCargeBeererCus.value == 0 ? "merchant" : "customer",
             bankId: bankID.value,
             tenureId: tenureID.value,
             amount: amountController.value.text)
@@ -171,6 +191,49 @@ class EMIController extends GetxController {
             color: AppColors.primaryColor,
             value: double.parse(emiDetails.value.data!.totalAmount!) -
                 double.parse(emiDetails.value.data!.principleAmount!),
+            showTitle: false,
+            radius: 16,
+          ),
+        ];
+      } else {}
+      //Get.toNamed(Routes.EMIDETAILS);
+      print(emiDetails.value);
+      // userData.value.businessType = businessTypes[0].id!.toString();
+
+      dailyReportLoaded.value = true;
+    });
+  }
+
+  creatEmiCalculatorController() async {
+    _mfsPaymentTypeRepositoryInterface
+        .emiCalculator(
+            emiCharge: (double.parse(amountController.value.text) *
+                    (double.parse(tenureRate.value)) /
+                    100)
+                .toString(),
+            emiRate: tenureRate.value,
+            emi_charge_bear: grpChargeBeer.value == 0 ? "customer" : "merchant",
+            gateway_charge_bear:
+                grpPaymentbearByValueCus.value == 0 ? "customer" : "merchant",
+            tenureId: tenureID.value,
+            amount: amountController.value.text)
+        .then((resp) {
+      emiCalculatorModel.value = EmiCalculatorModel.fromJson(resp);
+      if (emiCalculatorModel.value.data != null) {
+        Get.toNamed(Routes.EMIDETAILS, arguments: [emiCalculatorModel.value]);
+        paiChartSelectionDatas.value = [
+          PieChartSectionData(
+            color: Color(0xFF2695E2),
+            value: double.parse(
+                emiCalculatorModel.value.data!.totalPayableAmount!),
+            showTitle: false,
+            radius: 18,
+          ),
+          PieChartSectionData(
+            color: AppColors.primaryColor,
+            value: double.parse(
+                    emiCalculatorModel.value.data!.totalPayableAmount!) -
+                double.parse(emiCalculatorModel.value.data!.amountOne!),
             showTitle: false,
             radius: 16,
           ),
@@ -257,8 +320,8 @@ class EMIController extends GetxController {
                                   color: Colors.black54),
                             ),
                             Text(
-                              grpPaymentbearByValueCus.value == 1 && grpChargeBeer.value == 1 ? data.data!.amountOne! :    data.data!.totalPayableAmount
-                                  .toString(),
+                              double.parse(data.data!.totalPayableAmount)
+                                  .toStringAsFixed(2),
                               style: TextStyle(
                                   fontSize: 12,
                                   fontWeight: FontWeight.bold,
@@ -291,7 +354,10 @@ class EMIController extends GetxController {
                                   color: Colors.black54),
                             ),
                             Text(
-                                grpPaymentbearByValueCus.value == 1 && grpChargeBeer.value == 1 ?  "0.0" :"${data.data!.emiRate.toString()}%",
+                              grpPaymentbearByValueCus.value == 1 &&
+                                      grpChargeBeer.value == 1
+                                  ? "0.0"
+                                  : "${data.data!.emiRate.toString()}%",
                               style: TextStyle(
                                   fontSize: 12,
                                   fontWeight: FontWeight.bold,
@@ -324,9 +390,12 @@ class EMIController extends GetxController {
                                   color: Colors.black54),
                             ),
                             Text(
-                              grpPaymentbearByValueCus.value == 1 && grpChargeBeer.value == 1 ?  "0.0" : double.parse(data.data!.totalEmiCharge)
-                              .floorToDouble()
-                                  .toString(),
+                              grpPaymentbearByValueCus.value == 1 &&
+                                      grpChargeBeer.value == 1
+                                  ? "0.0"
+                                  : double.parse(data.data!.totalEmiCharge)
+                                      .floorToDouble()
+                                      .toString(),
                               style: TextStyle(
                                   fontSize: 12,
                                   fontWeight: FontWeight.bold,
@@ -359,9 +428,12 @@ class EMIController extends GetxController {
                                   color: Colors.black54),
                             ),
                             Text(
-                              grpPaymentbearByValueCus.value == 1 && grpChargeBeer.value == 1 ?  "0.0" :   double.parse( data.data!.totalPgCharge)
-                                  .floorToDouble()
-                                  .toString(),
+                              grpPaymentbearByValueCus.value == 1 &&
+                                      grpChargeBeer.value == 1
+                                  ? "0.0"
+                                  : double.parse(data.data!.totalPgCharge)
+                                      .floorToDouble()
+                                      .toString(),
                               style: TextStyle(
                                   fontSize: 12,
                                   fontWeight: FontWeight.bold,
@@ -371,7 +443,6 @@ class EMIController extends GetxController {
                         ),
                       ),
                     ),
-
                     SizedBox(
                       height: 5,
                     ),
@@ -390,10 +461,15 @@ class EMIController extends GetxController {
   emiCalculatorController(BuildContext context) async {
     _mfsPaymentTypeRepositoryInterface
         .emiCalculator(
-      emiCharge: (double.parse(amountController.value.text) * (double.parse(tenureRate.value)) / 100).toString() ,
-        emiRate: tenureRate.value,
-            emi_charge_bear: grpChargeBeer.value == 0 ? "Customer" : "Merchant",
-gateway_charge_bear: grpPaymentbearByValueCus.value == 0 ? "Customer" : "Merchant",
+            emiCharge: (double.parse(amountController.value.text) *
+                    (double.parse(tenureRate.value)) /
+                    100)
+                .toString(),
+            emiRate: tenureRate.value,
+            emi_charge_bear:
+                emiChargeBeererCus.value == 0 ? "customer" : "merchant",
+            gateway_charge_bear:
+                pgwCargeBeererCus.value == 0 ? "customer" : "merchant",
             tenureId: tenureID.value,
             amount: amountController.value.text)
         .then((resp) {
@@ -444,6 +520,126 @@ gateway_charge_bear: grpPaymentbearByValueCus.value == 0 ? "Customer" : "Merchan
       dailyReportLoaded.value = true;
     });
   }
+
+  createEmiPayLinkNew(
+      {String? amount, String? emiRate, String? gwCharge, String? emiC}) async {
+    _mfsPaymentTypeRepositoryInterface
+        .newEmiPayLink(
+      amount: amount,
+      name: cusNameController.value.text,
+      mobile: cusMobileController.value.text,
+      remark: "remak",
+      email: cusEmailController.value.text,
+      bank_name: bankID.value,
+      tenure: tenureID.value,
+      emi_charge_on: grpChargeBeer.value == 0 ? "0" : "1", //0 cus
+      charge: grpPaymentbearByValueCus.value == 1 ? "0" : "1", //0 mer
+      send_method: "0",
+      rate: emiRate,
+    )
+        .then((resp) {
+      if (resp["result"] == 'success') {
+        paymentUrl.value = resp["payment_url"];
+        paymentURlLoaded.value = true;
+        print(paymentUrl.value);
+
+        if (Uri.parse(paymentUrl.value).isAbsolute) {
+          var data = {
+            "paymentURL": paymentUrl.value,
+            "title": "Add EMI",
+          };
+          Get.toNamed(Routes.WEBVIEW, arguments: data);
+        }
+      }
+      //Get.toNamed(Routes.EMIDETAILS);
+
+      // userData.value.businessType = businessTypes[0].id!.toString();
+
+      dailyReportLoaded.value = true;
+    });
+  }
+
+  shareEmiLink(
+      {String? amount, String? emiRate, String? gwCharge, String? emiC}) async {
+    _mfsPaymentTypeRepositoryInterface
+        .newEmiPayLink(
+      amount: amount,
+      name: cusNameController.value.text,
+      mobile: cusMobileController.value.text,
+      remark: "Merchant",
+      email: cusEmailController.value.text,
+      bank_name: bankID.value,
+      tenure: tenureID.value,
+      emi_charge_on: grpChargeBeer.value == 0 ? "0" : "1", //0 cus
+      charge: grpPaymentbearByValueCus.value == 1 ? "0" : "1", //0 mer
+      send_method: "0",
+      rate: emiRate,
+    )
+        .then((resp) {
+      if (resp["result"] == 'success') {
+        paymentUrl.value = resp["payment_url"];
+        paymentURlLoaded.value = true;
+        print(paymentUrl.value);
+        copyToClipboard(paymentUrl.value);
+        refresh();
+
+        share();
+        // if (Uri.parse(paymentUrl.value).isAbsolute) {
+        //   var data = {
+        //     "paymentURL": paymentUrl.value,
+        //     "title": "Add EMI",
+        //   };
+        //   Get.toNamed(Routes.WEBVIEW, arguments: data);
+        // }
+      }
+      //Get.toNamed(Routes.EMIDETAILS);
+
+      // userData.value.businessType = businessTypes[0].id!.toString();
+
+      dailyReportLoaded.value = true;
+    });
+  }
+
+  copyEmiLink(
+      {String? amount, String? emiRate, String? gwCharge, String? emiC}) async {
+    _mfsPaymentTypeRepositoryInterface
+        .newEmiPayLink(
+      amount: amount,
+      name: cusNameController.value.text,
+      mobile: cusMobileController.value.text,
+      remark: "Merchant",
+      email: cusEmailController.value.text,
+      bank_name: bankID.value,
+      tenure: tenureID.value,
+      emi_charge_on: grpChargeBeer.value == 0 ? "0" : "1", //0 cus
+      charge: grpPaymentbearByValueCus.value == 1 ? "0" : "1", //0 mer
+      send_method: "0",
+      rate: emiRate,
+
+
+
+    )
+        .then((resp) {
+      if (resp["result"] == 'success') {
+        paymentUrl.value = resp["payment_url"];
+        paymentURlLoaded.value = true;
+        print(paymentUrl.value);
+        copyToClipboard(paymentUrl.value);
+        // if (Uri.parse(paymentUrl.value).isAbsolute) {
+        //   var data = {
+        //     "paymentURL": paymentUrl.value,
+        //     "title": "Add EMI",
+        //   };
+        //   Get.toNamed(Routes.WEBVIEW, arguments: data);
+        // }
+      }
+      //Get.toNamed(Routes.EMIDETAILS);
+
+      // userData.value.businessType = businessTypes[0].id!.toString();
+
+      dailyReportLoaded.value = true;
+    });
+  }
 //calculator
 
   resetAll() {
@@ -481,10 +677,28 @@ gateway_charge_bear: grpPaymentbearByValueCus.value == 0 ? "Customer" : "Merchan
     }
   }
 
+  Future<void> share() async {
+    await FlutterShare.share(
+      title:
+          'EMI Collection Link from ${Get.find<AuthService>().currentUser.value.outletName}',
+      text:
+          'EMI Collection Link from ${Get.find<AuthService>().currentUser.value.outletName}',
+      linkUrl: paymentUrl.value,
+      chooserTitle:
+          'EMI Collection Link from ${Get.find<AuthService>().currentUser.value.outletName}',
+    );
+  }
+
   selectOperation(String operation) {
     operator.value = operation;
     firstNumber.value = mathResult.value;
     mathResult.value = '0';
+  }
+
+  void copyToClipboard(String text) {
+    Clipboard.setData(ClipboardData(text: text));
+    Get.showSnackbar(Ui.SuccessSnackBar(
+        message: 'Payment link Copied'.tr, title: 'Success'.tr));
   }
 
   deletedLastEntry() {

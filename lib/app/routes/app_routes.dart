@@ -102,8 +102,10 @@ abstract class Routes {
   static const Nesco_Bill_View = _Paths.Nesco_Bill_View;
   static const DESCOPREPAIDDETAILS = _Paths.DESCOPREPAIDDETAILS;
   static const CALCULATOREMI = _Paths.CALCULATOREMI;
+  static const BILLPAYWEB = _Paths.BILLPAYWEB;
   static const BPDBFORMVIEW = _Paths.BPDBFORMVIEW;
   static const BPDBBILLVIEW = _Paths.BPDBBILLVIEW;
+  static const RECHARGEWEBVIEW = _Paths.RECHARGEWEBVIEW;
 
 }
 
@@ -124,6 +126,7 @@ abstract class _Paths {
   static const WELCOME = '/welcome';
   static const PHONE_VERIFICATION = '/phone-verification';
   static const RECHARGE = '/recharge';
+  static const BILLPAYWEB = '/BILLPAYWEB';
   static const RECHARGEPIN = '/recharge/pin';
   static const RECHARGESUCCESS = '/recharge/success';
   static const START_AFTER_REGISTRATION = '/start-after-registration';
@@ -177,6 +180,7 @@ abstract class _Paths {
   static const SALE_PAYMENT_SYSTEM = '/sale-payment-system';
   static const Forget_password = '/forget-password';
   static const Forget_pass_otp = '/forget-pass-otp';
+  static const RECHARGEWEBVIEW = '/RECHARGEWEBVIEW';
 
   static const Due_DashBoard = '/due-dashboard';
   static const Biller_List_View = '/biller-list';

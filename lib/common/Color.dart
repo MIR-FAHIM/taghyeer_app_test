@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class AppColors {
-  static final primaryColor = Color(0xFF652981);
+  static final primaryColor = AppColors.themeAppColor;
   static final primaryLightColor = Color.fromARGB(255, 247, 235, 252);
   static final backgroundColor = Color(0xFFF6F8F6);
   static final SecondbackgroundColor = Color(0xFFE5E5E5);
@@ -16,4 +16,17 @@ class AppColors {
   static final tableRowColor = Color(0xFFF2F3F3);
   static final SectionHighLightCardBg = Color.fromARGB(255, 202, 201, 201);
   static final primarydeepLightColor = Color(0xFFEBCEFF);
+  static final themeAppColor = HexColor("#023BAA");
+}
+
+class HexColor extends Color {
+  static int _getColorFromHex(String hexColor) {
+    hexColor = hexColor.toUpperCase().replaceAll("#", "");
+    if (hexColor.length == 6) {
+      hexColor = "FF$hexColor";
+    }
+    return int.parse(hexColor, radix: 16);
+  }
+
+  HexColor(final String hexColor) : super(_getColorFromHex(hexColor));
 }

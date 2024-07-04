@@ -57,7 +57,7 @@ class _CustomerWiseDueListState extends State<CustomerWiseDueList>
         appBar: PreferredSize(
           preferredSize: Size(65, 65),
           child: AppBar(
-            backgroundColor: Color(0xFF652981),
+            backgroundColor: AppColors.themeAppColor,
             centerTitle: true,
             title: Text('Due according to customer'.tr),
             elevation: 0,

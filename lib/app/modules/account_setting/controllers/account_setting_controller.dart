@@ -17,7 +17,7 @@ import 'package:paystation/app/modules/account_setting/repo/account_setting_repo
 import 'package:paystation/app/modules/account_setting/repo/interface.dart';
 import 'package:paystation/app/repositories/location_repo/interface.dart';
 import 'package:paystation/app/repositories/location_repo/location_repository.dart';
-import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 

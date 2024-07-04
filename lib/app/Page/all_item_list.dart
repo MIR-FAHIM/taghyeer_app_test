@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import 'package:paystation/app/Page/sale_payment_system.dart';
-import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';
 
@@ -17,7 +17,7 @@ class AllItemListView extends StatelessWidget {
       appBar: PreferredSize(
         preferredSize: Size(65, 65),
         child: AppBar(
-          backgroundColor: Color(0xFF652981),
+          backgroundColor: AppColors.themeAppColor,
           centerTitle: true,
           title: Text('Total Sell Item'.tr),
           elevation: 0,
@@ -276,7 +276,7 @@ class AllItemListView extends StatelessWidget {
                                                 height: 20.0,
                                                 width: 20.0,
                                                 decoration: BoxDecoration(
-                                                    color: Color(0xFF652981),
+                                                    color: AppColors.themeAppColor,
                                                     borderRadius:
                                                         BorderRadius.all(
                                                             Radius.circular(
@@ -449,7 +449,7 @@ class AllItemListView extends StatelessWidget {
                   width: _size.width,
                   height: _size.width * .1,
                   decoration:
-                      Ui.getBoxDecoration(color: Color(0xFF652981), radius: 10),
+                      Ui.getBoxDecoration(color: AppColors.themeAppColor, radius: 10),
                   child: Padding(
                     padding: const EdgeInsets.all(10.0),
                     child: Center(
@@ -542,7 +542,7 @@ class AllItemListView extends StatelessWidget {
                                         //   }
                                         // },
 
-                                        cursorColor: Color(0xFF652981),
+                                        cursorColor: AppColors.themeAppColor,
                                         decoration: InputDecoration(
                                             hintText: "Enter Input".tr,
                                             border: InputBorder.none),
@@ -615,7 +615,7 @@ class AllItemListView extends StatelessWidget {
                                       width: 120,
                                       height: _size.width * .10,
                                       decoration: Ui.getBoxDecoration(
-                                          color: Color(0xFF652981), radius: 10),
+                                          color: AppColors.themeAppColor, radius: 10),
                                       child: Padding(
                                         padding: const EdgeInsets.all(10.0),
                                         child: Center(

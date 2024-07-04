@@ -12,7 +12,7 @@
 // import 'package:paystation/app/modules/home/controllers/home_controller.dart';
 // import 'package:paystation/app/modules/withdraw/mobile_banking/controllers/mobile_banking_controller.dart';
 // import 'package:paystation/app/modules/withdraw/mobile_banking/widgets/mobile_bank_drawer.dart';
-// import 'package:paystation/app/routes/app_pages.dart';
+// import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
 // import 'package:paystation/common/custom_data.dart';
 // import 'package:paystation/common/ui.dart';
 //
@@ -33,7 +33,7 @@
 //           preferredSize: const Size(65, 65),
 //           child: AppBar(
 //               automaticallyImplyLeading: false,
-//               backgroundColor: const Color(0xFF652981),
+//               backgroundColor: const AppColors.themeAppColor,
 //               centerTitle: true,
 //               title: controller.currentTabIndex.value == 0 ? Text('Cash In'.tr): controller.currentTabIndex.value == 1 ? Text('Cash Out'.tr) : Text('Money Out'.tr),
 //
@@ -569,7 +569,7 @@
 //                                                         '৳ 500',
 //                                                         style: TextStyle(
 //                                                           color:
-//                                                               Color(0xFF652981),
+//                                                               AppColors.themeAppColor,
 //                                                         ),
 //                                                       ),
 //                                                     )),
@@ -604,7 +604,7 @@
 //                                                         '৳ 1000',
 //                                                         style: TextStyle(
 //                                                           color:
-//                                                               Color(0xFF652981),
+//                                                               AppColors.themeAppColor,
 //                                                         ),
 //                                                       ),
 //                                                     )),
@@ -639,7 +639,7 @@
 //                                                         '৳ 2000',
 //                                                         style: TextStyle(
 //                                                           color:
-//                                                               Color(0xFF652981),
+//                                                               AppColors.themeAppColor,
 //                                                         ),
 //                                                       ),
 //                                                     )),
@@ -676,13 +676,13 @@
 //                                                 // validator: (input) => double.parse(input!.toString()) < 2 ? 'Minimum recharge amount is TK 2'.tr : null,
 //                                                 style: const TextStyle(
 //                                                   fontSize: 35.0,
-//                                                   color: Color(0xFF652981),
+//                                                   color: AppColors.themeAppColor,
 //                                                 ),
 //                                                 obscureText: false,
 //
 //                                                 textAlign: TextAlign.center,
 //                                                 cursorColor:
-//                                                     const Color(0xFF652981),
+//                                                     const AppColors.themeAppColor,
 //                                                 decoration:
 //                                                     const InputDecoration(
 //                                                   labelStyle:
@@ -691,7 +691,7 @@
 //                                                   hintStyle:
 //                                                       TextStyle(fontSize: 35),
 //                                                   focusColor:
-//                                                       const Color(0xFF652981),
+//                                                       const AppColors.themeAppColor,
 //                                                   border: OutlineInputBorder(
 //                                                       borderSide:
 //                                                           BorderSide.none),
@@ -725,7 +725,7 @@
 //                                                 width: 35,
 //                                                 image: AssetImage(
 //                                                     'assets/images/arrow_for.png'),
-//                                                 color: Color(0xFF652981),
+//                                                 color: AppColors.themeAppColor,
 //                                               ),
 //                                             ),
 //                                           )
@@ -742,12 +742,12 @@
 //                                           child:
 //                                               //  Text(
 //                                               //   'Your Balance: ৳ ${Get.find<HomeController>().balance.value}',
-//                                               //   style: TextStyle(color: Color(0xFF652981)),
+//                                               //   style: TextStyle(color: AppColors.themeAppColor),
 //                                               // ),
 //                                               Text(
 //                                             'Your Balance: ৳ ${Get.find<HomeController>().balance}',
 //                                             style: const TextStyle(
-//                                                 color: Color(0xFF652981)),
+//                                                 color: AppColors.themeAppColor),
 //                                           ),
 //                                         ),
 //                                       ),
@@ -763,7 +763,7 @@
 //                                 //     children: [
 //                                 //       Icon(
 //                                 //         Icons.add_circle_outline,
-//                                 //         color: Color(0xFF652981),
+//                                 //         color: AppColors.themeAppColor,
 //                                 //         size: 30,
 //                                 //       ),
 //                                 //       SizedBox(
@@ -771,7 +771,7 @@
 //                                 //       ),
 //                                 //       Text(
 //                                 //         'Add Another Number'.tr,
-//                                 //         style: TextStyle(color: Color(0xFF652981), fontSize: 16),
+//                                 //         style: TextStyle(color: AppColors.themeAppColor, fontSize: 16),
 //                                 //       )
 //                                 //     ],
 //                                 //   ),

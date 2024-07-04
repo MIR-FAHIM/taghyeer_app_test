@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
 import 'package:paystation/app/modules/Sales/widgets/sales_options_widget.dart';
-import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';
 
 import '../controllers/sales_controller.dart';
@@ -17,7 +17,7 @@ class SalesView extends GetView<SalesController> {
       appBar: PreferredSize(
         preferredSize: Size(65, 65),
         child: AppBar(
-          backgroundColor: Color(0xFF652981),
+          backgroundColor: AppColors.themeAppColor,
           centerTitle: true,
           title: Text('Sales'.tr),
           elevation: 0,
@@ -59,13 +59,13 @@ class SalesView extends GetView<SalesController> {
                       Text(
                         'Today Sale'.tr,
                         style: TextStyle(
-                          color: Color(0xFF652981),
+                          color: AppColors.themeAppColor,
                         ),
                       ),
                       Text(
                         '৳ 0',
                         style: TextStyle(
-                          color: Color(0xFF652981),
+                          color: AppColors.themeAppColor,
                         ),
                       ),
                     ],
@@ -91,19 +91,19 @@ class SalesView extends GetView<SalesController> {
                           Text(
                             'Today Earnings'.tr,
                             style: TextStyle(
-                              color: Color(0xFF652981),
+                              color: AppColors.themeAppColor,
                             ),
                           ),
                           Text(
                             '৳ 0',
                             style: TextStyle(
-                              color: Color(0xFF652981),
+                              color: AppColors.themeAppColor,
                             ),
                           ),
                         ],
                       ),
                       VerticalDivider(
-                        color: Color(0xFF652981),
+                        color: AppColors.themeAppColor,
                         thickness: 2,
                       ),
                       Column(
@@ -111,19 +111,19 @@ class SalesView extends GetView<SalesController> {
                           Text(
                             'Today Payout'.tr,
                             style: TextStyle(
-                              color: Color(0xFF652981),
+                              color: AppColors.themeAppColor,
                             ),
                           ),
                           Text(
                             '৳ 0',
                             style: TextStyle(
-                              color: Color(0xFF652981),
+                              color: AppColors.themeAppColor,
                             ),
                           ),
                         ],
                       ),
                       VerticalDivider(
-                        color: Color(0xFF652981),
+                        color: AppColors.themeAppColor,
                         thickness: 2,
                       ),
                       Column(
@@ -131,13 +131,13 @@ class SalesView extends GetView<SalesController> {
                           Text(
                             'Today Buy'.tr,
                             style: TextStyle(
-                              color: Color(0xFF652981),
+                              color: AppColors.themeAppColor,
                             ),
                           ),
                           Text(
                             '৳ 0',
                             style: TextStyle(
-                              color: Color(0xFF652981),
+                              color: AppColors.themeAppColor,
                             ),
                           ),
                         ],

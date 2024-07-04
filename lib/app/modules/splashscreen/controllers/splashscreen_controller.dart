@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:device_information/device_information.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
-import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
 import 'package:paystation/app/services/auth_service.dart';
 
 class SplashscreenController extends GetxController {

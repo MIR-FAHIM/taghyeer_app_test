@@ -5,7 +5,7 @@ import 'package:paystation/app/models/registration_payment_info_model.dart';
 import 'package:paystation/app/modules/global_widgets/block_button_widget.dart';
 import 'package:paystation/app/modules/signup_service_fee_confirm/repo/interface.dart';
 import 'package:paystation/app/modules/signup_service_fee_confirm/repo/registartion_payment_repository.dart';
-import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';
 
 class SignupServiceFeeConfirmController extends GetxController {

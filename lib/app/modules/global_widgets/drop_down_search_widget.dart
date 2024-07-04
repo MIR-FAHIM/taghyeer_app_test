@@ -2,6 +2,7 @@ import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:paystation/common/Color.dart';
 
 import '../../../common/ui.dart';
 
@@ -59,12 +60,12 @@ class DropDownWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: EdgeInsets.only(top: 10, bottom: 14, left: 20, right: hasDropdown! ? 0 : 20),
-      margin: EdgeInsets.only(left: 15, right: 15, top: 10, bottom: 10),
+      margin: EdgeInsets.only(left: 4, right: 4, top: 10, bottom: 10),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: buildBorderRadius,
         boxShadow: [
-          BoxShadow(color: Color(0xFF652981).withOpacity(0.2), blurRadius: 2, offset: Offset(0, 2)),
+          BoxShadow(color: AppColors.themeAppColor.withOpacity(0.2), blurRadius: 2, offset: Offset(0, 2)),
         ],
         //   border: Border.all(color: Get.theme.focusColor.withOpacity(0.05))
       ),
@@ -91,7 +92,7 @@ class DropDownWidget extends StatelessWidget {
                       hintStyle: Get.textTheme.caption,
                       floatingLabelBehavior: FloatingLabelBehavior.never,
                       contentPadding: EdgeInsets.all(0),
-                      focusColor: Color(0xFF652981),
+                      focusColor: AppColors.themeAppColor,
                       border: OutlineInputBorder(borderSide: BorderSide.none),
                       focusedBorder: OutlineInputBorder(borderSide: BorderSide.none),
                       enabledBorder: OutlineInputBorder(borderSide: BorderSide.none),

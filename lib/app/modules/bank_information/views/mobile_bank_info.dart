@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:paystation/app/modules/bank_information/controllers/bank_information_controller.dart';
 import 'package:paystation/app/modules/global_widgets/block_button_widget.dart';
 import 'package:paystation/app/modules/global_widgets/main_drawer_widget.dart';
+import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';
 
 class MobileBankingInfo extends GetView<BankInformationController> {
@@ -16,7 +17,7 @@ class MobileBankingInfo extends GetView<BankInformationController> {
       appBar: PreferredSize(
         preferredSize: const Size(65, 65),
         child: AppBar(
-          backgroundColor: const Color(0xFF652981),
+          backgroundColor:  AppColors.themeAppColor,
           centerTitle: true,
           title: Text('Bank Information'.tr),
           leading: IconButton(
@@ -76,26 +77,26 @@ class MobileBankingInfo extends GetView<BankInformationController> {
                                       child: TextFormField(
                                         keyboardType: TextInputType.phone,
                                         controller:
-                                            controller.accountNoController,
+                                            controller.accountNoController.value,
                                         autofocus: true,
                                         maxLength: 11,
                                         validator: (input) => input!.length < 11
                                             ? 'Please provide valid phone number'
                                             : null,
-                                        style: const TextStyle(
+                                        style:  TextStyle(
                                           fontSize: 20.0,
-                                          color: Color(0xFF652981),
+                                          color: AppColors.themeAppColor,
                                         ),
                                         obscureText: false,
                                         textAlign: TextAlign.start,
-                                        cursorColor: const Color(0xFF652981),
-                                        decoration: const InputDecoration(
+                                        cursorColor:  AppColors.themeAppColor,
+                                        decoration:  InputDecoration(
                                           hintText: '11 Digit Mobile No',
                                           hintStyle: TextStyle(
                                             fontSize: 20,
                                             color: Colors.grey,
                                           ),
-                                          focusColor: Color(0xFF652981),
+                                          focusColor: AppColors.themeAppColor,
                                           border: OutlineInputBorder(
                                               borderSide: BorderSide.none),
                                           focusedBorder: OutlineInputBorder(
@@ -138,7 +139,7 @@ class MobileBankingInfo extends GetView<BankInformationController> {
                               //               height: 15,
                               //               width: 15,
                               //               decoration: BoxDecoration(
-                              //                 color: Color(0xFF652981),
+                              //                 color: AppColors.themeAppColor,
                               //                 shape: BoxShape.circle,
                               //               ),
                               //               child: Center(
@@ -163,7 +164,7 @@ class MobileBankingInfo extends GetView<BankInformationController> {
             ),
             BlockButtonWidget(
               onPressed: () {
-                if (controller.accountNoController.text.isNotEmpty) {
+                if (controller.accountNoController.value.text.isNotEmpty) {
                   controller.saveBankDetails();
                 } else {
                   Get.showSnackbar(Ui.ErrorSnackBar(
@@ -171,7 +172,7 @@ class MobileBankingInfo extends GetView<BankInformationController> {
                       title: 'Error'.tr));
                 }
               },
-              color: const Color(0xFF652981),
+              color:  AppColors.themeAppColor,
               text: Text(
                 "Next".tr,
                 style: Get.textTheme.headline6!
@@ -198,9 +199,9 @@ class MobileBankingInfo extends GetView<BankInformationController> {
             padding: const EdgeInsets.only(bottom: 20.0),
             child: Text(
               'Bank info success'.tr,
-              style: const TextStyle(
+              style:  TextStyle(
                 fontSize: 15,
-                color: Color(0xFF652981),
+                color: AppColors.themeAppColor,
               ),
               textAlign: TextAlign.center,
             ),
@@ -211,7 +212,7 @@ class MobileBankingInfo extends GetView<BankInformationController> {
             onTap: () {},
             child: Container(
               decoration: Ui.getBoxDecoration(
-                  color: const Color(0xFF652981), radius: 8),
+                  color:  AppColors.themeAppColor, radius: 8),
               child: Padding(
                 padding: const EdgeInsets.only(
                     left: 8.0, right: 8, top: 5, bottom: 5),

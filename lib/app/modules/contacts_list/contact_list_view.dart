@@ -5,7 +5,7 @@ import 'package:get/get.dart';
 import 'package:paystation/app/modules/Due/due_by_contact_list.dart';
 
 import 'package:paystation/app/modules/contacts_list/add_new_contact.dart';
-import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';
 
@@ -18,7 +18,7 @@ class ContactListView extends StatelessWidget {
       appBar: PreferredSize(
         preferredSize: Size(65, 65),
         child: AppBar(
-          backgroundColor: Color(0xFF652981),
+          backgroundColor: AppColors.themeAppColor,
           centerTitle: true,
           title: Text('Contact List'.tr),
           elevation: 0,
@@ -248,7 +248,7 @@ class ContactListView extends StatelessWidget {
                   width: _size.width,
                   height: _size.width * .1,
                   decoration:
-                      Ui.getBoxDecoration(color: Color(0xFF652981), radius: 10),
+                      Ui.getBoxDecoration(color: AppColors.themeAppColor, radius: 10),
                   child: Padding(
                     padding: const EdgeInsets.all(10.0),
                     child: Center(

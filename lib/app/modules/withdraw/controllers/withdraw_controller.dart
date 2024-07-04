@@ -12,7 +12,7 @@ import 'package:paystation/app/modules/withdraw/views/withdraw_amount.dart';
 import 'package:paystation/app/modules/bank_information/repo/bank_info_repo.dart';
 import 'package:flutter/material.dart';
 import 'package:paystation/app/modules/withdraw/repo/withdraw_repository.dart';
-import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/custom_data.dart';
 import 'package:paystation/common/ui.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
@@ -274,7 +274,7 @@ class WithdrawController extends GetxController {
                         child: TextFormField(
                           obscureText: true,
                           controller: pinController.value,
-                          cursorColor: const Color(0xFF652981),
+                          cursorColor:  AppColors.themeAppColor,
                           textAlign: TextAlign.center,
                           maxLength: 6,
                           decoration: InputDecoration(
@@ -285,7 +285,7 @@ class WithdrawController extends GetxController {
                             hintText: 'Enter PIN here'.tr,
                             hintStyle: const TextStyle(
                                 color: Colors.grey, fontSize: 15),
-                            focusColor: const Color(0xFF652981),
+                            focusColor:  AppColors.themeAppColor,
                           ),
                           keyboardType: TextInputType.phone,
                         ),

@@ -4,7 +4,7 @@
 //
 // import 'package:get/get.dart';
 // import 'package:paystation/app/modules/withdraw/mobile_banking/widgets/mobile_bank_drawer.dart';
-// import 'package:paystation/app/routes/app_pages.dart';
+// import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
 // import 'package:paystation/common/Color.dart';
 // import 'package:paystation/common/ui.dart';
 //

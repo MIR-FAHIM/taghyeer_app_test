@@ -5,7 +5,7 @@ import 'package:paystation/app/models/icon_model.dart';
 import 'package:paystation/app/modules/auth/signup/controllers/signup_controller.dart';
 import 'package:paystation/app/modules/global_widgets/text_field_widget.dart';
 
-import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';
 import 'package:paystation/service/sharedpref_service.dart';
 import 'package:sms_autofill/sms_autofill.dart';
@@ -29,7 +29,7 @@ class CheckPhoneNumber extends GetView<SignupController> {
                   width: Get.size.width * .6,
                   child: Image(
                     image: AssetImage('assets/Logow.png'),
-                    color: Color(0xFF652981),
+                    color: AppColors.themeAppColor,
                   ),
                 ),
               ),
@@ -53,7 +53,7 @@ class CheckPhoneNumber extends GetView<SignupController> {
                   color: Colors.white,
                   borderRadius: BorderRadius.all(Radius.circular(10)),
                   boxShadow: [
-                    BoxShadow(color: Color(0xFF652981).withOpacity(0.2), blurRadius: 2, offset: Offset(0, 2)),
+                    BoxShadow(color: AppColors.themeAppColor.withOpacity(0.2), blurRadius: 2, offset: Offset(0, 2)),
                   ],
                   //   border: Border.all(color: Get.theme.focusColor.withOpacity(0.05))
                 ),
@@ -92,7 +92,7 @@ class CheckPhoneNumber extends GetView<SignupController> {
                               style: Get.textTheme.bodyText2,
                               obscureText: false,
                               textAlign: TextAlign.start,
-                              cursorColor: Color(0xFF652981),
+                              cursorColor: AppColors.themeAppColor,
                               decoration: Ui.getInputDecoration(
                                 hintText: '',
                                 iconData: CupertinoIcons.device_phone_portrait,
@@ -122,7 +122,7 @@ class CheckPhoneNumber extends GetView<SignupController> {
                   Container(
                     height: 15,
                     width: 15,
-                    color: Color(0xFF652981),
+                    color: AppColors.themeAppColor,
                   ),
                   SizedBox(
                     width: 10,
@@ -153,7 +153,7 @@ class CheckPhoneNumber extends GetView<SignupController> {
                   padding: const EdgeInsets.all(8.0),
                   child: Icon(
                     Icons.arrow_forward,
-                    color: Color(0xFF652981),
+                    color: AppColors.themeAppColor,
                     size: 30,
                   ),
                 ),

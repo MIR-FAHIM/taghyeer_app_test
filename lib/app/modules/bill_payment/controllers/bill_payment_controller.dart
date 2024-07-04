@@ -1,11 +1,15 @@
 import 'package:get/get.dart';
 import 'dart:convert';
 import 'package:http/http.dart' as http;
+import 'package:paystation/app/modules/recharge/repo/recharge_repository.dart';
+import 'package:paystation/app/routes/app_pages.dart';
 import 'package:paystation/app/services/auth_service.dart';
+import 'package:paystation/common/ui.dart';
 
 class BillPaymentController extends GetxController {
   //TODO: Implement BillPaymentController
-
+  final paymentUrl = ''.obs;
+  final paymentURlLoaded = false.obs;
   final count = 0.obs;
   final pin = "".obs;
   final disable = false.obs;
@@ -83,5 +87,87 @@ class BillPaymentController extends GetxController {
     var resp = json.decode(response.body);
 
     billpayLoaded.value = true;
+  }
+  Future<Map<dynamic, dynamic>> billPaymentController(
+      {
+        int? billPaymentID,
+        String? billRefId,
+        String? billAmount,
+        String? serviceCharge,
+        String? onlineCharge,
+        String? totalAmount,
+      }) async {
+    // print(billNumber);
+    Map data = {
+      'bill_payment_id': billPaymentID.toString(),
+      'bill_refer_id': billRefId,
+      'bill_amount': billAmount,
+      'service_charge': serviceCharge,
+      'charge_for_online_balance_received': onlineCharge,
+      'grand_total_amount': totalAmount,
+      'pin': "123456",
+    };
+
+    String token = Get.find<AuthService>().currentUser.value.token!;
+
+    var headers = {'token': token};
+
+    var url = 'https://shl.com.bd/api/appapi/billpay/pay/bill-payment-common';
+
+    // var body = json.encode(data);
+
+    var response = await http.post(Uri.parse(url), headers: headers, body: data);
+    var resp = json.decode(response.body);
+    print('Bill Detail : $resp');
+    return resp;
+  }
+  getPaymentCollectionUrl(
+      {int? billPaymentID,
+        String? billRefId,
+        String? billAmount,
+        String? serviceCharge,
+        String? onlineCharge,
+        String? totalAmount,
+        String? pin}) async {
+    Map dataMap = {
+      billPaymentID: billPaymentID ,
+      billRefId:billRefId,
+      billAmount:billAmount,
+      serviceCharge:serviceCharge,
+      onlineCharge:onlineCharge,
+      totalAmount:totalAmount,
+      "remark": "User"
+    };
+    Ui.customLoaderDialog();
+    RechargeRepository()
+        .getPaymentCollectionUrl(
+      amount:billAmount,
+      name:Get.find<AuthService>().currentUser.value.customerName!,
+      phone:Get.find<AuthService>().currentUser.value.mobileNumber!,
+      email:Get.find<AuthService>().currentUser.value.customerName!,
+      desc: "BillPayment from user guest payment link",
+      service: "BillPay",
+      charge:"0",
+      type:"BillPay",
+    )
+        .then((resp) {
+      Get.back();
+      if (resp['status'] == 'success') {
+        paymentUrl.value = resp['payment_url'];
+        paymentURlLoaded.value = true;
+        refresh();
+
+        if (Uri.parse(paymentUrl.value).isAbsolute) {
+          Get.toNamed(Routes.BILLPAYWEB, arguments: {
+            'paymentURL': paymentUrl.value,
+            'title': 'Payment Collection',
+            "data": dataMap
+          });
+        }
+      } else if (resp["result"] == "failed") {
+        Get.showSnackbar(
+            Ui.ErrorSnackBar(message: resp["message"], title: 'Error'.tr));
+      }
+    });
   }
 }

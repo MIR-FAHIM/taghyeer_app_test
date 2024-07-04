@@ -8,7 +8,7 @@ import 'package:paystation/app/modules/bill_payment/views/favourite_biller_view.
 import 'package:paystation/app/modules/bill_payment/widgets/bill_drawer.dart';
 import 'package:paystation/app/modules/bill_payment/widgets/bill_payment_options_widget.dart';
 import 'package:paystation/app/modules/bill_payment/widgets/billpay_card_widget.dart';
-import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';
 
@@ -40,7 +40,7 @@ class BillPaymentView extends GetView<BillPaymentController> {
       appBar: PreferredSize(
         preferredSize: const Size(65, 65),
         child: AppBar(
-          backgroundColor: const Color(0xFF652981),
+          backgroundColor:  AppColors.themeAppColor,
           centerTitle: true,
           title: Text('Bill Payment'.tr),
           elevation: 0,

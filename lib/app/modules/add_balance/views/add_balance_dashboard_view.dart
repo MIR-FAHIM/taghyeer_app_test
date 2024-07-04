@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:get/get.dart';
 import 'package:paystation/app/modules/add_balance/widgets/addbalance_drawer.dart';
-import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';
 
@@ -20,7 +20,7 @@ class AddBalanceDashBoardView extends GetView<AddbalanceController> {
       appBar: PreferredSize(
         preferredSize: const Size(65, 65),
         child: AppBar(
-          backgroundColor: const Color(0xFF652981),
+          backgroundColor:  AppColors.themeAppColor,
           centerTitle: true,
           title: Text('Add Balance'.tr),
           elevation: 0,
@@ -214,7 +214,7 @@ class bodyItem extends StatelessWidget {
                     'assets/images/Group.png',
                     height: 45,
                     width: 45,
-                    color: const Color(0xFF652981),
+                    color: AppColors.themeAppColor,
                   ),
                   const SizedBox(
                     width: 15,

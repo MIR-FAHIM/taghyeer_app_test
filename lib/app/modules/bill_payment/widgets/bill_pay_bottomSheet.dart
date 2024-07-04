@@ -2,7 +2,7 @@
 // import 'package:get/get.dart';
 // import 'package:paystation/app/modules/bill_payment/widgets/bill_payment-success_view.dart';
 // import 'package:paystation/app/modules/global_widgets/block_button_widget.dart';
-// import 'package:paystation/app/routes/app_pages.dart';
+// import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
 // import 'package:paystation/common/Color.dart';
 // import 'package:paystation/common/custom_data.dart';
 // import 'package:paystation/common/ui.dart';
@@ -200,7 +200,7 @@
 //                         borderRadius: BorderRadius.circular(5.0),
 //                         child: TextFormField(
 //                           // controller: controller.pinController,
-//                           cursorColor: Color(0xFF652981),
+//                           cursorColor: AppColors.themeAppColor,
 //                           textAlign: TextAlign.center,
 //                           maxLength: 6,
 //
@@ -210,12 +210,12 @@
 //                             fillColor: Colors.white,
 //                             border: InputBorder.none,
 //                             hintText: 'Enter PIN here'.tr,
-//                             hintStyle: TextStyle(color: Color(0xFF652981), fontSize: 15),
+//                             hintStyle: TextStyle(color: AppColors.themeAppColor, fontSize: 15),
 //                             prefixIcon: Icon(
 //                               CupertinoIcons.lock,
-//                               color: Color(0xFF652981),
+//                               color: AppColors.themeAppColor,
 //                             ),
-//                             focusColor: Color(0xFF652981),
+//                             focusColor: AppColors.themeAppColor,
 //                           ),
 //                           // focusNode: controller.pinFocusFocus,
 //                           keyboardType: TextInputType.phone,
@@ -234,7 +234,7 @@
 //                   onPressed: () {
 //                     Get.toNamed(Routes.Add_Balance_Dashboard_View);
 //                   },
-//                   color: Color(0xFF652981),
+//                   color: AppColors.themeAppColor,
 //                   text: Text(
 //                     "Add Your Balance".tr,
 //                     style: TextStyle(
@@ -291,7 +291,7 @@
 //                           });
 //                     }
 //                   },
-//                   color: double.parse(totalAmount!) > double.parse(currentBalance!) ? Colors.grey : Color(0xFF652981),
+//                   color: double.parse(totalAmount!) > double.parse(currentBalance!) ? Colors.grey : AppColors.themeAppColor,
 //                   text: double.parse(totalAmount!) > double.parse(currentBalance!)
 //                       ? Text(
 //                           "insufficient Funds".tr,
@@ -314,7 +314,7 @@
 //           //       width: _size.width * 0.6,
 //           //       height: _size.width * .12,
 //           //       decoration:
-//           //           Ui.getBoxDecoration(color: Color(0xFF652981), radius: 10),
+//           //           Ui.getBoxDecoration(color: AppColors.themeAppColor, radius: 10),
 //           //       child: Row(
 //           //         mainAxisAlignment: MainAxisAlignment.center,
 //           //         children: [

@@ -5,15 +5,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 
 import 'package:get/get.dart';
+import 'package:paystation/app/models/emi/emi_calculator_model.dart';
 import 'package:paystation/app/modules/EMI/controller/emi_controller.dart';
 import 'package:paystation/app/modules/global_widgets/square_card_widget.dart';
-import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/custom_data.dart';
 import 'package:paystation/common/ui.dart';
-
 import 'package:flutter/cupertino.dart';
-
 import '../../../models/emi/emi_calculate_model.dart';
 import '../../bank_information/widgets/bank.dart';
 import '../../global_widgets/block_button_widget.dart';
@@ -23,25 +22,25 @@ class EMIDetails extends GetView<EMIController> {
   final _size = Get.size;
   @override
   Widget build(BuildContext context) {
-    EmiBankCalculateModel data = Get.arguments[0];
+    EmiCalculatorModel data = Get.arguments[0];
     return Scaffold(
         backgroundColor: Colors.white,
         appBar: PreferredSize(
           preferredSize: Size(65, 65),
           child: AppBar(
-            backgroundColor: Color(0xFF652981),
+            backgroundColor: AppColors.themeAppColor,
             centerTitle: true,
             title: Text('EMI Details'.tr),
             elevation: 0,
             actions: [
-              IconButton(
-                  onPressed: () {
-                    Get.toNamed(Routes.Notification_View);
-                  },
-                  icon: Icon(
-                    CupertinoIcons.bell,
-                    color: Colors.white70,
-                  )),
+              // IconButton(
+              //     onPressed: () {
+              //       Get.toNamed(Routes.Notification_View);
+              //     },
+              //     icon: Icon(
+              //       CupertinoIcons.bell,
+              //       color: Colors.white70,
+              //     )),
             ],
           ),
         ),
@@ -49,7 +48,8 @@ class EMIDetails extends GetView<EMIController> {
           child: Padding(
             padding: const EdgeInsets.all(8.0),
             child: Column(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 GestureDetector(
                   onTap: () {
@@ -74,13 +74,18 @@ class EMIDetails extends GetView<EMIController> {
                             height: 40,
                           ),
                           Container(
-                            width: _size.width * .7,
+                            width: _size.width * .9,
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.spaceAround,
+                              crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Column(
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Row(
+                                      mainAxisAlignment: MainAxisAlignment.start,
+                                      crossAxisAlignment: CrossAxisAlignment.start,
                                       children: [
                                         CircleAvatar(
                                           radius: 5,
@@ -100,19 +105,42 @@ class EMIDetails extends GetView<EMIController> {
                                       ],
                                     ),
                                     Text(
-                                      data.data!.principleAmountMonthly!
+                                      data.data!.amountOne!
                                           .toString(),
                                       style: TextStyle(
                                           fontSize: 16,
                                           fontWeight: FontWeight.bold,
                                           color: AppColors.primaryColor),
                                     ),
+                                    Row(
+                                      mainAxisAlignment: MainAxisAlignment.start,
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        CircleAvatar(
+                                          radius: 5,
+                                          backgroundColor:
+                                          AppColors.primaryColor,
+                                        ),
+                                        SizedBox(
+                                          width: 5,
+                                        ),
+                                        Text(
+                                          'PGW Charge Amount'.tr,
+                                          style: TextStyle(
+                                              fontSize: 12,
+                                              fontWeight: FontWeight.normal,
+                                              color: Colors.black54),
+                                        ),
+                                      ],
+                                    ),
                                     Text(
-                                      '(Monthly)',
+
+                                        double.parse(data.data!.totalPgCharge!).toStringAsFixed(2),
+
                                       style: TextStyle(
-                                          fontSize: 14,
-                                          fontWeight: FontWeight.normal,
-                                          color: Colors.grey),
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.bold,
+                                          color: AppColors.primaryColor),
                                     ),
                                   ],
                                 ),
@@ -122,8 +150,12 @@ class EMIDetails extends GetView<EMIController> {
                                   color: Colors.grey,
                                 ),
                                 Column(
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Row(
+                                      mainAxisAlignment: MainAxisAlignment.start,
+                                      crossAxisAlignment: CrossAxisAlignment.start,
                                       children: [
                                         CircleAvatar(
                                           radius: 5,
@@ -133,7 +165,7 @@ class EMIDetails extends GetView<EMIController> {
                                           width: 5,
                                         ),
                                         Text(
-                                          'Total Payable',
+                                          'Tenure',
                                           style: TextStyle(
                                               fontSize: 14,
                                               fontWeight: FontWeight.normal,
@@ -142,24 +174,45 @@ class EMIDetails extends GetView<EMIController> {
                                       ],
                                     ),
                                     Text(
-                                      data.data!.emiMonthly!.toString(),
+                                      "${controller.selectedTenure.value} Months",
                                       style: TextStyle(
                                           fontSize: 16,
                                           fontWeight: FontWeight.bold,
                                           color: AppColors.primaryColor),
                                     ),
+                                    Row(
+                                      mainAxisAlignment: MainAxisAlignment.start,
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        CircleAvatar(
+                                          radius: 5,
+                                          backgroundColor: Colors.blue,
+                                        ),
+                                        SizedBox(
+                                          width: 5,
+                                        ),
+                                        Text(
+                                          'EMI charge Amount',
+                                          style: TextStyle(
+                                              fontSize: 14,
+                                              fontWeight: FontWeight.normal,
+                                              color: Colors.black54),
+                                        ),
+                                      ],
+                                    ),
                                     Text(
-                                      '(Monthly)',
+                                      double.parse(data.data!.totalEmiCharge).toStringAsFixed(2),
                                       style: TextStyle(
-                                          fontSize: 14,
-                                          fontWeight: FontWeight.normal,
-                                          color: Colors.grey),
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.bold,
+                                          color: AppColors.primaryColor),
                                     ),
                                   ],
                                 ),
                               ],
                             ),
                           ),
+
                           SizedBox(
                             height: 5,
                           ),
@@ -171,191 +224,128 @@ class EMIDetails extends GetView<EMIController> {
                 SizedBox(
                   height: 20,
                 ),
-                Container(
-                  width: _size.width,
-                  height: _size.height * .08,
-                  decoration: BoxDecoration(
-                    color: Colors.red.withOpacity(.3),
-                    borderRadius: BorderRadius.all(Radius.circular(10)),
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.all(16.0),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          'Tenure Period',
-                          style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.normal,
-                              color: Colors.black54),
-                        ),
-                        Text(
-                          data.data!.tenure!,
-                          style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.black),
-                        ),
-                      ],
-                    ),
+
+                Text(
+                  "Name".tr,
+                  style: TextStyle(
+                      color: AppColors.primaryColor,
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold),
+                ),
+                TextFormField(
+                  controller: controller.cusNameController.value,
+                  keyboardType: TextInputType.text,
+                  style: Get.textTheme.bodyText2,
+                  obscureText: false,
+                  textAlign: TextAlign.start,
+                  cursorColor:  AppColors.themeAppColor,
+                    decoration:InputDecoration(
+
+                      hintText: 'Customer Name'.tr,
+                    )
+                ),
+                SizedBox(
+                  height: 20,
+                ),
+                Text(
+                  "Mobile".tr,
+                  style: TextStyle(
+                      color: AppColors.primaryColor,
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold),
+                ),
+                TextFormField(
+                  controller: controller.cusMobileController.value,
+                  keyboardType: TextInputType.number,
+                  style: Get.textTheme.bodyText2,
+                  obscureText: false,
+                  textAlign: TextAlign.start,
+                  cursorColor:  AppColors.themeAppColor,
+                  decoration:InputDecoration(
+
+                    hintText: 'Customer Mobile'.tr,
                   ),
                 ),
                 SizedBox(
                   height: 20,
                 ),
-                Container(
-                  width: _size.width,
-                  height: _size.height * .08,
-                  decoration: BoxDecoration(
-                    color: Colors.green.withOpacity(.3),
-                    borderRadius: BorderRadius.all(Radius.circular(10)),
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.all(16.0),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          'Principle Amount',
-                          style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.normal,
-                              color: Colors.black54),
-                        ),
-                        Text(
-                          data.data!.principleAmount.toString(),
-                          style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.black),
-                        ),
-                      ],
-                    ),
-                  ),
+                Text(
+                  "Email".tr,
+                  style: TextStyle(
+                      color: AppColors.primaryColor,
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold),
                 ),
+                TextFormField(
+                  controller: controller.cusEmailController.value,
+                  keyboardType: TextInputType.text,
+                  style: Get.textTheme.bodyText2,
+                  obscureText: false,
+                  textAlign: TextAlign.start,
+                  cursorColor:  AppColors.themeAppColor,
+                  decoration:InputDecoration(
+
+                    hintText: 'Customer Email'.tr,
+                  )
+                ),
+
                 SizedBox(
                   height: 20,
                 ),
-                Container(
-                  width: _size.width,
-                  height: _size.height * .08,
-                  decoration: BoxDecoration(
-                    color: Colors.blue.withOpacity(.3),
-                    borderRadius: BorderRadius.all(Radius.circular(10)),
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.all(16.0),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          'Interest Rate',
-                          style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.normal,
-                              color: Colors.black54),
-                        ),
-                        Text(
-                          data.data!.rate,
-                          style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.black),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-                SizedBox(
-                  height: 20,
-                ),
-                Container(
-                  width: _size.width,
-                  height: _size.height * .08,
-                  decoration: BoxDecoration(
-                    color: AppColors.primaryLightColor,
-                    borderRadius: BorderRadius.all(Radius.circular(10)),
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.all(16.0),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          'Total Amount',
-                          style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.black54),
-                        ),
-                        Text(
-                          data.data!.totalAmount,
-                          style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.green),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-                SizedBox(
-                  height: 20,
-                ),
-                Obx(() {
-                  return Padding(
-                    padding: const EdgeInsets.all(8.0),
-                    child: InkWell(
-                      onTap: () {
-                        print("hjggh");
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    BlockButtonWidget(
+                      width: Get.width *.4 ,
+                      onPressed: () {
+                        print("dfadaksd");
+                        Get.focusScope!.unfocus();
+                        controller.shareEmiLink(amount: data.data!.amountOne!, emiRate: data.data!.emiRate!,
+                          gwCharge: data.data!.totalPgCharge,);
                       },
-                      child: RadioListTile(
-                        title: Text(
-                          "Charge Applicable" + " ?",
-                          style: TextStyle(fontSize: 18),
-                        ),
-                        value: 1,
-                        groupValue: controller.grpValue.value,
-                        toggleable: true,
-                        onChanged: (value) {
-                          print("hjggh");
-                          //controller.radioSelect.value = "Lead MarketPlaces";
-                          if (controller.grpValue.value == 1) {
-                            controller.grpValue.value = 0;
-                          } else {
-                            controller.grpValue.value =
-                                int.parse(value.toString());
-                          }
-                        },
+                      color:  AppColors.themeAppColor,
+                      text: Text(
+                        "Share Link".tr,
+                        style: Get.textTheme.headline6!.merge(
+                            const TextStyle(color: Colors.white,fontSize: 12)),
                       ),
-                    ),
-                  );
-                }),
-                BlockButtonWidget(
-                  onPressed: () {
-                    controller.principle_amount.value =
-                        data.data!.principleAmount;
-                    controller.rateModel.value = data.data!.rate;
-                    controller.interest.value = data.data!.interest;
-                    controller.principle_amount_monthly.value =
-                        data.data!.principleAmountMonthly;
-                    controller.interest_monthly.value =
-                        data.data!.interestMonthly;
-                    controller.intMonthly.value = data.data!.interestMonthly;
-                    controller.total_amount.value = data.data!.totalAmount;
+                    ).paddingSymmetric(vertical: 5, horizontal: 10),
+                    BlockButtonWidget(
+                      width: Get.width *.4 ,
+                      onPressed: () {
+                        print("dfadaksd");
+                        Get.focusScope!.unfocus();
+                        controller.copyEmiLink(amount: data.data!.amountOne!, emiRate: data.data!.emiRate!,
+                          gwCharge: data.data!.totalPgCharge,);
+                      },
+                      color:  AppColors.themeAppColor,
+                      text: Text(
+                        "Copy Link".tr,
+                        style: Get.textTheme.headline6!.merge(
+                            const TextStyle(color: Colors.white,fontSize: 12)),
+                      ),
+                    ).paddingSymmetric(vertical: 5, horizontal: 10),
+                  ],
+                ),
 
-                    controller.emiPayLinkController();
+                // BlockButtonWidget(
+                //   onPressed: () {
+                //
+                //
+                //     controller.shareEmiLink(amount: data.data!.amountOne!, emiRate: data.data!.emiRate!,
+                //         gwCharge: data.data!.totalPgCharge,
+                //     );
+                //
+                //     // controller.getPaymentCollectionUrl(false);
+                //   },
+                //   color: const AppColors.themeAppColor,
+                //   text: Text(
+                //     "Share EMI Link".tr,
+                //     style: Get.textTheme.headline6!
+                //         .merge(const TextStyle(color: Colors.white)),
+                //   ),
+                // ).paddingSymmetric(vertical: 10, horizontal: 20),
 
-                    // controller.getPaymentCollectionUrl(false);
-                  },
-                  color: const Color(0xFF652981),
-                  text: Text(
-                    "Apply".tr,
-                    style: Get.textTheme.headline6!
-                        .merge(const TextStyle(color: Colors.white)),
-                  ),
-                ).paddingSymmetric(vertical: 10, horizontal: 20),
               ],
             ),
           ),

@@ -16,6 +16,7 @@ class PaymentCollectionHistoryController extends GetxController {
   @override
   void onInit() {
     getReportAll();
+
     super.onInit();
   }
 

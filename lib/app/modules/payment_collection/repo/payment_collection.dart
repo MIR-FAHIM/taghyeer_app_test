@@ -15,15 +15,15 @@ class PaymentCollectionRepository extends PaymentCollectionRepositoryInterface {
       String charge,
   ) async {
     String token = Get.find<AuthService>().currentUser.value.token!;
-
     print(token);
-
-    Map paymentCollectionData = {'amount': amount, 'cust_name': name, 'cust_phone': phone, 'cust_email': email, 'description': desc, 'pay_with_charge': charge, "payment_type" : "payment_collection", "remark": "Merchant"};
-
+    Map paymentCollectionData = {'amount': amount, 'cust_name': name, 'cust_phone': phone,
+      'cust_email': email, 'description': desc, 'pay_with_charge': charge,
+      "service":"Merchant Payment Collection",
+      "payment_type" : "payment_collection", "remark": "Merchant"};
     var headers = {'token': token};
     APIManager _manager = APIManager();
-    final response = await _manager.postAPICallWithHeader(ApiClient.paymentCollectionUrl, paymentCollectionData, headers);
-
+    final response = await _manager.postAPICallWithHeader(
+        "${ApiClient.paymentCollectionUrl}?remark=Merchant", paymentCollectionData, headers);
     print('payment collection url: ${response}');
     return response;
   }
@@ -38,7 +38,7 @@ class PaymentCollectionRepository extends PaymentCollectionRepositoryInterface {
     var headers = {'token': token};
 
     APIManager _manager = APIManager();
-    final response = await _manager.postAPICallWithHeader(ApiClient.paymentCollectionHistory, numberCheck, {
+    final response = await _manager.postAPICallWithHeader("${ApiClient.paymentCollectionHistory}?remark=Merchant", numberCheck, {
       'token': token,
     });
 

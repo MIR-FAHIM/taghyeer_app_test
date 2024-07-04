@@ -12,6 +12,7 @@ import 'package:paystation/app/services/firebase_messaging_service.dart';
 import 'package:paystation/app/services/location_service.dart';
 import 'package:paystation/app/services/settings_service.dart';
 import 'package:paystation/app/services/translation_service.dart';
+import 'package:paystation/common/Color.dart';
 import 'package:paystation/service/sharedpref_service.dart';
 import 'app/routes/app_pages.dart';
 
@@ -71,8 +72,8 @@ void main() async {
       transitionDuration: const Duration(milliseconds: 800),
       title: "PayPlus Merchant",
       theme: ThemeData(
-        primarySwatch: Colors.purple,
-        primaryColor: const Color(0xFF652981),
+        primarySwatch: Colors.blue,
+        primaryColor:  AppColors.themeAppColor,
       ),
       initialRoute: AppPages.INITIAL,
       getPages: AppPages.routes,

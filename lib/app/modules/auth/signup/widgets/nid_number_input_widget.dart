@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:paystation/app/modules/auth/signup/controllers/signup_controller.dart';
 import 'package:paystation/app/modules/global_widgets/text_field_widget.dart';
+import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';
 
 class NIDInputWidget extends GetWidget<SignupController> {
@@ -41,7 +42,7 @@ class NIDInputWidget extends GetWidget<SignupController> {
             color: Colors.white,
             borderRadius: BorderRadius.circular(10),
             boxShadow: [
-              BoxShadow(color: const Color(0xFF652981).withOpacity(0.2), blurRadius: 2, offset: const Offset(0, 2)),
+              BoxShadow(color:  AppColors.themeAppColor.withOpacity(0.2), blurRadius: 2, offset: const Offset(0, 2)),
             ],
             //   border: Border.all(color: Get.theme.focusColor.withOpacity(0.05))
           ),
@@ -74,7 +75,7 @@ class NIDInputWidget extends GetWidget<SignupController> {
                   },
                   style: Get.textTheme.bodyText2,
                   textAlign: TextAlign.start,
-                  cursorColor: const Color(0xFF652981),
+                  cursorColor:  AppColors.themeAppColor,
                   decoration: Ui.getInputDecorationWithoutCounter(
                     hintText: 'yyyy-mm-dd',
                     imageData: 'assets/images/dob.png',

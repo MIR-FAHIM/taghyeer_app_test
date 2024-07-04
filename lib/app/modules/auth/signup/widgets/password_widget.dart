@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:paystation/app/modules/auth/signup/controllers/signup_controller.dart';
 import 'package:paystation/app/modules/global_widgets/text_field_widget.dart';
+import 'package:paystation/common/Color.dart';
 
 import 'package:paystation/service/sharedpref_service.dart';
 
@@ -36,7 +37,7 @@ class PasswordWidget extends GetWidget<SignupController> {
                 onPressed: () {
                   controller.hidePassword.value = !controller.hidePassword.value;
                 },
-                color: const Color(0xFF652981),
+                color:  AppColors.themeAppColor,
                 icon: controller.hidePassword.value == false ? const Icon(Icons.visibility) : const Icon(Icons.visibility_off_outlined)),
           ),
           TextFieldWidget(
@@ -59,7 +60,7 @@ class PasswordWidget extends GetWidget<SignupController> {
                 onPressed: () {
                   controller.hideConfirmPassword.value = !controller.hideConfirmPassword.value;
                 },
-                color: const Color(0xFF652981),
+                color:  AppColors.themeAppColor,
                 icon: controller.hideConfirmPassword.value == false ? const Icon(Icons.visibility) : const Icon(Icons.visibility_off_outlined)),
           ),
           const SizedBox(
@@ -73,7 +74,7 @@ class PasswordWidget extends GetWidget<SignupController> {
             child: Container(
               width: Get.width,
               decoration: BoxDecoration(
-                color: const Color(0xFF652981),
+                color:  AppColors.themeAppColor,
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Padding(

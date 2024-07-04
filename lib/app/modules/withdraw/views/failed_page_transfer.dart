@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:paystation/app/modules/global_widgets/block_button_widget.dart';
 import 'package:paystation/app/modules/withdraw/controllers/withdraw_controller.dart';
-import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
 
 
 class MBankingFailedView extends GetView<WithdrawController> {
@@ -18,7 +18,7 @@ class MBankingFailedView extends GetView<WithdrawController> {
         preferredSize: Size(65, 65),
         child: AppBar(
           automaticallyImplyLeading: false,
-          backgroundColor: Color(0xFF652981),
+          backgroundColor: AppColors.themeAppColor,
           centerTitle: true,
           title: Text('Withdraw'.tr),
 
@@ -60,7 +60,7 @@ class MBankingFailedView extends GetView<WithdrawController> {
                   //     child: Text(
                   //       'Your application has been accepted, please wait..'.tr,
                   //       style:
-                  //           TextStyle(fontSize: 24, color: Color(0xFF652981)),
+                  //           TextStyle(fontSize: 24, color: AppColors.themeAppColor),
                   //     ),
                   //   ),
                   // ),
@@ -116,7 +116,7 @@ class MBankingFailedView extends GetView<WithdrawController> {
 
                       // controller.amountFocusFocus.requestFocus();
                     },
-                    color: Color(0xFF652981),
+                    color: AppColors.themeAppColor,
                     text: Text(
                       "BACK".tr,
                       style: TextStyle(

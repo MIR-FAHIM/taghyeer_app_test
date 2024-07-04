@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:paystation/app/modules/withdraw/controllers/withdraw_controller.dart';
+import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';
 
 class BankSelectWidget extends GetWidget<WithdrawController> {
@@ -25,14 +26,14 @@ class BankSelectWidget extends GetWidget<WithdrawController> {
                     height: _size.width * .2,
                     decoration: Ui.getBoxDecoration(
                       radius: 5,
-                      color: controller.selectedIndex.value == 0 ? Color(0xFF652981) : Colors.white,
+                      color: controller.selectedIndex.value == 0 ? AppColors.themeAppColor : Colors.white,
                     ),
                     child: Center(
                       child: Padding(
                         padding: const EdgeInsets.all(8.0),
                         child: Text(
                           'Bank',
-                          style: TextStyle(color: controller.selectedIndex.value == 0 ? Colors.white : Color(0xFF652981)),
+                          style: TextStyle(color: controller.selectedIndex.value == 0 ? Colors.white : AppColors.themeAppColor),
                         ),
                       ),
                     ),
@@ -47,7 +48,7 @@ class BankSelectWidget extends GetWidget<WithdrawController> {
                     height: _size.width * .2,
                     decoration: Ui.getBoxDecoration(
                       radius: 5,
-                      color: controller.selectedIndex.value == 1 ? Color(0xFF652981) : Colors.white,
+                      color: controller.selectedIndex.value == 1 ? AppColors.themeAppColor : Colors.white,
                     ),
                     child: Center(
                       child: Padding(
@@ -55,7 +56,7 @@ class BankSelectWidget extends GetWidget<WithdrawController> {
                         child: Text(
                           'Mobile Banking',
                           style: TextStyle(
-                            color: controller.selectedIndex.value == 1 ? Colors.white : Color(0xFF652981),
+                            color: controller.selectedIndex.value == 1 ? Colors.white : AppColors.themeAppColor,
                           ),
                         ),
                       ),

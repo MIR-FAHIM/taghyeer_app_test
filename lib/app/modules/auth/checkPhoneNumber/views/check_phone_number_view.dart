@@ -6,6 +6,7 @@ import 'package:get_storage/get_storage.dart';
 import 'package:paystation/app/models/icon_model.dart';
 import 'package:paystation/app/modules/global_widgets/block_button_widget.dart';
 import 'package:paystation/app/modules/global_widgets/text_field_widget.dart';
+import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/custom_data.dart';
 import 'package:paystation/common/ui.dart';
 import 'package:paystation/service/sharedpref_service.dart';
@@ -36,19 +37,44 @@ class CheckPhoneNumberView extends GetView<CheckPhoneNumberController> {
                   child: SingleChildScrollView(
                     child: Column(
                       children: [
+
                         const SizedBox(
-                          height: 50,
+                          height: 70,
                         ),
-                        Center(
-                          child: SizedBox(
-                            height: Get.size.width * .5,
-                            width: Get.size.width * .6,
-                            child: const Image(
-                              image: AssetImage('assets/Logow.png'),
-                              color: Color(0xFF652981),
+                        Stack(
+                          children: [
+                            Center(
+                              child: SizedBox(
+                                height: Get.size.width * .3,
+                                width: Get.size.width * .5,
+                                child:  Image(
+                                  image: AssetImage('assets/Logow.png'),
+                                  color: AppColors.themeAppColor,
+                                ),
+                              ),
+
+
+
                             ),
-                          ),
+                            Positioned(
+                              top: 90,
+                              left: 220,
+                              right: 10,
+                              bottom: 10,
+                              child:   Text(
+                                'Merchant'.tr,
+                                style:  TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 18,
+                                  color: AppColors.primaryColor,
+                                ),
+                                textAlign: TextAlign.start,
+                              ),
+                            )
+                          ],
                         ),
+                        SizedBox(height: 50,),
+
                         Padding(
                           padding: const EdgeInsets.all(
                             10.0,
@@ -115,7 +141,7 @@ class CheckPhoneNumberView extends GetView<CheckPhoneNumberController> {
                         //     color: Colors.white,
                         //     borderRadius: BorderRadius.all(Radius.circular(10)),
                         //     boxShadow: [
-                        //       BoxShadow(color: Color(0xFF652981).withOpacity(0.2), blurRadius: 2, offset: Offset(0, 2)),
+                        //       BoxShadow(color: AppColors.themeAppColor.withOpacity(0.2), blurRadius: 2, offset: Offset(0, 2)),
                         //     ],
                         //     //   border: Border.all(color: Get.theme.focusColor.withOpacity(0.05))
                         //   ),
@@ -156,7 +182,7 @@ class CheckPhoneNumberView extends GetView<CheckPhoneNumberController> {
                         //                 style: Get.textTheme.bodyText2,
                         //                 // obscureText: false,
                         //                 //textAlign: TextAlign.start,
-                        //                 cursorColor: Color(0xFF652981),
+                        //                 cursorColor: AppColors.themeAppColor,
                         //                 decoration: Ui.getInputDecoration(
                         //                   hintText: '',
                         //                   iconData: CupertinoIcons.device_phone_portrait,
@@ -243,14 +269,8 @@ class CheckPhoneNumberView extends GetView<CheckPhoneNumberController> {
     );
   }
   launchURL() async {
-
-
     final String googleMapslocationUrl = "https://shl.com.bd/terms-and-conditions.php";
-
-
-
     final String encodedURl = Uri.encodeFull(googleMapslocationUrl);
-
     if (await canLaunch(encodedURl)) {
       await launch(encodedURl);
     } else {

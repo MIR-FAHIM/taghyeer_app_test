@@ -17,7 +17,7 @@ class TransactionChargeView extends GetView<TransactionChargeController> {
       appBar: PreferredSize(
         preferredSize: const Size(65, 65),
         child: AppBar(
-          backgroundColor: const Color(0xFF652981),
+          backgroundColor:  AppColors.themeAppColor,
           centerTitle: true,
           title: Text('Transaction Verify'.tr),
           elevation: 0,

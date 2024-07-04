@@ -10,6 +10,7 @@ import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:paystation/app/modules/global_widgets/drop_down_search_widget.dart';
 import 'package:paystation/app/services/auth_service.dart';
+import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';
 
 import '../controllers/account_setting_controller.dart';
@@ -23,7 +24,7 @@ class AccountSettingView extends GetView<AccountSettingController> {
       appBar: PreferredSize(
         preferredSize: const Size(65, 65),
         child: AppBar(
-          backgroundColor: const Color(0xFF652981),
+          backgroundColor:  AppColors.themeAppColor,
           automaticallyImplyLeading: false,
           centerTitle: true,
           title: Text('Merchant Profile'.tr),
@@ -57,7 +58,7 @@ class AccountSettingView extends GetView<AccountSettingController> {
                             borderRadius: BorderRadius.circular(100),
                             border: Border.all(
                               width: 2,
-                              color: const Color(0xFF652981),
+                              color: AppColors.themeAppColor,
                             ),
                           ),
                           child: Get.find<AuthService>()
@@ -83,13 +84,13 @@ class AccountSettingView extends GetView<AccountSettingController> {
                             placeholder: (context, url) => const Padding(
                               padding: EdgeInsets.all(5.0),
                               child: Image(
-                                image: AssetImage('assets/images/transaction.png'),
+                                image: AssetImage('assets/icons/user.png'),
                               ),
                             ),
                             errorWidget: (context, url, error) => const Padding(
                               padding: EdgeInsets.all(5.0),
                               child: Image(
-                                image: AssetImage('assets/images/transaction.png'),
+                                image: AssetImage('assets/icons/user.png'),
                               ),
                             ),
                           )
@@ -100,8 +101,6 @@ class AccountSettingView extends GetView<AccountSettingController> {
                                     child: Center(child: Text("Add Logo",style: TextStyle(fontWeight: FontWeight.bold),))
                                   ),
                                 )
-
-
                           ),
                       Get.find<AuthService>()
                           .currentUser
@@ -125,7 +124,7 @@ class AccountSettingView extends GetView<AccountSettingController> {
                     borderRadius: BorderRadius.circular(10),
                     boxShadow: [
                       BoxShadow(
-                          color: const Color(0xFF652981).withOpacity(0.2),
+                          color:  AppColors.themeAppColor.withOpacity(0.2),
                           blurRadius: 2,
                           offset: const Offset(0, 2)),
                     ],
@@ -137,13 +136,73 @@ class AccountSettingView extends GetView<AccountSettingController> {
 
                     initialValue: Get.find<AuthService>()
                             .currentUser
-                            .value
-                            .customerName ??
+                            .value.outletName??
                         '',
                     readOnly: true,
                     obscureText: false,
                     textAlign: TextAlign.start,
-                    cursorColor: const Color(0xFF652981),
+                    cursorColor: AppColors.themeAppColor,
+                    onChanged: (input) {
+                      controller.name.value = input;
+                    },
+
+
+                    decoration: InputDecoration(
+                      hintText: "Store Name".tr,
+                      prefixIcon: Container(
+                        height: 20,
+                        width: 20,
+                        decoration: BoxDecoration(
+                          color: Colors.grey.withOpacity(0.3),
+                          borderRadius: BorderRadius.circular(25),
+                        ),
+                        child: Center(
+                          child: Image.asset(
+                            'assets/images/user.png',
+                            height: 25,
+                            width: 25,
+                            color:  AppColors.themeAppColor,
+                          ),
+                        ),
+                      ).marginAll(5),
+                      contentPadding: const EdgeInsets.all(0),
+                      focusColor:  AppColors.themeAppColor,
+                      border:
+                          const OutlineInputBorder(borderSide: BorderSide.none),
+                      focusedBorder:
+                          const OutlineInputBorder(borderSide: BorderSide.none),
+                      enabledBorder:
+                          const OutlineInputBorder(borderSide: BorderSide.none),
+                    ),
+                  ),
+                ),
+                Container(
+                  padding: const EdgeInsets.only(left: 10, right: 20),
+                  margin: const EdgeInsets.only(
+                      left: 15, right: 15, top: 15, bottom: 10),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(10),
+                    boxShadow: [
+                      BoxShadow(
+                          color:  AppColors.themeAppColor.withOpacity(0.2),
+                          blurRadius: 2,
+                          offset: const Offset(0, 2)),
+                    ],
+                  ),
+                  child: TextFormField(
+                    //controller: controller.descController,
+                    keyboardType: TextInputType.text,
+                    style: Get.textTheme.bodyText2,
+
+                    initialValue: Get.find<AuthService>()
+                        .currentUser
+                        .value.customerName??
+                        '',
+                    readOnly: true,
+                    obscureText: false,
+                    textAlign: TextAlign.start,
+                    cursorColor: AppColors.themeAppColor,
                     onChanged: (input) {
                       controller.name.value = input;
                     },
@@ -161,18 +220,18 @@ class AccountSettingView extends GetView<AccountSettingController> {
                             'assets/images/user.png',
                             height: 25,
                             width: 25,
-                            color: const Color(0xFF652981),
+                            color:  AppColors.themeAppColor,
                           ),
                         ),
                       ).marginAll(5),
                       contentPadding: const EdgeInsets.all(0),
-                      focusColor: const Color(0xFF652981),
+                      focusColor:  AppColors.themeAppColor,
                       border:
-                          const OutlineInputBorder(borderSide: BorderSide.none),
+                      const OutlineInputBorder(borderSide: BorderSide.none),
                       focusedBorder:
-                          const OutlineInputBorder(borderSide: BorderSide.none),
+                      const OutlineInputBorder(borderSide: BorderSide.none),
                       enabledBorder:
-                          const OutlineInputBorder(borderSide: BorderSide.none),
+                      const OutlineInputBorder(borderSide: BorderSide.none),
                     ),
                   ),
                 ),
@@ -185,19 +244,23 @@ class AccountSettingView extends GetView<AccountSettingController> {
                     borderRadius: BorderRadius.circular(10),
                     boxShadow: [
                       BoxShadow(
-                          color: const Color(0xFF652981).withOpacity(0.2),
+                          color:  AppColors.themeAppColor.withOpacity(0.2),
                           blurRadius: 2,
                           offset: const Offset(0, 2)),
                     ],
                   ),
                   child: TextFormField(
+                    initialValue: "ID: ${Get.find<AuthService>()
+                        .currentUser
+                        .value.id.toString()}"??
+                        '',
                     //controller: controller.descController,
                     keyboardType: TextInputType.text,
                     style: Get.textTheme.bodyText2,
                     readOnly: true,
                     obscureText: false,
                     textAlign: TextAlign.start,
-                    cursorColor: const Color(0xFF652981),
+                    cursorColor:  AppColors.themeAppColor,
                     onChanged: (input) {
                       controller.id.value = input;
                     },
@@ -215,12 +278,12 @@ class AccountSettingView extends GetView<AccountSettingController> {
                             'assets/images/nid.png',
                             height: 25,
                             width: 25,
-                            color: const Color(0xFF652981),
+                            color:  AppColors.themeAppColor,
                           ),
                         ),
                       ).marginAll(5),
                       contentPadding: const EdgeInsets.all(0),
-                      focusColor: const Color(0xFF652981),
+                      focusColor:  AppColors.themeAppColor,
                       border:
                           const OutlineInputBorder(borderSide: BorderSide.none),
                       focusedBorder:
@@ -239,19 +302,21 @@ class AccountSettingView extends GetView<AccountSettingController> {
                     borderRadius: BorderRadius.circular(10),
                     boxShadow: [
                       BoxShadow(
-                          color: const Color(0xFF652981).withOpacity(0.2),
+                          color:  AppColors.themeAppColor.withOpacity(0.2),
                           blurRadius: 2,
                           offset: const Offset(0, 2)),
                     ],
                   ),
                   child: TextFormField(
+                    initialValue:
+                        'NO DATA',
                     //controller: controller.descController,
                     keyboardType: TextInputType.text,
                     readOnly: true,
                     style: Get.textTheme.bodyText2,
                     obscureText: false,
                     textAlign: TextAlign.start,
-                    cursorColor: const Color(0xFF652981),
+                    cursorColor:  AppColors.themeAppColor,
                     onChanged: (input) {
                       controller.email.value = input;
                     },
@@ -269,12 +334,12 @@ class AccountSettingView extends GetView<AccountSettingController> {
                             'assets/icons/email.png',
                             height: 25,
                             width: 25,
-                            color: const Color(0xFF652981),
+                            color:  AppColors.themeAppColor,
                           ),
                         ),
                       ).marginAll(5),
                       contentPadding: const EdgeInsets.all(0),
-                      focusColor: const Color(0xFF652981),
+                      focusColor:  AppColors.themeAppColor,
                       border:
                           const OutlineInputBorder(borderSide: BorderSide.none),
                       focusedBorder:
@@ -293,7 +358,7 @@ class AccountSettingView extends GetView<AccountSettingController> {
                     borderRadius: BorderRadius.circular(10),
                     boxShadow: [
                       BoxShadow(
-                          color: const Color(0xFF652981).withOpacity(0.2),
+                          color:  AppColors.themeAppColor.withOpacity(0.2),
                           blurRadius: 2,
                           offset: const Offset(0, 2)),
                     ],
@@ -310,7 +375,7 @@ class AccountSettingView extends GetView<AccountSettingController> {
                     obscureText: false,
                     readOnly: true,
                     textAlign: TextAlign.start,
-                    cursorColor: const Color(0xFF652981),
+                    cursorColor:  AppColors.themeAppColor,
                     onChanged: (input) {
                       controller.phone.value = input;
                     },
@@ -328,12 +393,12 @@ class AccountSettingView extends GetView<AccountSettingController> {
                             'assets/hotline/call.png',
                             height: 20,
                             width: 20,
-                            color: const Color(0xFF652981),
+                            color:  AppColors.themeAppColor,
                           ),
                         ),
                       ).marginAll(5),
                       contentPadding: const EdgeInsets.all(0),
-                      focusColor: const Color(0xFF652981),
+                      focusColor:  AppColors.themeAppColor,
                       border:
                           const OutlineInputBorder(borderSide: BorderSide.none),
                       focusedBorder:
@@ -347,10 +412,10 @@ class AccountSettingView extends GetView<AccountSettingController> {
                 //   padding: EdgeInsets.only(top: 20, bottom: 20, left: 20, right: 20),
                 //   margin: EdgeInsets.only(left: 15, right: 15, top: 10, bottom: 10),
                 //   decoration: BoxDecoration(
-                //     color: Color(0xFF652981),
+                //     color: AppColors.themeAppColor,
                 //     borderRadius: BorderRadius.circular(10),
                 //     boxShadow: [
-                //       BoxShadow(color: Color(0xFF652981).withOpacity(0.2), blurRadius: 2, offset: Offset(0, 2)),
+                //       BoxShadow(color: AppColors.themeAppColor.withOpacity(0.2), blurRadius: 2, offset: Offset(0, 2)),
                 //     ],
                 //   ),
                 //   child: Center(
@@ -368,7 +433,7 @@ class AccountSettingView extends GetView<AccountSettingController> {
                 //     color: Colors.white,
                 //     borderRadius: BorderRadius.circular(10),
                 //     boxShadow: [
-                //       BoxShadow(color: Color(0xFF652981).withOpacity(0.2), blurRadius: 2, offset: Offset(0, 2)),
+                //       BoxShadow(color: AppColors.themeAppColor.withOpacity(0.2), blurRadius: 2, offset: Offset(0, 2)),
                 //     ],
                 //   ),
                 //   child: DropdownSearch<String>(
@@ -398,12 +463,12 @@ class AccountSettingView extends GetView<AccountSettingController> {
                 //             'assets/images/map.png',
                 //             height: 20,
                 //             width: 20,
-                //             color: Color(0xFF652981),
+                //             color: AppColors.themeAppColor,
                 //           ),
                 //         ),
                 //       ).marginAll(5),
                 //       contentPadding: EdgeInsets.all(0),
-                //       focusColor: Color(0xFF652981),
+                //       focusColor: AppColors.themeAppColor,
                 //       border: OutlineInputBorder(borderSide: BorderSide.none),
                 //       focusedBorder: OutlineInputBorder(borderSide: BorderSide.none),
                 //       enabledBorder: OutlineInputBorder(borderSide: BorderSide.none),
@@ -417,7 +482,7 @@ class AccountSettingView extends GetView<AccountSettingController> {
                 //     color: Colors.white,
                 //     borderRadius: BorderRadius.circular(10),
                 //     boxShadow: [
-                //       BoxShadow(color: Color(0xFF652981).withOpacity(0.2), blurRadius: 2, offset: Offset(0, 2)),
+                //       BoxShadow(color: AppColors.themeAppColor.withOpacity(0.2), blurRadius: 2, offset: Offset(0, 2)),
                 //     ],
                 //   ),
                 //   child: DropdownSearch<String>(
@@ -447,12 +512,12 @@ class AccountSettingView extends GetView<AccountSettingController> {
                 //             'assets/images/map.png',
                 //             height: 20,
                 //             width: 20,
-                //             color: Color(0xFF652981),
+                //             color: AppColors.themeAppColor,
                 //           ),
                 //         ),
                 //       ).marginAll(5),
                 //       contentPadding: EdgeInsets.all(0),
-                //       focusColor: Color(0xFF652981),
+                //       focusColor: AppColors.themeAppColor,
                 //       border: OutlineInputBorder(borderSide: BorderSide.none),
                 //       focusedBorder: OutlineInputBorder(borderSide: BorderSide.none),
                 //       enabledBorder: OutlineInputBorder(borderSide: BorderSide.none),
@@ -466,7 +531,7 @@ class AccountSettingView extends GetView<AccountSettingController> {
                 //     color: Colors.white,
                 //     borderRadius: BorderRadius.circular(10),
                 //     boxShadow: [
-                //       BoxShadow(color: Color(0xFF652981).withOpacity(0.2), blurRadius: 2, offset: Offset(0, 2)),
+                //       BoxShadow(color: AppColors.themeAppColor.withOpacity(0.2), blurRadius: 2, offset: Offset(0, 2)),
                 //     ],
                 //   ),
                 //   child: DropdownSearch<String>(
@@ -496,12 +561,12 @@ class AccountSettingView extends GetView<AccountSettingController> {
                 //             'assets/images/map.png',
                 //             height: 20,
                 //             width: 20,
-                //             color: Color(0xFF652981),
+                //             color: AppColors.themeAppColor,
                 //           ),
                 //         ),
                 //       ).marginAll(5),
                 //       contentPadding: EdgeInsets.all(0),
-                //       focusColor: Color(0xFF652981),
+                //       focusColor: AppColors.themeAppColor,
                 //       border: OutlineInputBorder(borderSide: BorderSide.none),
                 //       focusedBorder: OutlineInputBorder(borderSide: BorderSide.none),
                 //       enabledBorder: OutlineInputBorder(borderSide: BorderSide.none),
@@ -515,7 +580,7 @@ class AccountSettingView extends GetView<AccountSettingController> {
                 //     color: Colors.white,
                 //     borderRadius: BorderRadius.circular(10),
                 //     boxShadow: [
-                //       BoxShadow(color: Color(0xFF652981).withOpacity(0.2), blurRadius: 2, offset: Offset(0, 2)),
+                //       BoxShadow(color: AppColors.themeAppColor.withOpacity(0.2), blurRadius: 2, offset: Offset(0, 2)),
                 //     ],
                 //   ),
                 //   child: DropdownSearch<String>(
@@ -544,12 +609,12 @@ class AccountSettingView extends GetView<AccountSettingController> {
                 //             'assets/images/map.png',
                 //             height: 20,
                 //             width: 20,
-                //             color: Color(0xFF652981),
+                //             color: AppColors.themeAppColor,
                 //           ),
                 //         ),
                 //       ).marginAll(5),
                 //       contentPadding: EdgeInsets.all(0),
-                //       focusColor: Color(0xFF652981),
+                //       focusColor: AppColors.themeAppColor,
                 //       border: OutlineInputBorder(borderSide: BorderSide.none),
                 //       focusedBorder: OutlineInputBorder(borderSide: BorderSide.none),
                 //       enabledBorder: OutlineInputBorder(borderSide: BorderSide.none),
@@ -566,16 +631,16 @@ class AccountSettingView extends GetView<AccountSettingController> {
                 //     validator: (input) {},
                 //     obscureText: false,
                 //     initialValue: '',
-                //     cursorColor: Color(0xFF652981),
+                //     cursorColor: AppColors.themeAppColor,
                 //     decoration: InputDecoration(
                 //       labelText: 'Word'.tr,
                 //       labelStyle: TextStyle(
-                //         color: Color(0xFF652981),
+                //         color: AppColors.themeAppColor,
                 //       ),
                 //       floatingLabelBehavior: FloatingLabelBehavior.always,
-                //       focusColor: Color(0xFF652981),
+                //       focusColor: AppColors.themeAppColor,
                 //       focusedBorder: OutlineInputBorder(
-                //         borderSide: const BorderSide(color: Color(0xFF652981), width: 2.0),
+                //         borderSide: const BorderSide(color: AppColors.themeAppColor, width: 2.0),
                 //         borderRadius: BorderRadius.circular(10.0),
                 //       ),
                 //       border: OutlineInputBorder(
@@ -585,7 +650,7 @@ class AccountSettingView extends GetView<AccountSettingController> {
                 //         borderSide: BorderSide(
                 //           width: 2,
                 //           // style: BorderStyle.solid,
-                //           color: Color(0xFF652981),
+                //           color: AppColors.themeAppColor,
                 //         ),
                 //       ),
                 //     ),
@@ -601,16 +666,16 @@ class AccountSettingView extends GetView<AccountSettingController> {
                 //     validator: (input) {},
                 //     obscureText: false,
                 //     initialValue: '',
-                //     cursorColor: Color(0xFF652981),
+                //     cursorColor: AppColors.themeAppColor,
                 //     decoration: InputDecoration(
                 //       labelText: 'Enter Permanent Address'.tr,
                 //       labelStyle: TextStyle(
-                //         color: Color(0xFF652981),
+                //         color: AppColors.themeAppColor,
                 //       ),
                 //       floatingLabelBehavior: FloatingLabelBehavior.always,
-                //       focusColor: Color(0xFF652981),
+                //       focusColor: AppColors.themeAppColor,
                 //       focusedBorder: OutlineInputBorder(
-                //         borderSide: const BorderSide(color: Color(0xFF652981), width: 2.0),
+                //         borderSide: const BorderSide(color: AppColors.themeAppColor, width: 2.0),
                 //         borderRadius: BorderRadius.circular(10.0),
                 //       ),
                 //       border: OutlineInputBorder(
@@ -620,7 +685,7 @@ class AccountSettingView extends GetView<AccountSettingController> {
                 //         borderSide: BorderSide(
                 //           width: 2,
                 //           // style: BorderStyle.solid,
-                //           color: Color(0xFF652981),
+                //           color: AppColors.themeAppColor,
                 //         ),
                 //       ),
                 //     ),
@@ -636,16 +701,16 @@ class AccountSettingView extends GetView<AccountSettingController> {
                 //     validator: (input) {},
                 //     obscureText: false,
                 //     initialValue: '',
-                //     cursorColor: Color(0xFF652981),
+                //     cursorColor: AppColors.themeAppColor,
                 //     decoration: InputDecoration(
                 //       labelText: 'Enter Present Address'.tr,
                 //       labelStyle: TextStyle(
-                //         color: Color(0xFF652981),
+                //         color: AppColors.themeAppColor,
                 //       ),
                 //       floatingLabelBehavior: FloatingLabelBehavior.always,
-                //       focusColor: Color(0xFF652981),
+                //       focusColor: AppColors.themeAppColor,
                 //       focusedBorder: OutlineInputBorder(
-                //         borderSide: const BorderSide(color: Color(0xFF652981), width: 2.0),
+                //         borderSide: const BorderSide(color: AppColors.themeAppColor, width: 2.0),
                 //         borderRadius: BorderRadius.circular(10.0),
                 //       ),
                 //       border: OutlineInputBorder(
@@ -655,7 +720,7 @@ class AccountSettingView extends GetView<AccountSettingController> {
                 //         borderSide: BorderSide(
                 //           width: 2,
                 //           // style: BorderStyle.solid,
-                //           color: Color(0xFF652981),
+                //           color: AppColors.themeAppColor,
                 //         ),
                 //       ),
                 //     ),
@@ -669,10 +734,10 @@ class AccountSettingView extends GetView<AccountSettingController> {
                 //     padding: EdgeInsets.only(top: 10, bottom: 15, left: 20, right: 20),
                 //     margin: EdgeInsets.only(left: 15, right: 15, top: 10, bottom: 10),
                 //     decoration: BoxDecoration(
-                //       color: Color(0xFF652981),
+                //       color: AppColors.themeAppColor,
                 //       borderRadius: BorderRadius.circular(10),
                 //       boxShadow: [
-                //         BoxShadow(color: Color(0xFF652981).withOpacity(0.2), blurRadius: 2, offset: Offset(0, 2)),
+                //         BoxShadow(color: AppColors.themeAppColor.withOpacity(0.2), blurRadius: 2, offset: Offset(0, 2)),
                 //       ],
                 //     ),
                 //     child: Center(

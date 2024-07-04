@@ -46,10 +46,10 @@ class AmountWidget extends StatelessWidget {
           // ),
           Container(
               width: 100,
-              decoration: const BoxDecoration(
+              decoration:  BoxDecoration(
                 border: Border(
                   bottom: BorderSide(
-                    color: Color(0xFF652981),
+                    color: AppColors.themeAppColor,
                     width: 1.0,
                   ),
                 ),
@@ -62,17 +62,17 @@ class AmountWidget extends StatelessWidget {
                     Expanded(
                       child: Text(
                         amount,
-                        style: const TextStyle(
+                        style:  TextStyle(
                           fontSize: 18,
-                          color: Color(0xFF652981),
+                          color: AppColors.themeAppColor,
                         ),
                         overflow: TextOverflow.ellipsis,
                         textAlign: TextAlign.center,
                       ),
                     ),
-                    const Icon(
+                     Icon(
                       Icons.arrow_forward_ios,
-                      color: Color(0xFF652981),
+                      color: AppColors.themeAppColor,
                       size: 16,
                     ),
                   ],
@@ -84,7 +84,7 @@ class AmountWidget extends StatelessWidget {
           //     text: amount,
           //     style: TextStyle(
           //       fontSize: 22,
-          //       color: Color(0xFF652981),
+          //       color: AppColors.themeAppColor,
           //       decoration: TextDecoration.underline,
           //     ),
           //     children: <TextSpan>[
@@ -92,7 +92,7 @@ class AmountWidget extends StatelessWidget {
           //           text: '>',
           //           style: TextStyle(
           //             decoration: TextDecoration.underline,
-          //             color: Color(0xFF652981),
+          //             color: AppColors.themeAppColor,
           //           )),
           //       // can add more TextSpans here...
           //     ],

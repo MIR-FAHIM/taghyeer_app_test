@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:paystation/app/modules/auth/signup/controllers/signup_controller.dart';
+import 'package:paystation/common/Color.dart';
 
 
 class TradeLVerificationWidget extends GetWidget<SignupController> {
@@ -22,7 +23,7 @@ class TradeLVerificationWidget extends GetWidget<SignupController> {
               color: Colors.white,
               borderRadius: BorderRadius.circular(10),
               boxShadow: [
-                BoxShadow(color: const Color(0xFF652981).withOpacity(0.2), blurRadius: 2, offset: const Offset(0, 2)),
+                BoxShadow(color:  AppColors.themeAppColor.withOpacity(0.2), blurRadius: 2, offset: const Offset(0, 2)),
               ],
               //   border: Border.all(color: Get.theme.focusColor.withOpacity(0.05))
             ),
@@ -67,7 +68,7 @@ class TradeLVerificationWidget extends GetWidget<SignupController> {
                                 bottom: 10,
                                 right: 80,
                                 child: Container(
-                                  decoration: BoxDecoration(color: const Color(0xFF652981), borderRadius: BorderRadius.circular(50)),
+                                  decoration: BoxDecoration(color:  AppColors.themeAppColor, borderRadius: BorderRadius.circular(50)),
                                   child: const Padding(
                                     padding: EdgeInsets.all(8.0),
                                     child: Icon(
@@ -90,7 +91,7 @@ class TradeLVerificationWidget extends GetWidget<SignupController> {
               color: Colors.white,
               borderRadius: BorderRadius.circular(10),
               boxShadow: [
-                BoxShadow(color: const Color(0xFF652981).withOpacity(0.2), blurRadius: 2, offset: const Offset(0, 2)),
+                BoxShadow(color:  AppColors.themeAppColor.withOpacity(0.2), blurRadius: 2, offset: const Offset(0, 2)),
               ],
               //   border: Border.all(color: Get.theme.focusColor.withOpacity(0.05))
             ),
@@ -146,7 +147,7 @@ class TradeLVerificationWidget extends GetWidget<SignupController> {
                                 bottom: 10,
                                 right: 80,
                                 child: Container(
-                                  decoration: BoxDecoration(color: const Color(0xFF652981), borderRadius: BorderRadius.circular(50)),
+                                  decoration: BoxDecoration(color:  AppColors.themeAppColor, borderRadius: BorderRadius.circular(50)),
                                   child: const Padding(
                                     padding: EdgeInsets.all(8.0),
                                     child: Icon(

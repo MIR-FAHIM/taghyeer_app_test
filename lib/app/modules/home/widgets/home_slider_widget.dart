@@ -38,7 +38,8 @@ class HomeSliderWidget extends GetWidget<HomeController> {
                   child: CachedNetworkImage(
                     height: _size.width * .3,
                     width: _size.width,
-                    imageUrl: controller.AdBanner[index].advertisementBanner ?? '',
+                   // imageUrl: controller.AdBanner[index].advertisementBanner ?? '',
+                    imageUrl:  'https://www.shutterstock.com/shutterstock/photos/2411668099/display_1500/stock-vector-product-banner-podium-platform-with-geometric-shapes-and-nature-background-paper-illustration-2411668099.jpg',
                     imageBuilder: (context, imageProvider) => Container(
                       decoration: BoxDecoration(
                         image: DecorationImage(

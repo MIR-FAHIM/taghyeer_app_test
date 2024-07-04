@@ -7,6 +7,7 @@ import 'package:paystation/app/modules/auth/forget_password_new/controllers/forg
 import 'package:paystation/app/modules/global_widgets/block_button_widget.dart';
 
 import 'package:paystation/app/modules/global_widgets/text_field_widget.dart';
+import 'package:paystation/common/Color.dart';
 
 class ForgetPasswordView extends GetView<ForgetPasswordController> {
   @override
@@ -16,7 +17,7 @@ class ForgetPasswordView extends GetView<ForgetPasswordController> {
         appBar: PreferredSize(
           preferredSize: Size(65, 65),
           child: AppBar(
-            backgroundColor: Color(0xFF652981),
+            backgroundColor: AppColors.themeAppColor,
             centerTitle: true,
             title: Text(
               'Change Password'.tr,
@@ -64,7 +65,7 @@ class ForgetPasswordView extends GetView<ForgetPasswordController> {
                   //           ? Icons.visibility_outlined
                   //           : Icons.visibility_off_outlined,
                   //       color: !controller.hideOldPin.value
-                  //           ? Color(0xFF652981)
+                  //           ? AppColors.themeAppColor
                   //           : Colors.grey,
                   //     ),
                   //   ),
@@ -115,7 +116,7 @@ class ForgetPasswordView extends GetView<ForgetPasswordController> {
                             ? Icons.visibility_outlined
                             : Icons.visibility_off_outlined,
                         color: !controller.hideNewPIN.value
-                            ? Color(0xFF652981)
+                            ? AppColors.themeAppColor
                             : Colors.grey,
                       ),
                     ),
@@ -145,7 +146,7 @@ class ForgetPasswordView extends GetView<ForgetPasswordController> {
                             ? Icons.visibility_outlined
                             : Icons.visibility_off_outlined,
                         color: !controller.hideConfirmPIN.value
-                            ? Color(0xFF652981)
+                            ? AppColors.themeAppColor
                             : Colors.grey,
                       ),
                     ),
@@ -162,7 +163,7 @@ class ForgetPasswordView extends GetView<ForgetPasswordController> {
                         // Get.offAndToNamed(Routes.CHECK_PHONE_NUMBER);
                       }
                     },
-                    color: Color(0xFF652981),
+                    color: AppColors.themeAppColor,
                     text: Text(
                       "Register".tr,
                       style: Get.textTheme.headline6!

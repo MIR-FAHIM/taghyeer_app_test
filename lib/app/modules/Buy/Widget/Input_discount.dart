@@ -121,7 +121,7 @@ class InputDiscount extends StatelessWidget {
                         width: 120,
                         height: _size.width * .10,
                         decoration: Ui.getBoxDecoration(
-                            color: Color(0xFF652981), radius: 10),
+                            color: AppColors.themeAppColor, radius: 10),
                         child: Padding(
                           padding: const EdgeInsets.all(10.0),
                           child: Center(

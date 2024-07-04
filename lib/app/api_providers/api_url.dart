@@ -11,9 +11,7 @@ class ApiClient {
   static const String otpSend = '${baseUrl}api/appapi/sendOTP';
   static const String verifyOTP = '${baseUrl}api/appapi/OTPVerify';
   static const String verifyOTPwithNID = '${baseUrl}api/appapi/check-otp-nid-dob';
-
   static const String businessType = '${baseUrl}api/appapi/businessType';
-
   static const String operators = '${baseUrl}api/appapi/operator-list';
   //emi
   static const String emiBankList = '${baseUrl}api/appapi/emi/bank-list';
@@ -23,26 +21,14 @@ class ApiClient {
   static const String calculateEmi = '${baseUrl}api/appapi/emi/calculate';
   static const String calculatorEMI = 'https://merchant.paystation.com.bd/api/appapi/getGatewayChargeAmount';
   static const String emiPayLink = '${baseUrl}api/appapi/emi/payment-link';
-
-
-  // static const String nidVerification =
-  //     'https://api.porichoybd.com/api/Kyc/test-nid-person-values';
-
-  // static const String nidVerification =
-  // 'https://api.porichoybd.com/api/Kyc/test-nid-person-values';
-
+  static const String newEmiPayLink = 'http://merchant.paystation.com.bd/api/appapi/emi-payment-link/save';
   static const String balanceCheck = '${baseUrl}api/appapi/customer-balance-check';
-
   static const String recharge = '${baseUrl}api/appapi/recharge';
-
   static const String hotline = '${baseUrl}api/appapi/hotline-information';
-
   static const String packages = '${baseUrl}api/appapi/offer-list-post';
   static const String advertisementBanner = '${baseUrl}api/appapi/advertise-images';
-
   static const String rechargeReport = '${baseUrl}api/appapi/reschargeHistory';
-
-  // static const String paymentCollectionHistory = 'https://shl.com.bd/api/appapi/payment-collection-history';
+  static const String detailsPgwReportUrl = '${baseUrl}api/appapi/trx-history';
 
   static const String amountOffer = '${baseUrl}api/appapi/offer-list-all/';
   static const String cashbackOffer = '${baseUrl}api/appapi/cashback-offer';
@@ -63,14 +49,11 @@ class ApiClient {
   static const String paymentCollectionHistory = '${baseUrl}api/appapi/payment-collection-history';
 
   static const String dashboardData = '${baseUrl}api/appapi/dashboard-information';
-
   static const String bankList = '${baseUrl}api/appapi/bank-list/';
-
   static const String bankInfoSave = '${baseUrl}api/appapi/save-bank-information';
   static const String updateBankInfo = '${baseUrl}api/appapi/update-bank-information';
   static const String deleteBankInfo = '${baseUrl}api/appapi/delete-bank-information';
   static const String uploadOrgImage = '${baseUrl}api/appapi/upload-org-image';
-
   static const String getBankInformation = '${baseUrl}api/appapi/get-bank-information';
 
   static const String withdrawMoneyApi = '${baseUrl}api/appapi/withdraw-request';

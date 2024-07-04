@@ -1,7 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';
 
 import '../controllers/signup_controller.dart';
@@ -35,24 +35,23 @@ class SignupView extends GetView<SignupController> {
                   children: [
                     Container(
                       height: 300,
-                      decoration: const BoxDecoration(
-                          image: DecorationImage(
-                        image: AssetImage('assets/login.png'),
-                        fit: BoxFit.fill,
-                      )),
+
                     ),
-                    const Positioned(
+                     Positioned(
                         top: 70,
                         left: 80,
                         right: 80,
-                        child: Image(
-                          color: Colors.white,
-                          image: AssetImage('assets/Logow.png'),
+                        child: Container(
+                          height: Get.height*.1,
+                          child: Image(
+                            color: AppColors.themeAppColor,
+                            image: AssetImage('assets/Logow.png'),
+                          ),
                         ))
                   ],
                 )),
             Positioned(
-                top: 180,
+                top: 150,
                 left: 0,
                 right: 0,
                 bottom: 0,
@@ -82,8 +81,8 @@ class SignupView extends GetView<SignupController> {
                                       controller.currentIndex.value == 5
                                           ? 'Create PayPlus Password'.tr
                                           : 'SignUp to PayPlus'.tr,
-                                      style: const TextStyle(
-                                        color: Color(0xFF652981),
+                                      style:  TextStyle(
+                                        color: AppColors.themeAppColor,
                                         fontSize: 22,
                                       ),
                                       textAlign: TextAlign.center,
@@ -135,7 +134,7 @@ class SignupView extends GetView<SignupController> {
                                         radius: 30,
                                         icon: Icons.arrow_back,
                                         iconColor: Colors.white,
-                                        color: const Color(0xFF652981),
+                                        color:  AppColors.themeAppColor,
                                         press: () {
                                           if (controller.currentIndex.value >
                                               0) {
@@ -149,7 +148,7 @@ class SignupView extends GetView<SignupController> {
                                     radius: 30,
                                     icon: Icons.arrow_forward,
                                     iconColor: Colors.white,
-                                    color: const Color(0xFF652981),
+                                    color:  AppColors.themeAppColor,
                                     press: () {
                                       print(
                                           'Service Fee : ${controller.userData.value.service_fee_type}');
@@ -274,10 +273,7 @@ class SignupView extends GetView<SignupController> {
                                             2) {
                                           if (controller.userData.value
                                                       .trade_license !=
-                                                  null &&
-                                              controller.userData.value
-                                                      .trade_license2 !=
-                                                  null) {
+                                                  null ) {
                                             controller.currentIndex.value++;
                                           } else {
                                             Get.showSnackbar(Ui.ErrorSnackBar(

@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:paystation/app/modules/recharge/controllers/recharge_controller.dart';
+import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';
 
 class AddNumberWidget extends GetWidget<RechargeController> {
@@ -19,7 +20,7 @@ class AddNumberWidget extends GetWidget<RechargeController> {
             child: ClipRRect(
               borderRadius: BorderRadius.circular(5.0),
               child: TextFormField(
-                cursorColor: Color(0xFF652981),
+                cursorColor: AppColors.themeAppColor,
 
                 decoration: InputDecoration(
                   filled: true,
@@ -36,7 +37,7 @@ class AddNumberWidget extends GetWidget<RechargeController> {
                   ),
                   prefixIconConstraints: BoxConstraints.expand(width: 30, height: 30),
                   // floatingLabelBehavior: FloatingLabelBehavior.never,
-                  focusColor: Color(0xFF652981),
+                  focusColor: AppColors.themeAppColor,
                 ),
                 keyboardType: TextInputType.phone,
                 // validator: (String? value) {
@@ -56,7 +57,7 @@ class AddNumberWidget extends GetWidget<RechargeController> {
             // Down Arrow Icon
             icon: Icon(
               Icons.keyboard_arrow_down,
-              color: Color(0xFF652981),
+              color: AppColors.themeAppColor,
             ),
             borderRadius: BorderRadius.circular(5),
 
@@ -86,7 +87,7 @@ class AddNumberWidget extends GetWidget<RechargeController> {
             child: ClipRRect(
               borderRadius: BorderRadius.circular(5.0),
               child: TextFormField(
-                cursorColor: Color(0xFF652981),
+                cursorColor: AppColors.themeAppColor,
 
                 decoration: InputDecoration(
                   filled: true,
@@ -94,7 +95,7 @@ class AddNumberWidget extends GetWidget<RechargeController> {
                   border: InputBorder.none,
                   hintText: 'Amount'.tr,
                   hintStyle: TextStyle(color: Get.theme.hintColor, fontSize: 15),
-                  focusColor: Color(0xFF652981),
+                  focusColor: AppColors.themeAppColor,
                 ),
                 keyboardType: TextInputType.phone,
                 // validator: (String? value) {

@@ -21,7 +21,7 @@ class InternetPackageWidget extends GetWidget<RechargeController> {
               onTap: () {
                 controller.cashBackAmount.value = '';
                 controller.cashBackPackageName.value = '';
-                controller.amountController.text = controller.internetPackage[index].offerAmount!.toString();
+                controller.amountController.value.text = controller.internetPackage[index].offerAmount!.toString();
                 controller.amountOffer.value = controller.internetPackage[index];
                 controller.getCommission();
                 // if (controller.rechargeNumber.value.length == 11) {
@@ -103,7 +103,7 @@ class InternetPackageWidget extends GetWidget<RechargeController> {
                                       ),
                                       Icon(
                                         Icons.arrow_forward_ios,
-                                        color: Color(0xFF652981),
+                                        color: AppColors.themeAppColor,
                                         size: 14,
                                       ),
                                     ],

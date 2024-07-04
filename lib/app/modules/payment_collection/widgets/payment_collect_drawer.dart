@@ -4,7 +4,7 @@ import 'package:get/get.dart';
 import 'package:paystation/app/modules/global_widgets/drawer_link_widget.dart';
 import 'package:paystation/app/modules/payment_collection/views/payment_history_view.dart';
 
-import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
 
 class PaymentCollectionDrawer extends StatelessWidget {
   final _size = Get.size;
@@ -19,7 +19,7 @@ class PaymentCollectionDrawer extends StatelessWidget {
               'Pay Station'.tr,
               style: TextStyle(
                 fontSize: 35,
-                color: Color(0xFF652981),
+                color: AppColors.themeAppColor,
               ),
             ),
           )),

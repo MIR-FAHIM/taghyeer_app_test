@@ -59,7 +59,30 @@ class RechargeRepository extends RechargeRepositoryInterface {
     print('recharge number: ${response}');
     return List.from(response.map((item) => PackageModel.fromJson(item)));
   }
-
+  Future getPaymentCollectionUrl(
+      {String? amount,
+        String? name,
+        String? phone,
+        String? email,
+        String? desc,
+        String? charge,
+        String? service,
+        String? type}) async {
+    String token = Get.find<AuthService>().currentUser.value.token!;
+    print(token);
+    Map paymentCollectionData = {'amount': amount,
+      'cust_name': name, 'cust_phone': phone,
+      'cust_email': email, 'description': desc,
+      'pay_with_charge': charge,
+      "payment_type" : "payment_collection",
+      "service":service,
+      "remark": "User"};
+    var headers = {'token': token};
+    APIManager _manager = APIManager();
+    final response = await _manager.postAPICallWithHeader("${ApiClient.paymentCollectionUrl}?remark=User", paymentCollectionData, headers);
+    print('payment collection url: ${response}');
+    return response;
+  }
   @override
   Future<RechargeReportModel> getRechargeReports() async {
     String token = Get.find<AuthService>().currentUser.value.token!;

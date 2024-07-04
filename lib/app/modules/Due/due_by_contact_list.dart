@@ -19,7 +19,7 @@ class DueByContact extends StatelessWidget {
       appBar: PreferredSize(
         preferredSize: Size(65, 65),
         child: AppBar(
-          backgroundColor: Color(0xFF652981),
+          backgroundColor: AppColors.themeAppColor,
           centerTitle: true,
           title: Text('Payment Method'.tr),
           elevation: 0,
@@ -175,7 +175,7 @@ class DueByContact extends StatelessWidget {
                             'assets/collection/2.png',
                             height: 25,
                             width: 25,
-                            color: Color(0xFF652981),
+                            color: AppColors.themeAppColor,
                           ),
                           SizedBox(
                             width: 5,
@@ -259,7 +259,7 @@ class DueByContact extends StatelessWidget {
                                       'assets/icons/right_double_arrow.png',
                                       height: 8,
                                       width: 8,
-                                      color: Color(0xFF652981),
+                                      color: AppColors.themeAppColor,
                                     ),
                                   ],
                                 ),
@@ -317,7 +317,7 @@ class DueByContact extends StatelessWidget {
                                       'assets/icons/right_double_arrow.png',
                                       height: 8,
                                       width: 8,
-                                      color: Color(0xFF652981),
+                                      color: AppColors.themeAppColor,
                                     ),
                                   ],
                                 ),
@@ -358,7 +358,7 @@ class DueByContact extends StatelessWidget {
                             'assets/icons/right_arrow.png',
                             height: 15,
                             width: 15,
-                            color: Color(0xFF652981),
+                            color: AppColors.themeAppColor,
                           ),
                         ],
                       ),
@@ -390,7 +390,7 @@ class DueByContact extends StatelessWidget {
                   width: _size.width,
                   height: _size.width * .1,
                   decoration:
-                      Ui.getBoxDecoration(color: Color(0xFF652981), radius: 10),
+                      Ui.getBoxDecoration(color: AppColors.themeAppColor, radius: 10),
                   child: Padding(
                     padding: const EdgeInsets.all(10.0),
                     child: Center(

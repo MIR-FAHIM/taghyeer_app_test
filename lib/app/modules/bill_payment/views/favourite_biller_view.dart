@@ -4,7 +4,7 @@ import 'package:get/get.dart';
 import 'package:paystation/app/modules/bill_payment/controllers/bill_form_controller.dart';
 import 'package:paystation/app/modules/bill_payment/views/Water/khulna_wasa_form_view.dart';
 import 'package:paystation/app/modules/bill_payment/views/Water/rajshahi_wasa_form_view.dart';
-import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';
 
@@ -36,7 +36,7 @@ class FavouriteBillerView extends GetView<BillFormController> {
 
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Color(0xFF652981),
+        backgroundColor: AppColors.themeAppColor,
         title: Text('Favourite Biller'.tr),
         centerTitle: true,
         leading: IconButton(
@@ -297,7 +297,7 @@ class FavouriteBillerView extends GetView<BillFormController> {
                                   'Back To Home'.tr,
                                   style: TextStyle(
                                     fontSize: 14,
-                                    color: Color(0xFF652981),
+                                    color: AppColors.themeAppColor,
                                   ),
                                 )),
                           ],

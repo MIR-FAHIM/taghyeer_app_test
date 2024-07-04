@@ -4,7 +4,7 @@ import 'package:paystation/app/modules/Due/customer_wise_due_list.dart';
 
 import 'package:flutter/cupertino.dart';
 import 'package:paystation/app/modules/Due/one_month_due_report.dart';
-import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
 
 import 'package:paystation/common/Color.dart';
 
@@ -61,7 +61,7 @@ class _DueDashBoardState extends State<DueDashBoard>
         appBar: PreferredSize(
           preferredSize: Size(65, 65),
           child: AppBar(
-            backgroundColor: Color(0xFF652981),
+            backgroundColor: AppColors.themeAppColor,
             centerTitle: true,
             title: Text('Transactions'.tr),
             elevation: 0,
@@ -698,7 +698,7 @@ class _DueDashBoardState extends State<DueDashBoard>
                       //                               Icon(
                       //                                 Icons.arrow_forward,
                       //                                 size: 25,
-                      //                                 color: Color(0xFF652981),
+                      //                                 color: AppColors.themeAppColor,
                       //                               ),
                       //                             ],
                       //                           )
@@ -759,7 +759,7 @@ class _DueDashBoardState extends State<DueDashBoard>
                       //                               Icon(
                       //                                 Icons.arrow_forward,
                       //                                 size: 25,
-                      //                                 color: Color(0xFF652981),
+                      //                                 color: AppColors.themeAppColor,
                       //                               ),
                       //                             ],
                       //                           )
@@ -817,7 +817,7 @@ class _DueDashBoardState extends State<DueDashBoard>
                       //                               Icon(
                       //                                 Icons.arrow_forward,
                       //                                 size: 25,
-                      //                                 color: Color(0xFF652981),
+                      //                                 color: AppColors.themeAppColor,
                       //                               ),
                       //                             ],
                       //                           )
@@ -875,7 +875,7 @@ class _DueDashBoardState extends State<DueDashBoard>
                       //                               Icon(
                       //                                 Icons.arrow_forward,
                       //                                 size: 25,
-                      //                                 color: Color(0xFF652981),
+                      //                                 color: AppColors.themeAppColor,
                       //                               ),
                       //                             ],
                       //                           )

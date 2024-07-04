@@ -9,6 +9,7 @@ import 'package:paystation/app/modules/bill_payment/views/Water/Rajshahi_wasa_bi
 import 'package:paystation/app/modules/global_widgets/block_button_widget.dart';
 import 'package:paystation/app/modules/global_widgets/text_field_widget.dart';
 import 'package:paystation/app/services/auth_service.dart';
+import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';
 
 class RajshahiWasaFormView extends StatefulWidget {
@@ -52,7 +53,7 @@ class _RajshahiWasaFormViewState extends State<RajshahiWasaFormView> {
         appBar: PreferredSize(
           preferredSize: Size(65, 65),
           child: AppBar(
-            backgroundColor: Color(0xFF652981),
+            backgroundColor: AppColors.themeAppColor,
             centerTitle: true,
             title: Text(_title),
             elevation: 0,
@@ -82,7 +83,7 @@ class _RajshahiWasaFormViewState extends State<RajshahiWasaFormView> {
                       _title,
                       style: TextStyle(
                         fontSize: 18,
-                        color: Color(0xFF652981),
+                        color: AppColors.themeAppColor,
                       ),
                     ),
                   ),
@@ -257,7 +258,7 @@ class _RajshahiWasaFormViewState extends State<RajshahiWasaFormView> {
                                       title: 'Failed'.tr))
                               });
                     },
-                    color: Color(0xFF652981),
+                    color: AppColors.themeAppColor,
                     text: Text(
                       "SHOW BILL".tr,
                       style: TextStyle(color: Colors.white, fontSize: 16),
