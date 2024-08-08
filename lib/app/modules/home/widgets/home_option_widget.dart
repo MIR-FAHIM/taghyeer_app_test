@@ -17,7 +17,7 @@ class HomeTopOptionWidget extends GetWidget<HomeController> {
     return Container(
         height: _size.width * .65,
         width: _size.width,
-        color: Colors.white,
+        color: AppColors.backgroundColor,
         child: GridView.count(
             physics: NeverScrollableScrollPhysics(),
             primary: false,

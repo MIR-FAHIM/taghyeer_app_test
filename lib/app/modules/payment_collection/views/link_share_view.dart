@@ -15,7 +15,7 @@ class ShareLinkPaymentCollectionView extends GetView<PaymentCollectionController
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor:AppColors.backgroundColor,
       appBar: PreferredSize(
         preferredSize: Size(65, 65),
         child: AppBar(

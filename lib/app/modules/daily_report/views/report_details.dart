@@ -24,7 +24,7 @@ class DetailReportView extends GetView<DailyReportController> {
         child: AppBar(
           backgroundColor: AppColors.themeAppColor,
           centerTitle: true,
-          title: Text('Daily & Period'.tr),
+          title: Text('Detail Report'.tr),
           elevation: 0,
           actions: [
             IconButton(
@@ -142,7 +142,8 @@ class DetailReportView extends GetView<DailyReportController> {
               height: 10,
             ),
             Obx(() {
-              if (controller.dailyReportLoaded.isTrue) {
+              if (controller.reportDetailTable
+                  .value.isNotEmpty) {
                 return Padding(
                   padding: const EdgeInsets.all(10.0),
                   child: Container(
@@ -154,12 +155,11 @@ class DetailReportView extends GetView<DailyReportController> {
                 );
               } else {
                 return SizedBox(
-                  height: size.width,
-                  width: size.width,
-                  child: Center(
-                    child: Ui.customLoader(),
-                  ),
-                );
+                    height: size.width,
+                    width: size.width,
+                    child: Center(
+                      child: Ui.noDataFound(),
+                    ));
               }
             })
           ],

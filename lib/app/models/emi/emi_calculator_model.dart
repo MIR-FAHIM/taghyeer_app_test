@@ -42,8 +42,8 @@ class Data {
   factory Data.fromJson(Map<String, dynamic> json) => Data(
     amountOne: json["amount_one"],
     totalPayableAmount: json["total_payable_amount"],
-    totalEmiCharge: json["total_emi_charge_two"].toString(),
-    totalPgCharge: json["total_pgw_charge"].toString(),
+    totalEmiCharge:json["total_emi_charge_two"] == null ? "0.0" : json["total_emi_charge_two"].toString(),
+    totalPgCharge:json["total_pgw_charge"] == null ?  "0.0" : json["total_pgw_charge"].toString(),
     emiRate: json["emi_rate"],
   );
 

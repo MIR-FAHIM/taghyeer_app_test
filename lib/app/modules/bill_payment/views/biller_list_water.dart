@@ -17,7 +17,7 @@ class WaterBillerList extends GetView {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.purple.shade50,
+      backgroundColor: AppColors.backgroundColor,
       appBar: PreferredSize(
         preferredSize: Size(65, 65),
         child: AppBar(

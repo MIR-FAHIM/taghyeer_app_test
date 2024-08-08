@@ -5,8 +5,9 @@ import 'package:get/get.dart';
 import 'package:paystation/app/modules/global_widgets/block_button_widget.dart';
 
 import 'package:paystation/app/modules/payment_collection/widgets/payment_collect_drawer.dart';
-import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
+import 'package:paystation/app/routes/app_pages.dart';
 import 'package:paystation/common/Color.dart';
+
 
 import 'package:paystation/common/ui.dart';
 
@@ -17,7 +18,7 @@ class PaymentCollectionView extends GetView<PaymentCollectionController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.backgroundColor,
       endDrawer: PaymentCollectionDrawer(),
       appBar: PreferredSize(
         preferredSize: const Size(65, 65),

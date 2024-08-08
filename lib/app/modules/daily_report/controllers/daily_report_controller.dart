@@ -85,6 +85,7 @@ class DailyReportController extends GetxController implements DailyReportControl
       fromDate.value = DateFormat('yyyy-MM-dd').format(selectedDate);
     } else {
       toDate.value = DateFormat('yyyy-MM-dd').format(selectedDate);
+      getReportDetailController();
     }
   }
   @override

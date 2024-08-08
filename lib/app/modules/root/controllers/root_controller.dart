@@ -7,7 +7,7 @@ import 'package:paystation/app/services/auth_service.dart';
 import 'package:paystation/common/ui.dart';
 import 'package:paystation/main.dart';
 import 'package:url_launcher/url_launcher.dart';
-
+import 'package:new_version_plus/new_version_plus.dart';
 import '../../../../service/sharedpref_service.dart';
 import '../../../routes/app_pages.dart';
 import '../../home/views/home_view.dart';
@@ -21,6 +21,7 @@ class RootController extends GetxController {
   @override
   void onInit() {
     super.onInit();
+    advancedStatusCheck();
     loginDuration().then((e){
       int day = DateTime.parse(DateTime.now().toString()).difference(DateTime.parse(e)).inDays ;
       print("my day duration is ++++++++ $day");
@@ -35,7 +36,7 @@ class RootController extends GetxController {
 
       }
     });
-    getAppInformation();
+   // getAppInformation();
   }
 
   @override
@@ -91,6 +92,26 @@ class RootController extends GetxController {
 
       throw (onError);
     });
+  }
+  advancedStatusCheck() async {
+    print("hle broooooo");
+
+    final newVersion = NewVersionPlus(
+      //iOSId: 'com.google.Vespa',
+      androidId: 'com.payplus.merchant',
+    );
+    var status = await newVersion.getVersionStatus();
+    print("version status ${status!.appStoreLink}");
+    if (status.canUpdate == true) {
+      print("update av");
+      newVersion.showUpdateDialog(
+       // launchMode: LaunchMode.externalApplication,
+        context: Get.context!,
+        versionStatus: status,
+        dialogTitle: 'Update Available!',
+        dialogText: 'Upgrade  ${status.localVersion} to ${status.storeVersion}',
+      );
+    }
   }
   loginDuration() async{
     String? date = await SharedPreff.to.prefss.getString("logindate");

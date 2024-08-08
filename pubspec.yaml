@@ -1,6 +1,6 @@
 name: paystation
 ## last build - flutter - 3.10.4
-version: 1.0.9+9
+version: 1.0.13+13
 publish_to: none
 description: PayStation.
 environment:
@@ -55,6 +55,7 @@ dependencies:
   geocoding: ^2.0.1
   month_year_picker: any
 
+
   #month_picker_dialog: ^0.4.0
   avatar_glow: ^2.0.2
   expandable: ^5.0.1
@@ -65,6 +66,7 @@ dependencies:
   flutter_pdfview: ^1.2.1
   webview_flutter: ^3.0.4
   awesome_dialog: ^2.2.1
+  new_version_plus: any
 
   lottie: ^1.4.2
   printing: ^5.12.0

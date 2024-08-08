@@ -18,6 +18,7 @@ class RechargeRepository extends RechargeRepositoryInterface {
     String operatorID,
     String numberType,
     String pin,
+      String  ref,
   ) async {
     String token = Get.find<AuthService>().currentUser.value.token!;
 
@@ -25,13 +26,16 @@ class RechargeRepository extends RechargeRepositoryInterface {
       'number': number,
       'amount': '$amount',
       'operator': '$operatorID',
+
+
       'number_type': numberType == 'Prepaid'
           ? 'pre-paid'
           : numberType == 'Postpaid'
               ? 'post-paid'
               : '',
       'pin': '$pin',
-      'remark': 'Merchant'
+      'remark': 'Merchant',
+      'reference': ref
     };
     print(rechargeData);
     print(token);
@@ -76,10 +80,10 @@ class RechargeRepository extends RechargeRepositoryInterface {
       'pay_with_charge': charge,
       "payment_type" : "payment_collection",
       "service":service,
-      "remark": "User"};
+      "remark": "Merchant"};
     var headers = {'token': token};
     APIManager _manager = APIManager();
-    final response = await _manager.postAPICallWithHeader("${ApiClient.paymentCollectionUrl}?remark=User", paymentCollectionData, headers);
+    final response = await _manager.postAPICallWithHeader("${ApiClient.paymentCollectionUrl}?remark=Merchant", paymentCollectionData, headers);
     print('payment collection url: ${response}');
     return response;
   }

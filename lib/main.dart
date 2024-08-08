@@ -15,7 +15,7 @@ import 'package:paystation/app/services/translation_service.dart';
 import 'package:paystation/common/Color.dart';
 import 'package:paystation/service/sharedpref_service.dart';
 import 'app/routes/app_pages.dart';
-
+import 'package:flutter/foundation.dart' show kIsWeb;
 String type = '';
 
 Future<void> backgroundHander(RemoteMessage message) async {
@@ -40,14 +40,19 @@ final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin = FlutterL
 initServices() async {
   Get.log('starting services ...');
   await GetStorage.init();
-  await Firebase.initializeApp();
-  await Get.putAsync(() => FireBaseMessagingService().init());
-  FirebaseMessaging.onBackgroundMessage(backgroundHander);
+  if(kIsWeb){
 
-  ///remove
-  await flutterLocalNotificationsPlugin
-      .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()
-      ?.createNotificationChannel(channel);
+  }else{
+    await Firebase.initializeApp();
+    await Get.putAsync(() => FireBaseMessagingService().init());
+    FirebaseMessaging.onBackgroundMessage(backgroundHander);
+
+    ///remove
+    await flutterLocalNotificationsPlugin
+        .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()
+        ?.createNotificationChannel(channel);
+  }
+
 
   ///remove
   ///

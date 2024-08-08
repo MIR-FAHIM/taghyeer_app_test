@@ -9,6 +9,7 @@ class WebviewController extends GetxController {
 
   late Completer<WebViewController> webcontroller;
   final paymentUrl = ''.obs;
+  final trxId = ''.obs;
   final title = ''.obs;
   final progress = 0.0.obs;
 

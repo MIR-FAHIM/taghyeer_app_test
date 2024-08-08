@@ -89,6 +89,7 @@ class NumberCheckView extends GetView<NumberCheckController> {
                                   Center(
                                     child: IconButton(
                                       onPressed: () {
+                                        print("hle recharge report");
                                         controller.getRechargeReport(controller.number.value);
                                       },
                                       icon:  Icon(

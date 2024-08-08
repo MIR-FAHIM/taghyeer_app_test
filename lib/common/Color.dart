@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 class AppColors {
   static final primaryColor = AppColors.themeAppColor;
   static final primaryLightColor = Color.fromARGB(255, 247, 235, 252);
-  static final backgroundColor = Color(0xFFF6F8F6);
+  static final backgroundColor =HexColor("#f5f9fc");
   static final SecondbackgroundColor = Color(0xFFE5E5E5);
   static final homeTextColor1 = Color(0xFF404040);
   static final homeTextColor2 = Color(0xFF262626);

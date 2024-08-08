@@ -23,7 +23,7 @@ class DailyReportView extends GetView<DailyReportController> {
         child: AppBar(
           backgroundColor: AppColors.themeAppColor,
           centerTitle: true,
-          title: Text('Daily & Period'.tr),
+          title: Text('Detail Report'.tr),
           elevation: 0,
           actions: [
             IconButton(

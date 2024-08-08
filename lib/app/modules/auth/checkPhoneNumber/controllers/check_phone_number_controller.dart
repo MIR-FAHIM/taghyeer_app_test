@@ -10,7 +10,7 @@ import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation
 import 'package:paystation/app/services/auth_service.dart';
 import 'package:paystation/app/services/location_service.dart';
 import 'package:paystation/common/ui.dart';
-
+import 'package:flutter/foundation.dart' show kIsWeb;
 class CheckPhoneNumberController extends GetxController
     implements CheckPhoneNumberControllerInterface {
   //TODO: Implement CheckPhoneNumberController
@@ -70,12 +70,10 @@ class CheckPhoneNumberController extends GetxController
 
   @override
   Future checkNumberDuplicacy() async {
+    print("i am here dupli");
     if (mobileFormKey.currentState!.validate()) {
       mobileFormKey.currentState!.save();
-      if (Get.find<LocationService>().imei.value.isEmpty) {
-        await Get.find<LocationService>().getDeviceInfo();
-      }
-      if (Get.find<LocationService>().imei.value.isNotEmpty) {
+      if(kIsWeb) {
         Ui.customLoaderDialog();
         _checkRepositoryInterface
             .checkNumberDuplicacy(textEditingController.text)
@@ -84,21 +82,20 @@ class CheckPhoneNumberController extends GetxController
           print(resp['message']);
 
           if (resp['result'] == 1) {
+            print("i am here dupli4444");
             Get.back();
             print(
                 'CheckPhoneNumberController.checkNumberDuplicacy:${Get.find<AuthService>().alreadyLogged.isTrue}');
             //01789691101
 
             // bypass otp isFalse
-            if (Get.find<AuthService>().alreadyLogged.isTrue) {
+            if (Get.find<AuthService>().alreadyLogged.isFalse) {
+              print("i am here dupli555555");
               Get.offAllNamed(Routes.LOGIN,
                   arguments: textEditingController.text);
             } else {
-              Get.toNamed(Routes.PHONE_VERIFICATION_WTIH_O_T_P, arguments: {
-                'mobileNumber': textEditingController.text,
-                'isRegistered': resp['result'].toString(),
-                'selectedServiceTypeId': '',
-              });
+              Get.offAllNamed(Routes.LOGIN,
+                  arguments: textEditingController.text);
             }
           } else {
             print("my number is ${userData.value.customerMobileNumber}");
@@ -107,7 +104,51 @@ class CheckPhoneNumberController extends GetxController
             //Get.toNamed(Routes.SIGNUP_SERVICE_FEE, arguments: {'mobileNumber': textEditingController.text, 'isRegistered': resp['result'].toString()});
           }
         });
+      }else{
+        if (Get.find<LocationService>().imei.value.isEmpty) {
+          print("i am here dupli111");
+          await Get.find<LocationService>().getDeviceInfo();
+          print("i am here dupli222");
+        }
+        if (Get.find<LocationService>().imei.value.isNotEmpty) {
+          print("i am here dupli333");
+          Ui.customLoaderDialog();
+          _checkRepositoryInterface
+              .checkNumberDuplicacy(textEditingController.text)
+              .then((resp) {
+            print(resp['result']);
+            print(resp['message']);
+
+            if (resp['result'] == 1) {
+              print("i am here dupli4444");
+              Get.back();
+              print(
+                  'CheckPhoneNumberController.checkNumberDuplicacy:${Get.find<AuthService>().alreadyLogged.isTrue}');
+              //01789691101
+
+              // bypass otp isFalse
+              if (Get.find<AuthService>().alreadyLogged.isFalse) {
+                print("i am here dupli555555");
+                Get.offAllNamed(Routes.LOGIN,
+                    arguments: textEditingController.text);
+              } else {
+                print("i am here dupli666666");
+                Get.toNamed(Routes.PHONE_VERIFICATION_WTIH_O_T_P, arguments: {
+                  'mobileNumber': textEditingController.text,
+                  'isRegistered': resp['result'].toString(),
+                  'selectedServiceTypeId': '',
+                });
+              }
+            } else {
+              print("my number is ${userData.value.customerMobileNumber}");
+              Get.back();
+              Get.toNamed(Routes.SIGNUP);
+              //Get.toNamed(Routes.SIGNUP_SERVICE_FEE, arguments: {'mobileNumber': textEditingController.text, 'isRegistered': resp['result'].toString()});
+            }
+          });
+        }
       }
+
     }
   }
 }

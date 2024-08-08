@@ -5,7 +5,7 @@ import 'package:get/get.dart';
 import 'package:paystation/app/modules/auth/checkPhoneNumber/controllers/check_phone_number_controller.dart';
 import 'package:paystation/app/modules/auth/login/repo/auth_repositories.dart';
 import 'package:paystation/app/modules/auth/login/repo/interface.dart';
-
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
 import 'package:paystation/app/services/auth_service.dart';
 import 'package:paystation/app/services/firebase_messaging_service.dart';
@@ -49,19 +49,34 @@ class LoginController extends GetxController {
     if (loginFormKey.currentState!.validate()) {
       Get.find<AuthService>().setFirstLoggedOrNot();
       loginFormKey.currentState!.save();
-      await Get.find<FireBaseMessagingService>().setDeviceToken();
-      Ui.customLoaderDialog();
-      _authRepositoryInterface.userLogin(mobileNumber.value, password.value, imeiNumber.value).then((resp) {
-        if (resp.result == 'success') {
-          AuthRepository().sendDeviceToken(resp.customerCode.toString(), deviceToken.value);
-          print('deviceToken : $deviceToken.value');
-          SharedPreff.to.prefss.setString("logindate", DateTime.now().toString());
-          Get.offAllNamed(Routes.ROOT);
-        } else {
-          Get.back();
-          Get.showSnackbar(Ui.ErrorSnackBar(message: 'Invalid information provided'.tr, title: 'Error'.tr));
-        }
-      });
+      if(kIsWeb){
+        Ui.customLoaderDialog();
+        _authRepositoryInterface.userLogin(mobileNumber.value, password.value, imeiNumber.value).then((resp) {
+          if (resp.result == 'success') {
+            SharedPreff.to.prefss.setString("logindate", DateTime.now().toString());
+            Get.offAllNamed(Routes.ROOT);
+          } else {
+            Get.back();
+            Get.showSnackbar(Ui.ErrorSnackBar(message: 'Invalid information provided'.tr, title: 'Error'.tr));
+          }
+        });
+      }else{
+        await Get.find<FireBaseMessagingService>().setDeviceToken();
+        Ui.customLoaderDialog();
+        _authRepositoryInterface.userLogin(mobileNumber.value, password.value, imeiNumber.value).then((resp) {
+          if (resp.result == 'success') {
+            AuthRepository().sendDeviceToken(resp.customerCode.toString(), deviceToken.value);
+            print('deviceToken : $deviceToken.value');
+            SharedPreff.to.prefss.setString("logindate", DateTime.now().toString());
+            Get.offAllNamed(Routes.ROOT);
+          } else {
+            Get.back();
+            Get.showSnackbar(Ui.ErrorSnackBar(message: 'Invalid information provided'.tr, title: 'Error'.tr));
+          }
+        });
+      }
+
+
     }
   }
 

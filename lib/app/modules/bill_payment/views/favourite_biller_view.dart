@@ -35,6 +35,7 @@ class FavouriteBillerView extends GetView<BillFormController> {
     // }
 
     return Scaffold(
+      backgroundColor: AppColors.backgroundColor,
       appBar: AppBar(
         backgroundColor: AppColors.themeAppColor,
         title: Text('Favourite Biller'.tr),

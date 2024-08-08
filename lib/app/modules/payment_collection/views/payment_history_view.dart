@@ -50,6 +50,7 @@ class _PaymentHistoryViewState extends State<PaymentHistoryView> {
     String searchValue = "";
 
     return Scaffold(
+      backgroundColor: AppColors.backgroundColor,
         appBar: AppBar(
           backgroundColor:  AppColors.themeAppColor,
           title: Text('Transaction History'.tr),

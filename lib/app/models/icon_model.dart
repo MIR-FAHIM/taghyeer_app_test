@@ -151,7 +151,7 @@ List<IconModel> mobileBank = [
   IconModel(title: 'Nagad', image: "assets/ng.jpeg", press: () {}),
   IconModel(title: 'Rocket', image: "assets/rocket.jpeg", press: () {}),
   IconModel(title: 'Upay', image: "assets/upay.jpeg", press: () {}),
-  IconModel(title: "Tap'n Pay", image: "assets/tappay.jpeg", press: () {}),
+
 ];
 
 List<IconModel> linkShare = [

@@ -83,7 +83,7 @@ class _DPDCPostpaidFormViewState extends State<DPDCPostpaidFormView> {
     String monthName = "${myFormat1.format(selectedDate!)}";
 
     return Scaffold(
-        backgroundColor: Colors.grey.shade100,
+        backgroundColor: AppColors.backgroundColor,
         appBar: PreferredSize(
           preferredSize: Size(65, 65),
           child: AppBar(

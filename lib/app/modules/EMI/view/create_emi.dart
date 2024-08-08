@@ -350,7 +350,7 @@ class CreateEMIView extends GetView<EMIController> {
                             Container(
                               color: AppColors.themeAppColor.withOpacity(.1),
                               width: Get.width  * .9,
-                              height: Get.height * .1,
+                              height: Get.height * .09,
                               child: Row(
                                 children: [
                                   SizedBox(

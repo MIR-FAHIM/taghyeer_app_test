@@ -214,7 +214,7 @@ class PaymentCollectionHistoryView extends GetView<PaymentCollectionHistoryContr
                       return Container(
                         height: Get.size.width,
                         child: Center(
-                          child: Ui.customLoader(),
+                          child: Ui.noDataFound(),
                         ),
                       );
                     }

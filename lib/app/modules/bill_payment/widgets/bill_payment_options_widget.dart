@@ -21,7 +21,7 @@ class BillPaymentOptionWidget extends GetWidget {
     return Container(
       height: _size.width * .28,
       width: _size.width,
-      color: Colors.white,
+      color: AppColors.backgroundColor,
       child: FutureBuilder(
           future: postRequest(),
           builder: (ctx, snapshot) {

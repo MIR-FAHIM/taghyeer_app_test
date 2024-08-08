@@ -254,22 +254,22 @@ class AmountRechargeWidget extends GetWidget<RechargeController> {
                                       return AlertDialog(
                                           contentPadding: EdgeInsets.zero,
                                           content: SizedBox(
-                                            height: Get.size.width -100,
+                                            height: Get.size.height*.3,
                                             width: Get.size.width,
                                             child: Padding(
                                               padding: const EdgeInsets.all(8.0),
                                               child: Column(
                                                 crossAxisAlignment:
-                                                    CrossAxisAlignment.center,
+                                                    CrossAxisAlignment.start,
                                                 children: [
                                                   Text(
-                                                    "You don't have sufficient balance".tr,),
+                                                    "You don't have sufficient balance".tr,style: TextStyle(fontWeight: FontWeight.bold),),
                                                   Text(
-                                                    "Do you want to continue?".tr,),
+                                                    "Do you want to continue?".tr,style: TextStyle(fontWeight: FontWeight.bold),),
 
                                                   SizedBox(height: 30,),
                                                   Text(
-                                                      "Your balance is ${Get.find<HomeController>().balance} Tk", style: TextStyle(fontWeight: FontWeight.bold),),
+                                                      "Balance ${Get.find<HomeController>().balance} Tk", style: TextStyle(fontSize: 14,fontWeight: FontWeight.normal),),
                                                   SizedBox(
                                                     height: 30,
                                                   ),
@@ -287,7 +287,7 @@ class AmountRechargeWidget extends GetWidget<RechargeController> {
                                                           onPressed: () {
                                                             Get.back();
                                                           },
-                                                          color: Colors.red,
+                                                          color: Colors.red.withOpacity(.5),
                                                           text: Text(
                                                             'Cancel'.tr,
                                                             style:

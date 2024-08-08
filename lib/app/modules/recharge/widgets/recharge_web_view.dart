@@ -73,8 +73,28 @@ class RechargeWebviewView extends GetView<WebviewController> {
 
               onPageStarted: (String string) async {
                 print("my page url is $string");
+                if(string.contains("trx_id=")){
+                  final uri = Uri.parse(string);
+
+                  // Extract query parameters
+                  final trxId = uri.queryParameters['invoice_number'];
+
+                  // Print the extracted trx_id
+                  print('Transaction ID: $trxId');
+                  controller.trxId.value = trxId!;
+
+                }
                 if(string.contains("status=Successful")){
-                  Get.find<RechargeController>().rechargeFromWeb(data["number"],data["amount"],data["operator"],data["number_type"],data["pin"],);
+                  Get.find<RechargeController>().rechargeFromWeb(
+                    data["number"],
+                    data["amount"],
+                    data["operator"],
+                    data["number_type"],
+                    data["pin"],
+                    controller.trxId.value,
+                  );
+                }else{
+                  
                 }
               },
               onPageFinished: (finish) {

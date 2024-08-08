@@ -28,7 +28,7 @@ class RechargeView extends GetView<RechargeController> {
     Size _size = MediaQuery.of(context).size;
     return Scaffold(
         resizeToAvoidBottomInset: true,
-        backgroundColor: AppColors.primaryLightColor,
+        backgroundColor: AppColors.backgroundColor,
         // drawer: RechargeDrawer(),
         endDrawer: RechargeDrawer(),
         appBar: PreferredSize(

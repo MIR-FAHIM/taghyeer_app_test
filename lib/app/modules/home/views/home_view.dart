@@ -136,7 +136,7 @@ class HomeView extends GetView<HomeController> {
         return exit(0);
       },
       child: Scaffold(
-          backgroundColor: Colors.white,
+          backgroundColor: AppColors.backgroundColor,
           // drawer: RechargeDrawer(),
           // // endDrawer: RechargeDrawer(),
           appBar: PreferredSize(
@@ -274,7 +274,7 @@ class HomeView extends GetView<HomeController> {
                           child: Container(
                             //height: 180,
                             width: _size.width,
-                            color: Colors.white,
+                            color: AppColors.backgroundColor,
                             child: Padding(
                               padding: const EdgeInsets.only(
                                   top: 15, left: 20, right: 20, bottom: 10),

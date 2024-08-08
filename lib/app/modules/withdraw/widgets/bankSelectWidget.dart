@@ -32,7 +32,7 @@ class BankSelectWidget extends GetWidget<WithdrawController> {
                       child: Padding(
                         padding: const EdgeInsets.all(8.0),
                         child: Text(
-                          'Bank',
+                          'Bank'.tr,
                           style: TextStyle(color: controller.selectedIndex.value == 0 ? Colors.white : AppColors.themeAppColor),
                         ),
                       ),
@@ -54,7 +54,7 @@ class BankSelectWidget extends GetWidget<WithdrawController> {
                       child: Padding(
                         padding: const EdgeInsets.all(8.0),
                         child: Text(
-                          'Mobile Banking',
+                          'Mobile Banking'.tr,
                           style: TextStyle(
                             color: controller.selectedIndex.value == 1 ? Colors.white : AppColors.themeAppColor,
                           ),

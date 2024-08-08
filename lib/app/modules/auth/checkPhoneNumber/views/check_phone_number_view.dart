@@ -45,7 +45,7 @@ class CheckPhoneNumberView extends GetView<CheckPhoneNumberController> {
                           children: [
                             Center(
                               child: SizedBox(
-                                height: Get.size.width * .3,
+                                height: Get.size.width * .32,
                                 width: Get.size.width * .5,
                                 child:  Image(
                                   image: AssetImage('assets/Logow.png'),
@@ -57,7 +57,7 @@ class CheckPhoneNumberView extends GetView<CheckPhoneNumberController> {
 
                             ),
                             Positioned(
-                              top: 90,
+                              top: 99,
                               left: 220,
                               right: 10,
                               bottom: 10,

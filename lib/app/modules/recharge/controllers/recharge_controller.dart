@@ -29,6 +29,7 @@ class RechargeController extends GetxController {
   final contactListClicked = false.obs;
   final rechargeNumber = ''.obs;
   final amount = ''.obs;
+  final ref = ''.obs;
   final pinNumber = ''.obs;
   final simOperator = ''.obs;
   final simOperatorLogo = ''.obs;
@@ -123,7 +124,7 @@ class RechargeController extends GetxController {
 
     final searchString = "".obs;
    // getPhoneContact();
-    //getContacts();
+    //gntacts();
     getCashBackOffer();
     cashBackAmount.value = '';
     super.onInit();
@@ -194,7 +195,7 @@ class RechargeController extends GetxController {
       name:Get.find<AuthService>().currentUser.value.customerName!,
       phone:Get.find<AuthService>().currentUser.value.mobileNumber!,
       email:Get.find<AuthService>().currentUser.value.customerName!,
-      desc: "Recharge from user guest payment link",
+      desc: "Recharge from merchant guest payment link",
       service: "Recharge",
       charge:"0",
       type:"Recharge",
@@ -221,7 +222,7 @@ class RechargeController extends GetxController {
   }
 
   rechargeFromWeb(
-      rechargeNumber, amount, simOperator, number_type, pinNumber) async {
+      rechargeNumber, amount, simOperator, number_type, pinNumber, ref) async {
     print(rechargeNumber);
     print(amount);
     print(number_type);
@@ -232,7 +233,7 @@ class RechargeController extends GetxController {
     Ui.customLoaderDialog();
 
     RechargeRepository()
-        .recharge(rechargeNumber, amount, simOperator, number_type, pinNumber)
+        .recharge(rechargeNumber, amount, simOperator, number_type, pinNumber, ref)
         .then((resp) {
       print('Recharge Response :  $resp');
 
@@ -457,7 +458,7 @@ class RechargeController extends GetxController {
       }
     });
   }
-
+//https://shl.com.bd/api/appapi/paystation-pgw-calback-url?status=Successful&invoice_number=202408081131706&trx_id=BH82JD8FLQ
   getContacts() async {
     try {
       // Request contact permission
@@ -484,6 +485,7 @@ class RechargeController extends GetxController {
       rethrow;
     }
   }
+  // {status_code: 4, new_balance: 0, message: Recharge Failed. Your Balance 55.265, result: failed, transid: } {status_code: 4, new_balance: 0, message: Recharge Failed. Your Balance 55.265, result: failed, transid: }
   recharge() async {
     print(number_type.value);
     print(rechargeNumberController.value.text);
@@ -494,7 +496,8 @@ class RechargeController extends GetxController {
     // pinFocusFocus.dispose();
     Ui.customLoaderDialog();
 
-    _rechargeRepositoryInterface.recharge(rechargeNumberController.value.text, amountController.value.text, simOperator.value, number_type.value, pinNumber.value).then((resp) {
+    _rechargeRepositoryInterface.recharge(rechargeNumberController.value.text, amountController.value.text,
+        simOperator.value, number_type.value, pinNumber.value, ref.value).then((resp) {
       print('Recharge Response :  $resp');
 
       if (resp['result'] == 'failed') {

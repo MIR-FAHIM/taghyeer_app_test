@@ -35,7 +35,7 @@ class BillPaymentView extends GetView<BillPaymentController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.backgroundColor,
       endDrawer: BillDrawer(),
       appBar: PreferredSize(
         preferredSize: const Size(65, 65),
