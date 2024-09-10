@@ -36,6 +36,7 @@ class EMIController extends GetxController {
   final pgwCargeBeererMer = 0.obs;
   final emiChargeBeererCus = 0.obs;
   final emiChargeBeererMer = 0.obs;
+  final loadTenure = false.obs;
   final selectedTenure = ''.obs;
   var firstNumber = '0'.obs;
   var secondNumber = '0'.obs;
@@ -137,14 +138,23 @@ class EMIController extends GetxController {
   }
 
   getEmiBankTenureCalculatorListController(id, merchantId) async {
+    loadTenure.value = true;
     _mfsPaymentTypeRepositoryInterface
         .getBankTenureCalculatorList(id, merchantId)
         .then((resp) {
-      emiBankCalculatorTenureList.value = resp;
-      print(emiBankCalculatorTenureList.value.length);
+          if(resp != null){
+            tenureID.value = "";
+            selectedTenure.value ="";
+            emiBankCalculatorTenureList.value = resp;
+            print(emiBankCalculatorTenureList.value.length);
+            loadTenure.value = false;
+          }else{
+            loadTenure.value = false;
+          }
+
       // userData.value.businessType = businessTypes[0].id!.toString();
 
-      dailyReportLoaded.value = true;
+
     });
   }
 

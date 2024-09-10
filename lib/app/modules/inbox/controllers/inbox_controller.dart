@@ -103,8 +103,10 @@ class InboxController extends GetxController {
     ///2022-03-25
     if (type == 'from') {
       fromDate.value = DateFormat('yyyy-MM-dd').format(selectedDate);
+      getTransactionReport(type: selectedType.value.toString(), fromInbox: true);
     } else {
       toDate.value = DateFormat('yyyy-MM-dd').format(selectedDate);
+      getTransactionReport(type: selectedType.value.toString(), fromInbox: true);
     }
   }
 }

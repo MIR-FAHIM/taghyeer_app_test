@@ -172,12 +172,16 @@ class CreateEMIView extends GetView<EMIController> {
                               height: 10,
                             ),
                             Container(
-                              height: 50,
+                              height:controller.loadTenure.value == true? 100: 50,
                               decoration: Ui.getBoxDecoration(
                                   color: Colors.white, radius: 10),
                               child: Padding(
                                 padding: const EdgeInsets.all(16.0),
-                                child: DropdownSearch(
+                                child: controller.loadTenure.value == true ?
+                                    SizedBox(
+
+                                        child: Ui.customLoader())
+                                :DropdownSearch(
                                   mode: Mode.MENU,
                                   showSelectedItems: true,
                                   dropdownSearchDecoration:
@@ -217,50 +221,50 @@ class CreateEMIView extends GetView<EMIController> {
                             SizedBox(
                               height: 10,
                             ),
-                            controller.selectedBank.value == "The City" ?
-                            Container(
-                              child: Column(
-                                children: [
-                                  Text(
-                                    'Select Card'.tr,
-                                    style: TextStyle(
-                                        color: AppColors.primaryColor,
-                                        fontSize: 16,
-                                        fontWeight: FontWeight.bold),
-                                  ),
-                                  SizedBox(
-                                    height: 10,
-                                  ),
-
-                                  Container(
-                                    width: _size.width * .43,
-                                    height: _size.height * .08,
-                                    decoration: Ui.getBoxDecoration(
-                                        color: Colors.white, radius: 10),
-                                    child: Padding(
-                                      padding: const EdgeInsets.all(16.0),
-                                      child: DropdownSearch(
-                                        mode: Mode.MENU,
-                                        dropdownSearchDecoration:
-                                        Ui.getInputDecorationWithIcon(
-                                          hintText: 'mastercard',
-                                          // iconData:
-                                          //     CupertinoIcons.location_solid,
-                                        ),
-                                        showSelectedItems: false,
-                                        items: [
-                                          CardModel("mastercard", 1),
-                                          CardModel("visa card", 2),
-                                          CardModel("amex card", 3),
-                                          CardModel("nexus pay", 4),
-                                        ].map((item) => item!.name).toList(),
-                                        onChanged: (input) {},
-                                        selectedItem:
-                                        controller.selectedCard.value,
-                                      ),),),
-                                ],
-                              ),
-                            ) : Container(),
+                            // controller.selectedBank.value == "The City" ?
+                            // Container(
+                            //   child: Column(
+                            //     children: [
+                            //       Text(
+                            //         'Select Card'.tr,
+                            //         style: TextStyle(
+                            //             color: AppColors.primaryColor,
+                            //             fontSize: 16,
+                            //             fontWeight: FontWeight.bold),
+                            //       ),
+                            //       SizedBox(
+                            //         height: 10,
+                            //       ),
+                            //
+                            //       Container(
+                            //         width: _size.width * .43,
+                            //         height: _size.height * .08,
+                            //         decoration: Ui.getBoxDecoration(
+                            //             color: Colors.white, radius: 10),
+                            //         child: Padding(
+                            //           padding: const EdgeInsets.all(16.0),
+                            //           child: DropdownSearch(
+                            //             mode: Mode.MENU,
+                            //             dropdownSearchDecoration:
+                            //             Ui.getInputDecorationWithIcon(
+                            //               hintText: 'mastercard',
+                            //               // iconData:
+                            //               //     CupertinoIcons.location_solid,
+                            //             ),
+                            //             showSelectedItems: false,
+                            //             items: [
+                            //               CardModel("mastercard", 1),
+                            //               CardModel("visa card", 2),
+                            //               CardModel("amex card", 3),
+                            //               CardModel("nexus pay", 4),
+                            //             ].map((item) => item!.name).toList(),
+                            //             onChanged: (input) {},
+                            //             selectedItem:
+                            //             controller.selectedCard.value,
+                            //           ),),),
+                            //     ],
+                            //   ),
+                            // ) : Container(),
 
 
                             SizedBox(

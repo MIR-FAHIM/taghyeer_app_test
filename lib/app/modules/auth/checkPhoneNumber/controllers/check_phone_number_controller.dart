@@ -24,6 +24,7 @@ class CheckPhoneNumberController extends GetxController
   final imeiLoaded = false.obs;
 
   final isChecked = false.obs;
+  final isCheckedPayment = false.obs;
 
   final isValidPhone = false.obs;
 
@@ -127,7 +128,7 @@ class CheckPhoneNumberController extends GetxController
               //01789691101
 
               // bypass otp isFalse
-              if (Get.find<AuthService>().alreadyLogged.isFalse) {
+              if (Get.find<AuthService>().alreadyLogged.isTrue) {
                 print("i am here dupli555555");
                 Get.offAllNamed(Routes.LOGIN,
                     arguments: textEditingController.text);
@@ -140,9 +141,14 @@ class CheckPhoneNumberController extends GetxController
                 });
               }
             } else {
-              print("my number is ${userData.value.customerMobileNumber}");
-              Get.back();
-              Get.toNamed(Routes.SIGNUP);
+              // print("my number is ${userData.value.customerMobileNumber}");
+              // Get.back();
+              // Get.toNamed(Routes.SIGNUP);
+              Get.toNamed(Routes.PHONE_VERIFICATION_WTIH_O_T_P, arguments: {
+                'mobileNumber': textEditingController.text,
+                'isRegistered': resp['result'].toString(),
+                'selectedServiceTypeId': '',
+              });
               //Get.toNamed(Routes.SIGNUP_SERVICE_FEE, arguments: {'mobileNumber': textEditingController.text, 'isRegistered': resp['result'].toString()});
             }
           });

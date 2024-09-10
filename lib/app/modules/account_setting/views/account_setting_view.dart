@@ -158,7 +158,7 @@ class AccountSettingView extends GetView<AccountSettingController> {
                         ),
                         child: Center(
                           child: Image.asset(
-                            'assets/images/user.png',
+                            'assets/icons/store.png',
                             height: 25,
                             width: 25,
                             color:  AppColors.themeAppColor,
@@ -408,6 +408,127 @@ class AccountSettingView extends GetView<AccountSettingController> {
                     ),
                   ),
                 ),
+
+                // new
+                // Container(
+                //   padding: const EdgeInsets.only(left: 10, right: 20),
+                //   margin: const EdgeInsets.only(
+                //       left: 15, right: 15, top: 10, bottom: 10),
+                //   decoration: BoxDecoration(
+                //     color: Colors.white,
+                //     borderRadius: BorderRadius.circular(10),
+                //     boxShadow: [
+                //       BoxShadow(
+                //           color:  AppColors.themeAppColor.withOpacity(0.2),
+                //           blurRadius: 2,
+                //           offset: const Offset(0, 2)),
+                //     ],
+                //   ),
+                //   child: TextFormField(
+                //     //controller: controller.descController,
+                //     keyboardType: TextInputType.text,
+                //     initialValue: Get.find<AuthService>()
+                //             .currentUser
+                //             .value
+                //             .mobileNumber ??
+                //         '',
+                //     style: Get.textTheme.bodyText2,
+                //     obscureText: false,
+                //     readOnly: true,
+                //     textAlign: TextAlign.start,
+                //     cursorColor:  AppColors.themeAppColor,
+                //     onChanged: (input) {
+                //       controller.phone.value = input;
+                //     },
+                //     decoration: InputDecoration(
+                //       hintText: "Merchant Mobile Number".tr,
+                //       prefixIcon: Container(
+                //         height: 20,
+                //         width: 20,
+                //         decoration: BoxDecoration(
+                //           color: Colors.grey.withOpacity(0.3),
+                //           borderRadius: BorderRadius.circular(25),
+                //         ),
+                //         child: Center(
+                //           child: Image.asset(
+                //             'assets/hotline/call.png',
+                //             height: 20,
+                //             width: 20,
+                //             color:  AppColors.themeAppColor,
+                //           ),
+                //         ),
+                //       ).marginAll(5),
+                //       contentPadding: const EdgeInsets.all(0),
+                //       focusColor:  AppColors.themeAppColor,
+                //       border:
+                //           const OutlineInputBorder(borderSide: BorderSide.none),
+                //       focusedBorder:
+                //           const OutlineInputBorder(borderSide: BorderSide.none),
+                //       enabledBorder:
+                //           const OutlineInputBorder(borderSide: BorderSide.none),
+                //     ),
+                //   ),
+                // ),
+                // Container(
+                //   padding: const EdgeInsets.only(left: 10, right: 20),
+                //   margin: const EdgeInsets.only(
+                //       left: 15, right: 15, top: 10, bottom: 10),
+                //   decoration: BoxDecoration(
+                //     color: Colors.white,
+                //     borderRadius: BorderRadius.circular(10),
+                //     boxShadow: [
+                //       BoxShadow(
+                //           color:  AppColors.themeAppColor.withOpacity(0.2),
+                //           blurRadius: 2,
+                //           offset: const Offset(0, 2)),
+                //     ],
+                //   ),
+                //   child: TextFormField(
+                //     //controller: controller.descController,
+                //     keyboardType: TextInputType.text,
+                //     initialValue: Get.find<AuthService>()
+                //             .currentUser
+                //             .value
+                //             .mobileNumber ??
+                //         '',
+                //     style: Get.textTheme.bodyText2,
+                //     obscureText: false,
+                //     readOnly: true,
+                //     textAlign: TextAlign.start,
+                //     cursorColor:  AppColors.themeAppColor,
+                //     onChanged: (input) {
+                //       controller.phone.value = input;
+                //     },
+                //     decoration: InputDecoration(
+                //       hintText: "Merchant Mobile Number".tr,
+                //       prefixIcon: Container(
+                //         height: 20,
+                //         width: 20,
+                //         decoration: BoxDecoration(
+                //           color: Colors.grey.withOpacity(0.3),
+                //           borderRadius: BorderRadius.circular(25),
+                //         ),
+                //         child: Center(
+                //           child: Image.asset(
+                //             'assets/hotline/call.png',
+                //             height: 20,
+                //             width: 20,
+                //             color:  AppColors.themeAppColor,
+                //           ),
+                //         ),
+                //       ).marginAll(5),
+                //       contentPadding: const EdgeInsets.all(0),
+                //       focusColor:  AppColors.themeAppColor,
+                //       border:
+                //           const OutlineInputBorder(borderSide: BorderSide.none),
+                //       focusedBorder:
+                //           const OutlineInputBorder(borderSide: BorderSide.none),
+                //       enabledBorder:
+                //           const OutlineInputBorder(borderSide: BorderSide.none),
+                //     ),
+                //   ),
+                // ),
+
                 // Container(
                 //   padding: EdgeInsets.only(top: 20, bottom: 20, left: 20, right: 20),
                 //   margin: EdgeInsets.only(left: 15, right: 15, top: 10, bottom: 10),

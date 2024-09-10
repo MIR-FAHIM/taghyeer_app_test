@@ -44,7 +44,7 @@ class UserDetailsWidget extends GetWidget<SignupController> {
           ),
           TextFieldWidget(
             labelText: "Name (As NID)".tr,
-            hintText: "Enter Outlet Name".tr,
+            hintText: "Enter Your Name".tr,
             onChanged: (input) => controller.userData.value.name = input,
             validator: (input) => input!.length < 1 ? 'Please provide name'.tr : null,
             iconData: null,

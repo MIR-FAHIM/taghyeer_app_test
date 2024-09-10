@@ -53,21 +53,8 @@ class AddBalanceFormView extends GetView<AddbalanceController> {
               child: Column(
                 // crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  SizedBox(
-                    height: 10,
-                  ),
-                  // Center(
-                  //   child: Padding(
-                  //     padding: const EdgeInsets.all(8.0),
-                  //     child: Text(
-                  //       _name,
-                  //       style: TextStyle(
-                  //         fontSize: 18,
-                  //         color: AppColors.themeAppColor,
-                  //       ),
-                  //     ),
-                  //   ),
-                  // ),
+
+
                   SizedBox(
                     height: 10,
                   ),
@@ -92,13 +79,15 @@ class AddBalanceFormView extends GetView<AddbalanceController> {
                         placeholder: (context, url) => Padding(
                           padding: const EdgeInsets.all(5.0),
                           child: Image(
-                            image: AssetImage('assets/images/default_image.png'),
+                            image:
+                                AssetImage('assets/images/default_image.png'),
                           ),
                         ),
                         errorWidget: (context, url, error) => Padding(
                           padding: const EdgeInsets.all(5.0),
                           child: Image(
-                            image: AssetImage('assets/images/default_image.png'),
+                            image:
+                                AssetImage('assets/images/default_image.png'),
                           ),
                         ),
                       ),
@@ -123,7 +112,11 @@ class AddBalanceFormView extends GetView<AddbalanceController> {
                     labelText: "Mobile No".tr,
                     hintText: "Enter Mobile No.".tr,
                     readOnly: true,
-                    initialValue: Get.find<AuthService>().currentUser.value.mobileNumber ?? '',
+                    initialValue: Get.find<AuthService>()
+                            .currentUser
+                            .value
+                            .mobileNumber ??
+                        '',
                     // onSaved: (input) =>
                     // controller.currentUser.value.email = input,
                     // validator: (input) => !input!.contains('@') ? "Should be a valid email".tr : null,

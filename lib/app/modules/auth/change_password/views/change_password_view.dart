@@ -6,9 +6,6 @@ import 'package:paystation/app/modules/global_widgets/block_button_widget.dart';
 import 'package:paystation/app/modules/global_widgets/main_drawer_widget.dart';
 import 'package:paystation/app/modules/global_widgets/text_field_widget.dart';
 import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
-import 'package:paystation/app/services/auth_service.dart';
-import 'package:paystation/common/Color.dart';
-
 import '../controllers/change_password_controller.dart';
 
 class ChangePasswordView extends GetView<ChangePasswordController> {

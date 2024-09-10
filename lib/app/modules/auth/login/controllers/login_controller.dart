@@ -2,6 +2,7 @@ import 'package:device_information/device_information.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import 'package:local_auth/local_auth.dart';
 import 'package:paystation/app/modules/auth/checkPhoneNumber/controllers/check_phone_number_controller.dart';
 import 'package:paystation/app/modules/auth/login/repo/auth_repositories.dart';
 import 'package:paystation/app/modules/auth/login/repo/interface.dart';
@@ -20,10 +21,13 @@ class LoginController extends GetxController {
   final password = ''.obs;
   final deviceToken = ''.obs;
   final hidePassword = true.obs;
-
+  final LocalAuthentication auth = LocalAuthentication();
+  var isAuthenticated = false.obs;
+  var canCheckBiometrics = false.obs;
   late GlobalKey<FormState> loginFormKey;
   @override
   void onInit() {
+
     mobileNumber.value = Get.arguments ?? '';
     loginFormKey = GlobalKey<FormState>();
     imeiNumber.value = Get.put(CheckPhoneNumberController()).imei.value;
@@ -79,6 +83,8 @@ class LoginController extends GetxController {
 
     }
   }
+
+
 
   // void printSimCardsData() async {
   //   try {

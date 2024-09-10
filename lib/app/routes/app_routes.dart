@@ -89,6 +89,7 @@ abstract class Routes {
   static const TRANSACTION_CHARGE = _Paths.TRANSACTION_CHARGE;
   static const OFFER = _Paths.OFFER;
   static const PAYMENT_COLLECTION_HISTORY = _Paths.PAYMENT_COLLECTION_HISTORY;
+  static const LOCALAUTH = _Paths.LOCALAUTH;
   static const WITHDRAW_HISTORY = _Paths.WITHDRAW_HISTORY;
   static const Notification_View = _Paths.Notification_View;
   static const CREATEEMI = _Paths.CREATEEMI;
@@ -106,6 +107,7 @@ abstract class Routes {
   static const BPDBFORMVIEW = _Paths.BPDBFORMVIEW;
   static const BPDBBILLVIEW = _Paths.BPDBBILLVIEW;
   static const RECHARGEWEBVIEW = _Paths.RECHARGEWEBVIEW;
+  static const TERMCONDITION = _Paths.TERMCONDITION;
 
 }
 
@@ -168,6 +170,7 @@ abstract class _Paths {
   static const CHECK_PHONE_NUMBER = '/check-phone-number';
   static const PHONE_VERIFICATION_WTIH_O_T_P = '/phone-verification-wtih-o-t-p';
   static const CHANGE_PASSWORD = '/change-password';
+  static const TERMCONDITION = '/TERMCONDITION';
   static const HOTLINE = '/hotline';
   static const RECHARGE_REPORT = '/recharge-report';
   static const NUMBER_CHECK = '/number-check';
@@ -194,6 +197,7 @@ abstract class _Paths {
 
   static const DPDC_Postpaid_Billview = '/dpdc-postpaid-billview';
   static const DPDC_Postpaid_From_View = '/dpdc-postpaid-fromview';
+  static const LOCALAUTH = '/LOCALAUTH';
 
   static const Westzone_Postpaid_From_View = '/westzone-postpaid-fromview';
   static const Westzone_Postpaid_Bill_View = '/westzone-postpaid-billview';

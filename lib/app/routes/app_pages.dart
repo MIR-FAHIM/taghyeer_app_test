@@ -6,9 +6,13 @@ import 'package:paystation/app/modules/auth/change_password/bindings/change_pass
 import 'package:paystation/app/modules/auth/change_password/views/change_password_view.dart';
 import 'package:paystation/app/modules/auth/checkPhoneNumber/bindings/check_phone_number_binding.dart';
 import 'package:paystation/app/modules/auth/checkPhoneNumber/views/check_phone_number_view.dart';
+import 'package:paystation/app/modules/auth/checkPhoneNumber/views/terms_condition.dart';
 import 'package:paystation/app/modules/auth/forget_password_new/bindings/forget_password_binding.dart';
 import 'package:paystation/app/modules/auth/forget_password_new/views/forget_password_view.dart';
+import 'package:paystation/app/modules/auth/local_auth/binding/local_auth_binding.dart';
+import 'package:paystation/app/modules/auth/local_auth/view/local_auth_view.dart';
 import 'package:paystation/app/modules/auth/login/bindings/login_binding.dart';
+
 import 'package:paystation/app/modules/auth/login/views/login_view.dart';
 import 'package:paystation/app/modules/auth/signup/bindings/signup_binding.dart';
 import 'package:paystation/app/modules/auth/signup/views/signup_view.dart';
@@ -34,6 +38,7 @@ import 'package:paystation/app/modules/payment_collection_history/views/payment_
 import 'package:paystation/app/modules/qr/bindings/qr_binding.dart';
 import 'package:paystation/app/modules/qr/qr_screen.dart';
 import 'package:paystation/app/modules/recharge/widgets/recharge_web_view.dart';
+
 import 'package:paystation/app/modules/withdraw/views/change_account_view.dart';
 import 'package:paystation/app/modules/withdraw/views/failed_page_transfer.dart';
 import 'package:paystation/app/modules/withdraw_history/bindings/withdraw_history_binding.dart';
@@ -173,6 +178,12 @@ class AppPages {
       name: _Paths.SPLASHSCREEN,
       page: () => SplashscreenView(),
       binding: SplashscreenBinding(),
+    ),
+
+    GetPage(
+      name: _Paths.LOCALAUTH,
+      page: () => LocalAuthScreen(),
+      binding: LocalAuthBinding(),
     ),
     GetPage(
       name: _Paths.WELCOME,
@@ -464,6 +475,12 @@ class AppPages {
     GetPage(
       name: _Paths.CHECK_PHONE_NUMBER,
       page: () => CheckPhoneNumberView(),
+      binding: CheckPhoneNumberBinding(),
+    ),
+
+    GetPage(
+      name: _Paths.TERMCONDITION,
+      page: () => TermsAndCondition(),
       binding: CheckPhoneNumberBinding(),
     ),
     GetPage(

@@ -147,45 +147,50 @@ class HomeView extends GetView<HomeController> {
               centerTitle: false,
               title: Padding(
                 padding: const EdgeInsets.only(right: 50.0),
-                child: Row(
-                  children: [
-                    ProfileImage(),
+                child: InkWell(
+                  onTap: (){
+                    Get.toNamed(Routes.ACCOUNT_SETTING);
+                  },
+                  child: Row(
+                    children: [
+                      ProfileImage(),
 
-                    const SizedBox(
-                      width: 10,
-                    ),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          Get.find<AuthService>()
-                                  .currentUser
-                                  .value
-                                  .outletName ??
-                              '',
-                          style: const TextStyle(
-                              fontSize: 15,
-                              color: Colors.white,
-                              fontWeight: FontWeight.normal),
-                        ),
-                        const SizedBox(
-                          height: 5,
-                        ),
-                        Text(
-                          Get.find<AuthService>()
-                                  .currentUser
-                                  .value
-                                  .mobileNumber ??
-                              '',
-                          style: const TextStyle(
-                            fontSize: 12,
-                            color: Colors.white,
+                      const SizedBox(
+                        width: 10,
+                      ),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            Get.find<AuthService>()
+                                    .currentUser
+                                    .value
+                                    .outletName ??
+                                '',
+                            style: const TextStyle(
+                                fontSize: 15,
+                                color: Colors.white,
+                                fontWeight: FontWeight.normal),
                           ),
-                        ),
-                      ],
-                    ),
-                    // Ui.offsetPopup()
-                  ],
+                          const SizedBox(
+                            height: 5,
+                          ),
+                          Text(
+                            Get.find<AuthService>()
+                                    .currentUser
+                                    .value
+                                    .mobileNumber ??
+                                '',
+                            style: const TextStyle(
+                              fontSize: 12,
+                              color: Colors.white,
+                            ),
+                          ),
+                        ],
+                      ),
+                      // Ui.offsetPopup()
+                    ],
+                  ),
                 ),
               ),
               elevation: 0,
@@ -631,11 +636,8 @@ class _ProfileImageState extends State<ProfileImage> {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: () {
-        Get.toNamed(Routes.ACCOUNT_SETTING);
-      },
-      child: Container(
+    return
+     Container(
           height: 40,
           width: 40,
           decoration: BoxDecoration(
@@ -689,8 +691,7 @@ class _ProfileImageState extends State<ProfileImage> {
           )
 
 
-      ),
-    );
+      );
   }
 
   showPopup(context) {

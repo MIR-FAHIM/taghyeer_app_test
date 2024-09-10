@@ -1,5 +1,5 @@
 import 'dart:async';
-
+import 'package:local_auth/local_auth.dart';
 import 'package:device_information/device_information.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
@@ -10,28 +10,28 @@ class SplashscreenController extends GetxController {
   //TODO: Implement SplashscreenController
 
   final count = 0.obs;
-
+  final LocalAuthentication auth = LocalAuthentication();
+  var isAuthenticated = false.obs;
+  var canCheckBiometrics = false.obs;
   @override
   Future<void> onInit() async {
     print('called');
 
     Timer(Duration(seconds: 3), () {
-      if (Get.find<AuthService>().used.value) {
-        if (Get.find<AuthService>().isAuth) {
-          Get.offAllNamed(Routes.ROOT);
-        } else {
-          Get.offAllNamed(Routes.CHECK_PHONE_NUMBER);
-        }
-      } else {
-        Get.offAllNamed(Routes.WELCOME);
-      }
+  //  Get.offAllNamed(Routes.CHECK_PHONE_NUMBER);
+       Get.toNamed(Routes.LOCALAUTH);
+
     });
 
     super.onInit();
   }
 
+
+
   @override
   void onReady() {
     super.onReady();
   }
+
+
 }

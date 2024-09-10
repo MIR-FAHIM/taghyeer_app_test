@@ -15,15 +15,17 @@ class AuthService extends GetxService {
   void onInit() async {
     // TODO: implement onInit
     _box = GetStorage();
+    getCurrentUser();
     getLogged();
     getUsed();
-    getCurrentUser();
+
     super.onInit();
   }
 
   void setFirstLoggedOrNot() async {
     _box.write('alreadyLogged', true);
-    getUsed();
+    getLogged();
+
   }
 
   getLogged() {
@@ -60,6 +62,7 @@ class AuthService extends GetxService {
   Future removeCurrentUser() async {
     currentUser.value = CustomerModel();
     await _box.remove('current_user');
+    await _box.remove('alreadyLogged');
   }
 
   bool get isAuth => currentUser.value.token == null ? false : true;

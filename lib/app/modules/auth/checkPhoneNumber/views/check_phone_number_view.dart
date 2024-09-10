@@ -6,6 +6,7 @@ import 'package:get_storage/get_storage.dart';
 import 'package:paystation/app/models/icon_model.dart';
 import 'package:paystation/app/modules/global_widgets/block_button_widget.dart';
 import 'package:paystation/app/modules/global_widgets/text_field_widget.dart';
+import 'package:paystation/app/routes/app_pages.dart';
 import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/custom_data.dart';
 import 'package:paystation/common/ui.dart';
@@ -21,6 +22,7 @@ class CheckPhoneNumberView extends GetView<CheckPhoneNumberController> {
     final _size = Get.size;
     // Get.find<CheckPhoneNumberController>();
     return Scaffold(
+
       backgroundColor: Colors.white,
       body: Obx(() {
         userdata.write('imeiNumber', controller.imei.value);
@@ -45,7 +47,7 @@ class CheckPhoneNumberView extends GetView<CheckPhoneNumberController> {
                           children: [
                             Center(
                               child: SizedBox(
-                                height: Get.size.width * .32,
+                                height: Get.size.width * .28,
                                 width: Get.size.width * .5,
                                 child:  Image(
                                   image: AssetImage('assets/Logow.png'),
@@ -60,7 +62,7 @@ class CheckPhoneNumberView extends GetView<CheckPhoneNumberController> {
                               top: 99,
                               left: 220,
                               right: 10,
-                              bottom: 10,
+                              bottom: 0,
                               child:   Text(
                                 'Merchant'.tr,
                                 style:  TextStyle(
@@ -219,12 +221,39 @@ class CheckPhoneNumberView extends GetView<CheckPhoneNumberController> {
                               ),
                               GestureDetector(
                                 onTap: (){
-                                  launchURL() ;
+                                  Get.toNamed(Routes.TERMCONDITION);
                                 },
                                 child: Text(
                                   'I agree to your terms and condition'.tr,
                                   style:  TextStyle(
                                     color: Get.theme.primaryColor,
+                                    fontSize: 12
+                                  ),
+                                ).paddingSymmetric(vertical: 5, horizontal: 1),
+                              ),
+
+                            ],
+                          ),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.only(left: 15),
+                          child: Row(
+                            children: [
+                              Checkbox(
+                                value: controller.isCheckedPayment.value,
+                                onChanged: (value) {
+                                  controller.isCheckedPayment.value = value!;
+                                },
+                              ),
+                              GestureDetector(
+                                onTap: (){
+                                  launchURL() ;
+                                },
+                                child: Text(
+                                  'I agree to your payment policy'.tr,
+                                  style:  TextStyle(
+                                    color: Get.theme.primaryColor,
+                                    fontSize: 12
                                   ),
                                 ).paddingSymmetric(vertical: 5, horizontal: 1),
                               ),
@@ -241,7 +270,7 @@ class CheckPhoneNumberView extends GetView<CheckPhoneNumberController> {
                                   radius: 50,
                                   onPressed: () {
                                     if (controller.isValidPhone.isTrue) {
-                                      if (controller.isChecked.value) {
+                                      if (controller.isChecked.value && controller.isCheckedPayment.value) {
                                         controller.checkNumberDuplicacy();
                                       } else {
                                         Get.showSnackbar(Ui.ErrorSnackBar(message: 'Please, Accept our terms and condition'.tr, title: 'error'.tr));
@@ -269,7 +298,7 @@ class CheckPhoneNumberView extends GetView<CheckPhoneNumberController> {
     );
   }
   launchURL() async {
-    final String googleMapslocationUrl = "https://shl.com.bd/terms-and-conditions.php";
+    final String googleMapslocationUrl = "https://www.paystation.com.bd/terms-and-conditions.php";
     final String encodedURl = Uri.encodeFull(googleMapslocationUrl);
     if (await canLaunch(encodedURl)) {
       await launch(encodedURl);

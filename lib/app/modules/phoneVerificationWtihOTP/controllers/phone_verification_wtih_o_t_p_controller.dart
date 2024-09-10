@@ -72,33 +72,67 @@ class PhoneVerificationWtihOTPController extends GetxController {
   }
 
   Future<void> initSmsListener() async {
-    OTPInteractor().getAppSignature().then((value) => print('signature - $value'));
-    codeController.value.clear();
+    // final deviceInfo = DeviceInfoPlugin();
+    // final androidInfo = await deviceInfo.androidInfo;
+    // final isAndroid14OrHigher = androidInfo.version.sdkInt >= 34;
 
-    codeController.value = OTPTextEditController(
-      codeLength: 6,
-      onCodeReceive: (code) {
-        print('Your Application receive code - $code');
-        print('Your Application receive code 2 - ${codeController.value.text}');
-      },
-    )..startListenUserConsent(
-        (code) {
-          print('code 2: $code');
+    try {
+      // Request SMS permissions if not already granted
+
+      // Fetch app signature
+      final signature = await OTPInteractor().getAppSignature();
+      print('signature - $signature');
+
+      // Clear previous code
+      codeController.value.clear();
+
+      // Initialize OTPTextEditController
+      final otpController = OTPTextEditController(
+        codeLength: 6,
+        onCodeReceive: (code) {
+          print('Your Application received code - $code');
+          print('Your Application received code 2 - ${codeController.value.text}');
+        },
+      )..startListenUserConsent(
+            (code) {
           final exp = RegExp(r'(\d{6})');
           codeController.value.addListener(() {
             newCode.value = exp.stringMatch(code ?? '') ?? '';
             codeController.value.text = newCode.value;
-            if (codeController.value.text.length == 6 && newCode.value.length == 6) {
-              verifyOTP();
-            }
           });
-
           return exp.stringMatch(code ?? '') ?? '';
         },
-        // strategies: [
-        //   SampleStrategy(),
-        // ],
+
       );
+
+      // Start listening for user consent
+      // otpController.startListenUserConsent(
+      //       (code) {
+      //     print('code 2: $code');
+      //     final exp = RegExp(r'(\d{6})');
+      //     codeController.value.addListener(() {
+      //       final newCode = exp.stringMatch(code ?? '') ?? '';
+      //       codeController.value.text = newCode;
+      //     });
+      //
+      //     return exp.stringMatch(code ?? '') ?? '';
+      //   },
+      // strategies: [
+      //   SampleStrategy(),
+      // ],
+      // Uncomment and add your strategies if needed
+      // strategies: [SampleStrategy()],
+      // );
+
+      // Update the controller
+      codeController.value = otpController;
+    } catch (e) {
+      print("Error is $e");
+    }
+
+    // Check if Android version is 34 or higher
+
+
   }
 
   sendOTP() async {

@@ -9,6 +9,7 @@ import 'package:paystation/app/modules/settings/controllers/language_controller.
 import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
 import 'package:paystation/app/services/auth_service.dart';
 import 'package:paystation/common/ui.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'drawer_link_widget.dart';
 
 class MainDrawerWidget extends StatelessWidget {
@@ -148,7 +149,7 @@ class MainDrawerWidget extends StatelessWidget {
                             children: [
                               Image(
                                 color: AppColors.themeAppColor,
-                                image: AssetImage('assets/drawer/7.png'),
+                                image: AssetImage('assets/drawer/language.png'),
                                 height: 25,
                                 width: 25,
                               ),
@@ -255,6 +256,7 @@ class MainDrawerWidget extends StatelessWidget {
           ),
 
 
+
           DrawerLinkWidget(
             icon: 'assets/drawer/3.png',
             text: "Report".tr,
@@ -268,6 +270,47 @@ class MainDrawerWidget extends StatelessWidget {
             onTap: (e) {
               Get.toNamed(Routes.HOTLINE);
             },
+          ),
+          Padding(
+            padding: const EdgeInsets.only(right: 16),
+            child: ExpandablePanel(
+              collapsed: const SizedBox(
+                height: 10,
+              ),
+              header: DrawerLinkWidget(
+                icon: 'assets/drawer/term_condition.png',
+                text: "Check Policy".tr,
+                // id: 0,
+                onTap: (e) async {},
+              ),
+              expanded: Padding(
+                padding: const EdgeInsets.only(left: 20),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    DrawerLinkWidget(
+                      icon: 'assets/drawer/term_condition.png',
+                      text: "Terms and Conditions".tr,
+                      onTap: (e) {
+                        Get.toNamed(Routes.TERMCONDITION);
+                      },
+                    ),
+                    SizedBox(
+                      height: 10,
+                    ),
+                    DrawerLinkWidget(
+                      icon: 'assets/drawer/term_condition.png',
+                      text: "Payment Policy".tr,
+                      onTap: (e) {
+                        launchURL();
+                      },
+                    ),
+
+                  ],
+                ),
+              ),
+            ),
           ),
           DrawerLinkWidget(
             icon: 'assets/drawer/7.png',
@@ -293,5 +336,15 @@ class MainDrawerWidget extends StatelessWidget {
         ],
       ),
     );
+  }
+}
+launchURL() async {
+  final String googleMapslocationUrl = "https://www.paystation.com.bd/terms-and-conditions.php";
+  final String encodedURl = Uri.encodeFull(googleMapslocationUrl);
+  if (await canLaunch(encodedURl)) {
+    await launch(encodedURl);
+  } else {
+    print('Could not launch $encodedURl');
+    throw 'Could not launch $encodedURl';
   }
 }
