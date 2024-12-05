@@ -1,6 +1,8 @@
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:paystation/app/models/customer_model.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class AuthService extends GetxService {
   final currentUser = CustomerModel().obs;
@@ -15,6 +17,7 @@ class AuthService extends GetxService {
   void onInit() async {
     // TODO: implement onInit
     _box = GetStorage();
+    isAppFirstRun();
     getCurrentUser();
     getLogged();
     getUsed();
@@ -22,10 +25,36 @@ class AuthService extends GetxService {
     super.onInit();
   }
 
-  void setFirstLoggedOrNot() async {
-    _box.write('alreadyLogged', true);
-    getLogged();
+  void isAppFirstRun() {
+    // Check if it's the first run using GetStorage
+    bool? isFirstRun = _box.read('isFirstRun');
 
+    // If null (first time running the app), set to true by default
+    if (isFirstRun == null || isFirstRun == true) {
+      alreadyLogged.value = false;
+      _box.write('isFirstRun', false); // Mark the first run as completed
+    }
+  }
+
+  Future<void> deleteCacheDir() async {
+    var tempDir = await getTemporaryDirectory();
+
+    if (tempDir.existsSync()) {
+      tempDir.deleteSync(recursive: true);
+    }
+  }
+
+  Future<void> deleteAppDir() async {
+    var appDocDir = await getApplicationDocumentsDirectory();
+
+    if (appDocDir.existsSync()) {
+      appDocDir.deleteSync(recursive: true);
+    }
+  }
+
+  void setFirstLoggedOrNot(data) async {
+    _box.write('alreadyLogged', data);
+    getLogged();
   }
 
   getLogged() {
@@ -53,7 +82,8 @@ class AuthService extends GetxService {
 
   Future getCurrentUser() async {
     if (_box.hasData('current_user')) {
-      currentUser.value = CustomerModel.fromJson(await _box.read('current_user'));
+      currentUser.value =
+          CustomerModel.fromJson(await _box.read('current_user'));
     }
     print('customer data: ${currentUser.value.customerName}');
     print('customer data: ${currentUser.value.id}');
@@ -63,6 +93,7 @@ class AuthService extends GetxService {
     currentUser.value = CustomerModel();
     await _box.remove('current_user');
     await _box.remove('alreadyLogged');
+    await _box.remove('used');
   }
 
   bool get isAuth => currentUser.value.token == null ? false : true;

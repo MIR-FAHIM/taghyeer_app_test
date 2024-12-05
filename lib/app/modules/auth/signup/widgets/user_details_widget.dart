@@ -73,22 +73,26 @@ class UserDetailsWidget extends GetWidget<SignupController> {
                     children: [
                       Text(
                         "Business Type".tr,
-                        style: Get.textTheme.bodyText1,
+                        style: Get.textTheme.bodyMedium,
                         textAlign: TextAlign.start,
                       ),
                       Container(
                         height: 55,
                         color: Colors.white,
                         child: DropdownSearch<String>(
-                          showSearchBox: true,
-                          mode: Mode.MENU,
-                          dropdownSearchDecoration: Ui.getInputDecoration(
-                            hintText: '',
-                            iconData: null,
-                            imageData: 'assets/images/btype.png',
-                          ),
-                          showSelectedItems: true,
-                          items: controller.businessTypes.map((item) => item.type!).toList(),
+                          // showSearchBox: true,
+                          // mode: Mode.MENU,
+                          // dropdownSearchDecoration: Ui.getInputDecoration(
+                          //   hintText: '',
+                          //   iconData: null,
+                          //   imageData: 'assets/images/btype.png',
+                          // ),
+                          // showSelectedItems: true,
+                          items: (filter, infiniteScrollProps) =>controller.businessTypes.isNotEmpty
+                              ? controller.businessTypes!
+                              .map((item) => item.type!)
+                              .toList()
+                              : [],
                           onChanged: (input) {
                             for (var item in controller.businessTypes) {
                               if (item.type == input) {

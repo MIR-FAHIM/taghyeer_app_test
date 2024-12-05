@@ -35,7 +35,7 @@ class NidVerificationWidget extends GetWidget<SignupController> {
               children: [
                 Text(
                   "NID Front Image".tr,
-                  style: Get.textTheme.bodyText1,
+                  style: Get.textTheme.bodyMedium,
                   textAlign: TextAlign.start,
                 ),
                 const SizedBox(
@@ -107,7 +107,7 @@ class NidVerificationWidget extends GetWidget<SignupController> {
               children: [
                 Text(
                   "NID Back Image".tr,
-                  style: Get.textTheme.bodyText1,
+                  style: Get.textTheme.bodyMedium,
                   textAlign: TextAlign.start,
                 ),
                 const SizedBox(
@@ -160,6 +160,7 @@ class NidVerificationWidget extends GetWidget<SignupController> {
               ],
             ),
           ),
+
           // Container(
           //   padding: const EdgeInsets.only(top: 10, bottom: 14, left: 20, right: 20),
           //   margin: const EdgeInsets.only(left: 15, right: 15, top: 10, bottom: 10),
@@ -176,7 +177,7 @@ class NidVerificationWidget extends GetWidget<SignupController> {
           //     children: [
           //       Text(
           //         "Trade License".tr,
-          //         style: Get.textTheme.bodyText1,
+          //         style: Get.textTheme.bodyMedium,
           //         textAlign: TextAlign.start,
           //       ),
           //       const SizedBox(

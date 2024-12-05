@@ -1,13 +1,14 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:get/get.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 class WebviewController extends GetxController {
   //TODO: Implement WebviewController
+  Completer<InAppWebViewController> webcontroller = Completer<InAppWebViewController>();
 
-  late Completer<WebViewController> webcontroller;
   final paymentUrl = ''.obs;
   final trxId = ''.obs;
   final title = ''.obs;
@@ -20,8 +21,7 @@ class WebviewController extends GetxController {
     paymentUrl.value = Get.arguments['paymentURL'];
     title.value = Get.arguments['title'];
 
-    webcontroller = Completer<WebViewController>();
-    if (Platform.isAndroid) WebView.platform = AndroidWebView();
+
 
     super.onInit();
   }

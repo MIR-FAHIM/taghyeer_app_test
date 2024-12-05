@@ -18,7 +18,7 @@ class BankWidget extends GetWidget<BankInformationController> {
             child: Card(
               elevation: 2,
               child: SizedBox(
-                height: size.width * .22,
+                height: size.width * .24,
                 width: size.width,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -38,18 +38,23 @@ class BankWidget extends GetWidget<BankInformationController> {
                       child: TextFormField(
                         keyboardType: TextInputType.text,
                         controller: controller.bankAccountController.value,
-                        autofocus: true,
-                        validator: (input) => input!.isNotEmpty ? "This field is required".tr : null,
+                        autofocus: false,
+                        validator: (input) => input!.isNotEmpty
+                            ? "This field is required".tr
+                            : null,
                         obscureText: false,
                         textAlign: TextAlign.start,
-                        cursorColor:  AppColors.themeAppColor,
+                        cursorColor: AppColors.themeAppColor,
                         decoration: InputDecoration(
                           hintText: "Enter Account Holder Name".tr,
                           hintStyle: TextStyle(fontSize: 13),
-                          focusColor:  AppColors.themeAppColor,
-                          border: const OutlineInputBorder(borderSide: BorderSide.none),
-                          focusedBorder: const OutlineInputBorder(borderSide: BorderSide.none),
-                          enabledBorder: const OutlineInputBorder(borderSide: BorderSide.none),
+                          focusColor: AppColors.themeAppColor,
+                          border: const OutlineInputBorder(
+                              borderSide: BorderSide.none),
+                          focusedBorder: const OutlineInputBorder(
+                              borderSide: BorderSide.none),
+                          enabledBorder: const OutlineInputBorder(
+                              borderSide: BorderSide.none),
                         ),
                       ),
                     ),
@@ -63,7 +68,7 @@ class BankWidget extends GetWidget<BankInformationController> {
             child: Card(
               elevation: 2,
               child: SizedBox(
-                height: size.width * .22,
+                height: size.width * .25,
                 width: size.width,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -84,17 +89,22 @@ class BankWidget extends GetWidget<BankInformationController> {
                         keyboardType: TextInputType.number,
                         controller: controller.accountNoController.value,
                         autofocus: true,
-                        validator: (input) => input!.isNotEmpty ? "This field is required".tr : null,
+                        validator: (input) => input!.isNotEmpty
+                            ? "This field is required".tr
+                            : null,
                         obscureText: false,
                         textAlign: TextAlign.start,
-                        cursorColor:  AppColors.themeAppColor,
+                        cursorColor: AppColors.themeAppColor,
                         decoration: InputDecoration(
                           hintText: "Enter Account No".tr,
                           hintStyle: TextStyle(fontSize: 13),
-                          focusColor:  AppColors.themeAppColor,
-                          border: const OutlineInputBorder(borderSide: BorderSide.none),
-                          focusedBorder: const OutlineInputBorder(borderSide: BorderSide.none),
-                          enabledBorder: const OutlineInputBorder(borderSide: BorderSide.none),
+                          focusColor: AppColors.themeAppColor,
+                          border: const OutlineInputBorder(
+                              borderSide: BorderSide.none),
+                          focusedBorder: const OutlineInputBorder(
+                              borderSide: BorderSide.none),
+                          enabledBorder: const OutlineInputBorder(
+                              borderSide: BorderSide.none),
                         ),
                       ),
                     ),
@@ -123,7 +133,7 @@ class BankWidget extends GetWidget<BankInformationController> {
             child: Card(
               elevation: 2,
               child: SizedBox(
-                height: size.width * .22,
+                height: size.width * .25,
                 width: size.width,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -144,17 +154,22 @@ class BankWidget extends GetWidget<BankInformationController> {
                         keyboardType: TextInputType.number,
                         controller: controller.routingController,
                         autofocus: true,
-                        validator: (input) => input!.isNotEmpty ? "This field is required".tr : null,
+                        validator: (input) => input!.isNotEmpty
+                            ? "This field is required".tr
+                            : null,
                         obscureText: false,
                         textAlign: TextAlign.start,
-                        cursorColor:  AppColors.themeAppColor,
+                        cursorColor: AppColors.themeAppColor,
                         decoration: InputDecoration(
                           hintText: "Enter Bank Routing No".tr,
                           hintStyle: const TextStyle(fontSize: 13),
-                          focusColor:  AppColors.themeAppColor,
-                          border: const OutlineInputBorder(borderSide: BorderSide.none),
-                          focusedBorder: const OutlineInputBorder(borderSide: BorderSide.none),
-                          enabledBorder: const OutlineInputBorder(borderSide: BorderSide.none),
+                          focusColor: AppColors.themeAppColor,
+                          border: const OutlineInputBorder(
+                              borderSide: BorderSide.none),
+                          focusedBorder: const OutlineInputBorder(
+                              borderSide: BorderSide.none),
+                          enabledBorder: const OutlineInputBorder(
+                              borderSide: BorderSide.none),
                         ),
                       ),
                     ),

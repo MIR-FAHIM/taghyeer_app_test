@@ -6,7 +6,30 @@ import 'package:paystation/app/api_providers/customExceptions.dart';
 
 class APIManager extends APIManagerInterface {
   @override
-  Future<dynamic> postAPICallWithHeader(String url, Map param, Map<String, String> headerData) async {
+  Future<dynamic> postAPICallWithHeader(
+      String url, var param, Map<String, String> headerData) async {
+    print("Calling API: $url");
+    print("Calling parameters: $param");
+    //headerData["remark"] = "Agent";
+
+    print("Calling header: $headerData");
+
+    var responseJson;
+    try {
+      final response =
+      await http.post(Uri.parse(url), body: param, headers: headerData);
+      responseJson = apiresponse(response);
+      print("response from api manager $responseJson");
+    } on SocketException {
+      throw FetchDataException('No Internet connection');
+    } catch (e) {
+      print("all error is $e");
+    }
+    return responseJson;
+  }
+
+  Future<dynamic> postAPICallWithEncoded(
+      String url, Map param, Map<String, String> headerData) async {
     print("Calling API: $url");
     print("Calling parameters: $param");
     headerData["remark"] = "Merchant";
@@ -14,7 +37,8 @@ class APIManager extends APIManagerInterface {
 
     var responseJson;
     try {
-      final response = await http.post(Uri.parse(url), body: param, headers: headerData);
+      final response = await http.post(Uri.parse(url),
+          body: jsonEncode(param), headers: headerData);
       print(response);
       responseJson = apiresponse(response);
       print(responseJson);
@@ -33,7 +57,8 @@ class APIManager extends APIManagerInterface {
     print("Calling header: $headerData");
     var responseJson;
     try {
-      final response = await http.post(Uri.parse(url), body: param, headers: headerData);
+      final response =
+          await http.post(Uri.parse(url), body: param, headers: headerData);
       print(response);
       responseJson = apiresponse(response);
       print(responseJson);
@@ -44,7 +69,8 @@ class APIManager extends APIManagerInterface {
   }
 
   @override
-  Future<dynamic> multipartPostAPI(String url, Map<String, String> param, var images, Map<String, String> headerData) async {
+  Future<dynamic> multipartPostAPI(String url, Map<String, String> param,
+      var images, Map<String, String> headerData) async {
     print("Calling API: $url");
     print("Calling parameters: $param");
     headerData["remark"] = "Merchant";
@@ -68,7 +94,9 @@ class APIManager extends APIManagerInterface {
         var length = await item.length(); //imageFile is your image file
 
         // multipart that takes file
-        var multipartFileSign = await http.MultipartFile('files[]', stream, length, filename: fileName);
+        var multipartFileSign = await http.MultipartFile(
+            'files[]', stream, length,
+            filename: fileName);
 
         request.files.add(await multipartFileSign);
       }
@@ -86,8 +114,10 @@ class APIManager extends APIManagerInterface {
     }
     return responseJson;
   }
+
   @override
-  Future<dynamic> postAPICallHeader(String url, Map<String, String> headerData) async {
+  Future<dynamic> postAPICallHeader(
+      String url, Map<String, String> headerData) async {
     print("Calling API: $url");
     headerData["remark"] = "Agent";
     print("Calling header: $headerData");
@@ -102,6 +132,7 @@ class APIManager extends APIManagerInterface {
     }
     return responseJson;
   }
+
   @override
   Future<dynamic> get(String url) async {
     print("Calling API: $url");
@@ -120,7 +151,8 @@ class APIManager extends APIManagerInterface {
   }
 
   @override
-  Future<dynamic> getWithHeader(String url, Map<String, String> headerData) async {
+  Future<dynamic> getWithHeader(
+      String url, Map<String, String> headerData) async {
     print("Calling API: $url");
     headerData["remark"] = "Merchant";
     print('token: $headerData');
@@ -142,13 +174,15 @@ class APIManager extends APIManagerInterface {
         var responseJson = json.decode(response.body.toString());
         return responseJson;
       case 400:
-        throw BadRequestException(response.body.toString());
+        var responseJson = json.decode(response.body.toString());
+        return responseJson;
       case 401:
       case 403:
         throw UnauthorisedException(response.body.toString());
       case 500:
       default:
-        throw FetchDataException('Error occurred while communicating with Server with StatusCode: ${response.statusCode}');
+        throw FetchDataException(
+            'Error occurred while communicating with Server with StatusCode: ${response.statusCode}');
     }
   }
 }

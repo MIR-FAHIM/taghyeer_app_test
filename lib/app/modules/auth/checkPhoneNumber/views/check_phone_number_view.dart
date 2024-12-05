@@ -22,7 +22,6 @@ class CheckPhoneNumberView extends GetView<CheckPhoneNumberController> {
     final _size = Get.size;
     // Get.find<CheckPhoneNumberController>();
     return Scaffold(
-
       backgroundColor: Colors.white,
       body: Obx(() {
         userdata.write('imeiNumber', controller.imei.value);
@@ -39,7 +38,6 @@ class CheckPhoneNumberView extends GetView<CheckPhoneNumberController> {
                   child: SingleChildScrollView(
                     child: Column(
                       children: [
-
                         const SizedBox(
                           height: 70,
                         ),
@@ -47,25 +45,22 @@ class CheckPhoneNumberView extends GetView<CheckPhoneNumberController> {
                           children: [
                             Center(
                               child: SizedBox(
-                                height: Get.size.width * .28,
+                                height: Get.size.width * .3,
                                 width: Get.size.width * .5,
-                                child:  Image(
+                                child: Image(
                                   image: AssetImage('assets/Logow.png'),
                                   color: AppColors.themeAppColor,
                                 ),
                               ),
-
-
-
                             ),
                             Positioned(
                               top: 99,
                               left: 220,
                               right: 10,
                               bottom: 0,
-                              child:   Text(
+                              child: Text(
                                 'Merchant'.tr,
-                                style:  TextStyle(
+                                style: TextStyle(
                                   fontWeight: FontWeight.bold,
                                   fontSize: 18,
                                   color: AppColors.primaryColor,
@@ -75,7 +70,9 @@ class CheckPhoneNumberView extends GetView<CheckPhoneNumberController> {
                             )
                           ],
                         ),
-                        SizedBox(height: 50,),
+                        SizedBox(
+                          height: 50,
+                        ),
 
                         Padding(
                           padding: const EdgeInsets.all(
@@ -108,20 +105,28 @@ class CheckPhoneNumberView extends GetView<CheckPhoneNumberController> {
                           hintText: 'Mobile Number'.tr,
                           onChanged: (input) {
                             controller.textEditingController.text = input;
-                            controller.userData.value.customerMobileNumber = input;
-                            SharedPreff.to.prefss.setString("mobile", controller.userData.value.customerMobileNumber.toString());
-                            if (controller.textEditingController.text.length == 11) {
+                            controller.userData.value.customerMobileNumber =
+                                input;
+                            SharedPreff.to.prefss.setString(
+                                "mobile",
+                                controller.userData.value.customerMobileNumber
+                                    .toString());
+                            if (controller.textEditingController.text.length ==
+                                11) {
                               controller.isValidPhone.value = true;
                             } else {
-
-
                               controller.isValidPhone.value = false;
                             }
                             for (var item in simOperators) {
                               print(item.title);
-                              if (controller.textEditingController.text.length > 3) {
-                                if (controller.textEditingController.text.substring(0, 3) == item.title) {
-                                  print(controller.textEditingController.text.substring(0, 3) == item.title);
+                              if (controller.textEditingController.text.length >
+                                  3) {
+                                if (controller.textEditingController.text
+                                        .substring(0, 3) ==
+                                    item.title) {
+                                  print(controller.textEditingController.text
+                                          .substring(0, 3) ==
+                                      item.title);
                                   controller.simOperator.value = item.image!;
                                 }
                               }
@@ -132,7 +137,9 @@ class CheckPhoneNumberView extends GetView<CheckPhoneNumberController> {
                             //     ? "Should be valid mobile number with country code"
                             //     : null;
 
-                            return input!.length < 11 || input.length > 11 ? 'Please enter valid number' : null;
+                            return input!.length < 11 || input.length > 11
+                                ? 'Please enter valid number'
+                                : null;
                           },
                           iconData: CupertinoIcons.device_phone_portrait,
                         ),
@@ -220,18 +227,16 @@ class CheckPhoneNumberView extends GetView<CheckPhoneNumberController> {
                                 },
                               ),
                               GestureDetector(
-                                onTap: (){
+                                onTap: () {
                                   Get.toNamed(Routes.TERMCONDITION);
                                 },
                                 child: Text(
                                   'I agree to your terms and condition'.tr,
-                                  style:  TextStyle(
-                                    color: Get.theme.primaryColor,
-                                    fontSize: 12
-                                  ),
+                                  style: TextStyle(
+                                      color: Get.theme.primaryColor,
+                                      fontSize: 12),
                                 ).paddingSymmetric(vertical: 5, horizontal: 1),
                               ),
-
                             ],
                           ),
                         ),
@@ -246,40 +251,51 @@ class CheckPhoneNumberView extends GetView<CheckPhoneNumberController> {
                                 },
                               ),
                               GestureDetector(
-                                onTap: (){
-                                  launchURL() ;
+                                onTap: () {
+                                  launchURL();
                                 },
                                 child: Text(
                                   'I agree to your payment policy'.tr,
-                                  style:  TextStyle(
-                                    color: Get.theme.primaryColor,
-                                    fontSize: 12
-                                  ),
+                                  style: TextStyle(
+                                      color: Get.theme.primaryColor,
+                                      fontSize: 12),
                                 ).paddingSymmetric(vertical: 5, horizontal: 1),
                               ),
-
                             ],
                           ),
                         ),
                         Align(
                             alignment: Alignment.centerRight,
                             child: Padding(
-                                padding: const EdgeInsets.symmetric(vertical: 2.0, horizontal: 15),
+                                padding: const EdgeInsets.symmetric(
+                                    vertical: 2.0, horizontal: 15),
                                 child: BlockButtonWidget(
                                   width: size.width * .13,
                                   radius: 50,
                                   onPressed: () {
                                     if (controller.isValidPhone.isTrue) {
-                                      if (controller.isChecked.value && controller.isCheckedPayment.value) {
+                                      if (controller.isChecked.value &&
+                                          controller.isCheckedPayment.value) {
                                         controller.checkNumberDuplicacy();
                                       } else {
-                                        Get.showSnackbar(Ui.ErrorSnackBar(message: 'Please, Accept our terms and condition'.tr, title: 'error'.tr));
+                                        Get.showSnackbar(Ui.ErrorSnackBar(
+                                            message:
+                                                'Please, Accept our terms and condition'
+                                                    .tr,
+                                            title: 'error'.tr));
                                       }
                                     } else {
-                                      Get.showSnackbar(Ui.ErrorSnackBar(message: 'Please, Enter Valid Mobile Number'.tr, title: 'Error'.tr));
+                                      Get.showSnackbar(Ui.ErrorSnackBar(
+                                          message:
+                                              'Please, Enter Valid Mobile Number'
+                                                  .tr,
+                                          title: 'Error'.tr));
                                     }
                                   },
-                                  color: controller.isChecked.isTrue && controller.isValidPhone.isTrue ? Get.theme.primaryColor : Colors.grey,
+                                  color: controller.isChecked.isTrue &&
+                                          controller.isValidPhone.isTrue
+                                      ? Get.theme.primaryColor
+                                      : Colors.grey,
                                   text: const Icon(
                                     Icons.arrow_forward,
                                     color: Colors.white,
@@ -297,8 +313,10 @@ class CheckPhoneNumberView extends GetView<CheckPhoneNumberController> {
       }),
     );
   }
+
   launchURL() async {
-    final String googleMapslocationUrl = "https://www.paystation.com.bd/terms-and-conditions.php";
+    final String googleMapslocationUrl =
+        "https://www.paystation.com.bd/terms-and-conditions.php";
     final String encodedURl = Uri.encodeFull(googleMapslocationUrl);
     if (await canLaunch(encodedURl)) {
       await launch(encodedURl);

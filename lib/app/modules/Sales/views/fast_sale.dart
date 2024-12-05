@@ -5,9 +5,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
-import 'package:paystation/app/Page/sale_page.dart';
 import 'package:paystation/app/Page/sale_payment_system.dart';
-import 'package:paystation/app/modules/Sales/widgets/sales_options_widget.dart';
 import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';
 
@@ -20,16 +18,16 @@ class FastSalesView extends GetView<SalesController> {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: PreferredSize(
-        preferredSize: Size(65, 65),
+        preferredSize: const Size(65, 65),
         child: AppBar(
-          backgroundColor: AppColors.themeAppColor,
+          backgroundColor: AppColors.primaryColor,
           centerTitle: true,
           title: Text('Fast Sale'.tr),
           elevation: 0,
           actions: [
             IconButton(
                 onPressed: () {},
-                icon: Icon(
+                icon: const Icon(
                   CupertinoIcons.bell,
                   color: Colors.white70,
                 )),
@@ -49,7 +47,7 @@ class FastSalesView extends GetView<SalesController> {
                   width: _size.width,
                   height: _size.width * .1,
                   decoration:
-                      Ui.getBoxDecoration(color: AppColors.themeAppColor, radius: 10),
+                      Ui.getBoxDecoration(color: AppColors.primaryColor, radius: 10),
                   child: Padding(
                     padding: const EdgeInsets.all(10.0),
                     child: Center(
@@ -65,7 +63,7 @@ class FastSalesView extends GetView<SalesController> {
                             padding: const EdgeInsets.only(left: 5),
                             child: Text(
                               'Sell'.tr,
-                              style: TextStyle(
+                              style: const TextStyle(
                                 color: Colors.white,
                               ),
                             ),
@@ -82,15 +80,14 @@ class FastSalesView extends GetView<SalesController> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
                 Padding(
-                    padding: EdgeInsets.all(10.0),
+                    padding: const EdgeInsets.all(10.0),
 
                     /// Image item
                     child: Container(
                         decoration: BoxDecoration(
                             color: Colors.white,
-                            borderRadius:
-                                BorderRadius.all(Radius.circular(15.0)),
-                            image: DecorationImage(
+                            borderRadius: const BorderRadius.all(Radius.circular(15.0)),
+                            image: const DecorationImage(
                                 image: AssetImage('assets/images/list.png')),
                             boxShadow: [
                               BoxShadow(
@@ -101,17 +98,15 @@ class FastSalesView extends GetView<SalesController> {
                         child: Container(
                           height: 65.0,
                           width: 65.0,
-                          decoration: BoxDecoration(
-                            borderRadius:
-                                BorderRadius.all(Radius.circular(15.0)),
+                          decoration: const BoxDecoration(
+                            borderRadius: BorderRadius.all(Radius.circular(15.0)),
                             image: DecorationImage(
                                 image: AssetImage('assets/images/list.png')),
                           ),
                         ))),
                 Flexible(
                   child: Padding(
-                    padding:
-                        const EdgeInsets.only(top: 5.0, left: 5.0, right: 5.0),
+                    padding: const EdgeInsets.only(top: 5.0, left: 5.0, right: 5.0),
                     child: Column(
                       /// Text Information Item
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -119,7 +114,7 @@ class FastSalesView extends GetView<SalesController> {
                       children: <Widget>[
                         Container(
                           width: 180.0,
-                          child: Text(
+                          child: const Text(
                             'Samsung Mobile',
                             style: TextStyle(
                                 fontWeight: FontWeight.w600,
@@ -129,10 +124,10 @@ class FastSalesView extends GetView<SalesController> {
                             overflow: TextOverflow.clip,
                           ),
                         ),
-                        SizedBox(
+                        const SizedBox(
                           height: 8.0,
                         ),
-                        Text(
+                        const Text(
                           'Stock 10 pcs',
                           style: TextStyle(
                               fontWeight: FontWeight.w300,
@@ -145,14 +140,12 @@ class FastSalesView extends GetView<SalesController> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: <Widget>[
                             Padding(
-                              padding:
-                                  const EdgeInsets.only(top: 10.0, left: 0.0),
+                              padding: const EdgeInsets.only(top: 10.0, left: 0.0),
                               child: Container(
                                 width: 140.0,
-                                decoration: BoxDecoration(color: Colors.white),
+                                decoration: const BoxDecoration(color: Colors.white),
                                 child: Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceAround,
+                                  mainAxisAlignment: MainAxisAlignment.spaceAround,
                                   children: <Widget>[
                                     /// Decrease of value item
                                     InkWell(
@@ -175,11 +168,10 @@ class FastSalesView extends GetView<SalesController> {
                                         height: 20.0,
                                         width: 20.0,
                                         decoration: BoxDecoration(
-                                            color:
-                                                Colors.black12.withOpacity(0.1),
-                                            borderRadius: BorderRadius.all(
+                                            color: Colors.black12.withOpacity(0.1),
+                                            borderRadius: const BorderRadius.all(
                                                 Radius.circular(5.0))),
-                                        child: Center(
+                                        child: const Center(
                                             child: Text(
                                           "-",
                                           style: TextStyle(
@@ -189,9 +181,8 @@ class FastSalesView extends GetView<SalesController> {
                                         )),
                                       ),
                                     ),
-                                    Padding(
-                                      padding: const EdgeInsets.symmetric(
-                                          horizontal: 18.0),
+                                    const Padding(
+                                      padding: EdgeInsets.symmetric(horizontal: 18.0),
                                       child: Text(
                                         "2",
                                         style: TextStyle(
@@ -219,11 +210,11 @@ class FastSalesView extends GetView<SalesController> {
                                       child: Container(
                                         height: 20.0,
                                         width: 20.0,
-                                        decoration: BoxDecoration(
-                                            color: AppColors.themeAppColor,
-                                            borderRadius: BorderRadius.all(
-                                                Radius.circular(5.0))),
-                                        child: Center(
+                                        decoration:  BoxDecoration(
+                                            color:AppColors.primaryColor,
+                                            borderRadius:
+                                                BorderRadius.all(Radius.circular(5.0))),
+                                        child: const Center(
                                             child: Text(
                                           "+",
                                           style: TextStyle(
@@ -237,9 +228,8 @@ class FastSalesView extends GetView<SalesController> {
                                 ),
                               ),
                             ),
-                            Padding(
-                              padding:
-                                  const EdgeInsets.only(bottom: 5.0, right: 15),
+                            const Padding(
+                              padding: EdgeInsets.only(bottom: 5.0, right: 15),
                               child: Text(
                                 "\$" + '20',
                                 style: TextStyle(
@@ -262,15 +252,14 @@ class FastSalesView extends GetView<SalesController> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
                 Padding(
-                    padding: EdgeInsets.all(10.0),
+                    padding: const EdgeInsets.all(10.0),
 
                     /// Image item
                     child: Container(
                         decoration: BoxDecoration(
                             color: Colors.white,
-                            borderRadius:
-                                BorderRadius.all(Radius.circular(15.0)),
-                            image: DecorationImage(
+                            borderRadius: const BorderRadius.all(Radius.circular(15.0)),
+                            image: const DecorationImage(
                                 image: AssetImage('assets/images/hand.png')),
                             boxShadow: [
                               BoxShadow(
@@ -281,17 +270,15 @@ class FastSalesView extends GetView<SalesController> {
                         child: Container(
                           height: 65.0,
                           width: 65.0,
-                          decoration: BoxDecoration(
-                            borderRadius:
-                                BorderRadius.all(Radius.circular(15.0)),
+                          decoration: const BoxDecoration(
+                            borderRadius: BorderRadius.all(Radius.circular(15.0)),
                             image: DecorationImage(
                                 image: AssetImage('assets/images/hand.png')),
                           ),
                         ))),
                 Flexible(
                   child: Padding(
-                    padding:
-                        const EdgeInsets.only(top: 5.0, left: 5.0, right: 5.0),
+                    padding: const EdgeInsets.only(top: 5.0, left: 5.0, right: 5.0),
                     child: Column(
                       /// Text Information Item
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -299,7 +286,7 @@ class FastSalesView extends GetView<SalesController> {
                       children: <Widget>[
                         Container(
                           width: 180.0,
-                          child: Text(
+                          child: const Text(
                             'Oppo Mobile',
                             style: TextStyle(
                                 fontWeight: FontWeight.w600,
@@ -309,10 +296,10 @@ class FastSalesView extends GetView<SalesController> {
                             overflow: TextOverflow.clip,
                           ),
                         ),
-                        SizedBox(
+                        const SizedBox(
                           height: 8.0,
                         ),
-                        Text(
+                        const Text(
                           'Stock 08 pcs',
                           style: TextStyle(
                               fontWeight: FontWeight.w300,
@@ -325,14 +312,12 @@ class FastSalesView extends GetView<SalesController> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: <Widget>[
                             Padding(
-                              padding:
-                                  const EdgeInsets.only(top: 10.0, left: 0.0),
+                              padding: const EdgeInsets.only(top: 10.0, left: 0.0),
                               child: Container(
                                 width: 140.0,
-                                decoration: BoxDecoration(color: Colors.white),
+                                decoration: const BoxDecoration(color: Colors.white),
                                 child: Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceAround,
+                                  mainAxisAlignment: MainAxisAlignment.spaceAround,
                                   children: <Widget>[
                                     /// Decrease of value item
                                     InkWell(
@@ -355,11 +340,10 @@ class FastSalesView extends GetView<SalesController> {
                                         height: 20.0,
                                         width: 20.0,
                                         decoration: BoxDecoration(
-                                            color:
-                                                Colors.black12.withOpacity(0.1),
-                                            borderRadius: BorderRadius.all(
+                                            color: Colors.black12.withOpacity(0.1),
+                                            borderRadius: const BorderRadius.all(
                                                 Radius.circular(5.0))),
-                                        child: Center(
+                                        child: const Center(
                                             child: Text(
                                           "-",
                                           style: TextStyle(
@@ -369,9 +353,8 @@ class FastSalesView extends GetView<SalesController> {
                                         )),
                                       ),
                                     ),
-                                    Padding(
-                                      padding: const EdgeInsets.symmetric(
-                                          horizontal: 18.0),
+                                    const Padding(
+                                      padding: EdgeInsets.symmetric(horizontal: 18.0),
                                       child: Text(
                                         "1",
                                         style: TextStyle(
@@ -399,11 +382,11 @@ class FastSalesView extends GetView<SalesController> {
                                       child: Container(
                                         height: 20.0,
                                         width: 20.0,
-                                        decoration: BoxDecoration(
-                                            color: AppColors.themeAppColor,
-                                            borderRadius: BorderRadius.all(
-                                                Radius.circular(5.0))),
-                                        child: Center(
+                                        decoration:  BoxDecoration(
+                                            color:AppColors.primaryColor,
+                                            borderRadius:
+                                                BorderRadius.all(Radius.circular(5.0))),
+                                        child: const Center(
                                             child: Text(
                                           "+",
                                           style: TextStyle(
@@ -417,9 +400,8 @@ class FastSalesView extends GetView<SalesController> {
                                 ),
                               ),
                             ),
-                            Padding(
-                              padding:
-                                  const EdgeInsets.only(bottom: 5.0, right: 15),
+                            const Padding(
+                              padding: EdgeInsets.only(bottom: 5.0, right: 15),
                               child: Text(
                                 "\$" + '15',
                                 style: TextStyle(
@@ -437,22 +419,21 @@ class FastSalesView extends GetView<SalesController> {
                 ),
               ],
             ),
-            SizedBox(
+            const SizedBox(
               height: 10.0,
             ),
             Container(
               height: 0.1,
               color: Colors.black,
             ),
-            SizedBox(
+            const SizedBox(
               height: 20.0,
             ),
             Padding(
-              padding:
-                  const EdgeInsets.only(bottom: 15.0, left: 20.0, right: 20.0),
+              padding: const EdgeInsets.only(bottom: 15.0, left: 20.0, right: 20.0),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: <Widget>[
+                children: const <Widget>[
                   Text(
                     "Total ",
                     style: TextStyle(
@@ -479,11 +460,11 @@ class FastSalesView extends GetView<SalesController> {
                 Container(
                   height: 40,
                   width: _size.width * 0.75,
-                  margin: EdgeInsets.fromLTRB(20, 0, 0, 1),
-                  padding: EdgeInsets.only(top: 18, left: 20),
+                  margin: const EdgeInsets.fromLTRB(20, 0, 0, 1),
+                  padding: const EdgeInsets.only(top: 18, left: 20),
                   // padding: EdgeInsets.symmetric(horizontal: 20, vertical: 1),
                   decoration: BoxDecoration(
-                    color: Color.fromRGBO(235, 235, 235, 1),
+                    color: const Color.fromRGBO(235, 235, 235, 1),
                     borderRadius: BorderRadius.circular(8.5),
                   ),
                   child: TextField(
@@ -502,8 +483,8 @@ class FastSalesView extends GetView<SalesController> {
                   child: Container(
                       width: _size.width * 0.1,
                       height: 40.0,
-                      margin: EdgeInsets.fromLTRB(12, 10, 10, 10),
-                      decoration: BoxDecoration(
+                      margin: const EdgeInsets.fromLTRB(12, 10, 10, 10),
+                      decoration: const BoxDecoration(
                         color: Colors.white,
                         image: DecorationImage(
                             image: AssetImage("assets/images/qr-code.png"),
@@ -529,15 +510,14 @@ class FastSalesView extends GetView<SalesController> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
                 Padding(
-                    padding: EdgeInsets.all(10.0),
+                    padding: const EdgeInsets.all(10.0),
 
                     /// Image item
                     child: Container(
                         decoration: BoxDecoration(
                             color: Colors.white,
-                            borderRadius:
-                                BorderRadius.all(Radius.circular(15.0)),
-                            image: DecorationImage(
+                            borderRadius: const BorderRadius.all(Radius.circular(15.0)),
+                            image: const DecorationImage(
                                 image: AssetImage('assets/images/hand.png')),
                             boxShadow: [
                               BoxShadow(
@@ -548,17 +528,15 @@ class FastSalesView extends GetView<SalesController> {
                         child: Container(
                           height: 65.0,
                           width: 65.0,
-                          decoration: BoxDecoration(
-                            borderRadius:
-                                BorderRadius.all(Radius.circular(15.0)),
+                          decoration: const BoxDecoration(
+                            borderRadius: BorderRadius.all(Radius.circular(15.0)),
                             image: DecorationImage(
                                 image: AssetImage('assets/images/hand.png')),
                           ),
                         ))),
                 Flexible(
                   child: Padding(
-                    padding:
-                        const EdgeInsets.only(top: 5.0, left: 5.0, right: 5.0),
+                    padding: const EdgeInsets.only(top: 5.0, left: 5.0, right: 5.0),
                     child: Column(
                       /// Text Information Item
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -566,7 +544,7 @@ class FastSalesView extends GetView<SalesController> {
                       children: <Widget>[
                         Container(
                           width: 180.0,
-                          child: Text(
+                          child: const Text(
                             'Oppo Mobile',
                             style: TextStyle(
                                 fontWeight: FontWeight.w600,
@@ -576,10 +554,10 @@ class FastSalesView extends GetView<SalesController> {
                             overflow: TextOverflow.clip,
                           ),
                         ),
-                        SizedBox(
+                        const SizedBox(
                           height: 8.0,
                         ),
-                        Text(
+                        const Text(
                           'Stock 08 pcs',
                           style: TextStyle(
                               fontWeight: FontWeight.w300,
@@ -590,7 +568,7 @@ class FastSalesView extends GetView<SalesController> {
                         ),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: <Widget>[
+                          children: const <Widget>[
                             // Padding(
                             //   padding:
                             //       const EdgeInsets.only(top: 10.0, left: 0.0),
@@ -667,7 +645,7 @@ class FastSalesView extends GetView<SalesController> {
                             //             height: 20.0,
                             //             width: 20.0,
                             //             decoration: BoxDecoration(
-                            //                 color: AppColors.themeAppColor,
+                            //                 color:AppColors.primaryColor,
                             //                 borderRadius: BorderRadius.all(
                             //                     Radius.circular(5.0))),
                             //             child: Center(
@@ -685,8 +663,7 @@ class FastSalesView extends GetView<SalesController> {
                             //   ),
                             // ),
                             Padding(
-                              padding: const EdgeInsets.only(
-                                  bottom: 5.0, right: 15, top: 10),
+                              padding: EdgeInsets.only(bottom: 5.0, right: 15, top: 10),
                               child: Text(
                                 "\$" + '15',
                                 style: TextStyle(
@@ -717,15 +694,14 @@ class FastSalesView extends GetView<SalesController> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
                 Padding(
-                    padding: EdgeInsets.all(10.0),
+                    padding: const EdgeInsets.all(10.0),
 
                     /// Image item
                     child: Container(
                         decoration: BoxDecoration(
                             color: Colors.white,
-                            borderRadius:
-                                BorderRadius.all(Radius.circular(15.0)),
-                            image: DecorationImage(
+                            borderRadius: const BorderRadius.all(Radius.circular(15.0)),
+                            image: const DecorationImage(
                                 image: AssetImage('assets/images/shop.png')),
                             boxShadow: [
                               BoxShadow(
@@ -736,17 +712,15 @@ class FastSalesView extends GetView<SalesController> {
                         child: Container(
                           height: 65.0,
                           width: 65.0,
-                          decoration: BoxDecoration(
-                            borderRadius:
-                                BorderRadius.all(Radius.circular(15.0)),
+                          decoration: const BoxDecoration(
+                            borderRadius: BorderRadius.all(Radius.circular(15.0)),
                             image: DecorationImage(
                                 image: AssetImage('assets/images/shop.png')),
                           ),
                         ))),
                 Flexible(
                   child: Padding(
-                    padding:
-                        const EdgeInsets.only(top: 5.0, left: 5.0, right: 5.0),
+                    padding: const EdgeInsets.only(top: 5.0, left: 5.0, right: 5.0),
                     child: Column(
                       /// Text Information Item
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -754,7 +728,7 @@ class FastSalesView extends GetView<SalesController> {
                       children: <Widget>[
                         Container(
                           width: 180.0,
-                          child: Text(
+                          child: const Text(
                             'Vivo Mobile',
                             style: TextStyle(
                                 fontWeight: FontWeight.w600,
@@ -764,10 +738,10 @@ class FastSalesView extends GetView<SalesController> {
                             overflow: TextOverflow.clip,
                           ),
                         ),
-                        SizedBox(
+                        const SizedBox(
                           height: 8.0,
                         ),
-                        Text(
+                        const Text(
                           'Stock 10 pcs',
                           style: TextStyle(
                               fontWeight: FontWeight.w300,
@@ -778,7 +752,7 @@ class FastSalesView extends GetView<SalesController> {
                         ),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: <Widget>[
+                          children: const <Widget>[
                             // Padding(
                             //   padding:
                             //       const EdgeInsets.only(top: 10.0, left: 0.0),
@@ -855,7 +829,7 @@ class FastSalesView extends GetView<SalesController> {
                             //             height: 20.0,
                             //             width: 20.0,
                             //             decoration: BoxDecoration(
-                            //                 color: AppColors.themeAppColor,
+                            //                 color:AppColors.primaryColor,
                             //                 borderRadius: BorderRadius.all(
                             //                     Radius.circular(5.0))),
                             //             child: Center(
@@ -874,8 +848,7 @@ class FastSalesView extends GetView<SalesController> {
                             // ),
 
                             Padding(
-                              padding: const EdgeInsets.only(
-                                  bottom: 5.0, right: 15, top: 10),
+                              padding: EdgeInsets.only(bottom: 5.0, right: 15, top: 10),
                               child: Text(
                                 "\$" + '20',
                                 style: TextStyle(
@@ -906,15 +879,14 @@ class FastSalesView extends GetView<SalesController> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
                 Padding(
-                    padding: EdgeInsets.all(10.0),
+                    padding: const EdgeInsets.all(10.0),
 
                     /// Image item
                     child: Container(
                         decoration: BoxDecoration(
                             color: Colors.white,
-                            borderRadius:
-                                BorderRadius.all(Radius.circular(15.0)),
-                            image: DecorationImage(
+                            borderRadius: const BorderRadius.all(Radius.circular(15.0)),
+                            image: const DecorationImage(
                                 image: AssetImage('assets/images/phone.png')),
                             boxShadow: [
                               BoxShadow(
@@ -925,17 +897,15 @@ class FastSalesView extends GetView<SalesController> {
                         child: Container(
                           height: 65.0,
                           width: 65.0,
-                          decoration: BoxDecoration(
-                            borderRadius:
-                                BorderRadius.all(Radius.circular(15.0)),
+                          decoration: const BoxDecoration(
+                            borderRadius: BorderRadius.all(Radius.circular(15.0)),
                             image: DecorationImage(
                                 image: AssetImage('assets/images/phone.png')),
                           ),
                         ))),
                 Flexible(
                   child: Padding(
-                    padding:
-                        const EdgeInsets.only(top: 5.0, left: 5.0, right: 5.0),
+                    padding: const EdgeInsets.only(top: 5.0, left: 5.0, right: 5.0),
                     child: Column(
                       /// Text Information Item
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -943,7 +913,7 @@ class FastSalesView extends GetView<SalesController> {
                       children: <Widget>[
                         Container(
                           width: 180.0,
-                          child: Text(
+                          child: const Text(
                             ' Mobile',
                             style: TextStyle(
                                 fontWeight: FontWeight.w600,
@@ -953,10 +923,10 @@ class FastSalesView extends GetView<SalesController> {
                             overflow: TextOverflow.clip,
                           ),
                         ),
-                        SizedBox(
+                        const SizedBox(
                           height: 8.0,
                         ),
-                        Text(
+                        const Text(
                           'Stock 10 pcs',
                           style: TextStyle(
                               fontWeight: FontWeight.w300,
@@ -967,7 +937,7 @@ class FastSalesView extends GetView<SalesController> {
                         ),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: <Widget>[
+                          children: const <Widget>[
                             // Padding(
                             //   padding:
                             //       const EdgeInsets.only(top: 10.0, left: 0.0),
@@ -1044,7 +1014,7 @@ class FastSalesView extends GetView<SalesController> {
                             //             height: 20.0,
                             //             width: 20.0,
                             //             decoration: BoxDecoration(
-                            //                 color: AppColors.themeAppColor,
+                            //                 color:AppColors.primaryColor,
                             //                 borderRadius: BorderRadius.all(
                             //                     Radius.circular(5.0))),
                             //             child: Center(
@@ -1063,8 +1033,7 @@ class FastSalesView extends GetView<SalesController> {
                             // ),
 
                             Padding(
-                              padding: const EdgeInsets.only(
-                                  bottom: 5.0, right: 15, top: 10),
+                              padding: EdgeInsets.only(bottom: 5.0, right: 15, top: 10),
                               child: Text(
                                 "\$" + '20',
                                 style: TextStyle(

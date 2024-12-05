@@ -2,6 +2,39 @@ import 'package:get/get.dart';
 import 'package:paystation/app/modules/EMI/binding/emi_binding.dart';
 import 'package:paystation/app/modules/EMI/view/emi_calculator.dart';
 import 'package:paystation/app/modules/EMI/view/emi_details.dart';
+import 'package:paystation/app/modules/Sales/Buy/add_new_product.dart';
+import 'package:paystation/app/modules/Sales/add_new_expenses/bindings/add_new_expenses_binding.dart';
+import 'package:paystation/app/modules/Sales/add_new_expenses/views/add_new_expenses_view.dart';
+import 'package:paystation/app/modules/Sales/add_product/bindings/add_product_binding.dart';
+import 'package:paystation/app/modules/Sales/add_product/views/add_product_view.dart';
+import 'package:paystation/app/modules/Sales/buy_product/bindings/buy_product_binding.dart';
+import 'package:paystation/app/modules/Sales/buy_product/views/buy_product_view.dart';
+import 'package:paystation/app/modules/Sales/customer_add/bindings/customer_add_binding.dart';
+import 'package:paystation/app/modules/Sales/customer_add/views/customer_add_view.dart';
+import 'package:paystation/app/modules/Sales/customers/bindings/customers_binding.dart';
+import 'package:paystation/app/modules/Sales/customers/views/customers_view.dart';
+import 'package:paystation/app/modules/Sales/due_report/bindings/due_report_binding.dart';
+import 'package:paystation/app/modules/Sales/due_report/views/due_report_view.dart';
+import 'package:paystation/app/modules/Sales/expenses_details_by_head/bindings/expenses_details_by_head_binding.dart';
+import 'package:paystation/app/modules/Sales/expenses_details_by_head/views/expenses_details_by_head_view.dart';
+import 'package:paystation/app/modules/Sales/expenses_report/bindings/expenses_report_binding.dart';
+import 'package:paystation/app/modules/Sales/expenses_report/views/expenses_report_view.dart';
+import 'package:paystation/app/modules/Sales/fast_sales_details/bindings/fast_sales_details_binding.dart';
+import 'package:paystation/app/modules/Sales/fast_sales_details/views/fast_sales_details_view.dart';
+import 'package:paystation/app/modules/Sales/previous_due/bindings/previous_due_binding.dart';
+import 'package:paystation/app/modules/Sales/previous_due/views/previous_due_view.dart';
+import 'package:paystation/app/modules/Sales/product_details/bindings/product_details_binding.dart';
+import 'package:paystation/app/modules/Sales/product_details/views/product_details_view.dart';
+import 'package:paystation/app/modules/Sales/product_list_for_buy/bindings/product_list_for_buy_binding.dart';
+import 'package:paystation/app/modules/Sales/product_list_for_buy/views/product_list_for_buy_view.dart';
+import 'package:paystation/app/modules/Sales/sale_now/bindings/sale_now_binding.dart';
+import 'package:paystation/app/modules/Sales/sale_now/views/sale_now_view.dart';
+import 'package:paystation/app/modules/Sales/sms/bindings/sms_bindings.dart';
+import 'package:paystation/app/modules/Sales/sms/view/sms_view.dart';
+import 'package:paystation/app/modules/Sales/vendor_add/bindings/vendor_add_binding.dart';
+import 'package:paystation/app/modules/Sales/vendor_add/views/vendor_add_view.dart';
+import 'package:paystation/app/modules/Sales/vendors/bindings/vendors_binding.dart';
+import 'package:paystation/app/modules/Sales/vendors/views/vendors_view.dart';
 import 'package:paystation/app/modules/auth/change_password/bindings/change_password_binding.dart';
 import 'package:paystation/app/modules/auth/change_password/views/change_password_view.dart';
 import 'package:paystation/app/modules/auth/checkPhoneNumber/bindings/check_phone_number_binding.dart';
@@ -30,13 +63,15 @@ import 'package:paystation/app/modules/bill_payment/views/electricity/reb/reb_po
 import 'package:paystation/app/modules/bill_payment/views/electricity/reb/reb_post_form.dart';
 import 'package:paystation/app/modules/daily_report/views/report_details.dart';
 
-
 import 'package:paystation/app/modules/notification_list/bindings/notification_list_binding.dart';
 import 'package:paystation/app/modules/notification_list/views/notification_list_view.dart';
 import 'package:paystation/app/modules/payment_collection_history/bindings/payment_collection_history_binding.dart';
 import 'package:paystation/app/modules/payment_collection_history/views/payment_collection_history_view.dart';
 import 'package:paystation/app/modules/qr/bindings/qr_binding.dart';
-import 'package:paystation/app/modules/qr/qr_screen.dart';
+import 'package:paystation/app/modules/qr/view/qr_screen.dart';
+import 'package:paystation/app/modules/qr/view/qr_tab_screen.dart';
+import 'package:paystation/app/modules/recharge/views/paymnet_failed_web.dart';
+import 'package:paystation/app/modules/recharge/views/recharge_failed_web.dart';
 import 'package:paystation/app/modules/recharge/widgets/recharge_web_view.dart';
 
 import 'package:paystation/app/modules/withdraw/views/change_account_view.dart';
@@ -47,13 +82,13 @@ import 'package:paystation/app/modules/withdraw_history/views/withdraw_history_v
 import '../Page/Transaction_successful.dart';
 import '../Page/fast_sale_view.dart';
 import '../Page/sale_payment_system.dart';
-import '../modules/Buy/add_new_product.dart';
+
 import '../modules/Due/due_dashboard.dart';
 import '../modules/EMI/view/create_emi.dart';
 import '../modules/Sales/bindings/sales_binding.dart';
+import '../modules/Sales/expense/add_new_expense.dart';
 import '../modules/Sales/views/sales_view.dart';
-import '../modules/Signup_webview/bindings/signup_webview_binding.dart';
-import '../modules/Signup_webview/views/signup_webview_view.dart';
+
 import '../modules/account_setting/bindings/account_setting_binding.dart';
 import '../modules/account_setting/views/account_setting_view.dart';
 import '../modules/add_balance/bindings/add_balance_binding.dart';
@@ -85,7 +120,7 @@ import '../modules/daily_report/bindings/daily_report_binding.dart';
 import '../modules/daily_report/views/daily_report_view.dart';
 import '../modules/eTicket/bindings/e_ticket_binding.dart';
 import '../modules/eTicket/views/e_ticket_view.dart';
-import '../modules/expense/add_new_expense.dart';
+
 import '../modules/forgetPassWtihOTP/bindings/forget_pass_o_t_p_binding.dart';
 import '../modules/forgetPassWtihOTP/views/forget_pass_wtih_o_t_p_view.dart';
 
@@ -174,6 +209,12 @@ class AppPages {
       page: () => RootView(),
       binding: RootBinding(),
     ),
+
+    GetPage(
+      name: _Paths.QRTAB,
+      page: () => QrTabPage(),
+      binding: QRBinding(),
+    ),
     GetPage(
       name: _Paths.SPLASHSCREEN,
       page: () => SplashscreenView(),
@@ -203,6 +244,12 @@ class AppPages {
     GetPage(
       name: _Paths.RECHARGESUCCESS,
       page: () => RechargeSuccessView(),
+      binding: RechargeBinding(),
+    ),
+
+    GetPage(
+      name: _Paths.PAYMENTFAILEDVIEW,
+      page: () => PaymentFailedView(),
       binding: RechargeBinding(),
     ),
     GetPage(
@@ -303,7 +350,7 @@ class AppPages {
     GetPage(
       name: _Paths.BILLPAYWEB,
       page: () => BillPayWebviewView(),
-      binding: BillPaymentBinding(),
+      binding: WebviewBinding(),
     ),
 
     GetPage(
@@ -543,6 +590,12 @@ class AppPages {
       page: () => RechargeWebviewView(),
       binding: WebviewBinding(),
     ),
+
+    GetPage(
+      name: _Paths.RECHARGEFAILEDGATEWAY,
+      page: () => RechargeFailedGatewayView(),
+      binding: RechargeBinding(),
+    ),
     GetPage(
       name: _Paths.TRANSACTION_HISTORY,
       page: () => TransactionHistoryView(),
@@ -579,11 +632,7 @@ class AppPages {
       binding: DailyReportBinding(),
     ),
 
-    GetPage(
-      name: _Paths.SIGNUP_WEBVIEW,
-      page: () => SignupWebviewView(),
-      binding: SignupWebviewBinding(),
-    ),
+
     GetPage(
       name: _Paths.SIGNUP_SERVICE_FEE,
       page: () => const SignupServiceFeeView(),
@@ -652,5 +701,91 @@ class AppPages {
       page: () => NotificationListView(),
       binding: NotificationListBinding(),
     ),
+
+    // buy sell +++++++++++++++++++++++++++++++++++++++++++++ START ++++++++++++++++++++
+    GetPage(
+      name: _Paths.CUSTOMERS,
+      page: () => const CustomersView(),
+      binding: CustomersBinding(),
+    ),
+    GetPage(
+      name: _Paths.VENDORS,
+      page: () => const VendorsView(),
+      binding: VendorsBinding(),
+    ),
+
+    GetPage(
+      name: _Paths.CUSTOMER_ADD,
+      page: () => const CustomerAddView(),
+      binding: CustomerAddBinding(),
+    ),
+    GetPage(
+      name: _Paths.VENDOR_ADD,
+      page: () => const VendorAddView(),
+      binding: VendorAddBinding(),
+    ),
+    GetPage(
+      name: _Paths.FAST_SALES_DETAILS,
+      page: () => const FastSalesDetailsView(),
+      binding: FastSalesDetailsBinding(),
+    ),
+    GetPage(
+      name: _Paths.PREVIOUS_DUE,
+      page: () => const PreviousDueView(),
+      binding: PreviousDueBinding(),
+    ),
+    GetPage(
+      name: _Paths.EXPENSES_REPORT,
+      page: () => ExpensesReportView(),
+      binding: ExpensesReportBinding(),
+    ),
+    GetPage(
+      name: _Paths.EXPENSES_DETAILS_BY_HEAD,
+      page: () => ExpensesDetailsByHeadView(),
+      binding: ExpensesDetailsByHeadBinding(),
+    ),
+    GetPage(
+      name: _Paths.ADD_NEW_EXPENSES,
+      page: () => AddNewExpensesView(),
+      binding: AddNewExpensesBinding(),
+    ),
+    GetPage(
+      name: _Paths.DUE_REPORT,
+      page: () => const DueReportView(),
+      binding: DueReportBinding(),
+    ),
+    GetPage(
+      name: _Paths.PRODUCT_LIST_FOR_BUY,
+      page: () => ProductListForBuyView(),
+      binding: ProductListForBuyBinding(),
+    ),
+    GetPage(
+      name: _Paths.PRODUCT_DETAILS,
+      page: () => ProductDetailsView(),
+      binding: ProductDetailsBinding(),
+    ),
+    GetPage(
+      name: _Paths.ADD_PRODUCT,
+      page: () => AddProductView(),
+      binding: AddProductBinding(),
+    ),
+    GetPage(
+      name: _Paths.SALE_NOW,
+      page: () => const SaleNowView(),
+      binding: SaleNowBinding(),
+    ),
+    GetPage(
+      name: _Paths.BUY_PRODUCT,
+      page: () => const BuyProductView(),
+      binding: BuyProductBinding(),
+    ),
+    GetPage(
+      name: _Paths.SMS_VIEW,
+      page: () => SMSView(),
+      binding: SMSBinding(),
+    ),
+
+
+    // buy sell +++++++++++++++++++++++++++++++++++++++++++++ END ++++++++++++++++++++
   ];
 }

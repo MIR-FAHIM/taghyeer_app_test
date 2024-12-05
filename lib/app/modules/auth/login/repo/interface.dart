@@ -5,7 +5,7 @@ abstract class AuthRepositoryInterface {
   Future<NIDDataModel> nidVerification(String nid, String dob);
 
   ///User login api call
-  Future<CustomerModel> userLogin(String phoneNumber, String pass, String imei);
+  Future userLogin(String phoneNumber, String pass, String imei);
 
   ///duplicate nid check
   Future duplicateNIDCheck(String nid);

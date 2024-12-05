@@ -1,48 +1,21 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-
 import 'package:get/get.dart';
 import 'package:paystation/app/modules/bill_payment/controllers/bill_payment_controller.dart';
-import 'package:paystation/app/modules/recharge/controllers/recharge_controller.dart';
 import 'package:paystation/app/modules/webview/controllers/webview_controller.dart';
 import 'package:paystation/app/routes/app_pages.dart';
 import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';
-import 'package:paystation/app/modules/webview/controllers/webview_controller.dart';
-import 'package:webview_flutter/webview_flutter.dart';
-
-
-import 'package:flutter/cupertino.dart';
+import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 
 class BillPayWebviewView extends GetView<WebviewController> {
   final GlobalKey webViewKey = GlobalKey();
 
-  // InAppWebViewController? webViewController;
-  // InAppWebViewGroupOptions options = InAppWebViewGroupOptions(
-  //     crossPlatform: InAppWebViewOptions(
-  //       useShouldOverrideUrlLoading: true,
-  //       mediaPlaybackRequiresUserGesture: false,
-  //     ),
-  //     android: AndroidInAppWebViewOptions(
-  //       useHybridComposition: true,
-  //     ),
-  //     ios: IOSInAppWebViewOptions(
-  //       allowsInlineMediaPlayback: true,
-  //     ));
-
-  String url = "";
-
-  var source = '''
-<input type="tel"/>
-  inputs = document.querySelectorAll("input[type=tel]");
-   input = document.querySelectorAll("input[type=tel]");
-''';
-
   @override
   Widget build(BuildContext context) {
-    var Url = controller.paymentUrl.value;
-    Map data =  Get.arguments["data"];
+    Map data = Get.arguments["data"];
+
     return Scaffold(
       resizeToAvoidBottomInset: true,
       backgroundColor: Get.theme.splashColor,
@@ -60,98 +33,66 @@ class BillPayWebviewView extends GetView<WebviewController> {
           ),
         ),
       ),
-      body: WillPopScope(onWillPop: () {
-        Get.offAllNamed(Routes.ROOT);
-        return Future.value(false);
-      }, child: Obx(() {
-        return Stack(
-          children: <Widget>[
-            WebView(
-              initialUrl: controller.paymentUrl.value,
-              javascriptMode: JavascriptMode.unrestricted,
-              onWebViewCreated: (WebViewController webViewController) async {
-                controller.webcontroller.complete(webViewController);
-              },
-
-              onPageStarted: (String string) async {
-                print("my page url is $string");
-                if(string.contains("status=Successful")){
-
-                  Get.find<BillPaymentController>().billPaymentController(
-                    billPaymentID:data["bill_payment_id"],
-                    billRefId:data["bill_refer_id"],
-                    billAmount:data["bill_amount"],
-                    serviceCharge:data["service_charge"],
-                    onlineCharge:data["charge_for_online_balance_received"],
-                    totalAmount:data["grand_total_amount"],
-
-                  );
-                }
-              },
-              onPageFinished: (finish) {
-                print(finish);
-
-                controller.isLoaded.value = true;
-              },
-              onWebResourceError: (error) {
-                print(error.description);
-              },
-            ),
-            controller.isLoaded.isFalse ? Center(child: Ui.customLoader()) : Wrap(),
-          ],
-        );
-      })
-
-        // InAppWebView(
-        //   key: webViewKey,
-        //   initialUrlRequest:
-        //       URLRequest(url: Uri.parse(controller.paymentUrl.value)),
-        //
-        //   initialOptions: InAppWebViewGroupOptions(
-        //       android: AndroidInAppWebViewOptions(
-        //           mixedContentMode:
-        //               AndroidMixedContentMode.MIXED_CONTENT_ALWAYS_ALLOW)),
-        //
-        //   onWebViewCreated: (controller) {
-        //     webViewController = controller;
-        //     webViewController!.evaluateJavascript(source: source);
-        //   },
-        //
-        //   androidOnPermissionRequest: (controller, origin, resources) async {
-        //     return PermissionRequestResponse(
-        //         resources: resources,
-        //         action: PermissionRequestResponseAction.GRANT);
-        //   },
-        //   onLoadStart: (webViewController, Url) async {
-        //     var result =
-        //         await webViewController.evaluateJavascript(source: "1 + 1");
-        //     print(result.runtimeType); // int
-        //     print(result); // 2
-        //   },
-        //   //   onProgressChanged: (wcontroller, progress) {
-        //   //     if (progress == 100) {}
-        //   //     controller.progress.value = 1.0;
-        //   //   },
-        //   //   onConsoleMessage: (controller, consoleMessage) {
-        //   //     print(consoleMessage);
-        //   //   },
-        //   // ),
-        //   // controller.progress.value < 1.0
-        //   //     ? Center(
-        //   //         child: Container(
-        //   //           height: 100,
-        //   //           width: 100,
-        //   //           child: CircularProgressIndicator(),
-        //   //         ),
-        //   //       )
-        //   //     : Container(),
-        // ),
+      body: WillPopScope(
+        onWillPop: () {
+          Get.offAllNamed(Routes.ROOT);
+          return Future.value(false);
+        },
+        child: Obx(() {
+          return Stack(
+            children: <Widget>[
+              InAppWebView(
+                key: webViewKey,
+                initialUrlRequest:
+                URLRequest(url: Uri.parse(controller.paymentUrl.value)),
+                initialOptions: InAppWebViewGroupOptions(
+                  crossPlatform: InAppWebViewOptions(
+                    useShouldOverrideUrlLoading: true,
+                    javaScriptEnabled: true,
+                  ),
+                  android: AndroidInAppWebViewOptions(
+                    useHybridComposition: true,
+                    mixedContentMode:
+                    AndroidMixedContentMode.MIXED_CONTENT_ALWAYS_ALLOW,
+                  ),
+                  ios: IOSInAppWebViewOptions(
+                    allowsInlineMediaPlayback: true,
+                  ),
+                ),
+                onWebViewCreated: (InAppWebViewController webViewController) {
+                  controller.webcontroller.complete(webViewController);
+                },
+                onLoadStart: (controller, url) async {
+                  print("Page started loading: $url");
+                  if (url != null && url.toString().contains("status=Successful")) {
+                    Get.find<BillPaymentController>().billPaymentController(
+                      billPaymentID: data["bill_payment_id"],
+                      billRefId: data["bill_refer_id"],
+                      billAmount: data["bill_amount"],
+                      serviceCharge: data["service_charge"],
+                      onlineCharge: data["charge_for_online_balance_received"],
+                      totalAmount: data["grand_total_amount"],
+                    );
+                  }
+                },
+                onLoadStop: (controller, url) async {
+                  print("Page finished loading: $url");
+                  this.controller.isLoaded.value = true;
+                },
+                onLoadError: (controller, url, code, message) {
+                  print("Error loading page: $message");
+                },
+                onConsoleMessage: (controller, consoleMessage) {
+                  print("Console Message: ${consoleMessage.message}");
+                },
+              ),
+              controller.isLoaded.isFalse
+                  ? Center(child: Ui.customLoader())
+                  : Wrap(),
+            ],
+          );
+        }),
       ),
-
-      // InAppWebView(
-      //   initialUrlRequest: URLRequest(url: Uri.parse(controller.paymentUrl.value)),
-      //   initialOptions: InAppWebViewGroupOptions(android: AndroidInAppWebViewOptions(mixedContentMode: AndroidMixedContentMode.MIXED_CONTENT_ALWAYS_ALLOW)),
-      // ),
     );
   }
 }

@@ -9,7 +9,7 @@ class AppInfoRepository extends AppInfoRepositoryInterface {
     print('AppInfoRepository.getAppinfo:${version}');
     APIManager _manager = APIManager();
     final response = await _manager.get(
-      '${ApiClient.appInfo}${version[0]}.0',
+      '${ApiClient.appInfo}$version',
     );
     print(response);
     return response;

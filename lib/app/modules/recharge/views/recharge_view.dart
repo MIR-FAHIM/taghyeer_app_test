@@ -625,7 +625,7 @@ class RechargeView extends GetView<RechargeController> {
                                                           0
                                                           ? Colors.white
                                                           : Get.theme.textTheme
-                                                          .bodyText1!.color,
+                                                          .bodyMedium!.color,
                                                       text: 'Amount'.tr,
                                                       horrizontal: 10,
                                                       vertical: 5,
@@ -654,7 +654,7 @@ class RechargeView extends GetView<RechargeController> {
                                                           1
                                                           ? Colors.white
                                                           : Get.theme.textTheme
-                                                          .bodyText1!.color,
+                                                          .bodyMedium!.color,
                                                       text: 'CashBack'.tr,
                                                       horrizontal: 10,
                                                       vertical: 5,
@@ -682,7 +682,7 @@ class RechargeView extends GetView<RechargeController> {
                                                           2
                                                           ? Colors.white
                                                           : Get.theme.textTheme
-                                                          .bodyText1!.color,
+                                                          .bodyMedium!.color,
                                                       text: 'Internet'.tr,
                                                       horrizontal: 10,
                                                       vertical: 5,
@@ -710,7 +710,7 @@ class RechargeView extends GetView<RechargeController> {
                                                           3
                                                           ? Colors.white
                                                           : Get.theme.textTheme
-                                                          .bodyText1!.color,
+                                                          .bodyMedium!.color,
                                                       text: 'Minute'.tr,
                                                       horrizontal: 10,
                                                       vertical: 5,
@@ -738,7 +738,7 @@ class RechargeView extends GetView<RechargeController> {
                                                           4
                                                           ? Colors.white
                                                           : Get.theme.textTheme
-                                                          .bodyText1!.color,
+                                                          .bodyMedium!.color,
                                                       text: 'Bundle'.tr,
                                                       horrizontal: 10,
                                                       vertical: 5,
@@ -766,7 +766,7 @@ class RechargeView extends GetView<RechargeController> {
                                                           5
                                                           ? Colors.white
                                                           : Get.theme.textTheme
-                                                          .bodyText1!.color,
+                                                          .bodyMedium!.color,
                                                       text: 'Special Rate'.tr,
                                                       horrizontal: 10,
                                                       vertical: 5,
@@ -788,7 +788,7 @@ class RechargeView extends GetView<RechargeController> {
                                               //         textColor: controller.currentIndex == 5
                                               //             ? Colors.white
                                               //             : Get
-                                              //                 .theme.textTheme.bodyText1!.color,
+                                              //                 .theme.textTheme.bodyMedium!.color,
                                               //         text: 'CashBack'.tr,
                                               //         horrizontal: 10,
                                               //         vertical: 5,

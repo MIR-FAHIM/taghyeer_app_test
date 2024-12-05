@@ -6,7 +6,8 @@ import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:paystation/app/modules/home/controllers/home_controller.dart';
 import 'package:paystation/app/modules/settings/controllers/language_controller.dart';
-import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
+import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/common/Color.dart';
 import 'package:paystation/app/services/auth_service.dart';
 import 'package:paystation/common/ui.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -28,23 +29,20 @@ class MainDrawerWidget extends StatelessWidget {
                   child: SizedBox(
                     height: Get.size.width * .12,
                     width: Get.size.width * .3,
-                    child:  Image(
+                    child: Image(
                       image: AssetImage('assets/Logow.png'),
                       color: AppColors.themeAppColor,
                     ),
                   ),
-
-
-
                 ),
                 Positioned(
                   top: 90,
                   left: 140,
                   right: 10,
                   bottom: 10,
-                  child:   Text(
+                  child: Text(
                     'Merchant'.tr,
-                    style:  TextStyle(
+                    style: TextStyle(
                       fontWeight: FontWeight.bold,
                       fontSize: 12,
                       color: AppColors.primaryColor,
@@ -136,7 +134,8 @@ class MainDrawerWidget extends StatelessWidget {
               }
             },
             child: Padding(
-                padding: const EdgeInsets.only(top: 5, bottom: 5, left: 20, right: 10),
+                padding: const EdgeInsets.only(
+                    top: 5, bottom: 5, left: 20, right: 10),
                 child: Container(
                   width: _size.width,
                   height: 50,
@@ -160,7 +159,9 @@ class MainDrawerWidget extends StatelessWidget {
                                 color: Get.theme.dividerColor.withOpacity(0.2),
                               ),
                               Expanded(
-                                child: Text('Language Change'.tr, style: Get.textTheme.bodyText2!.merge(TextStyle(fontSize: 16))),
+                                child: Text('Language Change'.tr,
+                                    style: Get.textTheme.bodyMedium!
+                                        .merge(TextStyle(fontSize: 16))),
                               ),
                             ],
                           ),
@@ -179,7 +180,9 @@ class MainDrawerWidget extends StatelessWidget {
                         ),
                         child: Center(
                           child: Text(
-                            GetStorage().read<String>('language') == 'en_US' ? 'বাংলা' : 'English',
+                            GetStorage().read<String>('language') == 'en_US'
+                                ? 'বাংলা'
+                                : 'English',
                             style: TextStyle(
                               color: AppColors.themeAppColor,
                             ),
@@ -192,7 +195,7 @@ class MainDrawerWidget extends StatelessWidget {
           ),
           DrawerLinkWidget(
             icon: 'assets/drawer/7.png',
-            text: "Account Setting".tr,
+            text: "Profile".tr,
             onTap: (e) {
               Get.toNamed(Routes.ACCOUNT_SETTING);
             },
@@ -213,7 +216,7 @@ class MainDrawerWidget extends StatelessWidget {
               header: DrawerLinkWidget(
                 icon: 'assets/drawer/3.png',
                 text: "Account".tr,
-               // id: 0,
+                // id: 0,
                 onTap: (e) async {},
               ),
               expanded: Padding(
@@ -254,8 +257,6 @@ class MainDrawerWidget extends StatelessWidget {
               ),
             ),
           ),
-
-
 
           DrawerLinkWidget(
             icon: 'assets/drawer/3.png',
@@ -306,27 +307,24 @@ class MainDrawerWidget extends StatelessWidget {
                         launchURL();
                       },
                     ),
-
                   ],
                 ),
               ),
             ),
           ),
-          DrawerLinkWidget(
-            icon: 'assets/drawer/7.png',
-            text: "App ID: 0011".tr,
-            onTap: (e) {
-         //     Get.toNamed(Routes.ACCOUNT_SETTING);
-            },
-          ),
+
           DrawerLinkWidget(
             icon: 'assets/drawer/1.png',
             text: "Sign Out".tr,
             onTap: (e) {
               // userdata.remove('imeiNumber');
               // userdata.remove('mobile_number');
-              String phone = Get.find<AuthService>().currentUser.value.mobileNumber ?? '';
+              String phone =
+                  Get.find<AuthService>().currentUser.value.mobileNumber ?? '';
               Get.find<AuthService>().removeCurrentUser();
+              Get.find<AuthService>().setFirstLoggedOrNot(false);
+              Get.find<AuthService>().deleteCacheDir();
+              Get.find<AuthService>().deleteAppDir();
               Get.offAllNamed(Routes.SPLASHSCREEN, arguments: phone);
             },
           ),
@@ -338,8 +336,10 @@ class MainDrawerWidget extends StatelessWidget {
     );
   }
 }
+
 launchURL() async {
-  final String googleMapslocationUrl = "https://www.paystation.com.bd/terms-and-conditions.php";
+  final String googleMapslocationUrl =
+      "https://www.paystation.com.bd/terms-and-conditions.php";
   final String encodedURl = Uri.encodeFull(googleMapslocationUrl);
   if (await canLaunch(encodedURl)) {
     await launch(encodedURl);

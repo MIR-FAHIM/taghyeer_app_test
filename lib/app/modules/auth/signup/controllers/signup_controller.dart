@@ -8,10 +8,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:get/get.dart';
+//import 'package:ml_kit_ocr/ml_kit_ocr.dart';
+//import 'package:google_ml_kit/google_ml_kit.dart';
+import 'package:google_mlkit_text_recognition/google_mlkit_text_recognition.dart';
 import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
-//import 'package:ml_kit_ocr/ml_kit_ocr.dart';
+
 import 'package:paystation/app/models/businessTypeModel.dart';
 import 'package:paystation/app/models/district_model.dart';
 import 'package:paystation/app/models/icon_model.dart';
@@ -31,7 +34,8 @@ import 'package:paystation/app/modules/auth/signup/widgets/tradeL_verification_w
 import 'package:paystation/app/modules/auth/signup/widgets/user_detail_address_widget.dart';
 import 'package:paystation/app/modules/auth/signup/widgets/user_details_widget.dart';
 
-import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
+import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/common/Color.dart';
 import 'package:paystation/app/services/location_service.dart';
 import 'package:paystation/common/ui.dart';
 import 'package:paystation/service/sharedpref_service.dart';
@@ -39,9 +43,12 @@ import 'package:sms_autofill/sms_autofill.dart';
 
 class SignupController extends GetxController {
   //TODO: Implement SignupController
-  final SignupRepositoryInterface _signupRepositoryInterface = SignupRepository();
+  final SignupRepositoryInterface _signupRepositoryInterface =
+      SignupRepository();
   final count = 0.obs;
   final hidePassword = true.obs;
+  final faceMatched = false.obs;
+  final faceLoad = false.obs;
   final secondTrade = false.obs;
   final hideConfirmPassword = true.obs;
   final userData = UserModel().obs;
@@ -60,6 +67,7 @@ class SignupController extends GetxController {
   final unions = <UnionModel>[].obs;
 
   final postalCode = ''.obs;
+  final userImage = ''.obs;
 
   var service_fee_type = ''.obs;
 
@@ -90,6 +98,7 @@ class SignupController extends GetxController {
   // var locationPermission = ''.obs;
 
   var lat = ''.obs;
+  var expiredTLDate = ''.obs;
   var lang = ''.obs;
   var addresses = ''.obs;
 
@@ -105,11 +114,11 @@ class SignupController extends GetxController {
 
   // int ocrCamera = FlutterMobileVision.CAMERA_BACK;
   String text = "TEXT";
-
+  //final FaceDetector faceDetector = GoogleMlKit.vision.faceDetector();
   //final textDetector = GoogleMlKit.vision.textDetector();
 
   // Create an Instance of [MlKitOcr]
-  // final textDetector = MlKitOcr();
+  //final textDetector = MlKitOcr();
 
   final selectedNIDFront = File('').obs;
 
@@ -118,7 +127,9 @@ class SignupController extends GetxController {
   final serviceFeeTypeId = ''.obs;
 
   final nidFound = ''.obs;
-  TextEditingController dateInput = TextEditingController();
+  final dateInput = TextEditingController().obs;
+  final tradeNumber = "".obs;
+  TextEditingController dateInputTLExpired = TextEditingController();
   final pages = [
     NidVerificationWidget(),
     NIDInputWidget(),
@@ -145,8 +156,6 @@ class SignupController extends GetxController {
 
     //getServiceFeeList();
 
-
-
     // userData.value.customerMobileNumber = Get.arguments['mobileNumber'];
 
     // locationPermission.value = Get.arguments['locationPermission'];
@@ -154,8 +163,10 @@ class SignupController extends GetxController {
     // print(Get.arguments['mobileNumber']);
     // print(Get.arguments['locationPermission']);
 
-    userData.value.openingTime = openingHour.value + ':' + openingMin.value + ' AM';
-    userData.value.closingTime = closingHour.value + ':' + closingMin.value + ' AM';
+    userData.value.openingTime =
+        openingHour.value + ':' + openingMin.value + ' AM';
+    userData.value.closingTime =
+        closingHour.value + ':' + closingMin.value + ' AM';
 
 //Operator ID
     // userData.value.operator_id = '1';
@@ -179,7 +190,7 @@ class SignupController extends GetxController {
     // printSimCardsData();
   }
 
-  pickDate() async {
+  pickDate(type) async {
     DateTime? pickedDate = await showDatePicker(
       context: Get.context!,
       initialDate: DateTime.now(),
@@ -193,14 +204,133 @@ class SignupController extends GetxController {
       print(pickedDate);
       String formattedDate = DateFormat('yyyy-MM-dd').format(pickedDate);
       print(formattedDate);
-      dateInput.text = formattedDate;
-      userData.value.dob = dateInput.text;
+
+      if (type == "nid") {
+        dateInput.value.text = formattedDate;
+        userData.value.dob = dateInput.value.text;
+        userData.update((val) {});
+        print("my date is ${userData.value.dob}");
+        update();
+      } else {
+        dateInputTLExpired.text = formattedDate;
+        expiredTLDate.value = dateInput.value.text;
+        userData.update((val) {});
+      }
     } else {}
   }
 
+  nidReadNew() async {
+    final inputImage = InputImage.fromFilePath(selectedNIDFront.value.path);
+
+    // Initialize Text Recognizer
+    final textRecognizer = TextRecognizer();
+
+    try {
+      // Process the input image to recognize text
+      final RecognizedText recognisedText =
+          await textRecognizer.processImage(inputImage);
+
+      // Loop through each block and line to extract information
+      for (TextBlock block in recognisedText.blocks) {
+        for (TextLine line in block.lines) {
+          print('NID Line: ${line.text}');
+
+          // Extract NID number
+          if (line.text.contains('ID NO:')) {
+            userData.value.nid =
+                line.text.replaceAll('ID NO:', '').trim().replaceAll(' ', '');
+            print('NID No: ${userData.value.nid}');
+          } else {
+            // General extraction using regex for 10+ digit numbers (assuming NID is numeric)
+            final exp = RegExp(r'(\d{10,})');
+            final match = exp.firstMatch(line.text.replaceAll(' ', ''));
+            if (match != null) {
+              userData.value.nid = match.group(0);
+              print('NID No (Regex): ${userData.value.nid}');
+            }
+          }
+
+          // Extract Date of Birth
+          if (line.text.contains('Date of Birthhh:')) {
+            dateOfBirth.value =
+                line.text.replaceAll('Date of Birth:', '').trim();
+            userData.value.dob = formatDOB(dateOfBirth.value);
+            // dateInput.value.text = userData.value.dob!;
+            print('Date of Birth: ${userData.value.dob}');
+          } else {
+            // Check for other possible DOB formats
+            if (containsMonth(line.text)) {
+              userData.value.dob = formatDOB(line.text);
+              print('Date of Birth (General): ${userData.value.dob}');
+              //dateInput.value.text = userData.value.dob!;
+            }
+          }
+        }
+      }
+
+      // Check for duplicate NID
+      //duplicateNIDCheck();
+    } catch (e) {
+      print('Error recognizing text: $e');
+    } finally {
+      // Always close the recognizer after use
+      textRecognizer.close();
+    }
+  }
+
+// Helper method to format the Date of Birth
+  String formatDOB(String dob) {
+    var months = {
+      'Jan': '01',
+      'Feb': '02',
+      'March': '03',
+      'April': '04',
+      'May': '05',
+      'June': '06',
+      'July': '07',
+      'Aug': '08',
+      'Sept': '09',
+      'Oct': '10',
+      'Nov': '11',
+      'Dec': '12'
+    };
+
+    var dobParts = dob.split(' ');
+    if (dobParts.length >= 3) {
+      var day = dobParts[dobParts.length - 1];
+      var month = months[dobParts[dobParts.length - 2]] ??
+          '01'; // Default to January if not found
+      var year = dobParts[dobParts.length - 3];
+      return '$day-$month-$year';
+    }
+    return dob;
+  }
+
+// Helper method to check if the line contains a month
+  bool containsMonth(String text) {
+    var months = [
+      'Jan',
+      'Feb',
+      'March',
+      'April',
+      'May',
+      'June',
+      'July',
+      'Aug',
+      'Sept',
+      'Oct',
+      'Nov',
+      'Dec'
+    ];
+    return months.any((month) => text.contains(month));
+  }
+
+// Helper method to format the Date of Birth
+
   // nidRead() async {
   //   final inputImage = InputImage.fromFile(selectedNIDFront.value);
-  //   final RecognisedText recognisedText = await textDetector.processImage(inputImage);
+  //   final RecognisedText recognisedText =
+  //       await textDetector.processImage(inputImage);
   //
   //   String text = recognisedText.text;
   //   for (TextBlock block in recognisedText.blocks) {
@@ -215,7 +345,8 @@ class SignupController extends GetxController {
   //       if (line.text.contains('ID NO:')) {
   //         userData.value.nid = line.text.replaceAll('ID NO:', '').trim();
   //
-  //         print('nid no: ${line.text.replaceAll('ID NO:', '').replaceAll(' ', '')}');
+  //         print(
+  //             'nid no: ${line.text.replaceAll('ID NO:', '').replaceAll(' ', '')}');
   //       }
   //       // else if (line.text.contains('NID No') || line.text.contains('NID NO')) {
   //       //   print('nid no: ${line.text.replaceAll('NID No', '').trim()}');
@@ -330,8 +461,6 @@ class SignupController extends GetxController {
   //
   //         print('dob dob: ${userData.value.dob}');
   //       }
-  //
-  //       for (TextElement element in line.elements) {}
   //     }
   //   }
   //
@@ -347,15 +476,32 @@ class SignupController extends GetxController {
       nidFound.value = response['result'].toString();
 
       if (response['result'].toString() == '1') {
-        Get.showSnackbar(Ui.ErrorSnackBar(message: response['message'], title: 'Error'));
+        Get.showSnackbar(
+            Ui.ErrorSnackBar(message: response['message'], title: 'Error'));
       } else {
-        Get.showSnackbar(Ui.SuccessSnackBar(message: response['message'], title: 'Success'));
+        Get.showSnackbar(
+            Ui.SuccessSnackBar(message: response['message'], title: 'Success'));
       }
     }).catchError((onError) {
       Get.back();
-      Get.showSnackbar(Ui.ErrorSnackBar(message: 'Please take clear image of your NID'.tr, title: 'Error'));
+      Get.showSnackbar(Ui.ErrorSnackBar(
+          message: 'Please take clear image of your NID'.tr, title: 'Error'));
     });
   }
+
+  // Future<void> detectFaces(File? imageFile) async {
+  //   final inputImage = InputImage.fromFilePath(imageFile!.path);
+  //   final List<Face> faces = await faceDetector.processImage(inputImage);
+  //
+  //   // Handle the detected faces
+  //   for (Face face in faces) {
+  //     // Get the bounding box of the face
+  //     final Rect boundingBox = face.boundingBox;
+  //
+  //     // You can also get other properties of the face, such as landmarks
+  //     // Example: final FaceLandmark leftEye = face.landmarks[FaceLandmarkType.leftEye];
+  //   }
+  // }
 
   Future selectDate() async {
     DateTime selectedDate = DateTime.now();
@@ -373,10 +519,12 @@ class SignupController extends GetxController {
 
   Future nidVerify() async {
     print('nid numberss : ${userData.value.nid!}');
-    print('date of birthss : ${dateInput.text}');
+    print('date of birthss : ${dateInput.value.text}');
     Ui.customLoaderDialog();
     try {
-      AuthRepository().nidVerification(userData.value.nid!, dateInput.text).then((resp) {
+      AuthRepository()
+          .nidVerification(userData.value.nid!, dateInput.value.text)
+          .then((resp) {
         print('from porichoy: ${resp.status}');
         print('from porichoy: ${resp.transactionId}');
         Get.back();
@@ -387,12 +535,14 @@ class SignupController extends GetxController {
 
           currentIndex.value++;
         } else {
-          Get.showSnackbar(Ui.ErrorSnackBar(message: 'Invalid NID No.'.tr, title: 'Error'));
+          Get.showSnackbar(
+              Ui.ErrorSnackBar(message: 'Invalid NID No.'.tr, title: 'Error'));
         }
       });
     } catch (e) {
       Get.back();
-      Get.showSnackbar(Ui.ErrorSnackBar(message: 'Invalid NID No.'.tr, title: 'Error'));
+      Get.showSnackbar(
+          Ui.ErrorSnackBar(message: 'Invalid NID No.'.tr, title: 'Error'));
     }
   }
 
@@ -412,8 +562,10 @@ class SignupController extends GetxController {
       for (var item in simOperators) {
         print(item.title);
         if (userData.value.customerMobileNumber!.length > 3) {
-          if (userData.value.customerMobileNumber!.substring(3, 6) == item.title) {
-            print(userData.value.customerMobileNumber!.substring(3, 6) == item.title);
+          if (userData.value.customerMobileNumber!.substring(3, 6) ==
+              item.title) {
+            print(userData.value.customerMobileNumber!.substring(3, 6) ==
+                item.title);
             simOperator.value = item.image!;
           }
         }
@@ -441,6 +593,36 @@ class SignupController extends GetxController {
 
   void changePage(int page) {
     currentIndex.value = page;
+  }
+
+  checkUserImageWithPorichoy() {
+    faceLoad.value = true;
+    Ui.customLoaderDialog();
+    faceMatched.value = false;
+    Map data = {
+      "national_id": "3700916475",
+      "team_tx_id": "paystation",
+      "english_output": false,
+      "person_dob": "1994-11-29",
+      "person_photo": userImage.value,
+    };
+    AccountSettingRepository().checkUserImagePorichoy(data).then((resp) {
+      print("data is $resp");
+      if (resp['voter']['faceMatchResult']['matched'] == true) {
+        faceLoad.value = false;
+        Get.back();
+        faceMatched.value = true;
+        Get.showSnackbar(Ui.SuccessSnackBar(
+            message: 'Face matched with your NID.'.tr, title: 'Success'));
+      } else {
+        Get.back();
+        faceMatched.value = false;
+        faceLoad.value = false;
+        Get.showSnackbar(Ui.ErrorSnackBar(
+            message: 'Please take clear image of your Face.'.tr,
+            title: 'Error'));
+      }
+    });
   }
 
   getServiceFeeList() async {
@@ -493,155 +675,325 @@ class SignupController extends GetxController {
   }
 
   void getImage(ImageSource imageSource, String type) async {
+    // Reactive variables
     selectedImagePath = ''.obs;
     selectedImageSize = ''.obs;
-    // Crop code
     cropImagePath = ''.obs;
     cropImageSize = ''.obs;
-
-    // Compress code
     compressImagePath = ''.obs;
     compressImageSize = ''.obs;
 
+    try {
+      final XFile? pickedFile = await ImagePicker().pickImage(source: imageSource);
 
-    final pickedFile = await ImagePicker().getImage(source: imageSource);
-    if (pickedFile != null) {
-      selectedImagePath.value = pickedFile.path;
-      selectedImageSize.value = ((File(selectedImagePath.value)).lengthSync() / 1024 / 1024).toStringAsFixed(2) + " Mb";
+      if (pickedFile != null) {
+        // Set selected image details
+        selectedImagePath.value = pickedFile.path;
+        selectedImageSize.value =
+            ((await pickedFile.length()) / 1024 / 1024).toStringAsFixed(2) + " Mb";
 
-      // Crop
-      final cropImageFile = await ImageCropper().cropImage(sourcePath: selectedImagePath.value, maxWidth: 512, maxHeight: 512, compressFormat: ImageCompressFormat.jpg);
-      cropImagePath.value = cropImageFile!.path;
-      cropImageSize.value = ((File(cropImagePath.value)).lengthSync() / 1024 / 1024).toStringAsFixed(2) + " Mb";
+        // Crop the image
+        final croppedFile = await ImageCropper().cropImage(
+          sourcePath: selectedImagePath.value,
+          maxWidth: 512,
+          maxHeight: 512,
+          compressFormat: ImageCompressFormat.jpg,
+        );
 
-      // Compress
-      print('compress path: ${cropImagePath.value}');
-      final dir = Directory.systemTemp;
-      final targetPath = dir.absolute.path + '/' + cropImagePath.value.split('/').last;
-      var compressedFile = await FlutterImageCompress.compressAndGetFile(cropImagePath.value, targetPath, quality: 100, keepExif: false, autoCorrectionAngle: true, rotate: 0);
-      compressImagePath.value = compressedFile!.path;
-      compressImageSize.value = ((File(compressImagePath.value)).lengthSync() / 1024 / 1024).toStringAsFixed(2) + " Mb";
+        if (croppedFile != null) {
+          cropImagePath.value = croppedFile.path;
+          cropImageSize.value =
+              ((File(cropImagePath.value)).lengthSync() / 1024 / 1024)
+                  .toStringAsFixed(2) +
+                  " Mb";
 
-      // final bytes = compressedFile.readAsBytesSync();
+          // Compress the cropped image
+          print('Compressing image at path: ${cropImagePath.value}');
+          final dir = Directory.systemTemp;
+          final targetPath =
+              '${dir.absolute.path}/${cropImagePath.value.split('/').last}';
+          final compressedFile = await FlutterImageCompress.compressAndGetFile(
+            cropImagePath.value,
+            targetPath,
+            quality: 100,
+            keepExif: false,
+            autoCorrectionAngle: true,
+            rotate: 0,
+          );
 
-      List<int> bytes = compressedFile.readAsBytesSync();
+          if (compressedFile != null) {
+            compressImagePath.value = compressedFile.path;
+            compressImageSize.value =
+                ((File(compressImagePath.value)).lengthSync() / 1024 / 1024)
+                    .toStringAsFixed(2) +
+                    " Mb";
 
-      if (type == 'nid_front') {
-        selectedNIDFront.value = File(compressedFile.path);
-        // nidRead();
+            // Read bytes and encode to Base64
+            List<int> bytes = await compressedFile.readAsBytes();
 
-        userData.value.nid_front = base64Encode(bytes);
-        userData.update((val) {});
-      } else if (type == 'nid_back') {
-        userData.value.nid_back = base64Encode(bytes);
-        userData.update((val) {});
-      } else if (type == 'trade') {
-        userData.value.trade_license = base64Encode(bytes);
-        userData.update((val) {});
-      } else if (type == 'trade2') {
-        userData.value.trade_license2 = base64Encode(bytes);
-        userData.update((val) {});
+            // Assign the image based on the type
+            switch (type) {
+              case 'nid_front':
+                selectedNIDFront.value = File(compressedFile.path);
+                nidReadNew();
+                userData.value.nid_front = base64Encode(bytes);
+                break;
+              case 'nid_back':
+                userData.value.nid_back = base64Encode(bytes);
+                break;
+              case 'trade':
+                userData.value.trade_license = base64Encode(bytes);
+                break;
+              case 'trade2':
+                userData.value.trade_license2 = base64Encode(bytes);
+                break;
+              case 'user':
+                userImage.value = base64Encode(bytes);
+                break;
+            }
+
+            // Update user data
+            userData.update((val) {});
+
+            // Debug information
+            print(userData.value.nid_front);
+            debugPrint('nid_front : ${userData.value.nid_front}', wrapWidth: 2024);
+            log('data: ${userData.value.nid_front}');
+          }
+        }
+      } else {
+        // Handle case where no image is selected
+        Get.snackbar(
+          'Error',
+          'No image selected',
+          snackPosition: SnackPosition.BOTTOM,
+          backgroundColor: Colors.red,
+          colorText: Colors.white,
+        );
       }
-
-      // if (type == 'user') {
-      //   userData.value.image = base64Encode(bytes);
-      //   userData.update((val) {});
-      // }
-
-      print(userData.value.nid_front);
-
-      debugPrint(userData.value.nid_front);
-
-      debugPrint('nid_front : ${userData.value.nid_front}');
-
-      debugPrint(userData.value.nid_front, wrapWidth: 2024);
-
-      log('data: ${userData.value.nid_front}');
-
-      // uploadImage(compressedFile);
-    } else {
-      Get.snackbar('Error', 'No image selected', snackPosition: SnackPosition.BOTTOM, backgroundColor: Colors.red, colorText: Colors.white);
+    } catch (e) {
+      // Handle errors
+      Get.snackbar(
+        'Error',
+        'Failed to process image: $e',
+        snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: Colors.red,
+        colorText: Colors.white,
+      );
     }
   }
   void getImageAndroid13(ImageSource imageSource, String type) async {
+    // Reactive variables
     selectedImagePath = ''.obs;
     selectedImageSize = ''.obs;
-
-    // Crop code
     cropImagePath = ''.obs;
     cropImageSize = ''.obs;
-
-    // Compress code
     compressImagePath = ''.obs;
     compressImageSize = ''.obs;
 
+    try {
+      final XFile? pickedFile = await ImagePicker().pickImage(source: imageSource);
 
-    FilePickerResult? result = await FilePicker.platform.pickFiles(
-      type: FileType.image,
-      allowMultiple: false,
-    );
-    if (result != null) {
-      selectedImagePath.value = result.files.first.path.toString();
-      selectedImageSize.value = ((File(selectedImagePath.value)).lengthSync() / 1024 / 1024).toStringAsFixed(2) + " Mb";
+      if (pickedFile != null) {
+        // Set selected image details
+        selectedImagePath.value = pickedFile.path;
+        selectedImageSize.value =
+            ((await pickedFile.length()) / 1024 / 1024).toStringAsFixed(2) + " Mb";
 
-      // Crop
-      final cropImageFile = await ImageCropper().cropImage(sourcePath: selectedImagePath.value, maxWidth: 512, maxHeight: 512, compressFormat: ImageCompressFormat.jpg);
-      cropImagePath.value = cropImageFile!.path;
-      cropImageSize.value = ((File(cropImagePath.value)).lengthSync() / 1024 / 1024).toStringAsFixed(2) + " Mb";
+        // Crop the image
+        final croppedFile = await ImageCropper().cropImage(
+          sourcePath: selectedImagePath.value,
+          maxWidth: 512,
+          maxHeight: 512,
+          compressFormat: ImageCompressFormat.jpg,
+        );
 
-      // Compress
-      print('compress path: ${cropImagePath.value}');
-      final dir = Directory.systemTemp;
-      final targetPath = dir.absolute.path + '/' + cropImagePath.value.split('/').last;
-      var compressedFile = await FlutterImageCompress.compressAndGetFile(cropImagePath.value, targetPath, quality: 100, keepExif: false, autoCorrectionAngle: true, rotate: 0);
-      compressImagePath.value = compressedFile!.path;
-      compressImageSize.value = ((File(compressImagePath.value)).lengthSync() / 1024 / 1024).toStringAsFixed(2) + " Mb";
+        if (croppedFile != null) {
+          cropImagePath.value = croppedFile.path;
+          cropImageSize.value =
+              ((File(cropImagePath.value)).lengthSync() / 1024 / 1024)
+                  .toStringAsFixed(2) +
+                  " Mb";
 
-      // final bytes = compressedFile.readAsBytesSync();
+          // Compress the cropped image
+          print('Compressing image at path: ${cropImagePath.value}');
+          final dir = Directory.systemTemp;
+          final targetPath =
+              '${dir.absolute.path}/${cropImagePath.value.split('/').last}';
+          final compressedFile = await FlutterImageCompress.compressAndGetFile(
+            cropImagePath.value,
+            targetPath,
+            quality: 100,
+            keepExif: false,
+            autoCorrectionAngle: true,
+            rotate: 0,
+          );
 
-      List<int> bytes = compressedFile.readAsBytesSync();
+          if (compressedFile != null) {
+            compressImagePath.value = compressedFile.path;
+            compressImageSize.value =
+                ((File(compressImagePath.value)).lengthSync() / 1024 / 1024)
+                    .toStringAsFixed(2) +
+                    " Mb";
 
-      if (type == 'nid_front') {
-        selectedNIDFront.value = File(compressedFile.path);
-        // nidRead();
+            // Read bytes and encode to Base64
+            List<int> bytes = await compressedFile.readAsBytes();
 
-        userData.value.nid_front = base64Encode(bytes);
-        userData.update((val) {});
-      } else if (type == 'nid_back') {
-        userData.value.nid_back = base64Encode(bytes);
-        userData.update((val) {});
-      } else if (type == 'trade') {
-        userData.value.trade_license = base64Encode(bytes);
-        userData.update((val) {});
-      } else if (type == 'trade2') {
-        userData.value.trade_license2 = base64Encode(bytes);
-        userData.update((val) {});
+            // Assign the image based on the type
+            switch (type) {
+              case 'nid_front':
+                selectedNIDFront.value = File(compressedFile.path);
+                nidReadNew();
+                userData.value.nid_front = base64Encode(bytes);
+                break;
+              case 'nid_back':
+                userData.value.nid_back = base64Encode(bytes);
+                break;
+              case 'trade':
+                userData.value.trade_license = base64Encode(bytes);
+                break;
+              case 'trade2':
+                userData.value.trade_license2 = base64Encode(bytes);
+                break;
+              case 'user':
+                userImage.value = base64Encode(bytes);
+                break;
+            }
+
+            // Update user data
+            userData.update((val) {});
+
+            // Debug information
+            print(userData.value.nid_front);
+            debugPrint('nid_front : ${userData.value.nid_front}', wrapWidth: 2024);
+            log('data: ${userData.value.nid_front}');
+          }
+        }
+      } else {
+        // Handle case where no image is selected
+        Get.snackbar(
+          'Error',
+          'No image selected',
+          snackPosition: SnackPosition.BOTTOM,
+          backgroundColor: Colors.red,
+          colorText: Colors.white,
+        );
       }
-
-      // if (type == 'user') {
-      //   userData.value.image = base64Encode(bytes);
-      //   userData.update((val) {});
-      // }
-
-      print(userData.value.nid_front);
-
-      debugPrint(userData.value.nid_front);
-
-      debugPrint('nid_front : ${userData.value.nid_front}');
-
-      debugPrint(userData.value.nid_front, wrapWidth: 2024);
-
-      log('data: ${userData.value.nid_front}');
-
-      // uploadImage(compressedFile);
-    } else {
-      Get.snackbar('Error', 'No image selected', snackPosition: SnackPosition.BOTTOM, backgroundColor: Colors.red, colorText: Colors.white);
+    } catch (e) {
+      // Handle errors
+      Get.snackbar(
+        'Error',
+        'Failed to process image: $e',
+        snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: Colors.red,
+        colorText: Colors.white,
+      );
     }
   }
+
+  void nidImageMatch(ImageSource imageSource, String type) async {
+    // Reactive variables
+    selectedImagePath = ''.obs;
+    selectedImageSize = ''.obs;
+    cropImagePath = ''.obs;
+    cropImageSize = ''.obs;
+    compressImagePath = ''.obs;
+    compressImageSize = ''.obs;
+
+    try {
+      // Picking the image
+      final XFile? pickedFile = await ImagePicker().pickImage(
+        source: imageSource,
+        preferredCameraDevice: CameraDevice.front,
+      );
+
+      if (pickedFile != null) {
+        // Set selected image details
+        selectedImagePath.value = pickedFile.path;
+        selectedImageSize.value =
+            ((await pickedFile.length()) / 1024 / 1024).toStringAsFixed(2) + " Mb";
+
+        // Crop the image
+        final croppedFile = await ImageCropper().cropImage(
+          sourcePath: selectedImagePath.value,
+          maxWidth: 512,
+          maxHeight: 512,
+          compressFormat: ImageCompressFormat.jpg,
+        );
+
+        if (croppedFile != null) {
+          cropImagePath.value = croppedFile.path;
+          cropImageSize.value =
+              ((File(cropImagePath.value)).lengthSync() / 1024 / 1024)
+                  .toStringAsFixed(2) +
+                  " Mb";
+
+          // Compress the cropped image
+          print('Compressing image at path: ${cropImagePath.value}');
+          final dir = Directory.systemTemp;
+          final targetPath =
+              '${dir.absolute.path}/${cropImagePath.value.split('/').last}';
+          final compressedFile = await FlutterImageCompress.compressAndGetFile(
+            cropImagePath.value,
+            targetPath,
+            quality: 100,
+            keepExif: false,
+            autoCorrectionAngle: true,
+            rotate: 0,
+          );
+
+          if (compressedFile != null) {
+            compressImagePath.value = compressedFile.path;
+            compressImageSize.value =
+                ((File(compressImagePath.value)).lengthSync() / 1024 / 1024)
+                    .toStringAsFixed(2) +
+                    " Mb";
+
+            // Read bytes and encode to Base64
+            List<int> bytes = await compressedFile.readAsBytes();
+
+            // Handle based on type
+            if (type == "user") {
+              userImage.value = base64Encode(bytes);
+              checkUserImageWithPorichoy();
+            }
+
+            // Debugging information
+            print(userData.value.nid_front);
+            debugPrint('nid_front : ${userData.value.nid_front}', wrapWidth: 2024);
+            log('data: ${userData.value.nid_front}');
+          }
+        }
+      } else {
+        // Handle case where no image is selected
+        Get.snackbar(
+          'Error',
+          'No image selected',
+          snackPosition: SnackPosition.BOTTOM,
+          backgroundColor: Colors.red,
+          colorText: Colors.white,
+        );
+      }
+    } catch (e) {
+      // Handle any errors
+      Get.snackbar(
+        'Error',
+        'Failed to process image: $e',
+        snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: Colors.red,
+        colorText: Colors.white,
+      );
+    }
+  }
+
+
+
+
   changeSimLogo() {
     simOperators.map((item) {
       if (userData.value.customerMobileNumber!.substring(3, 6) == item.title) {
-        print(userData.value.customerMobileNumber!.substring(3, 6) == item.title);
+        print(
+            userData.value.customerMobileNumber!.substring(3, 6) == item.title);
         simOperator.value = item.image!;
       }
     });
@@ -748,7 +1100,9 @@ class SignupController extends GetxController {
         'customer_name': userData.value.name ?? 'No Data',
         'personal_mobile': userData.value.personalMobile,
         'nid': userData.value.nid,
-        'dob': dateInput.text,
+        'dob': userData.value.dob,
+        'trade_license_expire_date': dateInputTLExpired.text,
+        'trade_license_number': tradeNumber.value,
         'outlet_name': userData.value.outletName,
         'outlet_address': 'Bangladesh',
         'business_type': userData.value.businessType,
@@ -759,8 +1113,10 @@ class SignupController extends GetxController {
         'service_fee_type': serviceFeeTypeId.value,
         'password': userData.value.password,
         'imei': Get.find<LocationService>().imei.value,
-        'customer_latitude': Get.find<LocationService>().currentLocation['lat'].toString() ?? '',
-        'customer_longitude': Get.find<LocationService>().currentLocation['lng'].toString() ?? '',
+        'customer_latitude':
+            Get.find<LocationService>().currentLocation['lat'].toString() ?? '',
+        'customer_longitude':
+            Get.find<LocationService>().currentLocation['lng'].toString() ?? '',
         'nid_front': userData.value.nid_front,
         'nid_back': userData.value.nid_back,
         'trade_license': userData.value.trade_license,
@@ -778,13 +1134,16 @@ class SignupController extends GetxController {
             Get.offAndToNamed(Routes.LOGIN, arguments: num);
           } else {
             Get.back();
-            Get.showSnackbar(Ui.ErrorSnackBar(message: response['message'], title: response['result'].toString().toUpperCase()));
+            Get.showSnackbar(Ui.ErrorSnackBar(
+                message: response['message'],
+                title: response['result'].toString().toUpperCase()));
           }
         });
         signupCompleted.value = true;
       } catch (e) {
         Get.back();
-        Get.showSnackbar(Ui.ErrorSnackBar(message: 'Registration Failed'.tr, title: 'Error'.tr));
+        Get.showSnackbar(Ui.ErrorSnackBar(
+            message: 'Registration Failed'.tr, title: 'Error'.tr));
         print(e.toString());
       }
     }

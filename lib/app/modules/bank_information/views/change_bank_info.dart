@@ -8,7 +8,8 @@ import 'package:paystation/app/modules/global_widgets/block_button_widget.dart';
 import 'package:paystation/app/modules/global_widgets/drop_down_search_widget.dart';
 import 'package:paystation/app/modules/global_widgets/main_drawer_widget.dart';
 import 'package:paystation/app/modules/global_widgets/text_field_widget.dart';
-import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
+import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/custom_data.dart';
 import 'package:paystation/common/ui.dart';
 
@@ -56,21 +57,21 @@ class ChangeBankInformationView extends GetView<BankInformationController> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-
                   Column(
                     children: [
                       Padding(
-                        padding: const EdgeInsets.all(15.0),
+                        padding: const EdgeInsets.all(8.0),
                         child: Card(
                           elevation: 2,
                           child: SizedBox(
-                            height: size.width * .26,
+                            height: size.width * .28,
                             width: size.width,
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Padding(
-                                  padding: const EdgeInsets.only(left: 10.0, top: 8),
+                                  padding:
+                                      const EdgeInsets.only(left: 10.0, top: 8),
                                   child: Text(
                                     "Account Holder Name".tr,
                                     style: const TextStyle(
@@ -83,19 +84,25 @@ class ChangeBankInformationView extends GetView<BankInformationController> {
                                   width: size.width,
                                   child: TextFormField(
                                     keyboardType: TextInputType.text,
-                                    controller: controller.bankAccountController.value,
+                                    controller:
+                                        controller.bankAccountController.value,
                                     autofocus: true,
-                                    validator: (input) => input!.isNotEmpty ? "This field is required".tr : null,
+                                    validator: (input) => input!.isNotEmpty
+                                        ? "This field is required".tr
+                                        : null,
                                     obscureText: false,
                                     textAlign: TextAlign.start,
-                                    cursorColor:  AppColors.themeAppColor,
+                                    cursorColor: AppColors.themeAppColor,
                                     decoration: InputDecoration(
                                       hintText: Get.arguments[0].accName,
                                       hintStyle: TextStyle(fontSize: 13),
-                                      focusColor:  AppColors.themeAppColor,
-                                      border: const OutlineInputBorder(borderSide: BorderSide.none),
-                                      focusedBorder: const OutlineInputBorder(borderSide: BorderSide.none),
-                                      enabledBorder: const OutlineInputBorder(borderSide: BorderSide.none),
+                                      focusColor: AppColors.themeAppColor,
+                                      border: const OutlineInputBorder(
+                                          borderSide: BorderSide.none),
+                                      focusedBorder: const OutlineInputBorder(
+                                          borderSide: BorderSide.none),
+                                      enabledBorder: const OutlineInputBorder(
+                                          borderSide: BorderSide.none),
                                     ),
                                   ),
                                 ),
@@ -115,7 +122,8 @@ class ChangeBankInformationView extends GetView<BankInformationController> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Padding(
-                                  padding: const EdgeInsets.only(left: 10.0, top: 8),
+                                  padding:
+                                      const EdgeInsets.only(left: 10.0, top: 8),
                                   child: Text(
                                     "Account No".tr,
                                     style: const TextStyle(
@@ -128,19 +136,25 @@ class ChangeBankInformationView extends GetView<BankInformationController> {
                                   width: size.width,
                                   child: TextFormField(
                                     keyboardType: TextInputType.phone,
-                                    controller: controller.accountNoController.value,
+                                    controller:
+                                        controller.accountNoController.value,
                                     autofocus: true,
-                                    validator: (input) => input!.isNotEmpty ? "This field is required".tr : null,
+                                    validator: (input) => input!.isNotEmpty
+                                        ? "This field is required".tr
+                                        : null,
                                     obscureText: false,
                                     textAlign: TextAlign.start,
-                                    cursorColor:  AppColors.themeAppColor,
+                                    cursorColor: AppColors.themeAppColor,
                                     decoration: InputDecoration(
                                       hintText: Get.arguments[0].accNo,
                                       hintStyle: TextStyle(fontSize: 13),
-                                      focusColor:  AppColors.themeAppColor,
-                                      border: const OutlineInputBorder(borderSide: BorderSide.none),
-                                      focusedBorder: const OutlineInputBorder(borderSide: BorderSide.none),
-                                      enabledBorder: const OutlineInputBorder(borderSide: BorderSide.none),
+                                      focusColor: AppColors.themeAppColor,
+                                      border: const OutlineInputBorder(
+                                          borderSide: BorderSide.none),
+                                      focusedBorder: const OutlineInputBorder(
+                                          borderSide: BorderSide.none),
+                                      enabledBorder: const OutlineInputBorder(
+                                          borderSide: BorderSide.none),
                                     ),
                                   ),
                                 ),
@@ -153,11 +167,14 @@ class ChangeBankInformationView extends GetView<BankInformationController> {
                         labelText: "Bank Name".tr,
                         hintText: "Select Bank".tr,
                         initialValue: '',
-                        items: controller.bankList.map((item) => item.bankName!).toList(),
+                        items: controller.bankList
+                            .map((item) => item.bankName!)
+                            .toList(),
                         onChanged: (input) {
                           for (var item in controller.bankList) {
                             if (item.bankName == input) {
-                              controller.selectedBankId.value = item.id.toString();
+                              controller.selectedBankId.value =
+                                  item.id.toString();
                             }
                           }
                           print('bank id: ${controller.selectedBankId.value}');
@@ -175,7 +192,8 @@ class ChangeBankInformationView extends GetView<BankInformationController> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Padding(
-                                  padding: const EdgeInsets.only(left: 10.0, top: 8),
+                                  padding:
+                                      const EdgeInsets.only(left: 10.0, top: 8),
                                   child: Text(
                                     "Bank Routing No".tr,
                                     style: const TextStyle(
@@ -190,17 +208,22 @@ class ChangeBankInformationView extends GetView<BankInformationController> {
                                     keyboardType: TextInputType.phone,
                                     controller: controller.routingController,
                                     autofocus: true,
-                                    validator: (input) => input!.isNotEmpty ? "This field is required".tr : null,
+                                    validator: (input) => input!.isNotEmpty
+                                        ? "This field is required".tr
+                                        : null,
                                     obscureText: false,
                                     textAlign: TextAlign.start,
-                                    cursorColor:  AppColors.themeAppColor,
+                                    cursorColor: AppColors.themeAppColor,
                                     decoration: InputDecoration(
                                       hintText: Get.arguments[0].routingNo,
                                       hintStyle: const TextStyle(fontSize: 13),
-                                      focusColor:  AppColors.themeAppColor,
-                                      border: const OutlineInputBorder(borderSide: BorderSide.none),
-                                      focusedBorder: const OutlineInputBorder(borderSide: BorderSide.none),
-                                      enabledBorder: const OutlineInputBorder(borderSide: BorderSide.none),
+                                      focusColor: AppColors.themeAppColor,
+                                      border: const OutlineInputBorder(
+                                          borderSide: BorderSide.none),
+                                      focusedBorder: const OutlineInputBorder(
+                                          borderSide: BorderSide.none),
+                                      enabledBorder: const OutlineInputBorder(
+                                          borderSide: BorderSide.none),
                                     ),
                                   ),
                                 ),
@@ -220,16 +243,20 @@ class ChangeBankInformationView extends GetView<BankInformationController> {
                         if (controller.selectedBankId.value != '') {
                           Get.toNamed(Routes.MOBILE_BANK_INFORMATION);
                         } else {
-                          Get.showSnackbar(Ui.ErrorSnackBar(message: 'Please Select a Mobile Bank'.tr, title: 'Error'.tr));
+                          Get.showSnackbar(Ui.ErrorSnackBar(
+                              message: 'Please Select a Mobile Bank'.tr,
+                              title: 'Error'.tr));
                         }
                       } else {
-                        controller.editBankDetails(Get.arguments[0].id.toString());
+                        controller
+                            .editBankDetails(Get.arguments[0].id.toString());
                       }
                     },
-                    color:  AppColors.themeAppColor,
+                    color: AppColors.themeAppColor,
                     text: Text(
                       "Next".tr,
-                      style: Get.textTheme.headline6!.merge(TextStyle(color: Colors.white)),
+                      style: Get.textTheme.bodyMedium!
+                          .merge(TextStyle(color: Colors.white)),
                     ),
                   ).paddingSymmetric(vertical: 10, horizontal: 20),
                 ],

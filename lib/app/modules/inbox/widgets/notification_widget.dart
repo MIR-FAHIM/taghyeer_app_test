@@ -59,7 +59,7 @@ class NotificationWidget extends GetWidget<InboxController> {
                                       children: [
                                         Text(
                                           controller.notifications.value.data![index].title!,
-                                          style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: Get.theme.textTheme.bodyText2!.color),
+                                          style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: Get.theme.textTheme.bodyMedium!.color),
                                         ),
                                         Text(
                                           controller.notifications.value.data![index].message!,

@@ -2,13 +2,9 @@ import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
-import 'package:paystation/app/modules/home/views/ps_button.dart';
-import 'package:paystation_ps/paystation_ps.dart';
-import 'dart:io';
 import 'dart:ui';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
@@ -18,7 +14,6 @@ import 'package:paystation/app/modules/home/widgets/home_slider_widget.dart';
 import 'package:paystation/app/routes/app_pages.dart';
 import 'package:paystation/common/Color.dart';
 import 'package:paystation/app/services/auth_service.dart';
-import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/custom_data.dart';
 import 'package:paystation/common/ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -133,7 +128,26 @@ class HomeView extends GetView<HomeController> {
   Widget build(BuildContext context) {
     return WillPopScope(
       onWillPop: () async {
-        return exit(0);
+        final value = await showDialog(
+            context: context,
+            builder: (context) {
+              return AlertDialog(
+                content: const Text('Are you sure you want to exit?'),
+                actions: [
+                  ElevatedButton(
+                    onPressed: () => Navigator.of(context).pop(false),
+                    //return false when click on "NO"
+                    child: const Text('No'),
+                  ),
+                  ElevatedButton(
+                    onPressed: () => Navigator.of(context).pop(true),
+                    //return true when click on "Yes"
+                    child: const Text('Yes'),
+                  ),
+                ],
+              );
+            });
+        return value == true;
       },
       child: Scaffold(
           backgroundColor: AppColors.backgroundColor,
@@ -148,7 +162,7 @@ class HomeView extends GetView<HomeController> {
               title: Padding(
                 padding: const EdgeInsets.only(right: 50.0),
                 child: InkWell(
-                  onTap: (){
+                  onTap: () {
                     Get.toNamed(Routes.ACCOUNT_SETTING);
                   },
                   child: Row(
@@ -345,10 +359,13 @@ class HomeView extends GetView<HomeController> {
                                                                 //   color: Colors.white,
                                                                 // ),
                                                                 Padding(
-                                                                  padding: const EdgeInsets
+                                                                  padding:
+                                                                      const EdgeInsets
                                                                           .only(
-                                                                      top: 2.0,
-                                                                      right: 5),
+                                                                          top:
+                                                                              2.0,
+                                                                          right:
+                                                                              5),
                                                                   child:
                                                                       FittedBox(
                                                                     fit: BoxFit
@@ -578,7 +595,7 @@ class ProfileImage extends StatefulWidget {
 }
 
 class _ProfileImageState extends State<ProfileImage> {
-  PickedFile? imageFile = null;
+  XFile? imageFile = null;
 
   String? _imagepath;
 
@@ -611,7 +628,7 @@ class _ProfileImageState extends State<ProfileImage> {
 
   Future<void> PickImage(String type) async {
     // await DeleteIamge();
-    var pickedFile = await ImagePicker().getImage(
+    var pickedFile = await ImagePicker().pickImage(
       source: type == 'camera' ? ImageSource.camera : ImageSource.gallery,
     );
     // Ui.customLoaderDialog();
@@ -636,62 +653,53 @@ class _ProfileImageState extends State<ProfileImage> {
 
   @override
   Widget build(BuildContext context) {
-    return
-     Container(
-          height: 40,
-          width: 40,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(100),
-            border: Border.all(
-              width: 2,
-              color: AppColors.themeAppColor,
-            ),
+    return Container(
+        height: 40,
+        width: 40,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(100),
+          border: Border.all(
+            width: 2,
+            color: AppColors.themeAppColor,
           ),
-          child: Get.find<AuthService>()
-              .currentUser
-              .value
-              .orgImage!
-              .isNotEmpty
-              ?
-          CachedNetworkImage(
-            imageUrl: Get.find<AuthService>().currentUser.value.orgImage!,
-            imageBuilder: (context, imageProvider) => Container(
-
-
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(100),
-                image: DecorationImage(
-                  image: imageProvider,
-
-                  fit: BoxFit.fill,
+        ),
+        child: Get.find<AuthService>().currentUser.value.orgImage!.isNotEmpty
+            ? CachedNetworkImage(
+                imageUrl: Get.find<AuthService>().currentUser.value.orgImage!,
+                imageBuilder: (context, imageProvider) => Container(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(100),
+                    image: DecorationImage(
+                      image: imageProvider,
+                      fit: BoxFit.fill,
+                    ),
+                  ),
                 ),
-              ),
-            ),
-            placeholder: (context, url) => const Padding(
-              padding: EdgeInsets.all(5.0),
-              child: Image(
-                color: Colors.white,
-                image: AssetImage('assets/icons/user.png'),
-              ),
-            ),
-            errorWidget: (context, url, error) => const Padding(
-              padding: EdgeInsets.all(5.0),
-              child: Image(
-                color: Colors.white,
-                image: AssetImage('assets/icons/user.png'),
-              ),
-            ),
-          )
-              : Padding(
-            padding: const EdgeInsets.all(2.0),
-            child: ClipRRect(
-                borderRadius: BorderRadius.circular(30),
-                child: Center(child: Text("Add Logo",style: TextStyle(fontWeight: FontWeight.bold),))
-            ),
-          )
-
-
-      );
+                placeholder: (context, url) => const Padding(
+                  padding: EdgeInsets.all(5.0),
+                  child: Image(
+                    color: Colors.white,
+                    image: AssetImage('assets/icons/user.png'),
+                  ),
+                ),
+                errorWidget: (context, url, error) => const Padding(
+                  padding: EdgeInsets.all(5.0),
+                  child: Image(
+                    color: Colors.white,
+                    image: AssetImage('assets/icons/user.png'),
+                  ),
+                ),
+              )
+            : Padding(
+                padding: const EdgeInsets.all(2.0),
+                child: ClipRRect(
+                    borderRadius: BorderRadius.circular(30),
+                    child: Center(
+                        child: Text(
+                      "Add Logo",
+                      style: TextStyle(fontWeight: FontWeight.bold),
+                    ))),
+              ));
   }
 
   showPopup(context) {

@@ -17,7 +17,7 @@ class ProfileImageView extends StatefulWidget {
 }
 
 class _ProfileImageViewState extends State<ProfileImageView> {
-  PickedFile? imageFile = null;
+  XFile? imageFile = null;
   final _size = Get.size;
 
   String? _imagepath;
@@ -106,7 +106,7 @@ class _ProfileImageViewState extends State<ProfileImageView> {
                               color: AppColors.themeAppColor,
                               text: Text(
                                 "save".tr,
-                                style: Get.textTheme.headline6!.merge(TextStyle(color: Colors.white)),
+                                style: Get.textTheme.bodyMedium!.merge(TextStyle(color: Colors.white)),
                               ),
                             ).paddingSymmetric(vertical: 10, horizontal: 5),
                             BlockButtonWidget(
@@ -116,7 +116,7 @@ class _ProfileImageViewState extends State<ProfileImageView> {
                               color: AppColors.themeAppColor,
                               text: Text(
                                 "delete".tr,
-                                style: Get.textTheme.headline6!.merge(TextStyle(color: Colors.white)),
+                                style: Get.textTheme.bodyMedium!.merge(TextStyle(color: Colors.white)),
                               ),
                             ).paddingSymmetric(vertical: 10, horizontal: 5),
                           ],
@@ -134,7 +134,7 @@ class _ProfileImageViewState extends State<ProfileImageView> {
   }
 
   void _openCamera(BuildContext context) async {
-    final pickedFile = await ImagePicker().getImage(
+    final pickedFile = await ImagePicker().pickImage(
       source: ImageSource.camera,
     );
     // Ui.customLoaderDialog();
@@ -147,7 +147,7 @@ class _ProfileImageViewState extends State<ProfileImageView> {
 
   Future<void> PickImage() async {
     // await DeleteIamge();
-    var pickedFile = await ImagePicker().getImage(
+    var pickedFile = await ImagePicker().pickImage(
       source: ImageSource.camera,
     );
     // Ui.customLoaderDialog();

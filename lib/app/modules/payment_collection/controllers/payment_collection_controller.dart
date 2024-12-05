@@ -10,7 +10,8 @@ import 'package:paystation/app/modules/payment_collection/widgets/net_bank.dart'
 import 'package:flutter/material.dart';
 import 'package:paystation/app/modules/notification_list/repo/notification_repository.dart';
 import 'package:paystation/app/modules/payment_collection/repo/payment_collection.dart';
-import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
+import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/common/Color.dart';
 import 'package:paystation/app/services/auth_service.dart';
 import 'package:paystation/common/ui.dart';
 
@@ -22,7 +23,7 @@ class PaymentCollectionController extends GetxController {
   late TextEditingController phoneController;
   late TextEditingController emailController;
   late TextEditingController descController;
-  late  TabController tabController;
+  late TabController tabController;
   final paymentUrl = ''.obs;
   final paymentURlLoaded = false.obs;
   final userDataModel = UserModel().obs;
@@ -38,7 +39,6 @@ class PaymentCollectionController extends GetxController {
   final pages = [MobileBankForPayment(), CardForPayment(), NetBankForPayment()];
   @override
   void onInit() {
-
     paymentFormKey = GlobalKey<FormState>();
     paymentFormKeyShare = GlobalKey<FormState>();
     amountController = TextEditingController();
@@ -54,16 +54,24 @@ class PaymentCollectionController extends GetxController {
   void changePage(int page) {
     currentIndex.value = page;
   }
+
   void copyToClipboard(String text) {
     Clipboard.setData(ClipboardData(text: text));
-    Get.showSnackbar(Ui.SuccessSnackBar(message: 'Payment link Copied'.tr, title: 'Success'.tr));
-
+    Get.showSnackbar(Ui.SuccessSnackBar(
+        message: 'Payment link Copied'.tr, title: 'Success'.tr));
   }
+
   getPaymentCollectionUrl(bool isShare) async {
     if (paymentFormKey.currentState!.validate()) {
       Ui.customLoaderDialog();
       PaymentCollectionRepository()
-          .getPaymentCollectionUrl(amountController.text, nameController.text, phoneController.text, emailController.text, descController.text, grpValue.value.toString())
+          .getPaymentCollectionUrl(
+              amountController.text,
+              nameController.text,
+              phoneController.text,
+              emailController.text,
+              descController.text,
+              grpValue.value.toString())
           .then((resp) {
         Get.back();
         if (resp['status'] == 'success') {
@@ -72,20 +80,31 @@ class PaymentCollectionController extends GetxController {
           refresh();
 
           if (Uri.parse(paymentUrl.value).isAbsolute) {
-            Get.toNamed(Routes.WEBVIEW, arguments: {'paymentURL': paymentUrl.value, 'title': 'Payment Collection'});
+            Get.toNamed(Routes.WEBVIEW, arguments: {
+              'paymentURL': paymentUrl.value,
+              'title': 'Payment Collection'
+            });
           }
         }
       });
     }
   }
+
   void selectRadio(int value) {
     grpValue.value = value;
   }
+
   sharePaymentCollectionUrl(bool isShare) async {
     if (paymentFormKeyShare.currentState!.validate()) {
       Ui.customLoaderDialog();
       PaymentCollectionRepository()
-          .getPaymentCollectionUrl(amountController.text, nameController.text, phoneController.text, emailController.text, descController.text, grpValue.value.toString())
+          .getPaymentCollectionUrl(
+              amountController.text,
+              nameController.text,
+              phoneController.text,
+              emailController.text,
+              descController.text,
+              grpValue.value.toString())
           .then((resp) {
         Get.back();
         if (resp['status'] == 'success') {
@@ -95,34 +114,49 @@ class PaymentCollectionController extends GetxController {
           refresh();
 
           share();
+        } else {
+          Get.showSnackbar(
+              Ui.ErrorSnackBar(message: resp['message'], title: 'Error'.tr));
         }
       });
     }
   }
+
   copyPaymentCollectionUrl(bool isShare) async {
     if (paymentFormKeyShare.currentState!.validate()) {
       Ui.customLoaderDialog();
       PaymentCollectionRepository()
-          .getPaymentCollectionUrl(amountController.text, nameController.text, phoneController.text, emailController.text, descController.text, grpValue.value.toString())
+          .getPaymentCollectionUrl(
+              amountController.text,
+              nameController.text,
+              phoneController.text,
+              emailController.text,
+              descController.text,
+              grpValue.value.toString())
           .then((resp) {
         Get.back();
         if (resp['status'] == 'success') {
           paymentUrl.value = resp['payment_url'];
           paymentURlLoaded.value = true;
           copyToClipboard(paymentUrl.value);
-        //  refresh();
-
-
+          //  refresh();
+        } else {
+          Get.showSnackbar(
+              Ui.ErrorSnackBar(message: resp['message'], title: 'Error'.tr));
         }
       });
     }
   }
+
   Future<void> share() async {
     await FlutterShare.share(
-      title: 'Payment Collection Link from ${Get.find<AuthService>().currentUser.value.outletName}',
-      text: 'Payment Collection Link from ${Get.find<AuthService>().currentUser.value.outletName}',
+      title:
+          'Payment Collection Link from ${Get.find<AuthService>().currentUser.value.outletName}',
+      text:
+          'Payment Collection Link from ${Get.find<AuthService>().currentUser.value.outletName}',
       linkUrl: paymentUrl.value,
-      chooserTitle: 'Payment Collection Link from ${Get.find<AuthService>().currentUser.value.outletName}',
+      chooserTitle:
+          'Payment Collection Link from ${Get.find<AuthService>().currentUser.value.outletName}',
     );
   }
 

@@ -144,7 +144,7 @@ class WithdrawView extends GetView<WithdrawController> {
             color:  AppColors.themeAppColor,
             text: Text(
               "Please add a bank first.".tr,
-              style: Get.textTheme.headline6!
+              style: Get.textTheme.bodyMedium!
                   .merge(const TextStyle(color: Colors.white)),
             ),
           ).paddingSymmetric(vertical: 10, horizontal: 20),);

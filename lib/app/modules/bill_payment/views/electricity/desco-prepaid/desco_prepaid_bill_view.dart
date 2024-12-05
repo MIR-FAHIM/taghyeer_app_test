@@ -9,7 +9,9 @@ import 'package:paystation/app/modules/bill_payment/views/bill_payment_view.dart
 import 'package:paystation/app/modules/bill_payment/widgets/bill_payment-success_view.dart';
 import 'package:paystation/app/modules/global_widgets/block_button_widget.dart';
 import 'package:paystation/app/modules/home/controllers/home_controller.dart';
-import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
+import 'package:paystation/app/modules/webview/controllers/webview_controller.dart';
+import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/common/Color.dart';
 import 'package:paystation/app/services/auth_service.dart';
 import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';
@@ -72,7 +74,9 @@ class DescoPrepaidBillView extends GetView<BillPaymentController> {
           },
           child: Obx(() {
             if (controller.billpayLoaded.isTrue) {
-              var _total = double.parse(bll_amnt_ttl) + double.parse(controller.online_charge.value) + double.parse(controller.servic_fee.value);
+              var _total = double.parse(bll_amnt_ttl) +
+                  double.parse(controller.online_charge.value) +
+                  double.parse(controller.servic_fee.value);
               return SingleChildScrollView(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -279,9 +283,6 @@ class DescoPrepaidBillView extends GetView<BillPaymentController> {
                             ),
                           ),
 
-
-
-
                           //
                           Container(
                             width: _size.width,
@@ -373,7 +374,6 @@ class DescoPrepaidBillView extends GetView<BillPaymentController> {
                             ),
                           ),
 
-
                           Container(
                             width: _size.width,
                             height: 1,
@@ -386,7 +386,10 @@ class DescoPrepaidBillView extends GetView<BillPaymentController> {
                               children: [
                                 Text(
                                   "Total : ",
-                                  style: TextStyle(fontSize: 16, color: AppColors.homeTextColor1, fontWeight: FontWeight.bold),
+                                  style: TextStyle(
+                                      fontSize: 16,
+                                      color: AppColors.homeTextColor1,
+                                      fontWeight: FontWeight.bold),
                                 ),
                                 Text(
                                   '৳ ' + _total.toString(),
@@ -408,7 +411,9 @@ class DescoPrepaidBillView extends GetView<BillPaymentController> {
                               padding: const EdgeInsets.only(top: 10),
                               child: Text(
                                 "আপনার বিলটি ইতিমধ্যে পরিশোধ করা হয়েছে",
-                                style: TextStyle(color: AppColors.greenTextColor, fontWeight: FontWeight.bold),
+                                style: TextStyle(
+                                    color: AppColors.greenTextColor,
+                                    fontWeight: FontWeight.bold),
                               ),
                             ),
                           )
@@ -423,47 +428,64 @@ class DescoPrepaidBillView extends GetView<BillPaymentController> {
                               var grand_total_amount;
                               print(_bill_payment_id);
                               print(_bill_refer_id);
-                              var res = BillPaymentChargePreview(_bill_payment_id, _bill_refer_id);
+                              var res = BillPaymentChargePreview(
+                                  _bill_payment_id, _bill_refer_id);
                               Ui.customLoaderDialog();
                               res.then((value) => {
-                                Get.back(),
-                                result = value['result'],
-                                data = value['data'],
-                                if (value['result'] == 'success')
-                                  {
+                                    Get.back(),
+                                    result = value['result'],
                                     data = value['data'],
-                                    current_balance = data['current_balance'],
-                                    bill_amount = data['bill_amount'],
-                                    service_charge = data['service_charge'],
-                                    charge_for_online_balance_received = data['charge_for_online_balance_received'],
-                                    grand_total_amount = data['grand_total_amount'],
-                                    openBottomSheetBill(current_balance, bill_amount, service_charge, charge_for_online_balance_received,
-                                        grand_total_amount, _bllr_accno, _title, _images, _bill_payment_id, _bill_refer_id)
-                                  }
-                                else
-                                  Get.showSnackbar(Ui.ErrorSnackBar(message: value['message'], title: 'error'.tr))
-                              });
+                                    if (value['result'] == 'success')
+                                      {
+                                        data = value['data'],
+                                        current_balance =
+                                            data['current_balance'],
+                                        bill_amount = data['bill_amount'],
+                                        service_charge = data['service_charge'],
+                                        charge_for_online_balance_received = data[
+                                            'charge_for_online_balance_received'],
+                                        grand_total_amount =
+                                            data['grand_total_amount'],
+                                        openBottomSheetBill(
+                                            current_balance,
+                                            bill_amount,
+                                            service_charge,
+                                            charge_for_online_balance_received,
+                                            grand_total_amount,
+                                            _bllr_accno,
+                                            _title,
+                                            _images,
+                                            _bill_payment_id,
+                                            _bill_refer_id)
+                                      }
+                                    else
+                                      Get.showSnackbar(Ui.ErrorSnackBar(
+                                          message: value['message'],
+                                          title: 'error'.tr))
+                                  });
                             },
                             color: AppColors.themeAppColor,
                             text: Text(
                               "Pay Bill".tr,
-                              style: TextStyle(color: Colors.white, fontSize: 16),
+                              style:
+                                  TextStyle(color: Colors.white, fontSize: 16),
                             ),
                           ).paddingSymmetric(vertical: 10, horizontal: 20),
-
-
                   ],
                 ),
               );
             } else {
-              return Container(height: _size.height, width: _size.width, child: Center(child: Ui.customLoader()));
+              return Container(
+                  height: _size.height,
+                  width: _size.width,
+                  child: Center(child: Ui.customLoader()));
             }
           }),
         ));
   }
 
-  Future<Map<dynamic, dynamic>> BillPaymentChargePreview(int billPaymentID, String billRefId) async {
-
+  Future<Map<dynamic, dynamic>> BillPaymentChargePreview(
+      int billPaymentID, String billRefId) async {
     Map data = {
       'bill_payment_id': billPaymentID.toString(),
       'bill_refer_id': billRefId,
@@ -471,14 +493,21 @@ class DescoPrepaidBillView extends GetView<BillPaymentController> {
     String token = Get.find<AuthService>().currentUser.value.token!;
     var headers = {'token': token};
     var url = 'https://shl.com.bd/api/appapi/billpay/charge/preview';
-    var response = await http.post(Uri.parse(url), headers: headers, body: data);
+    var response =
+        await http.post(Uri.parse(url), headers: headers, body: data);
     var resp = json.decode(response.body);
     print('Bill Charge : $resp');
     return resp;
   }
 
   Future<Map<dynamic, dynamic>> BillPayment(
-      int billPaymentID, String billRefId, String billAmount, String serviceCharge, String onlineCharge, String totalAmount, dynamic pin) async {
+      int billPaymentID,
+      String billRefId,
+      String billAmount,
+      String serviceCharge,
+      String onlineCharge,
+      String totalAmount,
+      dynamic pin) async {
     // print(billNumber);
     Map data = {
       'bill_payment_id': billPaymentID.toString(),
@@ -498,14 +527,24 @@ class DescoPrepaidBillView extends GetView<BillPaymentController> {
 
     // var body = json.encode(data);
 
-    var response = await http.post(Uri.parse(url), headers: headers, body: data);
+    var response =
+        await http.post(Uri.parse(url), headers: headers, body: data);
     var resp = json.decode(response.body);
     print('Bill Detail : $resp');
     return resp;
   }
 
-  void openBottomSheetBill(String currentBalance, String billAmount, String serviceCharge, String onlineCharge, String totalAmount,
-      dynamic accountNumber, dynamic title, dynamic image, dynamic paymentId, dynamic referId) {
+  void openBottomSheetBill(
+      String currentBalance,
+      String billAmount,
+      String serviceCharge,
+      String onlineCharge,
+      String totalAmount,
+      dynamic accountNumber,
+      dynamic title,
+      dynamic image,
+      dynamic paymentId,
+      dynamic referId) {
     Get.bottomSheet(
       SingleChildScrollView(
         child: Column(
@@ -527,7 +566,10 @@ class DescoPrepaidBillView extends GetView<BillPaymentController> {
                             child: Center(
                               child: Text(
                                 'Recipient'.tr,
-                                style: TextStyle(color: AppColors.homeTextColor3, fontWeight: FontWeight.bold, fontSize: 12),
+                                style: TextStyle(
+                                    color: AppColors.homeTextColor3,
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 12),
                               ),
                             ),
                           ),
@@ -536,7 +578,10 @@ class DescoPrepaidBillView extends GetView<BillPaymentController> {
                       double.parse(totalAmount) > double.parse(currentBalance)
                           ? Text(
                               'insufficient funds'.tr,
-                              style: TextStyle(color: AppColors.redTextColor, fontWeight: FontWeight.bold, fontSize: 16),
+                              style: TextStyle(
+                                  color: AppColors.redTextColor,
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 16),
                             )
                           : Container(),
                       Padding(
@@ -566,13 +611,15 @@ class DescoPrepaidBillView extends GetView<BillPaymentController> {
                         const SizedBox(width: 10),
                         Text(
                           title,
-                          style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
+                          style: TextStyle(
+                              fontSize: 14, fontWeight: FontWeight.bold),
                         ),
                       ],
                     ),
                   ),
                   Padding(
-                    padding: const EdgeInsets.only(left: 22, top: 15, right: 22),
+                    padding:
+                        const EdgeInsets.only(left: 22, top: 15, right: 22),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
@@ -581,12 +628,15 @@ class DescoPrepaidBillView extends GetView<BillPaymentController> {
                           children: [
                             Text(
                               'Account Number'.tr,
-                              style: TextStyle(fontSize: 13, color: AppColors.homeTextColor3),
+                              style: TextStyle(
+                                  fontSize: 13,
+                                  color: AppColors.homeTextColor3),
                             ),
                             const SizedBox(height: 3),
                             Text(
                               accountNumber,
-                              style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
+                              style: TextStyle(
+                                  fontSize: 12, fontWeight: FontWeight.bold),
                             ),
                             //Amount
                             const SizedBox(height: 12),
@@ -600,18 +650,22 @@ class DescoPrepaidBillView extends GetView<BillPaymentController> {
                             const SizedBox(height: 3),
                             Text(
                               '৳ ' + billAmount,
-                              style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
+                              style: TextStyle(
+                                  fontSize: 12, fontWeight: FontWeight.bold),
                             ),
                             //Amount
                             const SizedBox(height: 12),
                             Text(
                               'Service Fee'.tr,
-                              style: TextStyle(fontSize: 13, color: AppColors.homeTextColor3),
+                              style: TextStyle(
+                                  fontSize: 13,
+                                  color: AppColors.homeTextColor3),
                             ),
                             const SizedBox(height: 3),
                             Text(
                               '৳ ' + serviceCharge,
-                              style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
+                              style: TextStyle(
+                                  fontSize: 12, fontWeight: FontWeight.bold),
                             ),
                             const SizedBox(height: 5),
                           ],
@@ -621,23 +675,29 @@ class DescoPrepaidBillView extends GetView<BillPaymentController> {
                           children: [
                             Text(
                               'Present Balance'.tr,
-                              style: TextStyle(fontSize: 13, color: AppColors.homeTextColor3),
+                              style: TextStyle(
+                                  fontSize: 13,
+                                  color: AppColors.homeTextColor3),
                             ),
                             const SizedBox(height: 3),
                             Text(
                               '৳ ' + currentBalance,
-                              style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
+                              style: TextStyle(
+                                  fontSize: 12, fontWeight: FontWeight.bold),
                             ),
                             //Amount
                             const SizedBox(height: 12),
                             Text(
                               'Online Charge'.tr,
-                              style: TextStyle(fontSize: 13, color: AppColors.homeTextColor3),
+                              style: TextStyle(
+                                  fontSize: 13,
+                                  color: AppColors.homeTextColor3),
                             ),
                             const SizedBox(height: 3),
                             Text(
                               '৳ ' + onlineCharge,
-                              style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
+                              style: TextStyle(
+                                  fontSize: 12, fontWeight: FontWeight.bold),
                             ),
                             //Amount
                             const SizedBox(height: 12),
@@ -651,7 +711,8 @@ class DescoPrepaidBillView extends GetView<BillPaymentController> {
                             const SizedBox(height: 3),
                             Text(
                               '৳ ' + totalAmount,
-                              style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
+                              style: TextStyle(
+                                  fontSize: 12, fontWeight: FontWeight.bold),
                             ),
                             const SizedBox(height: 5),
                           ],
@@ -684,7 +745,8 @@ class DescoPrepaidBillView extends GetView<BillPaymentController> {
                               fillColor: Colors.white,
                               border: InputBorder.none,
                               hintText: 'Enter PIN here'.tr,
-                              hintStyle: TextStyle(color: AppColors.themeAppColor, fontSize: 15),
+                              hintStyle: TextStyle(
+                                  color: AppColors.themeAppColor, fontSize: 15),
                               prefixIcon: Icon(
                                 CupertinoIcons.lock,
                                 color: AppColors.themeAppColor,
@@ -712,75 +774,80 @@ class DescoPrepaidBillView extends GetView<BillPaymentController> {
                             return AlertDialog(
                                 contentPadding: EdgeInsets.zero,
                                 content: SizedBox(
-                                  height: Get.size.width -100,
+                                  height: Get.size.width - 100,
                                   width: Get.size.width,
                                   child: Padding(
                                     padding: const EdgeInsets.all(8.0),
                                     child: Column(
                                       crossAxisAlignment:
-                                      CrossAxisAlignment.center,
+                                          CrossAxisAlignment.center,
                                       children: [
                                         Text(
-                                          "You don't have sufficient balance".tr,),
+                                          "You don't have sufficient balance"
+                                              .tr,
+                                        ),
                                         Text(
-                                          "Do you want to continue?".tr,),
-
-                                        SizedBox(height: 30,),
+                                          "Do you want to continue?".tr,
+                                        ),
+                                        SizedBox(
+                                          height: 30,
+                                        ),
                                         Text(
-                                          "Your balance is ${Get.find<HomeController>().balance} Tk", style: TextStyle(fontWeight: FontWeight.bold),),
+                                          "Your balance is ${Get.find<HomeController>().balance} Tk",
+                                          style: TextStyle(
+                                              fontWeight: FontWeight.bold),
+                                        ),
                                         SizedBox(
                                           height: 30,
                                         ),
                                         Row(
-                                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.spaceBetween,
                                           children: [
                                             Padding(
-                                              padding: const EdgeInsets
-                                                  .symmetric(
+                                              padding:
+                                                  const EdgeInsets.symmetric(
                                                 horizontal: 4.0,
                                                 vertical: 4,
                                               ),
                                               child: BlockButtonWidget(
-                                                width: Get.width*.3,
+                                                width: Get.width * .3,
                                                 onPressed: () {
                                                   Get.back();
                                                 },
                                                 color: Colors.red,
                                                 text: Text(
                                                   'Cancel'.tr,
-                                                  style:
-                                                  const TextStyle(
+                                                  style: const TextStyle(
                                                     color: Colors.white,
                                                   ),
                                                 ),
                                               ),
                                             ),
                                             Padding(
-                                              padding: const EdgeInsets
-                                                  .symmetric(
-                                                  horizontal: 4.0,
-                                                  vertical: 4
-                                              ),
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                      horizontal: 4.0,
+                                                      vertical: 4),
                                               child: BlockButtonWidget(
-                                                width: Get.width*.3,
+                                                width: Get.width * .3,
                                                 onPressed: () {
-                                                  controller.getPaymentCollectionUrl(
+                                                  controller
+                                                      .getPaymentCollectionUrl(
                                                     billPaymentID: paymentId,
                                                     billRefId: referId,
                                                     billAmount: billAmount,
-                                                    serviceCharge: serviceCharge,
-                                                    onlineCharge:
-                                                    onlineCharge,
+                                                    serviceCharge:
+                                                        serviceCharge,
+                                                    onlineCharge: onlineCharge,
                                                     totalAmount: totalAmount,
                                                     pin: "123456",
                                                   );
                                                 },
-                                                color: Get
-                                                    .theme.primaryColor,
+                                                color: Get.theme.primaryColor,
                                                 text: Text(
                                                   'Continue'.tr,
-                                                  style:
-                                                  const TextStyle(
+                                                  style: const TextStyle(
                                                     color: Colors.white,
                                                   ),
                                                 ),
@@ -792,12 +859,12 @@ class DescoPrepaidBillView extends GetView<BillPaymentController> {
                                     ),
                                   ),
                                 )
-                              // actions: <Widget>[
+                                // actions: <Widget>[
 
-                              // ],
-                            );
+                                // ],
+                                );
                           });
-                     // Get.toNamed(Routes.Add_Balance_Dashboard_View);
+                      // Get.toNamed(Routes.Add_Balance_Dashboard_View);
                     },
                     color: AppColors.themeAppColor,
                     text: Text(
@@ -814,7 +881,8 @@ class DescoPrepaidBillView extends GetView<BillPaymentController> {
                       var data;
                       var datas;
                       print(controller.pin.value);
-                      if (double.parse(totalAmount) > double.parse(currentBalance)) {
+                      if (double.parse(totalAmount) >
+                          double.parse(currentBalance)) {
                         print("disable");
                       } else {
                         print("enable");
@@ -845,21 +913,29 @@ class DescoPrepaidBillView extends GetView<BillPaymentController> {
                                     "bll_dt_frm": data['bill_from'],
                                     "bll_dt_to": data['bill_to'],
                                     "bill_due_date": data['bill_due_date'],
-                                    "bill_total_amount": data['bill_total_amount'],
+                                    "bill_total_amount":
+                                        data['bill_total_amount'],
                                     "charge": data['charge'],
                                     "transaction_id": data['transaction_id'],
                                     "payment_date": data['payment_date'],
                                   },
-                                  Get.offAll(BillPaymentSuccessView(), arguments: datas)
+                                  Get.offAll(BillPaymentSuccessView(),
+                                      arguments: datas)
                                   // print(data['bllr_accno'])
                                 }
                               else
-                                Get.showSnackbar(Ui.ErrorSnackBar(message: value['message'], title: 'error'.tr))
+                                Get.showSnackbar(Ui.ErrorSnackBar(
+                                    message: value['message'],
+                                    title: 'error'.tr))
                             });
                       }
                     },
-                    color: double.parse(totalAmount) > double.parse(currentBalance) ? Colors.grey : AppColors.themeAppColor,
-                    text: double.parse(totalAmount) > double.parse(currentBalance)
+                    color:
+                        double.parse(totalAmount) > double.parse(currentBalance)
+                            ? Colors.grey
+                            : AppColors.themeAppColor,
+                    text: double.parse(totalAmount) >
+                            double.parse(currentBalance)
                         ? Text(
                             "insufficient Funds".tr,
                             style: TextStyle(color: Colors.red, fontSize: 16),

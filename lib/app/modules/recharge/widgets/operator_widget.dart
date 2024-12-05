@@ -31,7 +31,7 @@ class OperatorOptionsWidget extends GetView<RechargeController> {
                 Text(
                   'Choose Operator',
                   style: TextStyle(
-                    color: Get.theme.textTheme.bodyText1!.color,
+                    color: Get.theme.textTheme.bodyMedium!.color,
                     fontSize: 16,
                     fontWeight: FontWeight.bold,
                   ),

@@ -186,12 +186,12 @@ class _AddNewContactState extends State<AddNewContact> {
   }
 
   void _openCamera(BuildContext context) async {
-    final pickedFile = await ImagePicker().getImage(
+    final pickedFile = await ImagePicker().pickImage(
       source: ImageSource.camera,
     );
     // Ui.customLoaderDialog();
     setState(() {
-      imageFile = pickedFile!;
+    //  imageFile = pickedFile!;
     });
 
     // Navigator.pop(context);

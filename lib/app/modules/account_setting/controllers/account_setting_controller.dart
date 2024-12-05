@@ -7,31 +7,44 @@ import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:get/get.dart';
 import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:intl/intl.dart';
 import 'package:paystation/app/models/district_model.dart';
 import 'package:paystation/app/models/division_model.dart';
+import 'package:paystation/app/models/hotline_model.dart';
+import 'package:paystation/app/models/profile_model.dart';
 import 'package:paystation/app/models/thana_model.dart';
 import 'package:paystation/app/models/union_model.dart';
 import 'package:paystation/app/models/user_model.dart';
 import 'package:paystation/app/modules/account_setting/controllers/interface.dart';
 import 'package:paystation/app/modules/account_setting/repo/account_setting_repository.dart';
 import 'package:paystation/app/modules/account_setting/repo/interface.dart';
+import 'package:paystation/app/modules/hotline/repo/hotline_repo.dart';
 import 'package:paystation/app/repositories/location_repo/interface.dart';
 import 'package:paystation/app/repositories/location_repo/location_repository.dart';
-import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
+import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-class AccountSettingController extends GetxController implements AccountSettingControllerInterface  {
+class AccountSettingController extends GetxController
+    implements AccountSettingControllerInterface {
   //TODO: Implement AccountSettingController
 
-
-  final LocationRepositoryInterface _locationRepositoryInterface=LocationRepository();
-final AccountSettingRepositoryInterface _settingRepositoryInterface=AccountSettingRepository();
+  final LocationRepositoryInterface _locationRepositoryInterface =
+      LocationRepository();
+  final AccountSettingRepositoryInterface _settingRepositoryInterface =
+      AccountSettingRepository();
   final name = ''.obs;
   final id = ''.obs;
+  final hotline = HotLineModel().obs;
+  final kycStatus = 0.obs;
   final email = ''.obs;
   final phone = ''.obs;
+  final secondTrade = false.obs;
   final userData = UserModel().obs;
+  final profileModel = ProfileModel().obs;
+  final profileDataFromAPi = DataPro().obs;
+  final selectedNIDFront = File('').obs;
   var selectedImagePath = ''.obs;
   var selectedImageSize = ''.obs;
   final imagepath = ''.obs;
@@ -46,7 +59,7 @@ final AccountSettingRepositoryInterface _settingRepositoryInterface=AccountSetti
   final thanaId = ''.obs;
   final unionId = ''.obs;
   final wordNo = ''.obs;
-
+  TextEditingController dateInput = TextEditingController();
   final permanentAddress = ''.obs;
   final presentAddress = ''.obs;
 
@@ -61,9 +74,10 @@ final AccountSettingRepositoryInterface _settingRepositoryInterface=AccountSetti
 
   @override
   Future<void> onInit() async {
-    //await getAccountData();
+    getAccountData();
     await getDivisions();
     LoadImage();
+    getHotlineDetails();
     super.onInit();
   }
 
@@ -95,6 +109,12 @@ final AccountSettingRepositoryInterface _settingRepositoryInterface=AccountSetti
     _locationRepositoryInterface.getThana(districtId.value).then((resp) {
       Get.back();
       thanas.value = resp;
+    });
+  }
+
+  getHotlineDetails() async {
+    HotLineRepo().getHotline().then((resp) {
+      hotline.value = resp;
     });
   }
 
@@ -133,12 +153,15 @@ final AccountSettingRepositoryInterface _settingRepositoryInterface=AccountSetti
         .then((resp) {
       Get.back();
       if (resp['result'] == 'success') {
-        Get.showSnackbar(Ui.SuccessSnackBar(message: 'Information Saved Successfully'.tr, title: 'Success'.tr));
+        Get.showSnackbar(Ui.SuccessSnackBar(
+            message: 'Information Saved Successfully'.tr, title: 'Success'.tr));
       } else {
-        Get.showSnackbar(Ui.ErrorSnackBar(message: "Information Couldn't Saved".tr, title: 'Error'.tr));
+        Get.showSnackbar(Ui.ErrorSnackBar(
+            message: "Information Couldn't Saved".tr, title: 'Error'.tr));
       }
     });
   }
+
   void getImage(ImageSource imageSource, String type) async {
     selectedImagePath = ''.obs;
     selectedImageSize = ''.obs;
@@ -151,49 +174,87 @@ final AccountSettingRepositoryInterface _settingRepositoryInterface=AccountSetti
     compressImagePath = ''.obs;
     compressImageSize = ''.obs;
 
-    final pickedFile = await ImagePicker().getImage(source: imageSource);
-    if (pickedFile != null) {
-      selectedImagePath.value = pickedFile.path;
-      selectedImageSize.value = ((File(selectedImagePath.value)).lengthSync() / 1024 / 1024).toStringAsFixed(2) + " Mb";
+    try {
+      final XFile? pickedFile = await ImagePicker().pickImage(source: imageSource);
 
-      // Crop
-      final cropImageFile = await ImageCropper().cropImage(sourcePath: selectedImagePath.value, maxWidth: 512, maxHeight: 512, compressFormat: ImageCompressFormat.jpg);
-      cropImagePath.value = cropImageFile!.path;
-      cropImageSize.value = ((File(cropImagePath.value)).lengthSync() / 1024 / 1024).toStringAsFixed(2) + " Mb";
+      if (pickedFile != null) {
+        selectedImagePath.value = pickedFile.path;
+        selectedImageSize.value =
+            ((await pickedFile.length()) / 1024 / 1024).toStringAsFixed(2) + " Mb";
 
-      // Compress
-      print('compress path: ${cropImagePath.value}');
-      final dir = Directory.systemTemp;
-      final targetPath = dir.absolute.path + '/' + cropImagePath.value.split('/').last;
-      var compressedFile = await FlutterImageCompress.compressAndGetFile(cropImagePath.value, targetPath, quality: 100, keepExif: false, autoCorrectionAngle: true, rotate: 0);
-      compressImagePath.value = compressedFile!.path;
-      compressImageSize.value = ((File(compressImagePath.value)).lengthSync() / 1024 / 1024).toStringAsFixed(2) + " Mb";
+        // Crop
+        final croppedFile = await ImageCropper().cropImage(
+          sourcePath: selectedImagePath.value,
+          maxWidth: 512,
+          maxHeight: 512,
+          compressFormat: ImageCompressFormat.jpg,
+        );
 
-      // final bytes = compressedFile.readAsBytesSync();
+        if (croppedFile != null) {
+          cropImagePath.value = croppedFile.path;
+          cropImageSize.value =
+              ((File(cropImagePath.value)).lengthSync() / 1024 / 1024)
+                  .toStringAsFixed(2) +
+                  " Mb";
 
-      List<int> bytes = compressedFile.readAsBytesSync();
+          // Compress
+          print('Compressing image at path: ${cropImagePath.value}');
+          final dir = Directory.systemTemp;
+          final targetPath =
+              '${dir.absolute.path}/${cropImagePath.value.split('/').last}';
+          final compressedFile = await FlutterImageCompress.compressAndGetFile(
+            cropImagePath.value,
+            targetPath,
+            quality: 100,
+            keepExif: false,
+            autoCorrectionAngle: true,
+            rotate: 0,
+          );
 
-      if (type == 'org_image') {
-        orgImageFile.value = File(compressedFile.path);
-        // nidRead();
+          if (compressedFile != null) {
+            compressImagePath.value = compressedFile.path;
+            compressImageSize.value =
+                ((File(compressImagePath.value)).lengthSync() / 1024 / 1024)
+                    .toStringAsFixed(2) +
+                    " Mb";
 
-        userData.value.org_image = base64Encode(bytes);
-        userData.update((val) {});
+            // Convert to bytes
+            List<int> bytes = await compressedFile.readAsBytes();
+
+            if (type == 'org_image') {
+              orgImageFile.value = File(compressedFile.path);
+
+              // Assign and encode the image
+              userData.value.org_image = base64Encode(bytes);
+              userData.update((val) {});
+            }
+
+            // Upload the image
+            uploadImageController(userData.value.org_image);
+          }
+        }
+      } else {
+        // Handle the case where no image was picked
+        Get.snackbar(
+          'Error',
+          'No image selected',
+          snackPosition: SnackPosition.BOTTOM,
+          backgroundColor: Colors.red,
+          colorText: Colors.white,
+        );
       }
-
-      // if (type == 'user') {
-      //   userData.value.image = base64Encode(bytes);
-      //   userData.update((val) {});
-      // }
-
-
-
-      uploadImageController(userData.value.org_image);
-    } else {
-      Get.snackbar('Error', 'No image selected', snackPosition: SnackPosition.BOTTOM, backgroundColor: Colors.red, colorText: Colors.white);
+    } catch (e) {
+      // Handle errors
+      Get.snackbar(
+        'Error',
+        'Failed to pick image: $e',
+        snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: Colors.red,
+        colorText: Colors.white,
+      );
     }
   }
-  void getImage13(ImageSource imageSource, String type) async {
+  void getImageAndroid13(ImageSource imageSource, String type) async {
     selectedImagePath = ''.obs;
     selectedImageSize = ''.obs;
 
@@ -205,68 +266,133 @@ final AccountSettingRepositoryInterface _settingRepositoryInterface=AccountSetti
     compressImagePath = ''.obs;
     compressImageSize = ''.obs;
 
-    FilePickerResult? pickedFile = await FilePicker.platform.pickFiles(
-      type: FileType.image,
-      allowMultiple: false,
-    );
-    if (pickedFile != null) {
-      selectedImagePath.value = pickedFile.files.first.path.toString();
-      selectedImageSize.value = ((File(selectedImagePath.value)).lengthSync() / 1024 / 1024).toStringAsFixed(2) + " Mb";
+    try {
+      final XFile? pickedFile = await ImagePicker().pickImage(source: imageSource);
 
-      // Crop
-      final cropImageFile = await ImageCropper().cropImage(sourcePath: selectedImagePath.value, maxWidth: 512, maxHeight: 512, compressFormat: ImageCompressFormat.jpg);
-      cropImagePath.value = cropImageFile!.path;
-      cropImageSize.value = ((File(cropImagePath.value)).lengthSync() / 1024 / 1024).toStringAsFixed(2) + " Mb";
+      if (pickedFile != null) {
+        selectedImagePath.value = pickedFile.path;
+        selectedImageSize.value =
+            ((await pickedFile.length()) / 1024 / 1024).toStringAsFixed(2) + " Mb";
 
-      // Compress
-      print('compress path: ${cropImagePath.value}');
-      final dir = Directory.systemTemp;
-      final targetPath = dir.absolute.path + '/' + cropImagePath.value.split('/').last;
-      var compressedFile = await FlutterImageCompress.compressAndGetFile(cropImagePath.value, targetPath, quality: 100, keepExif: false, autoCorrectionAngle: true, rotate: 0);
-      compressImagePath.value = compressedFile!.path;
-      compressImageSize.value = ((File(compressImagePath.value)).lengthSync() / 1024 / 1024).toStringAsFixed(2) + " Mb";
+        // Crop
+        final croppedFile = await ImageCropper().cropImage(
+          sourcePath: selectedImagePath.value,
+          maxWidth: 512,
+          maxHeight: 512,
+          compressFormat: ImageCompressFormat.jpg,
+        );
 
-      // final bytes = compressedFile.readAsBytesSync();
+        if (croppedFile != null) {
+          cropImagePath.value = croppedFile.path;
+          cropImageSize.value =
+              ((File(cropImagePath.value)).lengthSync() / 1024 / 1024)
+                  .toStringAsFixed(2) +
+                  " Mb";
 
-      List<int> bytes = compressedFile.readAsBytesSync();
+          // Compress
+          print('Compressing image at path: ${cropImagePath.value}');
+          final dir = Directory.systemTemp;
+          final targetPath =
+              '${dir.absolute.path}/${cropImagePath.value.split('/').last}';
+          final compressedFile = await FlutterImageCompress.compressAndGetFile(
+            cropImagePath.value,
+            targetPath,
+            quality: 100,
+            keepExif: false,
+            autoCorrectionAngle: true,
+            rotate: 0,
+          );
 
-      if (type == 'org_image') {
-        orgImageFile.value = File(compressedFile.path);
-        // nidRead();
+          if (compressedFile != null) {
+            compressImagePath.value = compressedFile.path;
+            compressImageSize.value =
+                ((File(compressImagePath.value)).lengthSync() / 1024 / 1024)
+                    .toStringAsFixed(2) +
+                    " Mb";
 
-        userData.value.org_image = base64Encode(bytes);
-        userData.update((val) {});
+            // Convert to bytes
+            List<int> bytes = await compressedFile.readAsBytes();
+
+            if (type == 'org_image') {
+              orgImageFile.value = File(compressedFile.path);
+
+              // Assign and encode the image
+              userData.value.org_image = base64Encode(bytes);
+              userData.update((val) {});
+            }
+
+            // Upload the image
+            uploadImageController(userData.value.org_image);
+          }
+        }
+      } else {
+        // Handle the case where no image was picked
+        Get.snackbar(
+          'Error',
+          'No image selected',
+          snackPosition: SnackPosition.BOTTOM,
+          backgroundColor: Colors.red,
+          colorText: Colors.white,
+        );
       }
-
-      // if (type == 'user') {
-      //   userData.value.image = base64Encode(bytes);
-      //   userData.update((val) {});
-      // }
-
-
-
-      uploadImageController(userData.value.org_image);
-    } else {
-      Get.snackbar('Error', 'No image selected', snackPosition: SnackPosition.BOTTOM, backgroundColor: Colors.red, colorText: Colors.white);
+    } catch (e) {
+      // Handle errors
+      Get.snackbar(
+        'Error',
+        'Failed to pick image: $e',
+        snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: Colors.red,
+        colorText: Colors.white,
+      );
     }
   }
-  uploadImageController(image){
-      AccountSettingRepository().uplaodImage(org_image: image).then((value) {
-if(value["result"] == "success"){
 
-  Get.showSnackbar(Ui.SuccessSnackBar(
-      message: 'Organization Image Uploaded'.tr,
-      title: 'Success'.tr));
-  Get.toNamed(Routes.LOGIN);
-}
-      });
+
+
+
+  pickDate() async {
+    DateTime? pickedDate = await showDatePicker(
+      context: Get.context!,
+      initialDate: DateTime.now(),
+      firstDate: DateTime(1950),
+      //DateTime.now() - not to allow to choose before today.
+      lastDate: DateTime(2100),
+      initialEntryMode: DatePickerEntryMode.calendarOnly,
+    );
+
+    if (pickedDate != null) {
+      print(pickedDate);
+      String formattedDate = DateFormat('yyyy-MM-dd').format(pickedDate);
+      print(formattedDate);
+      dateInput.text = formattedDate;
+      userData.value.dob = dateInput.text;
+    } else {}
   }
+
+
+
+  uploadImageController(image) {
+    AccountSettingRepository().uplaodImage(org_image: image).then((value) {
+      if (value["result"] == "success") {
+        Get.showSnackbar(Ui.SuccessSnackBar(
+            message: 'Organization Image Uploaded'.tr, title: 'Success'.tr));
+        Get.toNamed(Routes.LOGIN);
+      }
+    });
+  }
+
   @override
   getAccountData() async {
     divisionLoaded.value = false;
     _settingRepositoryInterface.accountInfo().then((resp) {
       print(resp);
-      divisionLoaded.value = true;
+      if (resp['status'] == "success") {
+        print("kyc is ${resp['data']['kyc']}");
+
+        kycStatus.value = resp['data']['kyc'];
+        ProfileModel model = ProfileModel.fromJson(resp);
+        profileDataFromAPi.value = model.data!;
+      }
     });
   }
 }

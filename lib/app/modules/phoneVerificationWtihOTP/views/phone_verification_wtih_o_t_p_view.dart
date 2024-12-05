@@ -7,15 +7,17 @@ import 'package:pin_code_fields/pin_code_fields.dart';
 
 import '../controllers/phone_verification_wtih_o_t_p_controller.dart';
 
-class PhoneVerificationWtihOTPView extends GetView<PhoneVerificationWtihOTPController> {
+class PhoneVerificationWtihOTPView
+    extends GetView<PhoneVerificationWtihOTPController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
-        backgroundColor:  AppColors.themeAppColor,
+        backgroundColor: AppColors.themeAppColor,
         centerTitle: true,
-        title: Text('Mobile Number Verification'.tr),
+        title: Text('Mobile Number Verification'.tr,
+            style: TextStyle(color: Colors.white)),
         elevation: 0,
       ),
       body: Obx(() {
@@ -34,23 +36,20 @@ class PhoneVerificationWtihOTPView extends GetView<PhoneVerificationWtihOTPContr
                       child: SizedBox(
                         height: Get.size.width * .5,
                         width: Get.size.width * .6,
-                        child:  Image(
+                        child: Image(
                           image: AssetImage('assets/Logow.png'),
                           color: AppColors.themeAppColor,
                         ),
                       ),
-
-
-
                     ),
                     Positioned(
                       top: 140,
                       left: 220,
                       right: 10,
                       bottom: 10,
-                      child:   Text(
+                      child: Text(
                         'Merchant'.tr,
-                        style:  TextStyle(
+                        style: TextStyle(
                           fontWeight: FontWeight.bold,
                           fontSize: 25,
                           color: AppColors.primaryColor,
@@ -66,7 +65,7 @@ class PhoneVerificationWtihOTPView extends GetView<PhoneVerificationWtihOTPContr
                   ),
                   child: Text(
                     'Verify Your Mobile Number'.tr,
-                    style:  TextStyle(
+                    style: TextStyle(
                       fontWeight: FontWeight.bold,
                       fontSize: 18,
                       color: AppColors.themeAppColor,
@@ -96,11 +95,11 @@ class PhoneVerificationWtihOTPView extends GetView<PhoneVerificationWtihOTPContr
                                     onPressed: () {
                                       controller.sendOTP();
                                       controller.initSmsListener();
-                                      controller.codeVerifyTime.value = 60;
+                                      controller.codeVerifyTime.value = 180;
                                       controller.verifyTimeStart();
                                     },
                                     style: ElevatedButton.styleFrom(
-                                      primary:  AppColors.themeAppColor,
+                                      backgroundColor: AppColors.themeAppColor,
                                     ),
                                     child: Text(
                                       'Resend Code'.tr,
@@ -110,7 +109,8 @@ class PhoneVerificationWtihOTPView extends GetView<PhoneVerificationWtihOTPContr
                                       ),
                                     ))
                                 : Text(
-                                    'Resend code after'.tr + ' ${controller.codeVerifyTime.value}s',
+                                    'Resend code after'.tr +
+                                        ' ${controller.codeVerifyTime.value}s',
                                   )
                             // Obx(() {
                             //   if (controller.codeVerifyTime.value == 0) {
@@ -160,7 +160,9 @@ class PhoneVerificationWtihOTPView extends GetView<PhoneVerificationWtihOTPContr
                                       )),
                                   child: Center(
                                     child: Text(
-                                      controller.newCode.isNotEmpty ? controller.newCode.value[index] : '',
+                                      controller.newCode.isNotEmpty
+                                          ? controller.newCode.value[index]
+                                          : '',
                                       style: TextStyle(
                                         color: Get.theme.primaryColor,
                                         fontWeight: FontWeight.w600,
@@ -232,7 +234,8 @@ class PhoneVerificationWtihOTPView extends GetView<PhoneVerificationWtihOTPContr
                     padding: const EdgeInsets.all(20.0),
                     child: RichText(
                       text: TextSpan(
-                        text: "A verification has been sent to this number".tr + " +88${controller.mobileNumber.value}.",
+                        text: "A verification has been sent to this number".tr +
+                            " +88${controller.mobileNumber.value}.",
                         style: const TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.normal,
@@ -241,7 +244,7 @@ class PhoneVerificationWtihOTPView extends GetView<PhoneVerificationWtihOTPContr
                         children: <TextSpan>[
                           TextSpan(
                             text: ' ( Change Number ) '.tr,
-                            style:  TextStyle(
+                            style: TextStyle(
                               fontWeight: FontWeight.bold,
                               color: AppColors.themeAppColor,
                             ),
@@ -302,7 +305,7 @@ class PhoneVerificationWtihOTPView extends GetView<PhoneVerificationWtihOTPContr
                     padding: const EdgeInsets.all(8.0),
                     child: Text(
                       'Confirm'.tr,
-                      style:  TextStyle(
+                      style: TextStyle(
                         fontWeight: FontWeight.bold,
                         fontSize: 24,
                         color: AppColors.themeAppColor,
@@ -315,7 +318,7 @@ class PhoneVerificationWtihOTPView extends GetView<PhoneVerificationWtihOTPContr
                     onTap: () {
                       controller.verifyOTP();
                     },
-                    child:  Padding(
+                    child: Padding(
                       padding: EdgeInsets.all(8.0),
                       child: Icon(
                         Icons.arrow_forward,

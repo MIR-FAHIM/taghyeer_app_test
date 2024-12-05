@@ -1,17 +1,13 @@
 import 'dart:ui';
-
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
-
 import 'package:paystation/app/modules/global_widgets/block_button_widget.dart';
 import 'package:paystation/app/modules/global_widgets/text_field_widget.dart';
-import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
+import 'package:paystation/app/routes/app_pages.dart';
 import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';
-
 import '../controllers/login_controller.dart';
 
 class LoginView extends GetView<LoginController> {
@@ -142,7 +138,7 @@ class LoginView extends GetView<LoginController> {
                               color:  AppColors.themeAppColor,
                               text: Text(
                                 "Login".tr,
-                                style: Get.textTheme.headline6!.merge(const TextStyle(color: Colors.white)),
+                                style: Get.textTheme.bodyMedium!.merge(const TextStyle(color: Colors.white)),
                               ),
                             ).paddingSymmetric(vertical: 10, horizontal: 20),
                           ],

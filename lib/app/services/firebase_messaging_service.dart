@@ -22,7 +22,7 @@ class FireBaseMessagingService extends GetxService {
     var initializationSettingsAndroid = const AndroidInitializationSettings('@drawable/notification_icon');
     var initialzationSettings = InitializationSettings(android: initializationSettingsAndroid);
 
-    flutterLocalNotificationsPlugin.initialize(initialzationSettings, onSelectNotification: onSelectNotification);
+    flutterLocalNotificationsPlugin.initialize(initialzationSettings, );
 
     return this;
   }

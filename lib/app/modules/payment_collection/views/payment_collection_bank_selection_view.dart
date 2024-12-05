@@ -126,7 +126,7 @@ class PaymentCollectionBankSelectionView extends GetView<PaymentCollectionContro
                                 'Mobile Banking'.tr,
                                 style: TextStyle(
                                   fontSize: 14,
-                                  color: controller.currentIndex == 0 ? Colors.white : Get.theme.textTheme.bodyText1!.color,
+                                  color: controller.currentIndex == 0 ? Colors.white : Get.theme.textTheme.bodyMedium!.color,
                                 ),
                               ),
                             ),
@@ -153,7 +153,7 @@ class PaymentCollectionBankSelectionView extends GetView<PaymentCollectionContro
                                 'Card'.tr,
                                 style: TextStyle(
                                   fontSize: 14,
-                                  color: controller.currentIndex == 1 ? Colors.white : Get.theme.textTheme.bodyText1!.color,
+                                  color: controller.currentIndex == 1 ? Colors.white : Get.theme.textTheme.bodyMedium!.color,
                                 ),
                               ),
                             ),
@@ -180,7 +180,7 @@ class PaymentCollectionBankSelectionView extends GetView<PaymentCollectionContro
                                 'Net Banking'.tr,
                                 style: TextStyle(
                                   fontSize: 14,
-                                  color: controller.currentIndex == 2 ? Colors.white : Get.theme.textTheme.bodyText1!.color,
+                                  color: controller.currentIndex == 2 ? Colors.white : Get.theme.textTheme.bodyMedium!.color,
                                 ),
                               ),
                             ),

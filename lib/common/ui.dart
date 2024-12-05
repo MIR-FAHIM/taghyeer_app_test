@@ -16,8 +16,8 @@ class Ui {
   static GetSnackBar SuccessSnackBar({String title = 'Success', required String message}) {
     Get.log("[$title] $message");
     return GetSnackBar(
-      titleText: Text(title.tr, style: Get.textTheme.headline6!.merge(const TextStyle(color: Colors.white))),
-      messageText: Text(message.tr, style: Get.textTheme.caption!.merge(const TextStyle(color: Colors.white))),
+      titleText: Text(title.tr, style: Get.textTheme.bodyMedium!.merge(const TextStyle(color: Colors.white))),
+      messageText: Text(message.tr, style: Get.textTheme.bodyMedium!.merge(const TextStyle(color: Colors.white))),
       snackPosition: SnackPosition.BOTTOM,
       margin: const EdgeInsets.all(20),
       backgroundColor: Colors.green,
@@ -32,8 +32,8 @@ class Ui {
   static GetSnackBar ErrorSnackBar({String title = 'Something went wrong!', required String message}) {
     Get.log("[$title] $message", isError: true);
     return GetSnackBar(
-      titleText: Text(title.tr, style: Get.textTheme.headline6!.merge(const TextStyle(color: Colors.white))),
-      messageText: Text(message.tr, style: Get.textTheme.caption!.merge(const TextStyle(color: Colors.white))),
+      titleText: Text(title.tr, style: Get.textTheme.bodyMedium!.merge(const TextStyle(color: Colors.white))),
+      messageText: Text(message.tr, style: Get.textTheme.bodyMedium!.merge(const TextStyle(color: Colors.white))),
       snackPosition: SnackPosition.BOTTOM,
       margin: const EdgeInsets.all(20),
       backgroundColor: Colors.redAccent,
@@ -47,8 +47,8 @@ class Ui {
   static GetSnackBar AuthenticationErrorSnackBar({required String title, required String message}) {
     Get.log("[$title] $message", isError: true);
     return GetSnackBar(
-      titleText: Text(title.tr, style: Get.textTheme.headline6!.merge(TextStyle(color: Get.theme.primaryColor))),
-      messageText: Text(message.tr, style: Get.textTheme.caption!.merge(TextStyle(color: Get.theme.primaryColor))),
+      titleText: Text(title.tr, style: Get.textTheme.bodyMedium!.merge(TextStyle(color: Get.theme.primaryColor))),
+      messageText: Text(message.tr, style: Get.textTheme.bodyMedium!.merge(TextStyle(color: Get.theme.primaryColor))),
       snackPosition: SnackPosition.BOTTOM,
       margin: const EdgeInsets.all(20),
       backgroundColor: Colors.redAccent,
@@ -62,8 +62,8 @@ class Ui {
   static GetSnackBar defaultSnackBar({String title = 'Alert', required String message}) {
     Get.log("[$title] $message", isError: false);
     return GetSnackBar(
-      titleText: Text(title.tr, style: Get.textTheme.headline6!.merge(TextStyle(color: Get.theme.hintColor))),
-      messageText: Text(message, style: Get.textTheme.caption!.merge(TextStyle(color: Get.theme.focusColor))),
+      titleText: Text(title.tr, style: Get.textTheme.bodyMedium!.merge(TextStyle(color: Get.theme.hintColor))),
+      messageText: Text(message, style: Get.textTheme.bodyMedium!.merge(TextStyle(color: Get.theme.focusColor))),
       snackPosition: SnackPosition.BOTTOM,
       margin: const EdgeInsets.all(20),
       backgroundColor: Get.theme.primaryColor,
@@ -216,7 +216,7 @@ class Ui {
             : Center(
                 child: Text(
                   text,
-                  style: TextStyle(color: textColor ?? Get.theme.textTheme.bodyText1!.color),
+                  style: TextStyle(color: textColor ?? Get.theme.textTheme.bodyMedium!.color),
                 ),
               ),
       ),
@@ -230,8 +230,7 @@ class Ui {
       height: height,
       child: TextButton(
         style: TextButton.styleFrom(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(radius)),
-          primary: Colors.white,
+          foregroundColor: Colors.white, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(radius)),
           backgroundColor: color,
         ),
         onPressed: press,
@@ -277,7 +276,7 @@ class Ui {
   static InputDecoration getInputDecorationWithIcon({String hintText = '', String? errorText, IconData? iconData, Widget? suffixIcon, Widget? suffix, imageColor}) {
     return InputDecoration(
       hintText: hintText,
-      hintStyle: Get.textTheme.caption,
+      hintStyle: Get.textTheme.bodyMedium,
       floatingLabelBehavior: FloatingLabelBehavior.never,
       contentPadding: const EdgeInsets.all(0),
       focusColor:  AppColors.themeAppColor,
@@ -437,7 +436,7 @@ class Ui {
     return InputDecoration(
       counterText: counterText,
       hintText: hintText,
-      hintStyle: Get.textTheme.caption,
+      hintStyle: Get.textTheme.bodyMedium,
       prefixIcon: imageData == null
           ? iconData != null
               ? Icon(
@@ -472,7 +471,7 @@ class Ui {
       {bool showClose = false, bool isBarrierDismiss = true, String type = 'info', String okay = 'Yes, Proceed'}) {
     return AwesomeDialog(
       context: Get.context!,
-      dialogType: type == 'info' ? DialogType.INFO_REVERSED : DialogType.NO_HEADER,
+     // dialogType: type == 'info' ? DialogType.INFO_REVERSED : DialogType.NO_HEADER,
       borderSide: BorderSide(
         color: Get.theme.primaryColor,
         width: 1,
@@ -485,7 +484,7 @@ class Ui {
       dismissOnTouchOutside: isBarrierDismiss,
       dismissOnBackKeyPress: false,
       headerAnimationLoop: false,
-      animType: AnimType.BOTTOMSLIDE,
+    //  animType: AnimType.BOTTOMSLIDE,
 
       title: title,
       titleTextStyle: const TextStyle(

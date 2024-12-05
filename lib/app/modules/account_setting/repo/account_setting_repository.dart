@@ -42,7 +42,8 @@ class AccountSettingRepository extends AccountSettingRepositoryInterface {
 
     var headers = {'token': token};
 
-    final response = await _apiManagerInterface.postAPICallWithHeader(ApiClient.saveInfo, accountData, headers);
+    final response = await _apiManagerInterface.postAPICallWithHeader(
+        ApiClient.saveInfo, accountData, headers);
 
     print('account save: ${response}');
     return response;
@@ -58,28 +59,46 @@ class AccountSettingRepository extends AccountSettingRepositoryInterface {
 
     var headers = {'token': token};
 
-    final response = await _apiManagerInterface.postAPICallWithHeader(ApiClient.saveInfo, accountData, headers);
+    final response = await _apiManagerInterface.postAPICallWithHeader(
+        ApiClient.accountInfo, accountData, headers);
 
     print('account data: ${response}');
     return response;
   }
 
   Future uplaodImage({String? org_image}) async {
-    print("my image and customer acc is customer code is ______ ${Get.find<AuthService>().currentUser.value.customerCode}");
+    print(
+        "my image and customer acc is customer code is ______ ${Get.find<AuthService>().currentUser.value.customerCode}");
     String token = Get.find<AuthService>().currentUser.value.token!;
 
     print(token);
 
     Map accountData = {
-      "org_image":org_image!,
+      "org_image": org_image!,
       "acc_no": Get.find<AuthService>().currentUser.value.customerCode,
     };
 
     var headers = {'token': token};
 
-    final response = await _apiManagerInterface.postAPICallWithHeader(ApiClient.uploadOrgImage, accountData, {});
+    final response = await _apiManagerInterface
+        .postAPICallWithHeader(ApiClient.uploadOrgImage, accountData, {});
 
     print('account data image +++++++++++++: ${response}');
+    return response;
+  }
+
+  Future checkUserImagePorichoy(Map data) async {
+    var headers = {
+      'x-api-key': "a795943d-e4e9-4de8-b595-4947a856b7cc",
+      'Content-Type': "application/json"
+    };
+
+    final response = await _apiManagerInterface.postAPICallWithEncoded(
+        "https://api.porichoybd.com/api/v0/kyc/nid-person-values-image-match",
+        data,
+        headers);
+
+    print('porichoy image +++++++++++++: ${response}');
     return response;
   }
 
@@ -91,7 +110,8 @@ class AccountSettingRepository extends AccountSettingRepositoryInterface {
 
     Map data = {'remark': 'Agent'};
 
-    final response = await _apiManagerInterface.postAPICall(ApiClient.serviceFee, data);
+    final response =
+        await _apiManagerInterface.postAPICall(ApiClient.serviceFee, data);
 
     print('Service Fee Types: ${response}');
     return ServiceFeeModel.fromJson(response);

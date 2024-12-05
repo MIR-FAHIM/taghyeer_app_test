@@ -1,20 +1,19 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
+import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';
-
 import '../controllers/signup_controller.dart';
 
 class SignupView extends GetView<SignupController> {
   final _size = Get.size;
 
   final ScrollController _controller = ScrollController();
-  //signature - Z+7FVOca7EZ
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-        body: Obx(() {
+    return Scaffold(body: Obx(() {
       return WillPopScope(
         onWillPop: () {
           if (controller.currentIndex.value == 0) {
@@ -35,14 +34,13 @@ class SignupView extends GetView<SignupController> {
                   children: [
                     Container(
                       height: 300,
-
                     ),
-                     Positioned(
+                    Positioned(
                         top: 70,
                         left: 80,
                         right: 80,
                         child: Container(
-                          height: Get.height*.1,
+                          height: Get.height * .1,
                           child: Image(
                             color: AppColors.themeAppColor,
                             image: AssetImage('assets/Logow.png'),
@@ -81,7 +79,7 @@ class SignupView extends GetView<SignupController> {
                                       controller.currentIndex.value == 5
                                           ? 'Create PayPlus Password'.tr
                                           : 'SignUp to PayPlus'.tr,
-                                      style:  TextStyle(
+                                      style: TextStyle(
                                         color: AppColors.themeAppColor,
                                         fontSize: 22,
                                       ),
@@ -134,7 +132,7 @@ class SignupView extends GetView<SignupController> {
                                         radius: 30,
                                         icon: Icons.arrow_back,
                                         iconColor: Colors.white,
-                                        color:  AppColors.themeAppColor,
+                                        color: AppColors.themeAppColor,
                                         press: () {
                                           if (controller.currentIndex.value >
                                               0) {
@@ -148,7 +146,7 @@ class SignupView extends GetView<SignupController> {
                                     radius: 30,
                                     icon: Icons.arrow_forward,
                                     iconColor: Colors.white,
-                                    color:  AppColors.themeAppColor,
+                                    color: AppColors.themeAppColor,
                                     press: () {
                                       print(
                                           'Service Fee : ${controller.userData.value.service_fee_type}');
@@ -168,14 +166,24 @@ class SignupView extends GetView<SignupController> {
                                                         .tr,
                                                 title: 'Error'.tr));
                                           } else if (controller
-                                              .dateInput.text.isEmpty) {
+                                                  .userData.value.dob ==
+                                              null) {
                                             Get.showSnackbar(Ui.ErrorSnackBar(
                                                 message:
                                                     'Please provide your date of birth'
                                                         .tr,
                                                 title: 'Error'.tr));
                                           } else {
-                                            controller.currentIndex.value++;
+                                            if (controller.faceMatched.value ==
+                                                true) {
+                                              Get.showSnackbar(Ui.ErrorSnackBar(
+                                                  message:
+                                                      'Your Image is not matched with your NID.'
+                                                          .tr,
+                                                  title: 'Error'.tr));
+                                            } else {
+                                              controller.currentIndex.value++;
+                                            }
                                           }
                                         } else if (controller
                                                 .currentIndex.value ==
@@ -272,8 +280,8 @@ class SignupView extends GetView<SignupController> {
                                                 .currentIndex.value ==
                                             2) {
                                           if (controller.userData.value
-                                                      .trade_license !=
-                                                  null ) {
+                                                  .trade_license !=
+                                              null) {
                                             controller.currentIndex.value++;
                                           } else {
                                             Get.showSnackbar(Ui.ErrorSnackBar(

@@ -59,7 +59,7 @@ class ForgetPassWtihOTPView extends GetView<ForgetPassWtihOTPController> {
                                     controller.verifyTimeStart();
                                   },
                                   style: ElevatedButton.styleFrom(
-                                    primary: AppColors.themeAppColor,
+                                    backgroundColor: AppColors.themeAppColor,
                                   ),
                                   child: Text(
                                     'Resend Code'.tr,

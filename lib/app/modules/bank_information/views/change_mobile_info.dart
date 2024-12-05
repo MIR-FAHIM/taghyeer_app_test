@@ -175,7 +175,7 @@ class ChangeMobileBankingInfo extends GetView<BankInformationController> {
               color:  AppColors.themeAppColor,
               text: Text(
                 "Next".tr,
-                style: Get.textTheme.headline6!
+                style: Get.textTheme.bodyMedium!
                     .merge(const TextStyle(color: Colors.white)),
               ),
             ).paddingSymmetric(vertical: 10, horizontal: 20),

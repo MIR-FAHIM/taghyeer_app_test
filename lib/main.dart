@@ -16,11 +16,15 @@ import 'package:paystation/common/Color.dart';
 import 'package:paystation/service/sharedpref_service.dart';
 import 'app/routes/app_pages.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
+
 String type = '';
 
 Future<void> backgroundHander(RemoteMessage message) async {
   if (message.data.isNotEmpty) {
-    type = message.data['notification_type'] != '' && message.data['notification_type'] != null ? message.data['notification_type'].toString() : message.data['notification_sub_type'].toString();
+    type = message.data['notification_type'] != '' &&
+            message.data['notification_type'] != null
+        ? message.data['notification_type'].toString()
+        : message.data['notification_sub_type'].toString();
     print('backgroundHander 4:${message.data['notification_type']}');
   }
 }
@@ -33,26 +37,26 @@ const AndroidNotificationChannel channel = AndroidNotificationChannel(
     importance: Importance.high,
     playSound: true);
 
-final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
+final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
+    FlutterLocalNotificationsPlugin();
 
 ///remove
 
 initServices() async {
   Get.log('starting services ...');
   await GetStorage.init();
-  if(kIsWeb){
-
-  }else{
+  if (kIsWeb) {
+  } else {
     await Firebase.initializeApp();
     await Get.putAsync(() => FireBaseMessagingService().init());
     FirebaseMessaging.onBackgroundMessage(backgroundHander);
 
     ///remove
     await flutterLocalNotificationsPlugin
-        .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()
+        .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin>()
         ?.createNotificationChannel(channel);
   }
-
 
   ///remove
   ///
@@ -77,8 +81,13 @@ void main() async {
       transitionDuration: const Duration(milliseconds: 800),
       title: "PayPlus Merchant",
       theme: ThemeData(
+        appBarTheme: AppBarTheme(
+            iconTheme: IconThemeData(color: Colors.white),
+            centerTitle: true,
+            backgroundColor: AppColors.primaryColor,
+            titleTextStyle: TextStyle(color: Colors.white)),
         primarySwatch: Colors.blue,
-        primaryColor:  AppColors.themeAppColor,
+        primaryColor: AppColors.themeAppColor,
       ),
       initialRoute: AppPages.INITIAL,
       getPages: AppPages.routes,

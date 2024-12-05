@@ -3,9 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:paystation/app/models/icon_model.dart';
 import 'package:paystation/app/modules/auth/signup/controllers/signup_controller.dart';
-import 'package:paystation/app/modules/global_widgets/text_field_widget.dart';
-
-import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
+import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';
 import 'package:paystation/service/sharedpref_service.dart';
 import 'package:sms_autofill/sms_autofill.dart';
@@ -62,7 +61,7 @@ class CheckPhoneNumber extends GetView<SignupController> {
                   children: [
                     Text(
                       "Registration Mobile No".tr,
-                      style: Get.textTheme.bodyText1,
+                      style: Get.textTheme.bodyMedium,
                       textAlign: TextAlign.start,
                     ),
                     Row(
@@ -89,7 +88,7 @@ class CheckPhoneNumber extends GetView<SignupController> {
                                 }
                               },
                               controller: controller.textEditingController,
-                              style: Get.textTheme.bodyText2,
+                              style: Get.textTheme.bodyMedium,
                               obscureText: false,
                               textAlign: TextAlign.start,
                               cursorColor: AppColors.themeAppColor,

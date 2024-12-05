@@ -69,13 +69,13 @@ class MakeBillPaymentCollectionView extends GetView<PaymentCollectionController>
                   children: [
                     Text(
                       "Product Description".tr,
-                      style: Get.textTheme.bodyText1,
+                      style: Get.textTheme.bodyMedium,
                       textAlign: TextAlign.start,
                     ),
                     TextFormField(
                       controller: controller.descController,
                       keyboardType: TextInputType.text,
-                      style: Get.textTheme.bodyText2,
+                      style: Get.textTheme.bodyMedium,
                       obscureText: false,
                       textAlign: TextAlign.start,
                       cursorColor:  AppColors.themeAppColor,
@@ -103,13 +103,13 @@ class MakeBillPaymentCollectionView extends GetView<PaymentCollectionController>
                   children: [
                     Text(
                       "Amount".tr + ' *',
-                      style: Get.textTheme.bodyText1,
+                      style: Get.textTheme.bodyMedium,
                       textAlign: TextAlign.start,
                     ),
                     TextFormField(
                       controller: controller.amountController,
                       keyboardType: TextInputType.number,
-                      style: Get.textTheme.bodyText2,
+                      style: Get.textTheme.bodyMedium,
                       validator: (input) {
                         if (controller.amountController.text.isEmpty) {
                           return 'Please enter valid amount'.tr;
@@ -146,13 +146,13 @@ class MakeBillPaymentCollectionView extends GetView<PaymentCollectionController>
                   children: [
                     Text(
                       "Customer Name".tr + ' *',
-                      style: Get.textTheme.bodyText1,
+                      style: Get.textTheme.bodyMedium,
                       textAlign: TextAlign.start,
                     ),
                     TextFormField(
                       controller: controller.nameController,
                       keyboardType: TextInputType.text,
-                      style: Get.textTheme.bodyText2,
+                      style: Get.textTheme.bodyMedium,
                       obscureText: false,
                       textAlign: TextAlign.start,
                       validator: (input) {
@@ -187,13 +187,13 @@ class MakeBillPaymentCollectionView extends GetView<PaymentCollectionController>
                   children: [
                     Text(
                       "Customer Email Address".tr,
-                      style: Get.textTheme.bodyText1,
+                      style: Get.textTheme.bodyMedium,
                       textAlign: TextAlign.start,
                     ),
                     TextFormField(
                       controller: controller.emailController,
                       keyboardType: TextInputType.text,
-                      style: Get.textTheme.bodyText2,
+                      style: Get.textTheme.bodyMedium,
                       obscureText: false,
                       textAlign: TextAlign.start,
                       cursorColor:  AppColors.themeAppColor,
@@ -220,13 +220,13 @@ class MakeBillPaymentCollectionView extends GetView<PaymentCollectionController>
                   children: [
                     Text(
                       "Customer Mobile No".tr + ' *',
-                      style: Get.textTheme.bodyText1,
+                      style: Get.textTheme.bodyMedium,
                       textAlign: TextAlign.start,
                     ),
                     TextFormField(
                       controller: controller.phoneController,
                       keyboardType: TextInputType.phone,
-                      style: Get.textTheme.bodyText2,
+                      style: Get.textTheme.bodyMedium,
                       validator: (input) {
                         if (controller.phoneController.text.length != 11) {
                           return 'Invalid phone number'.tr;
@@ -253,7 +253,7 @@ class MakeBillPaymentCollectionView extends GetView<PaymentCollectionController>
                 color:  AppColors.themeAppColor,
                 text: Text(
                   "Share Link".tr,
-                  style: Get.textTheme.headline6!.merge(const TextStyle(color: Colors.white)),
+                  style: Get.textTheme.bodyMedium!.merge(const TextStyle(color: Colors.white)),
                 ),
               ).paddingSymmetric(vertical: 10, horizontal: 20),
             ],

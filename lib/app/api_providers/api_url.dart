@@ -100,4 +100,53 @@ class ApiClient {
   static const String transactionVerify = '${baseUrl}api/appapi/transactionVeifyByTrxId';
 
   static const String billlist = '${baseUrl}api/appapi/billpay/bill-type';
+  static const String productByBarcode = '${baseUrl}public/api/appapi/itemList';
+
+  static const String salePlaceOrder = '${baseUrl}public/api/appapi/sell';
+
+  static const String buyPlaceOrder = '${baseUrl}public/api/appapi/buy';
+
+  static const String expensesHistory =
+      '${baseUrl}public/api/appapi/expenseGroupBy';
+
+  static const String expensesDetailsByHead =
+      '${baseUrl}public/api/appapi/expenseHistory';
+
+  static const String expensesDelete =
+      '${baseUrl}public/api/appapi/deleteExpense';
+
+  static const String addNewExpenses = '${baseUrl}public/api/appapi/addExpense';
+
+  static const String addExpenseHead =
+      '${baseUrl}public/api/appapi/addExpenseHead';
+
+  static const String expenseHeadList =
+      '${baseUrl}public/api/appapi/getData/bs_expense_head';
+
+  static const String buysellReport = '${baseUrl}public/api/appapi/todaysInfo';
+
+  static const String customerlist =
+      '${baseUrl}api/appapi/getData/bs_customer/1/0';
+  static const String vendorlist = '${baseUrl}api/appapi/getData/bs_vendor';
+
+  static const String addCustomer =
+      '${baseUrl}public/api/appapi/addEditCustomer';
+
+  static const String addVendor = '${baseUrl}public/api/appapi/addEditVendor';
+
+  static const String productList = '${baseUrl}public/api/appapi/itemList';
+  // package https://shl.com.bd/api/appapi/agent/v2/packages
+  static const String packageList = '${baseUrl}api/appapi/agent/v2/packages';
+  static const String currentPackage =
+      '${baseUrl}api/appapi/agent/v2/packages/mypackage';
+  static const String getPopUpImageNotification =
+      '${baseUrl}api/appapi/notification/getInAppNotif/';
+  static const String buyPackage =
+      '${baseUrl}api/appapi/agent/v2/package/purchase';
+
+  static const String categories =
+      '${baseUrl}public/api/appapi/getData/bs_cat/1/0';
+  static const String addProduct = '${baseUrl}public/api/appapi/addEditItem';
+
+  static const String subCategories = '${baseUrl}public/api/appapi/subCats/';
 }

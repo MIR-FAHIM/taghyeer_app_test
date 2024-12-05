@@ -68,7 +68,7 @@ class EMICalculator extends GetView<EMIController> {
                                 TextFormField(
                                   controller: controller.amountController.value,
                                   keyboardType: TextInputType.number,
-                                  style: Get.textTheme.bodyText2,
+                                  style: Get.textTheme.bodyMedium,
                                   obscureText: false,
                                   textAlign: TextAlign.start,
                                   cursorColor:  AppColors.themeAppColor,
@@ -99,17 +99,19 @@ class EMICalculator extends GetView<EMIController> {
                                   child: Padding(
                                     padding: const EdgeInsets.all(16.0),
                                     child: DropdownSearch(
-                                      mode: Mode.MENU,
-                                      dropdownSearchDecoration:
-                                      Ui.getInputDecorationWithIcon(
-                                        hintText: 'Bank Name',
-                                        // iconData:
-                                        //     CupertinoIcons.location_solid,
-                                      ),
-                                      showSelectedItems: true,
-                                      items: controller.emiBankList.value
-                                          .map((item) => item!.name)
-                                          .toList(),
+                                      // mode: Mode.MENU,
+                                      // dropdownSearchDecoration:
+                                      // Ui.getInputDecorationWithIcon(
+                                      //   hintText: 'Bank Name',
+                                      //   // iconData:
+                                      //   //     CupertinoIcons.location_solid,
+                                      // ),
+                                 //     showSelectedItems: true,
+                                      items: (filter, infiniteScrollProps) =>controller.emiBankList.isNotEmpty
+                                          ? controller.emiBankList!
+                                          .map((item) => item.name!)
+                                          .toList()
+                                          : [],
                                       onChanged: (input) {
                                         controller.selectedBank.value =
                                             input.toString();
@@ -150,17 +152,19 @@ class EMICalculator extends GetView<EMIController> {
                                   child: Padding(
                                     padding: const EdgeInsets.all(16.0),
                                     child: DropdownSearch(
-                                      mode: Mode.MENU,
-                                      showSelectedItems: true,
-                                      dropdownSearchDecoration:
-                                      Ui.getInputDecorationWithIcon(
-                                        hintText: 'Period',
-                                        // iconData:
-                                        //     CupertinoIcons.location_solid,
-                                      ),
-                                      items: controller.emiBankCalculatorTenureList.value
-                                          .map((item) => item.tenure.toString())
-                                          .toList(),
+                                      // mode: Mode.MENU,
+                                      // showSelectedItems: true,
+                                      // dropdownSearchDecoration:
+                                      // Ui.getInputDecorationWithIcon(
+                                      //   hintText: 'Period',
+                                      //   // iconData:
+                                      //   //     CupertinoIcons.location_solid,
+                                      // ),
+                                      items: (filter, infiniteScrollProps) =>controller.emiBankCalculatorTenureList.isNotEmpty
+                                          ? controller.emiBankCalculatorTenureList!
+                                          .map((item) => item.tenure!)
+                                          .toList()
+                                          : [],
                                       onChanged: (input) {
                                         controller.selectedTenure.value =
                                             input.toString();
@@ -203,32 +207,32 @@ class EMICalculator extends GetView<EMIController> {
                                         height: 10,
                                       ),
 
-                                      Container(
-                                        width: _size.width * .43,
-                                        height: _size.height * .08,
-                                        decoration: Ui.getBoxDecoration(
-                                            color: Colors.white, radius: 10),
-                                        child: Padding(
-                                          padding: const EdgeInsets.all(16.0),
-                                          child: DropdownSearch(
-                                            mode: Mode.MENU,
-                                            dropdownSearchDecoration:
-                                            Ui.getInputDecorationWithIcon(
-                                              hintText: 'mastercard',
-                                              // iconData:
-                                              //     CupertinoIcons.location_solid,
-                                            ),
-                                            showSelectedItems: false,
-                                            items: [
-                                              CardModel("mastercard", 1),
-                                              CardModel("visa card", 2),
-                                              CardModel("amex card", 3),
-                                              CardModel("nexus pay", 4),
-                                            ].map((item) => item!.name).toList(),
-                                            onChanged: (input) {},
-                                            selectedItem:
-                                            controller.selectedCard.value,
-                                          ),),),
+                                      // Container(
+                                      //   width: _size.width * .43,
+                                      //   height: _size.height * .08,
+                                      //   decoration: Ui.getBoxDecoration(
+                                      //       color: Colors.white, radius: 10),
+                                      //   child: Padding(
+                                      //     padding: const EdgeInsets.all(16.0),
+                                      //     child: DropdownSearch(
+                                      //       // mode: Mode.MENU,
+                                      //       // dropdownSearchDecoration:
+                                      //       // Ui.getInputDecorationWithIcon(
+                                      //       //   hintText: 'mastercard',
+                                      //       //   // iconData:
+                                      //       //   //     CupertinoIcons.location_solid,
+                                      //       // ),
+                                      //       // showSelectedItems: false,
+                                      //       items: [
+                                      //         CardModel("mastercard", 1),
+                                      //         CardModel("visa card", 2),
+                                      //         CardModel("amex card", 3),
+                                      //         CardModel("nexus pay", 4),
+                                      //       ].map((item) => item!.name).toList(),
+                                      //       onChanged: (input) {},
+                                      //       selectedItem:
+                                      //       controller.selectedCard.value,
+                                      //     ),),),
                                     ],
                                   ),
                                 ) : Container(),
@@ -403,7 +407,7 @@ class EMICalculator extends GetView<EMIController> {
                       color:  AppColors.themeAppColor,
                       text: Text(
                         "Calculate EMI".tr,
-                        style: Get.textTheme.headline6!
+                        style: Get.textTheme.bodyMedium!
                             .merge(const TextStyle(color: Colors.white)),
                       ),
                     ).paddingSymmetric(vertical: 10, horizontal: 20),

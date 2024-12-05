@@ -78,8 +78,7 @@ class LocationService extends GetxService {
     Position position =
         await Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.best);
     List<Placemark> placemarks = await placemarkFromCoordinates(
-        position.latitude, position.longitude,
-        localeIdentifier: "en");
+        position.latitude, position.longitude,);
     Placemark place = placemarks[0];
     String city = '${place.locality == '' ? place.administrativeArea : place.locality}';
     Map m = {

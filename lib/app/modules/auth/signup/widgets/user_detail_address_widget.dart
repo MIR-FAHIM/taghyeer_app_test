@@ -39,21 +39,25 @@ class UserDetailsAddressWidget extends GetWidget<SignupController> {
                   children: [
                     Text(
                       "জেলা".tr,
-                      style: Get.textTheme.bodyText1,
+                      style: Get.textTheme.bodyMedium,
                       textAlign: TextAlign.start,
                     ),
                     Container(
                       height: 45,
                       color: Colors.white,
                       child: DropdownSearch<String>(
-                        showSearchBox: true,
-                        mode: Mode.MENU,
-                        dropdownSearchDecoration: Ui.getInputDecoration(
-                          hintText: '',
-                          iconData: CupertinoIcons.location_solid,
-                        ),
-                        showSelectedItems: true,
-                        items: controller.districtsTypes.map((item) => item.districtName!).toList(),
+                        // showSearchBox: true,
+                        // mode: Mode.MENU,
+                        // dropdownSearchDecoration: Ui.getInputDecoration(
+                        //   hintText: '',
+                        //   iconData: CupertinoIcons.location_solid,
+                        // ),
+                        // showSelectedItems: true,
+                        items: (filter, infiniteScrollProps) =>controller.districtsTypes.isNotEmpty
+                            ? controller.districtsTypes!
+                            .map((item) => item.districtName!)
+                            .toList()
+                            : [],
                         onChanged: (input) {
                           for (var item in controller.districtsTypes) {
                             if (item.districtName == input) {
@@ -87,21 +91,25 @@ class UserDetailsAddressWidget extends GetWidget<SignupController> {
                   children: [
                     Text(
                       "উপজেলা".tr,
-                      style: Get.textTheme.bodyText1,
+                      style: Get.textTheme.bodyMedium,
                       textAlign: TextAlign.start,
                     ),
                     Container(
                       height: 45,
                       color: Colors.white,
                       child: DropdownSearch<String>(
-                        mode: Mode.MENU,
-                        showSearchBox: true,
-                        dropdownSearchDecoration: Ui.getInputDecoration(
-                          hintText: '',
-                          iconData: CupertinoIcons.location_solid,
-                        ),
-                        showSelectedItems: true,
-                        items: controller.thanas.map((item) => item.upazilaName!).toList(),
+                        // mode: Mode.MENU,
+                        // showSearchBox: true,
+                        // dropdownSearchDecoration: Ui.getInputDecoration(
+                        //   hintText: '',
+                        //   iconData: CupertinoIcons.location_solid,
+                        // ),
+                        // showSelectedItems: true,
+                        items: (filter, infiniteScrollProps) =>controller.thanas.isNotEmpty
+                            ? controller.thanas!
+                            .map((item) => item.upazilaName!)
+                            .toList()
+                            : [],
                         onChanged: (input) {
                           for (var item in controller.thanas) {
                             if (item.upazilaName == input) {
@@ -134,21 +142,25 @@ class UserDetailsAddressWidget extends GetWidget<SignupController> {
                   children: [
                     Text(
                       "ইউনিয়ন".tr,
-                      style: Get.textTheme.bodyText1,
+                      style: Get.textTheme.bodyMedium,
                       textAlign: TextAlign.start,
                     ),
                     Container(
                       height: 45,
                       color: Colors.white,
                       child: DropdownSearch<String>(
-                        mode: Mode.MENU,
-                        showSearchBox: true,
-                        dropdownSearchDecoration: Ui.getInputDecoration(
-                          hintText: '',
-                          iconData: CupertinoIcons.location_solid,
-                        ),
-                        showSelectedItems: true,
-                        items: controller.unions.map((item) => item.unionName!).toList(),
+                        // mode: Mode.MENU,
+                        // showSearchBox: true,
+                        // dropdownSearchDecoration: Ui.getInputDecoration(
+                        //   hintText: '',
+                        //   iconData: CupertinoIcons.location_solid,
+                        // ),
+                        // showSelectedItems: true,
+                        items: (filter, infiniteScrollProps) =>controller.unions.isNotEmpty
+                            ? controller.unions!
+                            .map((item) => item.unionName!)
+                            .toList()
+                            : [],
                         onChanged: (input) {
                           for (var item in controller.unions) {
                             if (item.unionName == input) {

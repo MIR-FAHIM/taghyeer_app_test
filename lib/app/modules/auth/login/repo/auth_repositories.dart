@@ -24,15 +24,21 @@ class AuthRepository extends AuthRepositoryInterface {
     print('dob;$dob');
     Map userData = {"national_id": nid, "team_tx_id": "", "person_dob": dob};
 
-    var headers = {'x-api-key': 'cabc420e-5348-4566-9b43-8ef5921886bc', 'Content-Type': 'application/json'};
-    var request = http.Request('POST', Uri.parse('https://api.porichoybd.com/api/v2/verifications/autofill'));
-    request.body = '''{\r\n  "nidNumber": "$nid",\r\n  "englishTranslation": true,\r\n  "dateOfBirth": "$dob"\r\n}''';
+    var headers = {
+      'x-api-key': 'cabc420e-5348-4566-9b43-8ef5921886bc',
+      'Content-Type': 'application/json'
+    };
+    var request = http.Request('POST',
+        Uri.parse('https://api.porichoybd.com/api/v2/verifications/autofill'));
+    request.body =
+        '''{\r\n  "nidNumber": "$nid",\r\n  "englishTranslation": true,\r\n  "dateOfBirth": "$dob"\r\n}''';
     request.headers.addAll(headers);
 
     http.StreamedResponse response = await request.send();
 
     if (response.statusCode == 200) {
-      nidData = NIDDataModel.fromJson(jsonDecode(await response.stream.bytesToString()));
+      nidData = NIDDataModel.fromJson(
+          jsonDecode(await response.stream.bytesToString()));
     } else {
       print(response.reasonPhrase);
     }
@@ -42,11 +48,37 @@ class AuthRepository extends AuthRepositoryInterface {
 
   ///User login api call
   @override
-  Future<CustomerModel> userLogin(String phoneNumber, String pass, String imei) async {
-    Map _loginData = {'mobile': phoneNumber, 'password': '$pass', 'type': '7', 'remark': 'Merchant'};
+  userLogin(String phoneNumber, String pass, String imei) async {
+    Map _loginData = {
+      'mobile': phoneNumber,
+      'password': '$pass',
+      'type': '7',
+      'remark': 'Merchant',
+      'imei': imei
+    };
 
     APIManager _manager = APIManager();
-    final response = await _manager.postAPICall(ApiClient.loginWithImei, _loginData);
+    final response =
+        await _manager.postAPICall(ApiClient.loginWithImei, _loginData);
+
+    print('user login: ${response}');
+
+    return response;
+  }
+
+  Future<CustomerModel> userLoginr(
+      String phoneNumber, String pass, String imei) async {
+    Map _loginData = {
+      'mobile': phoneNumber,
+      'password': '$pass',
+      'type': '7',
+      'remark': 'Merchant',
+      'imei': imei
+    };
+
+    APIManager _manager = APIManager();
+    final response =
+        await _manager.postAPICall(ApiClient.loginWithImei, _loginData);
 
     print('user login: ${response}');
     if (response['result'] == 'success') {
@@ -67,7 +99,8 @@ class AuthRepository extends AuthRepositoryInterface {
     var headers = {'token': token};
 
     APIManager _manager = APIManager();
-    final response = await _manager.postAPICallWithHeader(ApiClient.pinChange, pinData, headers);
+    final response = await _manager.postAPICallWithHeader(
+        ApiClient.pinChange, pinData, headers);
 
     print('user pin: ${response}');
     return response;
@@ -80,7 +113,8 @@ class AuthRepository extends AuthRepositoryInterface {
     Map nidData = {'nid': nid};
 
     APIManager _manager = APIManager();
-    final response = await _manager.postAPICall(ApiClient.duplicateNIDCheck, nidData);
+    final response =
+        await _manager.postAPICall(ApiClient.duplicateNIDCheck, nidData);
 
     print('user nid check: ${response}');
     return response;
@@ -102,7 +136,8 @@ class AuthRepository extends AuthRepositoryInterface {
     // var headers = {'token': token};
 
     APIManager _manager = APIManager();
-    final response = await _manager.postAPICall(ApiClient.forgetPassword, pinData);
+    final response =
+        await _manager.postAPICall(ApiClient.forgetPassword, pinData);
 
     print('user pin: ${response}');
     return response;
@@ -111,7 +146,8 @@ class AuthRepository extends AuthRepositoryInterface {
   @override
   Future sendDeviceToken(String customer_code, String deviceToken) async {
     APIManager _manager = APIManager();
-    final response = await _manager.get(ApiClient.deviceToken + '$customer_code/$deviceToken');
+    final response = await _manager
+        .get(ApiClient.deviceToken + '$customer_code/$deviceToken');
 
     print('device token resp: ${response}');
 

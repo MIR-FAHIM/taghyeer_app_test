@@ -56,7 +56,7 @@ class UserModel {
     this.nid_back,
     this.service_fee_type,
     this.remark,
-    // this.image,
+    //  this.image,
   });
 
   UserModel.fromJson(Map<String, dynamic> json) {
@@ -69,7 +69,7 @@ class UserModel {
     districts = json['districts'];
     thana = json['thana'];
     union = json['union'];
-    org_image = json['org_image']??"";
+    org_image = json['org_image'] ?? "";
     openingTime = json['opening_time'];
     closingTime = json['closing_time'];
     nid = json['nid'];

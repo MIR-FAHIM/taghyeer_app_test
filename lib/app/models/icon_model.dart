@@ -4,11 +4,13 @@ import 'package:paystation/app/Page/Transaction_successful.dart';
 import 'package:paystation/app/Page/cash_payment.dart';
 import 'package:paystation/app/Page/installment_page.dart';
 import 'package:paystation/app/Page/sale_page.dart';
-import 'package:paystation/app/modules/Buy/buy_item_list.dart';
+import 'package:paystation/app/modules/Sales/Buy/buy_item_list.dart';
+import 'package:paystation/app/modules/Sales/expense/expense_dashboard.dart';
+
 import 'package:paystation/app/modules/Sales/views/fast_sale.dart';
 import 'package:paystation/app/modules/contacts_list/contact_list_view.dart';
 import 'package:paystation/app/modules/eTicket/views/bus_ticket/views/bus_ticket_web_view.dart';
-import 'package:paystation/app/modules/expense/expense_dashboard.dart';
+
 import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';
 
@@ -50,9 +52,9 @@ List<IconModel> iconButtonData = [
       title: 'Sales',
       image: "assets/sell.png",
       press: () {
-        Get.showSnackbar(Ui.ErrorSnackBar(
-            message: "Upcoming....", title: 'Error'.tr));
-       // Get.toNamed(Routes.SALES);
+        // Get.showSnackbar(Ui.ErrorSnackBar(
+        //     message: "Upcoming....", title: 'Error'.tr));
+        Get.toNamed(Routes.SALES);
         // Get.to(SalePage());
       }),
   IconModel(
@@ -111,7 +113,7 @@ List<IconModel> billPayment = [
       }),
 ];
 
-List<IconModel> sales = [
+List<IconModel> saless = [
   IconModel(
       title: 'Sell',
       image: "assets/sales/sell.png",
@@ -136,6 +138,33 @@ List<IconModel> sales = [
       image: "assets/sales/cost.png",
       press: () {
         Get.to(ExpenseDashBoard());
+      }),
+  IconModel(
+      title: 'Customer',
+      image: "assets/sales/user.png",
+      press: () {
+        Get.toNamed(Routes.CUSTOMERS);
+      }),
+  IconModel(
+      title: 'Vendors',
+      image: "assets/sales/vendor.png",
+      press: () {
+        Get.toNamed(Routes.VENDORS);
+      }),
+  IconModel(
+      title: 'Product',
+      image: "assets/sales/product.png",
+      press: () {
+        Get.toNamed(Routes.PRODUCT_LIST_FOR_BUY);
+        //Get.to(BuyListItem());
+      }),
+
+  IconModel(
+      title: 'SMS',
+      image: "assets/sales/sms.png",
+      press: () {
+        Get.toNamed(Routes.SMS_VIEW);
+        //Get.to(BuyListItem());
       }),
 ];
 

@@ -13,14 +13,17 @@ abstract class Routes {
   static const WELCOME = _Paths.WELCOME;
   static const PHONE_VERIFICATION = _Paths.PHONE_VERIFICATION;
   static const PAYMENT_COLLECTION_TAB_BAR = _Paths.PAYMENT_COLLECTION_TAB_BAR;
+  static const QRTAB = _Paths.QRTAB;
 
   static const RECHARGE = _Paths.RECHARGE;
   static const START_AFTER_REGISTRATION = _Paths.START_AFTER_REGISTRATION;
   static const PAYMENT_COLLECTION = _Paths.PAYMENT_COLLECTION;
-  static const MAKE_BILL_FOR_PAYMENT_COLLECTION = _Paths.MAKE_BILL_FOR_PAYMENT_COLLECTION;
-  static const LINK_SHARE_FOR_PAYMENT_COLLECTION = _Paths.LINK_SHARE_FOR_PAYMENT_COLLECTION;
+  static const MAKE_BILL_FOR_PAYMENT_COLLECTION =
+      _Paths.MAKE_BILL_FOR_PAYMENT_COLLECTION;
+  static const LINK_SHARE_FOR_PAYMENT_COLLECTION =
+      _Paths.LINK_SHARE_FOR_PAYMENT_COLLECTION;
   static const BILL_PAYMENT = _Paths.BILL_PAYMENT;
-  static const SALES = _Paths.SALES;
+
   static const BANK_INFORMATION = _Paths.BANK_INFORMATION;
   static const MOBILE_BANK_INFORMATION = _Paths.MOBILE_BANK_INFORMATION;
   static const WITHDRAW = _Paths.WITHDRAW;
@@ -30,7 +33,6 @@ abstract class Routes {
   static const WITHDRAW_SUCCESS = _Paths.WITHDRAW_SUCCESS;
   static const CHANGEACCOUNT = _Paths.CHANGEACCOUNT;
   static const akash_From_View = _Paths.akash_From_View;
-
 
   static const INBOX = _Paths.INBOX;
   static const SETTINGS = _Paths.SETTINGS;
@@ -47,7 +49,8 @@ abstract class Routes {
   static const DTH_BILL = _Paths.DTH_BILL;
   static const DTH_BILL_FORM = _Paths.DTH_BILL_FORM;
   static const CHECK_PHONE_NUMBER = _Paths.CHECK_PHONE_NUMBER;
-  static const PHONE_VERIFICATION_WTIH_O_T_P = _Paths.PHONE_VERIFICATION_WTIH_O_T_P;
+  static const PHONE_VERIFICATION_WTIH_O_T_P =
+      _Paths.PHONE_VERIFICATION_WTIH_O_T_P;
   static const Forget_pass_otp = _Paths.Forget_pass_otp;
   static const CHANGE_PASSWORD = _Paths.CHANGE_PASSWORD;
   static const HOTLINE = _Paths.HOTLINE;
@@ -55,7 +58,9 @@ abstract class Routes {
   static const NUMBER_CHECK = _Paths.NUMBER_CHECK;
   static const RECHARGEPIN = _Paths.RECHARGEPIN;
   static const RECHARGESUCCESS = _Paths.RECHARGESUCCESS;
-  static const PAYMENT_COLLECTION_BANK_SELECT = _Paths.PAYMENT_COLLECTION_BANK_SELECT;
+  static const RECHARGEFAILEDGATEWAY = _Paths.RECHARGEFAILEDGATEWAY;
+  static const PAYMENT_COLLECTION_BANK_SELECT =
+      _Paths.PAYMENT_COLLECTION_BANK_SELECT;
   static const E_TICKET = _Paths.E_TICKET;
   static const TRANSACTION_HISTORY = _Paths.TRANSACTION_HISTORY;
   static const WEBVIEW = _Paths.WEBVIEW;
@@ -77,8 +82,7 @@ abstract class Routes {
   static const Water_Biller_List_View = _Paths.Water_Biller_List_View;
   static const Gas_Biller_List_View = _Paths.Gas_Biller_List_View;
   static const Transaction_Successful = _Paths.Transaction_Successful;
-  static const Add_New_Product = _Paths.Add_New_Product;
-  static const Add_New_Expense = _Paths.Add_New_Expense;
+
   static const SIGNUP_WEBVIEW = _Paths.SIGNUP_WEBVIEW;
   static const SIGNUP_SERVICE_FEE = _Paths.SIGNUP_SERVICE_FEE;
   static const SIGNUP_SERVICE_FEE_CONFIRM = _Paths.SIGNUP_SERVICE_FEE_CONFIRM;
@@ -95,7 +99,8 @@ abstract class Routes {
   static const CREATEEMI = _Paths.CREATEEMI;
   static const EMIDETAILS = _Paths.EMIDETAILS;
   static const MBANKINGFAIL = _Paths.MBANKINGFAIL;
-  static const CHANGE_MOBILE_BANK_INFORMATION = _Paths.CHANGE_MOBILE_BANK_INFORMATION;
+  static const CHANGE_MOBILE_BANK_INFORMATION =
+      _Paths.CHANGE_MOBILE_BANK_INFORMATION;
   static const CHANGE_BANK_INFORMATION = _Paths.CHANGE_BANK_INFORMATION;
   static const Reb_Postpaid_Form_View = _Paths.Reb_Postpaid_Form_View;
   static const Reb_Postpaid_Bill_View = _Paths.Reb_Postpaid_Bill_View;
@@ -108,7 +113,36 @@ abstract class Routes {
   static const BPDBBILLVIEW = _Paths.BPDBBILLVIEW;
   static const RECHARGEWEBVIEW = _Paths.RECHARGEWEBVIEW;
   static const TERMCONDITION = _Paths.TERMCONDITION;
+  static const PAYMENTFAILEDVIEW = _Paths.PAYMENTFAILEDVIEW;
+  static const PAYMENT_DETAILS_BEFORE_PAY = _Paths.PAYMENT_DETAILS_BEFORE_PAY;
+  static const BUS_TICKET = _Paths.BUS_TICKET;
+// buy sell +++++++++++++++++ start ++++++++++++++++++
 
+  static const SALES = _Paths.SALES;
+  static const CUSTOMERS = _Paths.CUSTOMERS;
+  static const VENDORS = _Paths.VENDORS;
+  static const Add_New_Product = _Paths.Add_New_Product;
+  static const Add_New_Expense = _Paths.Add_New_Expense;
+  static const CUSTOMER_ADD = _Paths.CUSTOMER_ADD;
+  static const VENDOR_ADD = _Paths.VENDOR_ADD;
+  static const FAST_SALES_DETAILS = _Paths.FAST_SALES_DETAILS;
+
+  static const PREVIOUS_DUE = _Paths.PREVIOUS_DUE;
+  static const TODAY_DUE = _Paths.TODAY_DUE;
+  static const CURRENT_DUE = _Paths.CURRENT_DUE;
+  static const PRODUCT_LIST_FOR_BUY = _Paths.PRODUCT_LIST_FOR_BUY;
+  static const PRODUCT_DETAILS = _Paths.PRODUCT_DETAILS;
+  static const ADD_PRODUCT = _Paths.ADD_PRODUCT;
+
+  static const SALE_NOW = _Paths.SALE_NOW;
+  static const BUY_PRODUCT = _Paths.BUY_PRODUCT;
+  static const DUE_REPORT = _Paths.DUE_REPORT;
+  static const SMS_VIEW = _Paths.SMS_VIEW;
+  static const EXPENSES_REPORT = _Paths.EXPENSES_REPORT;
+  static const EXPENSES_DETAILS_BY_HEAD = _Paths.EXPENSES_DETAILS_BY_HEAD;
+  static const ADD_NEW_EXPENSES = _Paths.ADD_NEW_EXPENSES;
+
+// buy sell +++++++++++++++++ end ++++++++++++++++++
 }
 
 abstract class _Paths {
@@ -134,11 +168,18 @@ abstract class _Paths {
   static const START_AFTER_REGISTRATION = '/start-after-registration';
   static const akash_From_View = '/akash_From_View';
   static const PAYMENT_COLLECTION = '/payment-collection';
-  static const MAKE_BILL_FOR_PAYMENT_COLLECTION = '/payment-collection/make_bill';
-  static const LINK_SHARE_FOR_PAYMENT_COLLECTION = '/payment-collection/share_link';
-  static const PAYMENT_COLLECTION_BANK_SELECT = '/payment-collection/payment_collection_bank';
+  static const MAKE_BILL_FOR_PAYMENT_COLLECTION =
+      '/payment-collection/make_bill';
+  static const LINK_SHARE_FOR_PAYMENT_COLLECTION =
+      '/payment-collection/share_link';
+  static const PAYMENT_COLLECTION_BANK_SELECT =
+      '/payment-collection/payment_collection_bank';
   static const BILL_PAYMENT = '/bill-payment';
-  static const SALES = '/sales';
+  static const PAYMENT_DETAILS_BEFORE_PAY = '/PAYMENT_DETAILS_BEFORE_PAY';
+  static const BUS_TICKET = '/BUS_TICKET';
+
+  static const PAYMENTFAILEDVIEW = '/PAYMENTFAILEDVIEW';
+  static const QRTAB = '/QRTAB';
   static const BANK_INFORMATION = '/bank-information';
   static const CHANGE_MOBILE_BANK_INFORMATION = '/change-mobile-information';
   static const CHANGE_BANK_INFORMATION = '/change-bank-information';
@@ -156,6 +197,7 @@ abstract class _Paths {
   static const BPDBFORMVIEW = '/BPDBFORMVIEW';
 
   static const ELECTRICITY_BILL = '/electricity_bill';
+  static const RECHARGEFAILEDGATEWAY = '/RECHARGEFAILEDGATEWAY';
   static const ELECTRICITY_BILL_FORM = '/electricity_bill_form';
   static const WATER_BILL = '/water_bill';
   static const WATER_BILL_FORM = '/water_bill_form';
@@ -185,7 +227,7 @@ abstract class _Paths {
   static const Forget_pass_otp = '/forget-pass-otp';
   static const RECHARGEWEBVIEW = '/RECHARGEWEBVIEW';
 
-  static const Due_DashBoard = '/due-dashboard';
+
   static const Biller_List_View = '/biller-list';
   static const Water_Biller_List_View = '/water-biller-list';
   static const Gas_Biller_List_View = '/gas_biller_List_View';
@@ -206,8 +248,8 @@ abstract class _Paths {
 
   static const Transaction_Successful = '/transaction-successful';
 
-  static const Add_New_Product = '/add-new_product';
-  static const Add_New_Expense = '/add-new_expense';
+
+
   static const SIGNUP_WEBVIEW = '/signup-webview';
   static const SIGNUP_SERVICE_FEE = '/signup-service-fee';
   static const SIGNUP_SERVICE_FEE_CONFIRM = '/signup-service-fee-confirm';
@@ -221,4 +263,29 @@ abstract class _Paths {
   static const PAYMENT_COLLECTION_HISTORY = '/payment-collection-history';
   static const WITHDRAW_HISTORY = '/withdraw-history';
   static const Notification_View = '/notification-list';
+
+  // buy sell ++++++++++++++++++++++++++ start +++++++++++++++++++
+  static const CUSTOMERS = '/customers';
+  static const SMS_VIEW = '/SMS_VIEW';
+  static const PREVIOUS_DUE = '/previous-due';
+  static const SALES = '/sales';
+  static const Due_DashBoard = '/due-dashboard';
+  static const CURRENT_DUE = '/current-due';
+  static const Add_New_Product = '/add-new_product';
+  static const Add_New_Expense = '/add-new_expense';
+  static const DUE_REPORT = '/due-report';
+  static const EXPENSES_REPORT = '/expenses-report';
+  static const EXPENSES_DETAILS_BY_HEAD = '/expenses-details-by-head';
+  static const ADD_NEW_EXPENSES = '/add-new-expenses';
+  static const PRODUCT_LIST_FOR_BUY = '/product-list-for-buy';
+  static const PRODUCT_DETAILS = '/product-details';
+  static const ADD_PRODUCT = '/add-product';
+  static const SALE_NOW = '/sale-now';
+  static const BUY_PRODUCT = '/buy-product';
+  static const TODAY_DUE = '/today-due';
+  static const VENDORS = '/vendors';
+  static const CUSTOMER_ADD = '/customer-add';
+  static const VENDOR_ADD = '/vendor-add';
+  static const FAST_SALES_DETAILS = '/fast-sales-details';
+//buy sell +++++++++++++++++++++++++++ end ++++++++++++++++++
 }

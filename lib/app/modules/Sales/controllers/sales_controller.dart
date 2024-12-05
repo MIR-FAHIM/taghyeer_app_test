@@ -1,12 +1,15 @@
 import 'package:get/get.dart';
+import 'package:paystation/app/repositories/buysell_repository.dart';
 
 class SalesController extends GetxController {
   //TODO: Implement SalesController
 
-  final count = 0.obs;
+  final buysellReport = {}.obs;
+  final buysellLoaded = false.obs;
   @override
   void onInit() {
     super.onInit();
+    getBuySellReport();
   }
 
   @override
@@ -16,5 +19,11 @@ class SalesController extends GetxController {
 
   @override
   void onClose() {}
-  void increment() => count.value++;
+
+  getBuySellReport() async {
+    BuySellRepository().getBuySellReport().then((response) {
+      buysellReport.value = response;
+      buysellLoaded.value = true;
+    });
+  }
 }

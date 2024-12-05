@@ -145,7 +145,7 @@ class _ForgetPasswordState extends State<ForgetPassword> {
                   color: AppColors.themeAppColor,
                   text: Text(
                     "Register".tr,
-                    style: Get.textTheme.headline6!
+                    style: Get.textTheme.bodyMedium!
                         .merge(TextStyle(color: Colors.white)),
                   ),
                 ).paddingSymmetric(vertical: 10, horizontal: 20),

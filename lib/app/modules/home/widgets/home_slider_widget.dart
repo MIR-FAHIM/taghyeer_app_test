@@ -38,8 +38,9 @@ class HomeSliderWidget extends GetWidget<HomeController> {
                   child: CachedNetworkImage(
                     height: _size.width * .3,
                     width: _size.width,
-                   // imageUrl: controller.AdBanner[index].advertisementBanner ?? '',
-                    imageUrl:  'https://www.shutterstock.com/shutterstock/photos/2411668099/display_1500/stock-vector-product-banner-podium-platform-with-geometric-shapes-and-nature-background-paper-illustration-2411668099.jpg',
+                    imageUrl:
+                        controller.AdBanner[index].advertisementBanner ?? '',
+                    //imageUrl:  'https://www.shutterstock.com/shutterstock/photos/2411668099/display_1500/stock-vector-product-banner-podium-platform-with-geometric-shapes-and-nature-background-paper-illustration-2411668099.jpg',
                     imageBuilder: (context, imageProvider) => Container(
                       decoration: BoxDecoration(
                         image: DecorationImage(
@@ -65,14 +66,19 @@ class HomeSliderWidget extends GetWidget<HomeController> {
               );
             },
 
-            pagination: SwiperPagination(builder: SwiperCustomPagination(builder: (BuildContext context, SwiperPluginConfig? config) {
+            pagination: SwiperPagination(builder: SwiperCustomPagination(
+                builder: (BuildContext context, SwiperPluginConfig? config) {
               return ConstrainedBox(
                 child: Row(
                   children: <Widget>[
                     Expanded(
                       child: Align(
                         alignment: Alignment.bottomCenter,
-                        child: const DotSwiperPaginationBuilder(color: Colors.grey, activeColor: Colors.white, size: 5.0, activeSize: 7.0)
+                        child: const DotSwiperPaginationBuilder(
+                                color: Colors.grey,
+                                activeColor: Colors.white,
+                                size: 5.0,
+                                activeSize: 7.0)
                             .build(context, config!),
                       ),
                     )

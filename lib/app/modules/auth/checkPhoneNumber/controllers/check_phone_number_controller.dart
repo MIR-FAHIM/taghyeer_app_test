@@ -6,11 +6,13 @@ import 'package:paystation/app/models/user_model.dart';
 import 'package:paystation/app/modules/auth/checkPhoneNumber/controllers/interface.dart';
 import 'package:paystation/app/modules/auth/checkPhoneNumber/repo/interface.dart';
 import 'package:paystation/app/modules/auth/checkPhoneNumber/repo/number_check_repositories.dart';
-import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
+import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/common/Color.dart';
 import 'package:paystation/app/services/auth_service.dart';
 import 'package:paystation/app/services/location_service.dart';
 import 'package:paystation/common/ui.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
+
 class CheckPhoneNumberController extends GetxController
     implements CheckPhoneNumberControllerInterface {
   //TODO: Implement CheckPhoneNumberController
@@ -74,7 +76,7 @@ class CheckPhoneNumberController extends GetxController
     print("i am here dupli");
     if (mobileFormKey.currentState!.validate()) {
       mobileFormKey.currentState!.save();
-      if(kIsWeb) {
+      if (kIsWeb) {
         Ui.customLoaderDialog();
         _checkRepositoryInterface
             .checkNumberDuplicacy(textEditingController.text)
@@ -90,7 +92,7 @@ class CheckPhoneNumberController extends GetxController
             //01789691101
 
             // bypass otp isFalse
-            if (Get.find<AuthService>().alreadyLogged.isFalse) {
+            if (Get.find<AuthService>().alreadyLogged.isTrue) {
               print("i am here dupli555555");
               Get.offAllNamed(Routes.LOGIN,
                   arguments: textEditingController.text);
@@ -105,7 +107,7 @@ class CheckPhoneNumberController extends GetxController
             //Get.toNamed(Routes.SIGNUP_SERVICE_FEE, arguments: {'mobileNumber': textEditingController.text, 'isRegistered': resp['result'].toString()});
           }
         });
-      }else{
+      } else {
         if (Get.find<LocationService>().imei.value.isEmpty) {
           print("i am here dupli111");
           await Get.find<LocationService>().getDeviceInfo();
@@ -128,7 +130,8 @@ class CheckPhoneNumberController extends GetxController
               //01789691101
 
               // bypass otp isFalse
-              if (Get.find<AuthService>().alreadyLogged.isTrue) {
+              if (Get.find<AuthService>().alreadyLogged.isTrue ||
+                  resp['otp_check'] == 1) {
                 print("i am here dupli555555");
                 Get.offAllNamed(Routes.LOGIN,
                     arguments: textEditingController.text);
@@ -154,7 +157,6 @@ class CheckPhoneNumberController extends GetxController
           });
         }
       }
-
     }
   }
 }

@@ -26,7 +26,8 @@ class NotificationListView extends GetView<NotificationListController> {
         if (controller.notificationLoaded.isTrue) {
           if (controller.notifications.value.data!.isNotEmpty) {
             return Column(
-              children: List.generate(controller.notifications.value.data!.length, (index) {
+              children: List.generate(
+                  controller.notifications.value.data!.length, (index) {
                 return Padding(
                   padding: const EdgeInsets.all(10.0),
                   child: Container(
@@ -64,18 +65,27 @@ class NotificationListView extends GetView<NotificationListController> {
                                   Expanded(
                                     flex: 5,
                                     child: Padding(
-                                      padding: const EdgeInsets.only(left: 10.0, right: 10),
+                                      padding: const EdgeInsets.only(
+                                          left: 10.0, right: 10),
                                       child: Column(
-                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
                                         children: [
                                           Text(
-                                            controller.notifications.value.data![index].title!,
-                                            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: Get.theme.textTheme.bodyText2!.color),
+                                            controller.notifications.value
+                                                .data![index].title!,
+                                            style: TextStyle(
+                                                fontSize: 16,
+                                                fontWeight: FontWeight.w600,
+                                                color: Get.theme.textTheme
+                                                    .bodyMedium!.color),
                                           ),
                                           Text(
-                                            controller.notifications.value.data![index].message!,
+                                            controller.notifications.value
+                                                .data![index].message!,
                                             maxLines: 3,
-                                            style: const TextStyle(fontSize: 12),
+                                            style:
+                                                const TextStyle(fontSize: 12),
                                           ),
                                         ],
                                       ),
@@ -91,7 +101,8 @@ class NotificationListView extends GetView<NotificationListController> {
                                   left: _size.width * .15 + 10,
                                 ),
                                 child: Text(
-                                  controller.notifications.value.data![index].dateTime!,
+                                  controller.notifications.value.data![index]
+                                      .dateTime!,
                                   style: const TextStyle(fontSize: 12),
                                 ),
                               ),
@@ -105,31 +116,33 @@ class NotificationListView extends GetView<NotificationListController> {
           } else {
             return SizedBox(
                 height: Get.size.width,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      'No Notification found for you'.tr,
-                      style: const TextStyle(
-                        fontSize: 18,
+                child: Center(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        'No Notification found for you'.tr,
+                        style: const TextStyle(
+                          fontSize: 18,
+                        ),
                       ),
-                    ),
-                    const SizedBox(
-                      height: 10,
-                    ),
-                    GestureDetector(
-                        onTap: () {
-                          // Get.offAndToNamed(Routes.ROOT);
-                        },
-                        child: Text(
-                          'Back To Home'.tr,
-                          style:  TextStyle(
-                            fontSize: 16,
-                            color:  AppColors.themeAppColor,
-                          ),
-                        )),
-                  ],
+                      const SizedBox(
+                        height: 10,
+                      ),
+                      GestureDetector(
+                          onTap: () {
+                            // Get.offAndToNamed(Routes.ROOT);
+                          },
+                          child: Text(
+                            'Back To Home'.tr,
+                            style: TextStyle(
+                              fontSize: 16,
+                              color: AppColors.themeAppColor,
+                            ),
+                          )),
+                    ],
+                  ),
                 ));
           }
         } else {

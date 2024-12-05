@@ -180,13 +180,13 @@ class FastSaleWidget extends StatelessWidget {
                     children: [
                       Text(
                         "Product Name".tr + ' *',
-                        style: Get.textTheme.bodyText1,
+                        style: Get.textTheme.bodyMedium,
                         textAlign: TextAlign.start,
                       ),
                       TextFormField(
                         // controller: controller.nameController,
                         keyboardType: TextInputType.text,
-                        style: Get.textTheme.bodyText2,
+                        style: Get.textTheme.bodyMedium,
                         obscureText: false,
                         textAlign: TextAlign.start,
                         // validator: (input) {
@@ -226,13 +226,13 @@ class FastSaleWidget extends StatelessWidget {
                     children: [
                       Text(
                         "Price".tr + ' *',
-                        style: Get.textTheme.bodyText1,
+                        style: Get.textTheme.bodyMedium,
                         textAlign: TextAlign.start,
                       ),
                       TextFormField(
                         // controller: controller.nameController,
                         keyboardType: TextInputType.text,
-                        style: Get.textTheme.bodyText2,
+                        style: Get.textTheme.bodyMedium,
                         obscureText: false,
                         textAlign: TextAlign.start,
                         // validator: (input) {
@@ -274,7 +274,7 @@ class FastSaleWidget extends StatelessWidget {
                           padding: const EdgeInsets.only(left: 5),
                           child: Text(
                             'Add'.tr,
-                            style: Get.textTheme.headline6!.merge(
+                            style: Get.textTheme.bodyMedium!.merge(
                                 TextStyle(color: Colors.white, fontSize: 13)),
                           ),
                         ),

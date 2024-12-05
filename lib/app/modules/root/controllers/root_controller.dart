@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:package_info_plus/package_info_plus.dart';
-import 'package:paystation/app/modules/qr/qr_screen.dart';
+import 'package:paystation/app/modules/qr/view/qr_screen.dart';
+import 'package:paystation/app/modules/qr/view/qr_tab_screen.dart';
 import 'package:paystation/app/modules/root/repo/appinfor_repo.dart';
 import 'package:paystation/app/services/auth_service.dart';
 import 'package:paystation/common/ui.dart';
@@ -21,22 +22,25 @@ class RootController extends GetxController {
   @override
   void onInit() {
     super.onInit();
+    getAppInformation();
     advancedStatusCheck();
-    loginDuration().then((e){
-      int day = DateTime.parse(DateTime.now().toString()).difference(DateTime.parse(e)).inDays ;
+    loginDuration().then((e) {
+      int day = DateTime.parse(DateTime.now().toString())
+          .difference(DateTime.parse(e))
+          .inDays;
       print("my day duration is ++++++++ $day");
-      if(day > 15){
-
-
-        String phone = Get.find<AuthService>().currentUser.value.mobileNumber ?? '';
+      if (day > 15) {
+        String phone =
+            Get.find<AuthService>().currentUser.value.mobileNumber ?? '';
         Get.find<AuthService>().removeCurrentUser();
 
         SharedPreff.to.prefss.remove("logindate");
-        Get.offAllNamed(Routes.LOGIN, arguments: phone);
-
+        Get.offAllNamed(
+          Routes.SPLASHSCREEN,
+        );
       }
     });
-   // getAppInformation();
+    // getAppInformation();
   }
 
   @override
@@ -65,7 +69,7 @@ class RootController extends GetxController {
 
   List<Widget> pages = [
     HomeView(),
-    QRView(),
+    QrTabPage(),
     InboxView(),
   ];
 
@@ -76,9 +80,14 @@ class RootController extends GetxController {
     PackageInfo packageInfo = await PackageInfo.fromPlatform();
     AppInfoRepository().getAppinfo(packageInfo.version).then((response) async {
       if (response[0]['update_required'].toString() == '1') {
-        Ui.showAwesomeDialog('INFO', 'A new version is available.\nPlease update your app.', Colors.yellow.shade500, isBarrierDismiss: false, () async {
+        Ui.showAwesomeDialog(
+            'INFO',
+            'A new version is available.\nPlease update your app.',
+            Colors.yellow.shade500,
+            isBarrierDismiss: false, () async {
           if (!await launchUrl(
-            Uri.parse('https://play.google.com/store/apps/details?id=com.paystation.bd'),
+            Uri.parse(
+                'https://play.google.com/store/apps/details?id=com.paystation.bd'),
             mode: LaunchMode.externalNonBrowserApplication,
           )) {
             throw 'Could not launch ${Uri.parse('https://play.google.com/store/apps/details?id=com.paystation.bd')}';
@@ -93,6 +102,7 @@ class RootController extends GetxController {
       throw (onError);
     });
   }
+
   advancedStatusCheck() async {
     print("hle broooooo");
 
@@ -105,7 +115,7 @@ class RootController extends GetxController {
     if (status.canUpdate == true) {
       print("update av");
       newVersion.showUpdateDialog(
-       // launchMode: LaunchMode.externalApplication,
+        // launchMode: LaunchMode.externalApplication,
         context: Get.context!,
         versionStatus: status,
         dialogTitle: 'Update Available!',
@@ -113,13 +123,15 @@ class RootController extends GetxController {
       );
     }
   }
-  loginDuration() async{
+
+  loginDuration() async {
     String? date = await SharedPreff.to.prefss.getString("logindate");
     return date;
     //  print("login duration bro");
     // int day = DateTime.parse(DateTime.now().toString()).difference(DateTime.parse(date!)).inDays ;
     // print("my login duration $day");
   }
+
   Future<void> changePageOutRoot(int _index) async {
     currentIndex.value = _index;
     await Get.offNamedUntil(Routes.ROOT, (Route route) {

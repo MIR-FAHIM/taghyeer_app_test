@@ -235,7 +235,7 @@ class EMIDetails extends GetView<EMIController> {
                 TextFormField(
                   controller: controller.cusNameController.value,
                   keyboardType: TextInputType.text,
-                  style: Get.textTheme.bodyText2,
+                  style: Get.textTheme.bodyMedium,
                   obscureText: false,
                   textAlign: TextAlign.start,
                   cursorColor:  AppColors.themeAppColor,
@@ -257,7 +257,7 @@ class EMIDetails extends GetView<EMIController> {
                 TextFormField(
                   controller: controller.cusMobileController.value,
                   keyboardType: TextInputType.number,
-                  style: Get.textTheme.bodyText2,
+                  style: Get.textTheme.bodyMedium,
                   obscureText: false,
                   textAlign: TextAlign.start,
                   cursorColor:  AppColors.themeAppColor,
@@ -279,7 +279,7 @@ class EMIDetails extends GetView<EMIController> {
                 TextFormField(
                   controller: controller.cusEmailController.value,
                   keyboardType: TextInputType.text,
-                  style: Get.textTheme.bodyText2,
+                  style: Get.textTheme.bodyMedium,
                   obscureText: false,
                   textAlign: TextAlign.start,
                   cursorColor:  AppColors.themeAppColor,
@@ -306,7 +306,7 @@ class EMIDetails extends GetView<EMIController> {
                       color:  AppColors.themeAppColor,
                       text: Text(
                         "Share Link".tr,
-                        style: Get.textTheme.headline6!.merge(
+                        style: Get.textTheme.bodyMedium!.merge(
                             const TextStyle(color: Colors.white,fontSize: 12)),
                       ),
                     ).paddingSymmetric(vertical: 5, horizontal: 10),
@@ -321,7 +321,7 @@ class EMIDetails extends GetView<EMIController> {
                       color:  AppColors.themeAppColor,
                       text: Text(
                         "Copy Link".tr,
-                        style: Get.textTheme.headline6!.merge(
+                        style: Get.textTheme.bodyMedium!.merge(
                             const TextStyle(color: Colors.white,fontSize: 12)),
                       ),
                     ).paddingSymmetric(vertical: 5, horizontal: 10),
@@ -341,7 +341,7 @@ class EMIDetails extends GetView<EMIController> {
                 //   color: const AppColors.themeAppColor,
                 //   text: Text(
                 //     "Share EMI Link".tr,
-                //     style: Get.textTheme.headline6!
+                //     style: Get.textTheme.bodyMedium!
                 //         .merge(const TextStyle(color: Colors.white)),
                 //   ),
                 // ).paddingSymmetric(vertical: 10, horizontal: 20),

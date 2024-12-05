@@ -144,7 +144,7 @@ class BankInformationView extends GetView<BankInformationController> {
                     color:  AppColors.themeAppColor,
                     text: Text(
                       "Next".tr,
-                      style: Get.textTheme.headline6!.merge(TextStyle(color: Colors.white)),
+                      style: Get.textTheme.bodyMedium!.merge(TextStyle(color: Colors.white)),
                     ),
                   ).paddingSymmetric(vertical: 10, horizontal: 20),
                 ],

@@ -24,7 +24,7 @@ class RechargePINView extends GetView<RechargeController> {
           preferredSize: const Size(65, 65),
           child: AppBar(
             automaticallyImplyLeading: false,
-            backgroundColor:  AppColors.themeAppColor,
+            backgroundColor: AppColors.themeAppColor,
             centerTitle: true,
             title: Text('Mobile Recharge'.tr),
             elevation: 0,
@@ -150,10 +150,12 @@ class RechargePINView extends GetView<RechargeController> {
                                   SingleChildScrollView(
                                     scrollDirection: Axis.horizontal,
                                     child: Row(
-                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
                                       children: [
                                         Padding(
-                                          padding: const EdgeInsets.only(left: 25.0, top: 5),
+                                          padding: const EdgeInsets.only(
+                                              left: 25.0, top: 5),
                                           child: Row(
                                             children: [
                                               Image.asset(
@@ -165,27 +167,46 @@ class RechargePINView extends GetView<RechargeController> {
                                               Container(
                                                 width: _size.width * .5,
                                                 child: TextFormField(
-                                                  keyboardType: TextInputType.phone,
-                                                  initialValue: controller.rechargeNumber.value,
-                                                  validator: (input) => input!.length < 11 ? 'Please provide valid phone number' : null,
-                                                  style:  TextStyle(
+                                                  keyboardType:
+                                                      TextInputType.phone,
+                                                  initialValue: controller
+                                                      .rechargeNumber.value,
+                                                  validator: (input) => input!
+                                                              .length <
+                                                          11
+                                                      ? 'Please provide valid phone number'
+                                                      : null,
+                                                  style: TextStyle(
                                                     fontSize: 20.0,
-                                                    color: AppColors.themeAppColor,
+                                                    color:
+                                                        AppColors.themeAppColor,
                                                   ),
                                                   obscureText: false,
                                                   textAlign: TextAlign.start,
                                                   readOnly: true,
-                                                  cursorColor:  AppColors.themeAppColor,
-                                                  decoration:  InputDecoration(
+                                                  cursorColor:
+                                                      AppColors.themeAppColor,
+                                                  decoration: InputDecoration(
                                                     hintText: '01xxxxxxxxx',
                                                     hintStyle: TextStyle(
                                                       fontSize: 20,
                                                       color: Colors.grey,
                                                     ),
-                                                    focusColor: AppColors.themeAppColor,
-                                                    border: OutlineInputBorder(borderSide: BorderSide.none),
-                                                    focusedBorder: OutlineInputBorder(borderSide: BorderSide.none),
-                                                    enabledBorder: OutlineInputBorder(borderSide: BorderSide.none),
+                                                    focusColor:
+                                                        AppColors.themeAppColor,
+                                                    border: OutlineInputBorder(
+                                                        borderSide:
+                                                            BorderSide.none),
+                                                    focusedBorder:
+                                                        OutlineInputBorder(
+                                                            borderSide:
+                                                                BorderSide
+                                                                    .none),
+                                                    enabledBorder:
+                                                        OutlineInputBorder(
+                                                            borderSide:
+                                                                BorderSide
+                                                                    .none),
                                                   ),
                                                 ),
                                               ),
@@ -193,19 +214,30 @@ class RechargePINView extends GetView<RechargeController> {
                                           ),
                                         ),
                                         Padding(
-                                            padding: const EdgeInsets.only(right: 15.0),
-                                            child: controller.simOperatorLogo.value != ''
+                                            padding: const EdgeInsets.only(
+                                                right: 15.0),
+                                            child: controller.simOperatorLogo
+                                                        .value !=
+                                                    ''
                                                 ? Stack(
                                                     children: [
                                                       Container(
-                                                        decoration: BoxDecoration(
-                                                          color: Colors.grey.shade100,
-                                                          borderRadius: BorderRadius.circular(50),
+                                                        decoration:
+                                                            BoxDecoration(
+                                                          color: Colors
+                                                              .grey.shade100,
+                                                          borderRadius:
+                                                              BorderRadius
+                                                                  .circular(50),
                                                         ),
                                                         child: Padding(
-                                                          padding: const EdgeInsets.all(8.0),
+                                                          padding:
+                                                              const EdgeInsets
+                                                                  .all(8.0),
                                                           child: Image.asset(
-                                                            controller.simOperatorLogo.value,
+                                                            controller
+                                                                .simOperatorLogo
+                                                                .value,
                                                             height: 35,
                                                             width: 35,
                                                           ),
@@ -231,16 +263,18 @@ class RechargePINView extends GetView<RechargeController> {
                           children: [
                             Expanded(
                               child: Container(
-                                decoration: Ui.getBoxDecoration(color: Colors.white, radius: 5),
+                                decoration: Ui.getBoxDecoration(
+                                    color: Colors.white, radius: 5),
                                 child: Padding(
                                     padding: const EdgeInsets.all(8.0),
                                     child: Column(
-                                      crossAxisAlignment: CrossAxisAlignment.center,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.center,
                                       children: [
                                         Center(
                                           child: Text(
                                             'Amount'.tr,
-                                            style:  TextStyle(
+                                            style: TextStyle(
                                               color: AppColors.themeAppColor,
                                             ),
                                           ),
@@ -266,16 +300,18 @@ class RechargePINView extends GetView<RechargeController> {
                             ),
                             Expanded(
                               child: Container(
-                                decoration: Ui.getBoxDecoration(color: Colors.white, radius: 5),
+                                decoration: Ui.getBoxDecoration(
+                                    color: Colors.white, radius: 5),
                                 child: Padding(
                                     padding: const EdgeInsets.all(8.0),
                                     child: Column(
-                                      crossAxisAlignment: CrossAxisAlignment.center,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.center,
                                       children: [
                                         Center(
                                           child: Text(
                                             'Commission'.tr,
-                                            style:  TextStyle(
+                                            style: TextStyle(
                                               color: AppColors.themeAppColor,
                                             ),
                                           ),
@@ -299,17 +335,20 @@ class RechargePINView extends GetView<RechargeController> {
                             controller.cashBackAmount.value != ''
                                 ? Expanded(
                                     child: Container(
-                                      decoration: Ui.getBoxDecoration(color: Colors.white, radius: 5),
+                                      decoration: Ui.getBoxDecoration(
+                                          color: Colors.white, radius: 5),
                                       child: Padding(
                                           padding: const EdgeInsets.all(8.0),
                                           child: Column(
-                                            crossAxisAlignment: CrossAxisAlignment.center,
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.center,
                                             children: [
                                               Center(
                                                 child: Text(
                                                   'CashBack'.tr,
                                                   style: TextStyle(
-                                                    color: AppColors.themeAppColor,
+                                                    color:
+                                                        AppColors.themeAppColor,
                                                   ),
                                                 ),
                                               ),
@@ -442,7 +481,8 @@ class RechargePINView extends GetView<RechargeController> {
                             padding: const EdgeInsets.all(15.0),
                             child: Container(
                               width: _size.width,
-                              decoration: Ui.getBoxDecoration(color: Colors.white, radius: 5),
+                              decoration: Ui.getBoxDecoration(
+                                  color: Colors.white, radius: 5),
                               child: Padding(
                                   padding: const EdgeInsets.all(10.0),
                                   child: SingleChildScrollView(
@@ -459,7 +499,8 @@ class RechargePINView extends GetView<RechargeController> {
                                             const SizedBox(
                                               width: 4,
                                             ),
-                                            Text(controller.cashBackPackageName.value),
+                                            Text(controller
+                                                .cashBackPackageName.value),
                                           ],
                                         ),
                                         const SizedBox(
@@ -467,14 +508,15 @@ class RechargePINView extends GetView<RechargeController> {
                                         ),
                                         Row(
                                           children: [
-                                             Icon(
+                                            Icon(
                                               Icons.access_time_sharp,
                                               color: AppColors.themeAppColor,
                                             ),
                                             const SizedBox(
                                               width: 4,
                                             ),
-                                            Text(controller.cashBackValidaity.value),
+                                            Text(controller
+                                                .cashBackValidaity.value),
                                           ],
                                         ),
                                       ],
@@ -487,19 +529,22 @@ class RechargePINView extends GetView<RechargeController> {
                                 padding: const EdgeInsets.all(15.0),
                                 child: Container(
                                   width: _size.width,
-                                  decoration: Ui.getBoxDecoration(color: Colors.white, radius: 5),
+                                  decoration: Ui.getBoxDecoration(
+                                      color: Colors.white, radius: 5),
                                   child: Padding(
                                       padding: const EdgeInsets.all(10.0),
                                       child: Column(
-                                        mainAxisAlignment: MainAxisAlignment.start,
-                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.start,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
                                         children: [
                                           SingleChildScrollView(
                                             scrollDirection: Axis.horizontal,
                                             child: Row(
                                               children: [
                                                 Image.asset(
-                                                  'assets/recharge/offer.png',
+                                                  'assets/recharge/world.png',
                                                   height: 18,
                                                   width: 18,
                                                 ),
@@ -507,8 +552,11 @@ class RechargePINView extends GetView<RechargeController> {
                                                   width: 4,
                                                 ),
                                                 Text(
-                                                  controller.amountOffer.value.package ?? '',
-                                                  style: const TextStyle(fontSize: 13),
+                                                  controller.amountOffer.value
+                                                          .package ??
+                                                      '',
+                                                  style: const TextStyle(
+                                                      fontSize: 13),
                                                 ),
                                               ],
                                             ),
@@ -527,8 +575,11 @@ class RechargePINView extends GetView<RechargeController> {
                                                 width: 4,
                                               ),
                                               Text(
-                                                controller.amountOffer.value.offerValidity ?? '',
-                                                style: const TextStyle(fontSize: 13),
+                                                controller.amountOffer.value
+                                                        .offerValidity ??
+                                                    '',
+                                                style: const TextStyle(
+                                                    fontSize: 13),
                                               ),
                                             ],
                                           ),
@@ -563,14 +614,21 @@ class RechargePINView extends GetView<RechargeController> {
                                 },
                                 child: Container(
                                   decoration: Ui.getBoxDecoration(
-                                      color: controller.number_type.value == 'Prepaid' ?  AppColors.themeAppColor : Colors.white, radius: 5),
+                                      color: controller.number_type.value ==
+                                              'Prepaid'
+                                          ? AppColors.themeAppColor
+                                          : Colors.white,
+                                      radius: 5),
                                   child: Padding(
-                                    padding:  EdgeInsets.all(8.0),
+                                    padding: EdgeInsets.all(8.0),
                                     child: Center(
                                       child: Text(
                                         'Prepaid'.tr,
                                         style: TextStyle(
-                                          color: controller.number_type.value != 'Prepaid' ?  AppColors.themeAppColor : Colors.white,
+                                          color: controller.number_type.value !=
+                                                  'Prepaid'
+                                              ? AppColors.themeAppColor
+                                              : Colors.white,
                                         ),
                                       ),
                                     ),
@@ -588,14 +646,21 @@ class RechargePINView extends GetView<RechargeController> {
                                 },
                                 child: Container(
                                   decoration: Ui.getBoxDecoration(
-                                      color: controller.number_type.value == 'Postpaid' ?  AppColors.themeAppColor : Colors.white, radius: 5),
+                                      color: controller.number_type.value ==
+                                              'Postpaid'
+                                          ? AppColors.themeAppColor
+                                          : Colors.white,
+                                      radius: 5),
                                   child: Padding(
                                     padding: const EdgeInsets.all(8.0),
                                     child: Center(
                                       child: Text(
                                         'Postpaid'.tr,
                                         style: TextStyle(
-                                          color: controller.number_type.value != 'Postpaid' ?  AppColors.themeAppColor : Colors.white,
+                                          color: controller.number_type.value !=
+                                                  'Postpaid'
+                                              ? AppColors.themeAppColor
+                                              : Colors.white,
                                         ),
                                       ),
                                     ),
@@ -614,14 +679,23 @@ class RechargePINView extends GetView<RechargeController> {
                                       },
                                       child: Container(
                                         decoration: Ui.getBoxDecoration(
-                                            color: controller.number_type.value == 'Skitto' ?  AppColors.themeAppColor : Colors.white, radius: 5),
+                                            color:
+                                                controller.number_type.value ==
+                                                        'Skitto'
+                                                    ? AppColors.themeAppColor
+                                                    : Colors.white,
+                                            radius: 5),
                                         child: Padding(
                                           padding: const EdgeInsets.all(8.0),
                                           child: Center(
                                             child: Text(
                                               'Skitto'.tr,
                                               style: TextStyle(
-                                                color: controller.number_type.value != 'Skitto' ? AppColors.themeAppColor : Colors.white,
+                                                color: controller.number_type
+                                                            .value !=
+                                                        'Skitto'
+                                                    ? AppColors.themeAppColor
+                                                    : Colors.white,
                                               ),
                                             ),
                                           ),
@@ -647,7 +721,7 @@ class RechargePINView extends GetView<RechargeController> {
                             child: TextFormField(
                               obscureText: true,
                               controller: controller.pinController,
-                              cursorColor:  AppColors.themeAppColor,
+                              cursorColor: AppColors.themeAppColor,
                               textAlign: TextAlign.center,
                               maxLength: 6,
 
@@ -657,8 +731,10 @@ class RechargePINView extends GetView<RechargeController> {
                                 fillColor: Colors.white,
                                 border: InputBorder.none,
                                 hintText: 'Enter PIN here'.tr,
-                                hintStyle:  TextStyle(color: AppColors.themeAppColor, fontSize: 15),
-                                prefixIcon:  Icon(
+                                hintStyle: TextStyle(
+                                    color: AppColors.themeAppColor,
+                                    fontSize: 15),
+                                prefixIcon: Icon(
                                   CupertinoIcons.lock,
                                   color: AppColors.themeAppColor,
                                 ).marginOnly(right: 14),
@@ -669,14 +745,14 @@ class RechargePINView extends GetView<RechargeController> {
                                     print("sahed");
                                     controller.pinController.clear();
                                   },
-                                  icon:  Icon(
+                                  icon: Icon(
                                     CupertinoIcons.arrow_right,
                                     color: AppColors.themeAppColor,
                                     size: 35,
                                   ).marginOnly(right: 14),
                                 ),
                                 // floatingLabelBehavior: FloatingLabelBehavior.never,
-                                focusColor:  AppColors.themeAppColor,
+                                focusColor: AppColors.themeAppColor,
                               ),
                               focusNode: controller.pinFocusFocus.value,
                               keyboardType: TextInputType.phone,

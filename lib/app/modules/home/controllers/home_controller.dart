@@ -1,16 +1,28 @@
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:paystation/app/models/ad_banner_model.dart';
 import 'package:paystation/app/models/dashboardReportModel.dart';
+import 'package:paystation/app/modules/account_setting/repo/interface.dart';
 import 'package:paystation/app/modules/home/controllers/interface.dart';
 import 'package:paystation/app/modules/home/repo/home_repo.dart';
 import 'package:paystation/app/modules/home/repo/interface.dart';
 import 'package:paystation/app/modules/settings/controllers/language_controller.dart';
+import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/services/auth_service.dart';
+import 'package:paystation/common/ui.dart';
+import 'package:paystation/service/sharedpref_service.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+import '../../account_setting/repo/account_setting_repository.dart';
 
 class HomeController extends GetxController implements HomeControllerInterface {
   //TODO: Implement HomeController
-  final HomeCheckRepositoryInterface _homeCheckRepositoryInterface = HomeRepository();
-
+  final HomeCheckRepositoryInterface _homeCheckRepositoryInterface =
+      HomeRepository();
+  final AccountSettingRepositoryInterface _settingRepositoryInterface =
+      AccountSettingRepository();
   final balance = '0.0'.obs;
+  final kycStatus = 0.obs;
   final status = false.obs;
 
   final AdBanner = <AdBannerModel>[].obs;
@@ -40,6 +52,7 @@ class HomeController extends GetxController implements HomeControllerInterface {
     getBalance();
     getAdBanner();
     getDashBoardReport();
+    getAccountData();
     super.onInit();
   }
 
@@ -74,13 +87,40 @@ class HomeController extends GetxController implements HomeControllerInterface {
     });
   }
 
+  getAccountData() async {
+    print("imhere");
+    _settingRepositoryInterface.accountInfo().then((resp) {
+      print(resp);
+      if (resp['status'] == "success") {
+        print("kyc is ${resp['data']['kyc']}");
+        kycStatus.value = resp['data']['kyc'];
+        // if (kycStatus.value != 2) {
+        //   Ui.showAwesomeDialog('KYC', 'Your Account is not verified yet..',
+        //       Colors.yellow.shade500,
+        //       isBarrierDismiss: false, () {
+        //     Get.toNamed(Routes.ACCOUNT_SETTING);
+        //   }, okay: "Continue");
+        // }
+      }
+    });
+  }
+
   @override
   getBalance() async {
     print("also calling from ps  button");
     _homeCheckRepositoryInterface.balanceCheck().then((resp) {
-      balance.value = resp['balance'].toStringAsFixed(2);
-      print("sahed");
-      print(resp);
+      if (resp['message'] == "Invalid Token.") {
+        Get.find<AuthService>().removeCurrentUser();
+
+        SharedPreff.to.prefss.remove("logindate");
+        Get.offAllNamed(
+          Routes.SPLASHSCREEN,
+        );
+      } else {
+        balance.value = resp['balance'].toStringAsFixed(2);
+        print("sahed");
+        print(resp);
+      }
     });
   }
 

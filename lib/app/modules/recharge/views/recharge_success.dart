@@ -3,7 +3,8 @@ import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
 import 'package:paystation/app/modules/global_widgets/block_button_widget.dart';
-import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
+import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/Color.dart';
 
 import '../controllers/recharge_controller.dart';
@@ -70,7 +71,8 @@ class RechargeSuccessView extends GetView<RechargeController> {
                       ? Center(
                           child: Text(
                             'Mobile Recharge Successful'.tr,
-                            style: TextStyle(fontSize: 22, color: AppColors.themeAppColor),
+                            style: TextStyle(
+                                fontSize: 22, color: AppColors.themeAppColor),
                           ),
                         )
                       : status_code == '1'
@@ -79,11 +81,15 @@ class RechargeSuccessView extends GetView<RechargeController> {
                                 children: [
                                   Text(
                                     'Your Request has been '.tr,
-                                    style: TextStyle(fontSize: 20, color: AppColors.themeAppColor),
+                                    style: TextStyle(
+                                        fontSize: 20,
+                                        color: AppColors.themeAppColor),
                                   ),
                                   Text(
                                     'accepted.'.tr,
-                                    style: TextStyle(fontSize: 20, color: AppColors.themeAppColor),
+                                    style: TextStyle(
+                                        fontSize: 20,
+                                        color: AppColors.themeAppColor),
                                   )
                                 ],
                               ),
@@ -91,7 +97,9 @@ class RechargeSuccessView extends GetView<RechargeController> {
                           : Center(
                               child: Text(
                                 'Mobile Recharge Failed..'.tr,
-                                style: TextStyle(fontSize: 22, color: AppColors.redTextColor),
+                                style: TextStyle(
+                                    fontSize: 22,
+                                    color: AppColors.redTextColor),
                               ),
                             ),
                   SizedBox(
@@ -117,7 +125,7 @@ class RechargeSuccessView extends GetView<RechargeController> {
                       // Get.offAllNamed(Routes.RECHARGE);
 
                       Get.toNamed(Routes.RECHARGE);
-                      controller.mobileNumberFocus.value.requestFocus();
+                      //controller.mobileNumberFocus.value.requestFocus();
                       controller.currentIndex.value = 0;
                       // controller.amountFocusFocus.requestFocus();
                     },

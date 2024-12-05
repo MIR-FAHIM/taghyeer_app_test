@@ -2,6 +2,7 @@ import 'package:get/get.dart';
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:paystation/app/modules/recharge/repo/recharge_repository.dart';
+import 'package:paystation/app/modules/webview/controllers/webview_controller.dart';
 import 'package:paystation/app/routes/app_pages.dart';
 import 'package:paystation/app/services/auth_service.dart';
 import 'package:paystation/common/ui.dart';
@@ -23,8 +24,6 @@ class BillPaymentController extends GetxController {
   final isChecked = false.obs;
   @override
   void onInit() {
-
-
     super.onInit();
   }
 
@@ -37,11 +36,12 @@ class BillPaymentController extends GetxController {
   void onClose() {}
   void increment() => count.value++;
 
-  billPaymentChargePreview({required bill_payment_id, required bill_refer_id}) async {
+  billPaymentChargePreview(
+      {required bill_payment_id, required bill_refer_id}) async {
     print("my preview data is $bill_payment_id and $bill_refer_id");
     Map data = {
       'bill_payment_id': bill_payment_id.toString(),
-      'bill_refer_id':bill_refer_id.toString()
+      'bill_refer_id': bill_refer_id.toString()
     };
 
     print("my charge parameter inbo are $data");
@@ -55,7 +55,8 @@ class BillPaymentController extends GetxController {
 
     // var body = json.encode(data);
 
-    var response = await http.post(Uri.parse(url), headers: headers, body: data);
+    var response =
+        await http.post(Uri.parse(url), headers: headers, body: data);
     var resp = json.decode(response.body);
     print("my charge payment structure are ${resp['data']}");
     var datas = resp['data'];
@@ -77,26 +78,30 @@ class BillPaymentController extends GetxController {
     String token = Get.find<AuthService>().currentUser.value.token!;
 
     // var headers = {'token': token};
-    var headers = {'token': "FixedTokenForPGWUsingAsCredentialsCanNotBeChanged"};
+    var headers = {
+      'token': "FixedTokenForPGWUsingAsCredentialsCanNotBeChanged"
+    };
 
-    var url = 'https://shl.com.bd/api/appapi/agent-app/tv/bill/akash/confirm-subscription-payment';
+    var url =
+        'https://shl.com.bd/api/appapi/agent-app/tv/bill/akash/confirm-subscription-payment';
 
     // var body = json.encode(data);
 
-    var response = await http.post(Uri.parse(url), headers: headers, body: data);
+    var response =
+        await http.post(Uri.parse(url), headers: headers, body: data);
     var resp = json.decode(response.body);
 
     billpayLoaded.value = true;
   }
-  Future<Map<dynamic, dynamic>> billPaymentController(
-      {
-        int? billPaymentID,
-        String? billRefId,
-        String? billAmount,
-        String? serviceCharge,
-        String? onlineCharge,
-        String? totalAmount,
-      }) async {
+
+  Future<Map<dynamic, dynamic>> billPaymentController({
+    int? billPaymentID,
+    String? billRefId,
+    String? billAmount,
+    String? serviceCharge,
+    String? onlineCharge,
+    String? totalAmount,
+  }) async {
     // print(billNumber);
     Map data = {
       'bill_payment_id': billPaymentID.toString(),
@@ -109,46 +114,45 @@ class BillPaymentController extends GetxController {
     };
 
     String token = Get.find<AuthService>().currentUser.value.token!;
-
     var headers = {'token': token};
-
     var url = 'https://shl.com.bd/api/appapi/billpay/pay/bill-payment-common';
-
     // var body = json.encode(data);
-
-    var response = await http.post(Uri.parse(url), headers: headers, body: data);
+    var response =
+        await http.post(Uri.parse(url), headers: headers, body: data);
     var resp = json.decode(response.body);
     print('Bill Detail : $resp');
     return resp;
   }
+
   getPaymentCollectionUrl(
       {int? billPaymentID,
-        String? billRefId,
-        String? billAmount,
-        String? serviceCharge,
-        String? onlineCharge,
-        String? totalAmount,
-        String? pin}) async {
+      String? billRefId,
+      String? billAmount,
+      String? serviceCharge,
+      String? onlineCharge,
+      String? totalAmount,
+      String? pin}) async {
     Map dataMap = {
-      billPaymentID: billPaymentID ,
-      billRefId:billRefId,
-      billAmount:billAmount,
-      serviceCharge:serviceCharge,
-      onlineCharge:onlineCharge,
-      totalAmount:totalAmount,
-      "remark": "User"
+      billPaymentID: billPaymentID,
+      billRefId: billRefId,
+      billAmount: billAmount,
+      serviceCharge: serviceCharge,
+      onlineCharge: onlineCharge,
+      totalAmount: totalAmount,
+      "remark": "Merchant"
     };
+
     Ui.customLoaderDialog();
     RechargeRepository()
         .getPaymentCollectionUrl(
-      amount:billAmount,
-      name:Get.find<AuthService>().currentUser.value.customerName!,
-      phone:Get.find<AuthService>().currentUser.value.mobileNumber!,
-      email:Get.find<AuthService>().currentUser.value.customerName!,
+      amount: billAmount,
+      name: Get.find<AuthService>().currentUser.value.customerName!,
+      phone: Get.find<AuthService>().currentUser.value.mobileNumber!,
+      email: Get.find<AuthService>().currentUser.value.customerName!,
       desc: "BillPayment from user guest payment link",
       service: "BillPay",
-      charge:"0",
-      type:"BillPay",
+      charge: "0",
+      type: "BillPay",
     )
         .then((resp) {
       Get.back();
