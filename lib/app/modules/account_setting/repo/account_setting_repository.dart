@@ -86,7 +86,21 @@ class AccountSettingRepository extends AccountSettingRepositoryInterface {
     print('account data image +++++++++++++: ${response}');
     return response;
   }
+  Future checkUserPorichoy(Map data) async {
+    var headers = {
+      'x-api-key': "a795943d-e4e9-4de8-b595-4947a856b7cc",
+      'Content-Type': "application/json"
+    };
+    print("my data is $data");
 
+    final response = await _apiManagerInterface.postAPICallWithEncoded(
+        "https://api.porichoybd.com/api/v1/verifications/verify",
+        data,
+        headers);
+
+    print('porichoy image +++++++++++++: ${response}');
+    return response;
+  }
   Future checkUserImagePorichoy(Map data) async {
     var headers = {
       'x-api-key': "a795943d-e4e9-4de8-b595-4947a856b7cc",

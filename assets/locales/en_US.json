@@ -50,7 +50,7 @@
   "Login / Registration": "Login / Registration",
   "Login / Register with mobile number": "Login / Register with mobile number",
   "I agree to your terms and condition": "I agree to your terms and condition",
-  "Welcome to Pay Station App": "Welcome to PayPlus Merchant App",
+  "Welcome to Pay Station App": "Welcome to PayStation Merchant App",
   "start_message": "Using Pay Plus App do Payment Collection, Mobile Recharge, Bill Payment, E-Ticketing, Sales, My Shop and many more easily.",
 
   "SignUp to PayStation": "SignUp to Pay Plus",
@@ -73,6 +73,7 @@
   "NID Front Image": "NID Front Image",
   "NID Back Image": "NID Back Image",
   "Merchant Image": "Merchant Image",
+  "Merchant": "Merchant",
   "Register": "Register",
   "Start": "Get Started",
   "Account No:": "Account No:",

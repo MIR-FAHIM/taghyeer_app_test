@@ -79,7 +79,7 @@ void main() async {
       debugShowCheckedModeBanner: false,
       defaultTransition: Transition.cupertino,
       transitionDuration: const Duration(milliseconds: 800),
-      title: "PayPlus Merchant",
+      title: "PayStation Merchant",
       theme: ThemeData(
         appBarTheme: AppBarTheme(
             iconTheme: IconThemeData(color: Colors.white),

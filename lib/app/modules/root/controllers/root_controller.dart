@@ -24,22 +24,7 @@ class RootController extends GetxController {
     super.onInit();
     getAppInformation();
     advancedStatusCheck();
-    loginDuration().then((e) {
-      int day = DateTime.parse(DateTime.now().toString())
-          .difference(DateTime.parse(e))
-          .inDays;
-      print("my day duration is ++++++++ $day");
-      if (day > 15) {
-        String phone =
-            Get.find<AuthService>().currentUser.value.mobileNumber ?? '';
-        Get.find<AuthService>().removeCurrentUser();
 
-        SharedPreff.to.prefss.remove("logindate");
-        Get.offAllNamed(
-          Routes.SPLASHSCREEN,
-        );
-      }
-    });
     // getAppInformation();
   }
 
@@ -105,9 +90,7 @@ class RootController extends GetxController {
 
   advancedStatusCheck() async {
     print("hle broooooo");
-
     final newVersion = NewVersionPlus(
-      //iOSId: 'com.google.Vespa',
       androidId: 'com.payplus.merchant',
     );
     var status = await newVersion.getVersionStatus();

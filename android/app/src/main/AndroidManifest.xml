@@ -18,7 +18,7 @@
 
    <application
 
-        android:label="PayPlus Merchant"
+        android:label="PayStation Merchant"
         android:name="${applicationName}"
         android:usesCleartextTraffic="true"
 

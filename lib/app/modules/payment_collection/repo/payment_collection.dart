@@ -15,7 +15,7 @@ class PaymentCollectionRepository extends PaymentCollectionRepositoryInterface {
       String charge,
   ) async {
     String token = Get.find<AuthService>().currentUser.value.token!;
-    print(token);
+
     Map paymentCollectionData = {'amount': amount, 'cust_name': name, 'cust_phone': phone,
       'cust_email': email, 'description': desc, 'pay_with_charge': charge,
       "service":"Merchant Payment Collection",
@@ -29,6 +29,8 @@ class PaymentCollectionRepository extends PaymentCollectionRepositoryInterface {
   }
 
   @override
+
+
   Future getReports({String searchValue = ''}) async {
     String token = Get.find<AuthService>().currentUser.value.token!;
 

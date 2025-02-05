@@ -69,10 +69,17 @@ class QrTabPage extends GetView<QRController> {
                   ),
                   tabs: [
                     Tab(
+
                       text: 'General QR',
                     ),
                     Tab(
-                      text: 'Bangla QR',
+                      icon:  Row(children:
+                      [
+                        Image.asset("assets/images/banglaqr.png",),
+                        Text("Bangla QR")
+                      ]
+                      ),
+
                     ),
                   ],
                 )

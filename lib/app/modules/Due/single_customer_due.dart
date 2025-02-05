@@ -113,7 +113,7 @@ class _SingleCustomerDueState extends State<SingleCustomerDue>
                         padding: const EdgeInsets.all(8.0),
                         child: Center(
                           child: Text(
-                            'Credits'.tr,
+                            'Send SMS'.tr,
                             style: TextStyle(
                                 color: AppColors.homeTextColor1,
                                 fontWeight: FontWeight.bold,

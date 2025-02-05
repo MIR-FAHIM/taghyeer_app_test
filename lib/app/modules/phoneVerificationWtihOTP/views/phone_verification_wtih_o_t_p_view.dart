@@ -1,10 +1,9 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';
-import 'package:pin_code_fields/pin_code_fields.dart';
-
 import '../controllers/phone_verification_wtih_o_t_p_controller.dart';
 
 class PhoneVerificationWtihOTPView
@@ -30,34 +29,18 @@ class PhoneVerificationWtihOTPView
                 const SizedBox(
                   height: 20,
                 ),
-                Stack(
-                  children: [
-                    Center(
-                      child: SizedBox(
-                        height: Get.size.width * .5,
-                        width: Get.size.width * .6,
-                        child: Image(
-                          image: AssetImage('assets/Logow.png'),
-                          color: AppColors.themeAppColor,
-                        ),
-                      ),
+                Center(
+                  child: SizedBox(
+                    height: Get.size.width * .5,
+                    width: Get.size.width * .6,
+                    child:new SvgPicture.asset(
+                      'assets/white.svg',
+                      color:AppColors.primaryColor,
+                      height: 50.0,
+                      width: 150.0,
+                      allowDrawingOutsideViewBox: true,
                     ),
-                    Positioned(
-                      top: 140,
-                      left: 220,
-                      right: 10,
-                      bottom: 10,
-                      child: Text(
-                        'Merchant'.tr,
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 25,
-                          color: AppColors.primaryColor,
-                        ),
-                        textAlign: TextAlign.start,
-                      ),
-                    )
-                  ],
+                  ),
                 ),
                 Padding(
                   padding: const EdgeInsets.all(

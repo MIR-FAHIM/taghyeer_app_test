@@ -43,6 +43,7 @@ class NidVerificationWidget extends GetWidget<SignupController> {
                 ),
                 GestureDetector(
                   onTap: () async {
+                  //  controller.checkUserImageWithPorichoy();
                     showPopup(context, 'nid_front');
                   },
                   child: controller.userData.value.nid_front != null

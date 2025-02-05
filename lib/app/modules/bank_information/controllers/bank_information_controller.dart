@@ -13,6 +13,7 @@ class BankInformationController extends GetxController implements BankInformatio
   //TODO: Implement BankInformationController
   final BankInfoRepositoryInterface _bankInfoRepositoryInterface = BankInfoRepository();
   final bankList = <BankModel>[].obs;
+  final bankModel = BankModel().obs;
   final bankListLoaded = false.obs;
   final selectedBankId = ''.obs;
   final selectedaccountId = ''.obs;
@@ -66,6 +67,7 @@ class BankInformationController extends GetxController implements BankInformatio
     _bankInfoRepositoryInterface.getBankList().then((resp) {
       bankList.value = resp;
       selectedBankId.value = bankList[0].id!.toString();
+      bankModel.value = bankList.value[0];
       bankListLoaded.value = true;
     });
   }

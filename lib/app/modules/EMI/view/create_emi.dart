@@ -2,7 +2,6 @@ import 'dart:ui';
 
 import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 
 import 'package:get/get.dart';
 import 'package:paystation/app/models/emi/bank_tenure_model.dart';
@@ -177,52 +176,53 @@ class CreateEMIView extends GetView<EMIController> {
                               height: 10,
                             ),
                             Container(
-                              height: controller.loadTenure.value == true
-                                  ? 100
-                                  : 80,
-                              decoration: Ui.getBoxDecoration(
-                                  color: Colors.white, radius: 10),
+                              height: controller.loadTenure.value == true ? 80 : 80,
+                              decoration: Ui.getBoxDecoration(color: Colors.white, radius: 10),
                               child: Padding(
-                                padding: const EdgeInsets.all(16.0),
+                                padding: const EdgeInsets.all(8.0),
                                 child: controller.loadTenure.value == true
                                     ? SizedBox(child: Ui.customLoader())
-                                    : DropdownSearch(
-                                        // mode: Mode.MENU,
-                                        // showSelectedItems: true,
-                                        // dropdownSearchDecoration:
-                                        // Ui.getInputDecorationWithIcon(
-                                        //   hintText: 'Period',
-                                        //   // iconData:
-                                        //   //     CupertinoIcons.location_solid,
-                                        // ),
-                                  items: (filter, infiniteScrollProps) =>controller.emiBankCalculatorTenureList.isNotEmpty
-                                      ? controller.emiBankCalculatorTenureList!
-                                      .map((item) => item.tenure!)
-                                      .toList()
-                                      : [],
-                                        onChanged: (input) {
-                                          controller.selectedTenure.value =
-                                              input.toString();
+                                    :  Padding(
+                                      padding: const EdgeInsets.all(16.0),
+                                      child: controller.loadTenure.value
+                                          ? Center(child: CircularProgressIndicator())
+                                          : DropdownButton<String>(
+                                        isExpanded: true,
+                                          underline:Container(),
+                                        hint: Text('Select Tenure'),
+                                        value: controller.selectedTenure.value.isNotEmpty
+                                            ? controller.selectedTenure.value
+                                            : null,
+                                        onChanged: (String? input) {
 
-                                          List<DatumTenureCal> a = controller
-                                              .emiBankCalculatorTenureList.value
-                                              .where((element) =>
-                                                  element.tenure.toString() ==
-                                                  controller
-                                                      .selectedTenure.value)
-                                              .toList();
+                                            controller.selectedTenure.value = input ?? '';
 
-                                          controller.tenureID.value =
-                                              a[0].id!.toString();
+                                            // Find the corresponding tenure from the list
+                                            List<DatumTenureCal> a = controller.emiBankCalculatorTenureList
+                                                .where((element) =>
+                                            element.tenure.toString() == input)
+                                                .toList();
 
-                                          controller.tenureRate.value =
-                                              a[0].rate!.toString();
+                                            if (a.isNotEmpty) {
+                                              controller.tenureID.value = a[0].id!.toString();
+                                              controller.tenureRate.value = a[0].rate!.toString();
+                                            }
+
                                         },
-                                        selectedItem:
-                                            controller.selectedTenure.value,
+                                        items: controller.emiBankCalculatorTenureList.isNotEmpty
+                                            ? controller.emiBankCalculatorTenureList
+                                            .map<DropdownMenuItem<String>>((item) {
+                                          return DropdownMenuItem<String>(
+                                            value: item.tenure!.toString(),
+                                            child: Text(item.tenure!.toString()),
+                                          );
+                                        }).toList()
+                                            : [],
                                       ),
-                              ),
-                            ),
+                                    ),
+                              )),
+
+
                             SizedBox(
                               height: 10,
                             ),

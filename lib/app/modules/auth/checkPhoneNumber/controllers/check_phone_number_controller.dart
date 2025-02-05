@@ -130,28 +130,34 @@ class CheckPhoneNumberController extends GetxController
               //01789691101
 
               // bypass otp isFalse
-              if (Get.find<AuthService>().alreadyLogged.isTrue ||
-                  resp['otp_check'] == 1) {
+              if (Get.find<AuthService>().alreadyLogged.isTrue) {
                 print("i am here dupli555555");
                 Get.offAllNamed(Routes.LOGIN,
                     arguments: textEditingController.text);
               } else {
-                print("i am here dupli666666");
-                Get.toNamed(Routes.PHONE_VERIFICATION_WTIH_O_T_P, arguments: {
-                  'mobileNumber': textEditingController.text,
-                  'isRegistered': resp['result'].toString(),
-                  'selectedServiceTypeId': '',
-                });
+                if(resp['otp_check'] == 1){
+                  print("i am here dupli7777775");
+                  Get.offAllNamed(Routes.LOGIN,
+                      arguments: textEditingController.text);
+                }else{
+                  print("i am here dupli666666");
+                  Get.toNamed(Routes.PHONE_VERIFICATION_WTIH_O_T_P, arguments: {
+                    'mobileNumber': textEditingController.text,
+                    'isRegistered': resp['result'].toString(),
+                    'selectedServiceTypeId': '',
+                  });
+                }
+
               }
             } else {
               // print("my number is ${userData.value.customerMobileNumber}");
               // Get.back();
-              // Get.toNamed(Routes.SIGNUP);
-              Get.toNamed(Routes.PHONE_VERIFICATION_WTIH_O_T_P, arguments: {
-                'mobileNumber': textEditingController.text,
-                'isRegistered': resp['result'].toString(),
-                'selectedServiceTypeId': '',
-              });
+               Get.toNamed(Routes.SIGNUP);
+              // Get.toNamed(Routes.PHONE_VERIFICATION_WTIH_O_T_P, arguments: {
+              //   'mobileNumber': textEditingController.text,
+              //   'isRegistered': resp['result'].toString(),
+              //   'selectedServiceTypeId': '',
+              // });
               //Get.toNamed(Routes.SIGNUP_SERVICE_FEE, arguments: {'mobileNumber': textEditingController.text, 'isRegistered': resp['result'].toString()});
             }
           });

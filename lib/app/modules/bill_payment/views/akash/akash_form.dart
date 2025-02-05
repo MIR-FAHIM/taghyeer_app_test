@@ -80,7 +80,7 @@ class AkashFormView extends GetView<AkashBillPaymentController> {
                         subs_id = value;
                       },
 
-                      initialValue: "00000000000000",
+
 
                       // onSaved: (input) =>
                       // controller.currentUser.value.email = input,
@@ -99,7 +99,7 @@ class AkashFormView extends GetView<AkashBillPaymentController> {
                       onChanged: (value) {
                           amount = value;
                       },
-                      initialValue: "0.0",
+
 
                       // onSaved: (input) =>
                       // controller.currentUser.value.email = input,

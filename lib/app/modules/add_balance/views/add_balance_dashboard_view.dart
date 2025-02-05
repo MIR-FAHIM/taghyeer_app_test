@@ -4,10 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:get/get.dart';
 import 'package:paystation/app/modules/add_balance/widgets/addbalance_drawer.dart';
-import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
+import 'package:paystation/app/routes/app_pages.dart';
 import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';
-
 import '../controllers/add_balance_controller.dart';
 
 class AddBalanceDashBoardView extends GetView<AddbalanceController> {

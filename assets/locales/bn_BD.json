@@ -73,6 +73,7 @@
   "NID Front Image": "এন আইডি সামনের ছবি",
   "NID Back Image": "এন আইডি পিছনের ছবি",
   "Merchant Image": "মার্চেন্টের ছবি",
+  "Merchant": "মার্চেন্ট",
   "Register": "নিবন্ধন করুন",
  "Start": "শুরু করুন",
  "Account No:": "একাউন্ট নম্বর:",
@@ -81,8 +82,6 @@
  "Mobile Number": "মোবাইল নম্বর",
  "Forgot Password?": "পাসওয়ার্ড ভুলে গেছেন?",
  "New Password has been set": "নতুন পাসওয়ার্ড যুক্ত হয়েছে",
-
-
  "Amount": "পরিমাণ",
  "Add Another Number": "আরেকটি গ্রাহকের নম্বর দিন",
  "Internet": "ইন্টারনেট",

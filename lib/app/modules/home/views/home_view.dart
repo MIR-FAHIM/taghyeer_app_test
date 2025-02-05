@@ -149,10 +149,10 @@ class HomeView extends GetView<HomeController> {
             });
         return value == true;
       },
+
       child: Scaffold(
           backgroundColor: AppColors.backgroundColor,
-          // drawer: RechargeDrawer(),
-          // // endDrawer: RechargeDrawer(),
+
           appBar: PreferredSize(
             preferredSize: const Size(65, 65),
             child: AppBar(

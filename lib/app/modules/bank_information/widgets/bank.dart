@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:paystation/app/models/bank_model.dart';
 import 'package:paystation/app/modules/bank_information/controllers/bank_information_controller.dart';
 import 'package:paystation/app/modules/global_widgets/drop_down_search_widget.dart';
-import 'package:paystation/app/modules/global_widgets/text_field_widget.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/custom_data.dart';
+import 'package:paystation/common/ui.dart';
 
 class BankWidget extends GetWidget<BankInformationController> {
   @override
@@ -113,21 +114,44 @@ class BankWidget extends GetWidget<BankInformationController> {
               ),
             ),
           ),
-          DropDownWidget(
-            labelText: "Bank Name".tr,
-            hintText: "Select Bank".tr,
-            initialValue: '',
-            items: controller.bankList.map((item) => item.bankName!).toList(),
-            onChanged: (input) {
-              for (var item in controller.bankList) {
-                if (item.bankName == input) {
-                  controller.selectedBankId.value = item.id.toString();
-                }
-              }
-              print('bank id: ${controller.selectedBankId.value}');
-            },
-            iconData: null,
+          Container(
+            height: 80,
+            width: Get.width*.9,
+            decoration: Ui.getBoxDecoration(
+                color: AppColors.primaryLightColor.withOpacity(.8), radius: 10),
+            child: Padding(
+              padding: const EdgeInsets.all(0.0),
+              child: DropdownButton<BankModel>(
+                underline: Container(),
+                value: controller.bankModel.value,
+                icon: Icon(Icons
+                    .arrow_drop_down), // Icon inside the dropdown button
+                onChanged: (BankModel? newValue) {
+                  for (var item in controller.bankList) {
+                    if (item.bankName == newValue!.bankName!) {
+                      controller.selectedBankId.value = item.id.toString();
+                    }
+                  }
+                  print('bank id: ${controller.selectedBankId.value}');
+                },
+                items: controller.bankList
+                    .map((BankModel model) {
+                  return DropdownMenuItem<BankModel>(
+                    value: model,
+                    child: Container(
+                      width: Get.width * .77,
+                      child: ListTile(
+
+                        title: Text(model.bankName ?? ''),
+                      ),
+                    ),
+                  );
+                }).toList(),
+              ),
+            ),
           ),
+
+
           Padding(
             padding: const EdgeInsets.all(4.0),
             child: Card(

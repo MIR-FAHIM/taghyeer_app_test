@@ -1,6 +1,7 @@
 import 'package:expandable/expandable.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:flutter_switch/flutter_switch.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
@@ -23,36 +24,18 @@ class MainDrawerWidget extends StatelessWidget {
         children: [
           DrawerHeader(
               child: Center(
-            child: Stack(
-              children: [
-                Center(
-                  child: SizedBox(
-                    height: Get.size.width * .12,
-                    width: Get.size.width * .3,
-                    child: Image(
-                      image: AssetImage('assets/Logow.png'),
-                      color: AppColors.themeAppColor,
-                    ),
+                child: SizedBox(
+                  height: Get.size.width * .15,
+                  width: Get.size.width * .5,
+                  child:new SvgPicture.asset(
+                    'assets/white.svg',
+                    color:AppColors.primaryColor,
+                    height: 50.0,
+                    width: 150.0,
+                    allowDrawingOutsideViewBox: true,
                   ),
                 ),
-                Positioned(
-                  top: 90,
-                  left: 140,
-                  right: 10,
-                  bottom: 10,
-                  child: Text(
-                    'Merchant'.tr,
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 12,
-                      color: AppColors.primaryColor,
-                    ),
-                    textAlign: TextAlign.start,
-                  ),
-                )
-              ],
-            ),
-          )),
+              )),
           // Obx(() {
           //   return Padding(
           //     padding: const EdgeInsets.symmetric(horizontal: 20.0),
@@ -197,6 +180,9 @@ class MainDrawerWidget extends StatelessWidget {
             icon: 'assets/drawer/7.png',
             text: "Profile".tr,
             onTap: (e) {
+
+              
+
               Get.toNamed(Routes.ACCOUNT_SETTING);
             },
           ),

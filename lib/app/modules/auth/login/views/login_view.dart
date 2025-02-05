@@ -1,6 +1,7 @@
 import 'dart:ui';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:paystation/app/modules/global_widgets/block_button_widget.dart';
@@ -32,9 +33,12 @@ class LoginView extends GetView<LoginController> {
                     Container(
                       height: Get.height*.1,
 
-                      child: Image(
-                        color: AppColors.themeAppColor,
-                        image: AssetImage('assets/Logow.png'),
+                      child: new SvgPicture.asset(
+                        'assets/white.svg',
+                        color:AppColors.primaryColor,
+                        height: 50.0,
+                        width: 150.0,
+                        allowDrawingOutsideViewBox: true,
                       ),
                     ),
                     Container(
@@ -52,10 +56,10 @@ class LoginView extends GetView<LoginController> {
                             ),
                             Center(
                               child: Text(
-                                "Login to PayPlus".tr,
+                                "Login to PayStation Merchant".tr,
                                 style:  TextStyle(
                                   color: AppColors.themeAppColor,
-                                  fontSize: 30,
+                                  fontSize: 18,
                                 ),
                               ),
                             ),

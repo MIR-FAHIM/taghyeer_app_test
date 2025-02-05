@@ -10,7 +10,6 @@ class APIManager extends APIManagerInterface {
       String url, var param, Map<String, String> headerData) async {
     print("Calling API: $url");
     print("Calling parameters: $param");
-    //headerData["remark"] = "Agent";
 
     print("Calling header: $headerData");
 

@@ -103,6 +103,12 @@ class AccountSettingController extends GetxController
     });
   }
 
+  List<DistrictModel> filterList(e) {
+    return districts.value.where((t) {
+      return t.districtName == e;
+    }).toList();
+  }
+
   @override
   getThana() async {
     Ui.customLoaderDialog();
@@ -175,12 +181,14 @@ class AccountSettingController extends GetxController
     compressImageSize = ''.obs;
 
     try {
-      final XFile? pickedFile = await ImagePicker().pickImage(source: imageSource);
+      final XFile? pickedFile =
+          await ImagePicker().pickImage(source: imageSource);
 
       if (pickedFile != null) {
         selectedImagePath.value = pickedFile.path;
         selectedImageSize.value =
-            ((await pickedFile.length()) / 1024 / 1024).toStringAsFixed(2) + " Mb";
+            ((await pickedFile.length()) / 1024 / 1024).toStringAsFixed(2) +
+                " Mb";
 
         // Crop
         final croppedFile = await ImageCropper().cropImage(
@@ -194,7 +202,7 @@ class AccountSettingController extends GetxController
           cropImagePath.value = croppedFile.path;
           cropImageSize.value =
               ((File(cropImagePath.value)).lengthSync() / 1024 / 1024)
-                  .toStringAsFixed(2) +
+                      .toStringAsFixed(2) +
                   " Mb";
 
           // Compress
@@ -215,7 +223,7 @@ class AccountSettingController extends GetxController
             compressImagePath.value = compressedFile.path;
             compressImageSize.value =
                 ((File(compressImagePath.value)).lengthSync() / 1024 / 1024)
-                    .toStringAsFixed(2) +
+                        .toStringAsFixed(2) +
                     " Mb";
 
             // Convert to bytes
@@ -254,6 +262,7 @@ class AccountSettingController extends GetxController
       );
     }
   }
+
   void getImageAndroid13(ImageSource imageSource, String type) async {
     selectedImagePath = ''.obs;
     selectedImageSize = ''.obs;
@@ -267,12 +276,14 @@ class AccountSettingController extends GetxController
     compressImageSize = ''.obs;
 
     try {
-      final XFile? pickedFile = await ImagePicker().pickImage(source: imageSource);
+      final XFile? pickedFile =
+          await ImagePicker().pickImage(source: imageSource);
 
       if (pickedFile != null) {
         selectedImagePath.value = pickedFile.path;
         selectedImageSize.value =
-            ((await pickedFile.length()) / 1024 / 1024).toStringAsFixed(2) + " Mb";
+            ((await pickedFile.length()) / 1024 / 1024).toStringAsFixed(2) +
+                " Mb";
 
         // Crop
         final croppedFile = await ImageCropper().cropImage(
@@ -286,7 +297,7 @@ class AccountSettingController extends GetxController
           cropImagePath.value = croppedFile.path;
           cropImageSize.value =
               ((File(cropImagePath.value)).lengthSync() / 1024 / 1024)
-                  .toStringAsFixed(2) +
+                      .toStringAsFixed(2) +
                   " Mb";
 
           // Compress
@@ -307,7 +318,7 @@ class AccountSettingController extends GetxController
             compressImagePath.value = compressedFile.path;
             compressImageSize.value =
                 ((File(compressImagePath.value)).lengthSync() / 1024 / 1024)
-                    .toStringAsFixed(2) +
+                        .toStringAsFixed(2) +
                     " Mb";
 
             // Convert to bytes
@@ -346,9 +357,6 @@ class AccountSettingController extends GetxController
       );
     }
   }
-
-
-
 
   pickDate() async {
     DateTime? pickedDate = await showDatePicker(
@@ -368,8 +376,6 @@ class AccountSettingController extends GetxController
       userData.value.dob = dateInput.text;
     } else {}
   }
-
-
 
   uploadImageController(image) {
     AccountSettingRepository().uplaodImage(org_image: image).then((value) {

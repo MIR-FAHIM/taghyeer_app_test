@@ -71,8 +71,8 @@ class NIDInputWidget extends GetWidget<SignupController> {
                       onTap: () {
                         controller.pickDate("nid");
                       },
-                      initialValue: controller.userData.value.dob,
-                      // controller: controller.dateInput.value,
+                      //initialValue: controller.userData.value.dob,
+                       controller: controller.dateInput.value,
                       keyboardType: TextInputType.phone,
                       onChanged: (input) {
                         controller.userData.value.dob = input;
@@ -117,13 +117,7 @@ class NIDInputWidget extends GetWidget<SignupController> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                controller.faceMatched.value == true
-                    ? Text(
-                        "NID and Your Image Matched".tr,
-                        style: TextStyle(
-                            color: Colors.green, fontWeight: FontWeight.bold),
-                      )
-                    : Text(
+               Text(
                         "Match your NID Image".tr,
                         style: Get.textTheme.bodyMedium,
                         textAlign: TextAlign.start,
@@ -215,18 +209,18 @@ class NIDInputWidget extends GetWidget<SignupController> {
               ),
               child: Wrap(
                 children: <Widget>[
-                  // ListTile(
-                  //     leading: const Icon(Icons.photo_library),
-                  //     title: Text('Photo Library'.tr),
-                  //     onTap: () {
-                  //       controller.getImageAndroid13(ImageSource.gallery, type);
-                  //       Get.back();
-                  //     }),
+                  ListTile(
+                      leading: const Icon(Icons.photo_library),
+                      title: Text('Photo Library'.tr),
+                      onTap: () {
+                        controller.getImageAndroid13(ImageSource.gallery, type);
+                        Get.back();
+                      }),
                   ListTile(
                     leading: const Icon(Icons.photo_camera),
                     title: Text('Camera'.tr),
                     onTap: () {
-                      controller.nidImageMatch(ImageSource.camera, type);
+                      controller.getImage(ImageSource.camera, type);
                       Get.back();
                     },
                   ),

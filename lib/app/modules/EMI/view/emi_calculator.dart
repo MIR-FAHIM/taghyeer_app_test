@@ -92,29 +92,20 @@ class EMICalculator extends GetView<EMIController> {
                                   height: 8,
                                 ),
                                 Container(
-                                  width: _size.width,
-                                  height: _size.height * .08,
+                                  height: 50,
                                   decoration: Ui.getBoxDecoration(
                                       color: Colors.white, radius: 10),
                                   child: Padding(
-                                    padding: const EdgeInsets.all(16.0),
-                                    child: DropdownSearch(
-                                      // mode: Mode.MENU,
-                                      // dropdownSearchDecoration:
-                                      // Ui.getInputDecorationWithIcon(
-                                      //   hintText: 'Bank Name',
-                                      //   // iconData:
-                                      //   //     CupertinoIcons.location_solid,
-                                      // ),
-                                 //     showSelectedItems: true,
-                                      items: (filter, infiniteScrollProps) =>controller.emiBankList.isNotEmpty
-                                          ? controller.emiBankList!
-                                          .map((item) => item.name!)
-                                          .toList()
-                                          : [],
-                                      onChanged: (input) {
+                                    padding: const EdgeInsets.all(0.0),
+                                    child: DropdownButton<DatumEmiBank>(
+                                      underline: Container(),
+                                      value: controller.emiBankModel.value,
+                                      icon: Icon(Icons
+                                          .arrow_drop_down), // Icon inside the dropdown button
+                                      onChanged: (DatumEmiBank? newValue) {
+                                        controller.emiBankModel.value = newValue!;
                                         controller.selectedBank.value =
-                                            input.toString();
+                                            newValue.name.toString();
 
                                         List<DatumEmiBank> a = controller
                                             .emiBankList.value
@@ -126,9 +117,29 @@ class EMICalculator extends GetView<EMIController> {
                                         controller.bankID.value =
                                             a[0].id!.toString();
 
-                                        controller.getEmiBankTenureCalculatorListController(controller.bankID.value, "104");
+                                        controller
+                                            .getEmiBankTenureCalculatorListController(
+                                            controller.bankID.value, "104");
                                       },
-                                      selectedItem: controller.selectedBank.value,
+                                      items: controller.emiBankList
+                                          .map((DatumEmiBank model) {
+                                        return DropdownMenuItem<DatumEmiBank>(
+                                          value: model,
+                                          child: Container(
+                                            width: Get.width * .77,
+                                            child: ListTile(
+                                              leading: model.logo != null
+                                                  ? Image.network(
+                                                "https://shl.com.bd/public/uploads/bank-logo/${model.logo!}",
+                                                width: 30,
+                                                height: 30,
+                                              )
+                                                  : Container(),
+                                              title: Text(model.name ?? ''),
+                                            ),
+                                          ),
+                                        );
+                                      }).toList(),
                                     ),
                                   ),
                                 ),
@@ -146,96 +157,55 @@ class EMICalculator extends GetView<EMIController> {
                                   height: 10,
                                 ),
                                 Container(
-                                  height: 50,
-                                  decoration: Ui.getBoxDecoration(
-                                      color: Colors.white, radius: 10),
-                                  child: Padding(
-                                    padding: const EdgeInsets.all(16.0),
-                                    child: DropdownSearch(
-                                      // mode: Mode.MENU,
-                                      // showSelectedItems: true,
-                                      // dropdownSearchDecoration:
-                                      // Ui.getInputDecorationWithIcon(
-                                      //   hintText: 'Period',
-                                      //   // iconData:
-                                      //   //     CupertinoIcons.location_solid,
-                                      // ),
-                                      items: (filter, infiniteScrollProps) =>controller.emiBankCalculatorTenureList.isNotEmpty
-                                          ? controller.emiBankCalculatorTenureList!
-                                          .map((item) => item.tenure!)
-                                          .toList()
-                                          : [],
-                                      onChanged: (input) {
-                                        controller.selectedTenure.value =
-                                            input.toString();
+                                    height: controller.loadTenure.value == true ? 100 : 80,
+                                    decoration: Ui.getBoxDecoration(color: Colors.white, radius: 10),
+                                    child: Padding(
+                                      padding: const EdgeInsets.all(16.0),
+                                      child: controller.loadTenure.value == true
+                                          ? SizedBox(child: Ui.customLoader())
+                                          :  Padding(
+                                        padding: const EdgeInsets.all(16.0),
+                                        child: controller.loadTenure.value
+                                            ? Center(child: CircularProgressIndicator())
+                                            : DropdownButton<String>(
+                                          isExpanded: true,
+                                          underline:Container(),
+                                          hint: Text('Select Tenure'),
+                                          value: controller.selectedTenure.value.isNotEmpty
+                                              ? controller.selectedTenure.value
+                                              : null,
+                                          onChanged: (String? input) {
 
-                                        List<DatumTenureCal> a = controller
-                                            .emiBankCalculatorTenureList.value
-                                            .where((element) =>
-                                        element.tenure.toString() ==
-                                            controller.selectedTenure.value)
-                                            .toList();
+                                            controller.selectedTenure.value = input ?? '';
 
-                                        controller.tenureID.value =
-                                            a[0].id!.toString();
+                                            // Find the corresponding tenure from the list
+                                            List<DatumTenureCal> a = controller.emiBankCalculatorTenureList
+                                                .where((element) =>
+                                            element.tenure.toString() == input)
+                                                .toList();
 
-                                        controller.tenureRate.value =
-                                            a[0].rate!.toString();
+                                            if (a.isNotEmpty) {
+                                              controller.tenureID.value = a[0].id!.toString();
+                                              controller.tenureRate.value = a[0].rate!.toString();
+                                            }
 
-
-
-                                      },
-                                      selectedItem: controller.selectedTenure.value,
-                                    ),
-                                  ),
-                                ),
+                                          },
+                                          items: controller.emiBankCalculatorTenureList.isNotEmpty
+                                              ? controller.emiBankCalculatorTenureList
+                                              .map<DropdownMenuItem<String>>((item) {
+                                            return DropdownMenuItem<String>(
+                                              value: item.tenure!.toString(),
+                                              child: Text(item.tenure!.toString()),
+                                            );
+                                          }).toList()
+                                              : [],
+                                        ),
+                                      ),
+                                    )),
                                 SizedBox(
                                   height: 10,
                                 ),
-                                controller.selectedBank.value == "The City" ?
-                                Container(
-                                  child: Column(
-                                    children: [
-                                      Text(
-                                        'Select Card',
-                                        style: TextStyle(
-                                            color: AppColors.primaryColor,
-                                            fontSize: 16,
-                                            fontWeight: FontWeight.bold),
-                                      ),
-                                      SizedBox(
-                                        height: 10,
-                                      ),
 
-                                      // Container(
-                                      //   width: _size.width * .43,
-                                      //   height: _size.height * .08,
-                                      //   decoration: Ui.getBoxDecoration(
-                                      //       color: Colors.white, radius: 10),
-                                      //   child: Padding(
-                                      //     padding: const EdgeInsets.all(16.0),
-                                      //     child: DropdownSearch(
-                                      //       // mode: Mode.MENU,
-                                      //       // dropdownSearchDecoration:
-                                      //       // Ui.getInputDecorationWithIcon(
-                                      //       //   hintText: 'mastercard',
-                                      //       //   // iconData:
-                                      //       //   //     CupertinoIcons.location_solid,
-                                      //       // ),
-                                      //       // showSelectedItems: false,
-                                      //       items: [
-                                      //         CardModel("mastercard", 1),
-                                      //         CardModel("visa card", 2),
-                                      //         CardModel("amex card", 3),
-                                      //         CardModel("nexus pay", 4),
-                                      //       ].map((item) => item!.name).toList(),
-                                      //       onChanged: (input) {},
-                                      //       selectedItem:
-                                      //       controller.selectedCard.value,
-                                      //     ),),),
-                                    ],
-                                  ),
-                                ) : Container(),
 
 
                                 SizedBox(

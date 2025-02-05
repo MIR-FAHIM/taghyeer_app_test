@@ -35,12 +35,10 @@ class OperatorRepository {
 
   Future<List<DatumTenureCal>> getBankTenureCalculatorList(
       id, merchantId) async {
+    print("id $id and merchant id $merchantId");
     APIManager _manager = APIManager();
     final response =
-        await _manager.postAPICall(ApiClient.emiBankCalculatorTenure, {
-      "id": id,
-      "merchant_id": merchantId,
-    });
+        await _manager.get("${ApiClient.emiBankCalculatorTenure}?id=$id",);
     print('tenure data for calculator: ${response}');
     return List.from(
         response["data"].map((item) => DatumTenureCal.fromJson(item)));

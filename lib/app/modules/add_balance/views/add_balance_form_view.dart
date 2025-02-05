@@ -14,11 +14,10 @@ class AddBalanceFormView extends GetView<AddbalanceController> {
     var _name = Get.arguments['name'];
     var _images = Get.arguments['images'];
     var _code = Get.arguments['code'];
-    // var _name = controller.mfsName.value;
-    // var _images = controller.mfsLogo.value;
-
     controller.gateway.value = _code;
     final _size = Get.size;
+
+
     return Scaffold(
         backgroundColor: Colors.grey.shade100,
         appBar: PreferredSize(
@@ -34,14 +33,7 @@ class AddBalanceFormView extends GetView<AddbalanceController> {
               },
               icon: const Icon(Icons.arrow_back_ios),
             ),
-            // actions: [
-            //   IconButton(
-            //       onPressed: () {},
-            //       icon: Icon(
-            //         CupertinoIcons.bell,
-            //         color: Colors.white70,
-            //       )),
-            // ],
+
           ),
         ),
         body: GestureDetector(
@@ -122,11 +114,7 @@ class AddBalanceFormView extends GetView<AddbalanceController> {
                     // validator: (input) => !input!.contains('@') ? "Should be a valid email".tr : null,
                     iconData: CupertinoIcons.device_phone_portrait,
                   ),
-                  // Container(
-                  //   child: CheckBoxWidget(
-                  //     title: 'Save the account'.tr,
-                  //   ),
-                  // ),
+
                   SizedBox(
                     height: 20,
                   ),

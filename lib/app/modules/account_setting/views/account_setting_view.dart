@@ -1,20 +1,13 @@
 import 'dart:convert';
-import 'dart:io';
 import 'dart:ui';
-
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/material.dart';
-
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:paystation/app/modules/global_widgets/drop_down_search_widget.dart';
-import 'package:paystation/app/modules/global_widgets/text_field_widget.dart';
 import 'package:paystation/app/services/auth_service.dart';
 import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';
 import 'package:url_launcher/url_launcher.dart';
-
 import '../controllers/account_setting_controller.dart';
 import 'package:flutter/cupertino.dart';
 

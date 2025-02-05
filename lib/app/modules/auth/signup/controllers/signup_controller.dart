@@ -208,6 +208,7 @@ class SignupController extends GetxController {
       if (type == "nid") {
         dateInput.value.text = formattedDate;
         userData.value.dob = dateInput.value.text;
+
         userData.update((val) {});
         print("my date is ${userData.value.dob}");
         update();
@@ -255,12 +256,14 @@ class SignupController extends GetxController {
             dateOfBirth.value =
                 line.text.replaceAll('Date of Birth:', '').trim();
             userData.value.dob = formatDOB(dateOfBirth.value);
+            dateInput.value.text = formatDOB(dateOfBirth.value);
             // dateInput.value.text = userData.value.dob!;
             print('Date of Birth: ${userData.value.dob}');
           } else {
             // Check for other possible DOB formats
             if (containsMonth(line.text)) {
               userData.value.dob = formatDOB(line.text);
+              dateInput.value.text = formatDOB(line.text);
               print('Date of Birth (General): ${userData.value.dob}');
               //dateInput.value.text = userData.value.dob!;
             }
@@ -597,13 +600,17 @@ class SignupController extends GetxController {
 
   checkUserImageWithPorichoy() {
     faceLoad.value = true;
+
+
+
+
     Ui.customLoaderDialog();
     faceMatched.value = false;
     Map data = {
-      "national_id": "3700916475",
+      "nidNumber": userData.value.nid,
       "team_tx_id": "paystation",
       "english_output": false,
-      "person_dob": "1994-11-29",
+      "dateOfBirth": dateInput.value.text,
       "person_photo": userImage.value,
     };
     AccountSettingRepository().checkUserImagePorichoy(data).then((resp) {

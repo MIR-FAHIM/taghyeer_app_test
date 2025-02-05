@@ -1,9 +1,11 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:paystation/app/models/icon_model.dart';
+import 'package:paystation/app/modules/Auth/signup/controllers/signup_controller.dart';
 import 'package:paystation/app/modules/global_widgets/block_button_widget.dart';
 import 'package:paystation/app/modules/global_widgets/text_field_widget.dart';
 import 'package:paystation/app/routes/app_pages.dart';
@@ -41,34 +43,18 @@ class CheckPhoneNumberView extends GetView<CheckPhoneNumberController> {
                         const SizedBox(
                           height: 70,
                         ),
-                        Stack(
-                          children: [
-                            Center(
-                              child: SizedBox(
-                                height: Get.size.width * .3,
-                                width: Get.size.width * .5,
-                                child: Image(
-                                  image: AssetImage('assets/Logow.png'),
-                                  color: AppColors.themeAppColor,
-                                ),
-                              ),
+                        Center(
+                          child: SizedBox(
+                            height: Get.size.width * .35,
+                            width: Get.size.width * .5,
+                            child:new SvgPicture.asset(
+                              'assets/white.svg',
+                              color:AppColors.primaryColor,
+                              height: 50.0,
+                              width: 150.0,
+                              allowDrawingOutsideViewBox: true,
                             ),
-                            Positioned(
-                              top: 99,
-                              left: 220,
-                              right: 10,
-                              bottom: 0,
-                              child: Text(
-                                'Merchant'.tr,
-                                style: TextStyle(
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 18,
-                                  color: AppColors.primaryColor,
-                                ),
-                                textAlign: TextAlign.start,
-                              ),
-                            )
-                          ],
+                          ),
                         ),
                         SizedBox(
                           height: 50,
@@ -273,6 +259,7 @@ class CheckPhoneNumberView extends GetView<CheckPhoneNumberController> {
                                   width: size.width * .13,
                                   radius: 50,
                                   onPressed: () {
+
                                     if (controller.isValidPhone.isTrue) {
                                       if (controller.isChecked.value &&
                                           controller.isCheckedPayment.value) {

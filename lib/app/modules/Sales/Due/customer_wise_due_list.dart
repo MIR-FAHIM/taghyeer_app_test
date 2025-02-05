@@ -106,7 +106,7 @@ class _CustomerWiseDueListState extends State<CustomerWiseDueList>
                                         padding: const EdgeInsets.all(8.0),
                                         child: Center(
                                           child: Text(
-                                            '10,500'.tr,
+                                            '10,50'.tr,
                                             style: TextStyle(
                                                 color: AppColors.homeTextColor1,
                                                 fontWeight: FontWeight.bold,

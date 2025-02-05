@@ -3,20 +3,14 @@ import 'dart:ui';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_contacts/flutter_contacts.dart';
-//import 'package:flutter_contacts/flutter_contacts.dart';
 import 'package:get/get.dart';
-import 'package:get_storage/get_storage.dart';
 import 'package:paystation/app/models/operator_model.dart';
 import 'package:paystation/app/modules/home/controllers/home_controller.dart';
 import 'package:paystation/app/modules/recharge/widgets/operator_widget.dart';
-
 import 'package:paystation/app/modules/recharge/widgets/recharge_drawer.dart';
-
 import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';
-
 import '../../../../common/custom_data.dart';
 import '../controllers/recharge_controller.dart';
 
@@ -245,7 +239,7 @@ class RechargeView extends GetView<RechargeController> {
                                       child: Card(
                                         elevation: 2,
                                         child: SizedBox(
-                                          height: _size.width * .3,
+                                          height: _size.width * .32,
                                           width: _size.width,
                                           child: Padding(
                                               padding: const EdgeInsets.all(8.0),

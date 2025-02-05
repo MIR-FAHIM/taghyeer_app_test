@@ -11,15 +11,7 @@ class PaymentCollectionBankSelectionView extends GetView<PaymentCollectionContro
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // backgroundColor: Colors.white,
-      // appBar: PreferredSize(
-      //   preferredSize: Size(65, 65),
-      //   child: AppBar(
-      //     backgroundColor: AppColors.themeAppColor,
-      //     centerTitle: true,
-      //     elevation: 0,
-      //   ),
-      // ),
+
       body: Obx(() {
         return SingleChildScrollView(
           scrollDirection: Axis.vertical,

@@ -37,6 +37,7 @@ class EMIController extends GetxController {
   final emiChargeBeererCus = 0.obs;
   final emiChargeBeererMer = 0.obs;
   final loadTenure = false.obs;
+  final loadCreate = false.obs;
   final selectedTenure = ''.obs;
   var firstNumber = '0'.obs;
   var secondNumber = '0'.obs;
@@ -143,12 +144,14 @@ class EMIController extends GetxController {
         .getBankTenureCalculatorList(id, merchantId)
         .then((resp) {
           if(resp != null){
+            print("i am here 0111");
             tenureID.value = "";
             selectedTenure.value ="";
             emiBankCalculatorTenureList.value = resp;
             print(emiBankCalculatorTenureList.value.length);
             loadTenure.value = false;
           }else{
+            print("i am here 02221");
             loadTenure.value = false;
           }
 
@@ -215,6 +218,7 @@ class EMIController extends GetxController {
   }
 
   creatEmiCalculatorController() async {
+    loadCreate.value = true;
     _mfsPaymentTypeRepositoryInterface
         .emiCalculator(
             emiCharge: (double.parse(amountController.value.text) *
@@ -229,6 +233,7 @@ class EMIController extends GetxController {
             amount: amountController.value.text)
         .then((resp) {
       emiCalculatorModel.value = EmiCalculatorModel.fromJson(resp);
+      loadCreate.value = false;
       if (emiCalculatorModel.value.data != null) {
         Get.toNamed(Routes.EMIDETAILS, arguments: [emiCalculatorModel.value]);
         paiChartSelectionDatas.value = [
@@ -248,7 +253,9 @@ class EMIController extends GetxController {
             radius: 16,
           ),
         ];
-      } else {}
+      } else {
+        loadCreate.value = false;
+      }
       //Get.toNamed(Routes.EMIDETAILS);
       print(emiDetails.value);
       // userData.value.businessType = businessTypes[0].id!.toString();

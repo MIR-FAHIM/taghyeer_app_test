@@ -101,7 +101,17 @@ class HomeController extends GetxController implements HomeControllerInterface {
         //     Get.toNamed(Routes.ACCOUNT_SETTING);
         //   }, okay: "Continue");
         // }
-      }
+      } else if (resp['message'] == "Invalid Token.") {
+        Get.find<AuthService>().removeCurrentUser();
+
+        Get.find<AuthService>().setFirstLoggedOrNot(false);
+        Get.find<AuthService>().deleteCacheDir();
+        Get.find<AuthService>().deleteAppDir();
+
+        SharedPreff.to.prefss.remove("logindate");
+        Get.offAllNamed(
+          Routes.SPLASHSCREEN,
+        );}
     });
   }
 
