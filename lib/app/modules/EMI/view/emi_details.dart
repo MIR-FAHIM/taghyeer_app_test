@@ -8,7 +8,8 @@ import 'package:get/get.dart';
 import 'package:paystation/app/models/emi/emi_calculator_model.dart';
 import 'package:paystation/app/modules/EMI/controller/emi_controller.dart';
 import 'package:paystation/app/modules/global_widgets/square_card_widget.dart';
-import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
+import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/custom_data.dart';
 import 'package:paystation/common/ui.dart';
@@ -112,6 +113,7 @@ class EMIDetails extends GetView<EMIController> {
                                           fontWeight: FontWeight.bold,
                                           color: AppColors.primaryColor),
                                     ),
+                                    SizedBox(height:10),
                                     Row(
                                       mainAxisAlignment: MainAxisAlignment.start,
                                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -125,7 +127,7 @@ class EMIDetails extends GetView<EMIController> {
                                           width: 5,
                                         ),
                                         Text(
-                                          'PGW Charge Amount'.tr,
+                                          'Bank',
                                           style: TextStyle(
                                               fontSize: 12,
                                               fontWeight: FontWeight.normal,
@@ -135,7 +137,7 @@ class EMIDetails extends GetView<EMIController> {
                                     ),
                                     Text(
 
-                                        double.parse(data.data!.totalPgCharge!).toStringAsFixed(2),
+                                      controller.selectedBank.value,
 
                                       style: TextStyle(
                                           fontSize: 16,
@@ -180,6 +182,7 @@ class EMIDetails extends GetView<EMIController> {
                                           fontWeight: FontWeight.bold,
                                           color: AppColors.primaryColor),
                                     ),
+                                    SizedBox(height:10),
                                     Row(
                                       mainAxisAlignment: MainAxisAlignment.start,
                                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -192,7 +195,7 @@ class EMIDetails extends GetView<EMIController> {
                                           width: 5,
                                         ),
                                         Text(
-                                          'EMI charge Amount',
+                                          'Interest',
                                           style: TextStyle(
                                               fontSize: 14,
                                               fontWeight: FontWeight.normal,
@@ -201,7 +204,7 @@ class EMIDetails extends GetView<EMIController> {
                                       ],
                                     ),
                                     Text(
-                                      double.parse(data.data!.totalEmiCharge).toStringAsFixed(2),
+                                      double.parse(data.data!.totalChargeAmount).toStringAsFixed(2),
                                       style: TextStyle(
                                           fontSize: 16,
                                           fontWeight: FontWeight.bold,

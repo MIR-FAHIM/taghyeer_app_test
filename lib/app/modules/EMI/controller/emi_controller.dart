@@ -155,8 +155,6 @@ class EMIController extends GetxController {
             loadTenure.value = false;
           }
 
-      // userData.value.businessType = businessTypes[0].id!.toString();
-
 
     });
   }
@@ -545,7 +543,7 @@ class EMIController extends GetxController {
       amount: amount,
       name: cusNameController.value.text,
       mobile: cusMobileController.value.text,
-      remark: "remak",
+      remark: "remark",
       email: cusEmailController.value.text,
       bank_name: bankID.value,
       tenure: tenureID.value,

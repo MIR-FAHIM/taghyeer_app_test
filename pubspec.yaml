@@ -1,7 +1,7 @@
 name: paystation
 ## last build - flutter - 3.10.4
 ## last build sep 10 2024 ------3.19.0
-version: 1.0.34+34
+version: 1.0.37+37
 publish_to: none
 description: PayStation.
 environment:

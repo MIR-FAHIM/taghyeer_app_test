@@ -31,12 +31,14 @@ class ProfileModel {
 
 class DataPro {
   String? customerName;
+  String? outlet_name;
   String? nid;
   String? email;
   String? personalMobile;
   String? nidFront;
   String? nidBack;
   String? tradeFront;
+  String? orgImage;
   String? tradeBack;
   String? tradeLicenseNum;
   int? divisionId;
@@ -57,6 +59,8 @@ class DataPro {
     this.customerName,
     this.nid,
     this.email,
+    this.orgImage,
+    this.outlet_name,
     this.personalMobile,
     this.divisionId,
     this.districtId,
@@ -80,6 +84,8 @@ class DataPro {
 
   factory DataPro.fromJson(Map<String, dynamic> json) => DataPro(
         customerName: json["customer_name"],
+    outlet_name: json["outlet_name"],
+    orgImage: json["org_image"],
         nid: json["nid"] ?? "No Data",
         email: json["email"] ?? "No Data",
         personalMobile: json["personal_mobile"] ?? "No Data",
@@ -105,7 +111,9 @@ class DataPro {
 
   Map<String, dynamic> toJson() => {
         "customer_name": customerName,
+        "outlet_name": outlet_name,
         "nid": nid,
+        "org_image": orgImage,
         "email": email,
         "personal_mobile": personalMobile,
         "division_id": divisionId,

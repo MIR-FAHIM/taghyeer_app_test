@@ -32,13 +32,14 @@ class OperatorRepository {
     return List.from(
         response["data"].map((item) => DatumTenure.fromJson(item)));
   }
-
+  //http://merchant.paystation.com.bd/api/appapi/getTenure&id=3
+  //https://merchant.paystation.com.bd/api/appapi/getTenure?id=1
   Future<List<DatumTenureCal>> getBankTenureCalculatorList(
       id, merchantId) async {
     print("id $id and merchant id $merchantId");
     APIManager _manager = APIManager();
     final response =
-        await _manager.get("${ApiClient.emiBankCalculatorTenure}?id=$id",);
+        await _manager.getWithoutHeader("${ApiClient.emiBankCalculatorTenure}?id=$id",);
     print('tenure data for calculator: ${response}');
     return List.from(
         response["data"].map((item) => DatumTenureCal.fromJson(item)));
@@ -58,7 +59,15 @@ class OperatorRepository {
     print('tenure data: ${response}');
     return EmiBankCalculateModel.fromJson(response);
   }
-
+  // curl --location 'https://merchant.paystation.com.bd/api/appapi/getGatewayChargeAmount' \
+  // --header 'token: FixedTokenForPGWUsingAsCredentialsCanNotBeChanged' \
+  // --form 'gateway_charge_bear="customer"' \
+  // --form 'card_id="1"' \
+  // --form 'merchant_id="104"' \
+  // --form 'emi_charge="1000"' \
+  // --form 'emi_rate="7.5"' \
+  // --form 'amount="10000"' \
+  // --form 'emi_charge_bear="customer"'
   Future emiCalculator(
       {String? bankId,
       String? tenureId,
@@ -127,19 +136,21 @@ class OperatorRepository {
         String?   rate,
         String?   merchant_id,}) async {
     APIManager _manager = APIManager();
-    final response = await _manager.postAPICall(ApiClient.newEmiPayLink, {
-    "amount": amount,
+    final response = await _manager.postAPICallWithoutHeader(ApiClient.newEmiPayLink, {
+   "amount": amount,
     "name": name,
     "mobile": mobile,
     "remark":  remark,
     "email": email,
     "bank_name": bank_name,
-    "tenure": tenure,
+   "tenure": tenure,
     "emi_charge_on": emi_charge_on,
     "charge": charge,
-    "send_method": send_method,
+
     "rate": rate,
-    "merchant_id": "104"
+   "merchant_id": "104",
+     "is_int_card":"1",
+
     });
 
     print('pay link emi data: ${response}');

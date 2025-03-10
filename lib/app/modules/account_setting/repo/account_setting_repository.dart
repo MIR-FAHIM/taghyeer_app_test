@@ -86,6 +86,47 @@ class AccountSettingRepository extends AccountSettingRepositoryInterface {
     print('account data image +++++++++++++: ${response}');
     return response;
   }
+
+  Future uplaodTradeFrontImage({String? org_image}) async {
+    print(
+        "my image and customer acc is customer code is ______ ${Get.find<AuthService>().currentUser.value.customerCode}");
+    String token = Get.find<AuthService>().currentUser.value.token!;
+
+    print(token);
+
+    Map accountData = {
+      "trade_front": org_image!,
+      "acc_no": Get.find<AuthService>().currentUser.value.customerCode,
+    };
+
+    var headers = {'token': token};
+
+    final response = await _apiManagerInterface
+        .postAPICallWithHeader(ApiClient.uploadOrgImage, accountData, {});
+
+    print('account data image +++++++++++++: ${response}');
+    return response;
+  }
+  Future uplaodTradeBackImage({String? org_image}) async {
+    print(
+        "my image and customer acc is customer code is ______ ${Get.find<AuthService>().currentUser.value.customerCode}");
+    String token = Get.find<AuthService>().currentUser.value.token!;
+
+    print(token);
+
+    Map accountData = {
+      "trade_back": org_image!,
+      "acc_no": Get.find<AuthService>().currentUser.value.customerCode,
+    };
+
+    var headers = {'token': token};
+
+    final response = await _apiManagerInterface
+        .postAPICallWithHeader(ApiClient.uploadOrgImage, accountData, {});
+
+    print('account data image +++++++++++++: ${response}');
+    return response;
+  }
   Future checkUserPorichoy(Map data) async {
     var headers = {
       'x-api-key': "a795943d-e4e9-4de8-b595-4947a856b7cc",

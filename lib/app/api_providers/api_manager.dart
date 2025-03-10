@@ -66,6 +66,25 @@ class APIManager extends APIManagerInterface {
     }
     return responseJson;
   }
+  @override
+  Future<dynamic> postAPICallWithoutHeader(String url, Map param) async {
+    print("Calling API: $url");
+    print("Calling parameters: $param");
+
+
+
+    var responseJson;
+    try {
+      final response =
+          await http.post(Uri.parse(url), body: param,);
+      print(response);
+      responseJson = apiresponse(response);
+      print(responseJson);
+    } on SocketException {
+      throw FetchDataException('No Internet connection');
+    }
+    return responseJson;
+  }
 
   @override
   Future<dynamic> multipartPostAPI(String url, Map<String, String> param,
@@ -141,6 +160,22 @@ class APIManager extends APIManagerInterface {
     var responseJson;
     try {
       final response = await http.get(Uri.parse(url), headers: headerData);
+      print(response.body);
+      responseJson = apiresponse(response);
+    } on SocketException {
+      throw FetchDataException('No Internet connection');
+    }
+    return responseJson;
+  }
+  @override
+  Future<dynamic> getWithoutHeader(String url) async {
+    print("Calling API: $url");
+    Map<String, String> headerData = {};
+
+    print("Calling header: $headerData");
+    var responseJson;
+    try {
+      final response = await http.get(Uri.parse(url));
       print(response.body);
       responseJson = apiresponse(response);
     } on SocketException {

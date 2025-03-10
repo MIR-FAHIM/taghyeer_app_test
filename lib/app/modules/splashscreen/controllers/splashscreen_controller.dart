@@ -9,6 +9,7 @@ import 'package:paystation/app/services/auth_service.dart';
 class SplashscreenController extends GetxController {
   //TODO: Implement SplashscreenController
 
+
   final count = 0.obs;
   final LocalAuthentication auth = LocalAuthentication();
   var isAuthenticated = false.obs;
@@ -20,6 +21,7 @@ class SplashscreenController extends GetxController {
     Timer(Duration(seconds: 3), () {
   //  Get.offAllNamed(Routes.CHECK_PHONE_NUMBER);
        Get.toNamed(Routes.LOCALAUTH);
+      // Get.toNamed(Routes.LOGIN);
 
     });
 

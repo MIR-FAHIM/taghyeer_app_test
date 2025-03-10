@@ -51,6 +51,8 @@ class AccountSettingController extends GetxController
   var cropImagePath = ''.obs;
   var cropImageSize = ''.obs;
   final orgImageFile = File('').obs;
+  final tradeImageFrontFile = File('').obs;
+  final tradeImageBackFile = File('').obs;
   // Compress code
   var compressImagePath = ''.obs;
   var compressImageSize = ''.obs;
@@ -235,10 +237,26 @@ class AccountSettingController extends GetxController
               // Assign and encode the image
               userData.value.org_image = base64Encode(bytes);
               userData.update((val) {});
+              uploadImageController(userData.value.org_image);
+            }
+            if (type == 'trade_front') {
+              tradeImageFrontFile.value = File(compressedFile.path);
+
+              // Assign and encode the image
+              userData.value.trade_license = base64Encode(bytes);
+              userData.update((val) {});
+              uploadTradeFrontController(userData.value.trade_license);
             }
 
+            if (type == 'trade_back') {
+              tradeImageBackFile.value = File(compressedFile.path);
+
+              // Assign and encode the image
+              userData.value.trade_license2 = base64Encode(bytes);
+              userData.update((val) {});
+              uploadTradeBackController(userData.value.trade_license2);
+            }
             // Upload the image
-            uploadImageController(userData.value.org_image);
           }
         }
       } else {
@@ -330,10 +348,27 @@ class AccountSettingController extends GetxController
               // Assign and encode the image
               userData.value.org_image = base64Encode(bytes);
               userData.update((val) {});
+              uploadImageController(userData.value.org_image);
+            }
+            if (type == 'trade_front') {
+              tradeImageFrontFile.value = File(compressedFile.path);
+
+              // Assign and encode the image
+              userData.value.trade_license = base64Encode(bytes);
+              userData.update((val) {});
+              uploadTradeFrontController(userData.value.trade_license);
+            }
+
+            if (type == 'trade_back') {
+              tradeImageBackFile.value = File(compressedFile.path);
+
+              // Assign and encode the image
+              userData.value.trade_license2 = base64Encode(bytes);
+              userData.update((val) {});
+              uploadTradeBackController(userData.value.trade_license2);
             }
 
             // Upload the image
-            uploadImageController(userData.value.org_image);
           }
         }
       } else {
@@ -382,7 +417,31 @@ class AccountSettingController extends GetxController
       if (value["result"] == "success") {
         Get.showSnackbar(Ui.SuccessSnackBar(
             message: 'Organization Image Uploaded'.tr, title: 'Success'.tr));
-        Get.toNamed(Routes.LOGIN);
+        getAccountData();
+      }
+    });
+  }
+
+  uploadTradeFrontController(image) {
+    AccountSettingRepository()
+        .uplaodTradeFrontImage(org_image: image)
+        .then((value) {
+      if (value["result"] == "success") {
+        Get.showSnackbar(Ui.SuccessSnackBar(
+            message: 'Trade Image Uploaded'.tr, title: 'Success'.tr));
+        getAccountData();
+      }
+    });
+  }
+
+  uploadTradeBackController(image) {
+    AccountSettingRepository()
+        .uplaodTradeBackImage(org_image: image)
+        .then((value) {
+      if (value["result"] == "success") {
+        Get.showSnackbar(Ui.SuccessSnackBar(
+            message: 'Trade Image Uploaded'.tr, title: 'Success'.tr));
+        getAccountData();
       }
     });
   }
@@ -398,6 +457,7 @@ class AccountSettingController extends GetxController
         kycStatus.value = resp['data']['kyc'];
         ProfileModel model = ProfileModel.fromJson(resp);
         profileDataFromAPi.value = model.data!;
+        print("profile data are ${profileDataFromAPi.value.nid}");
       }
     });
   }

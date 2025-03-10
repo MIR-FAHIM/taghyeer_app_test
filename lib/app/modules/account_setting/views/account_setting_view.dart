@@ -31,1251 +31,579 @@ class AccountSettingView extends GetView<AccountSettingController> {
         ),
       ),
       body: Obx(() {
-        if (controller.divisionLoaded.isTrue) {
-          return SingleChildScrollView(
-            scrollDirection: Axis.vertical,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                const SizedBox(
-                  height: 20,
-                ),
-
-                InkWell(
-                  onTap: () {
-                    showPicker(context, 'org_image');
-                  },
+        return RefreshIndicator(
+            color: AppColors.themeAppColor,
+            onRefresh: () async {
+              controller.getAccountData();
+            },
+            child: SingleChildScrollView(
+                scrollDirection: Axis.vertical,
+                child: SizedBox(
+                  height: Get.height * 2.3,
                   child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      Container(
-                          height: 100,
-                          width: 100,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(100),
-                            border: Border.all(
-                              width: 2,
-                              color: AppColors.themeAppColor,
+                      controller.kycStatus.value != 2
+                          ? Column(
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              children: [
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                      vertical: 15, horizontal: 20),
+                                  child: Text(
+                                    "contact-us-for-verify".tr,
+                                    style: TextStyle(
+                                      color: Colors.red,
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                ),
+                                controller.hotline.value.phone == null
+                                    ? Container()
+                                    : Padding(
+                                        padding: const EdgeInsets.all(16.0),
+                                        child: Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.spaceBetween,
+                                          children: [
+                                            // Phone Section
+                                            _buildContactCard(
+                                              label: controller
+                                                  .hotline.value.phone!,
+                                              icon: 'assets/hotline/call.png',
+                                              onTap: () {
+                                                launch(
+                                                    "tel://${controller.hotline.value.phone!}");
+                                              },
+                                              isPhone: true,
+                                            ),
+
+                                            // Email Section
+                                            _buildContactCard(
+                                              label: controller
+                                                  .hotline.value.email!,
+                                              icon: 'assets/hotline/mail.png',
+                                              onTap: () {
+                                                launch(
+                                                    'mailto:${controller.hotline.value.email!}?subject=&body=');
+                                              },
+                                              isPhone: false,
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                              ],
+                            )
+                          : Container(),
+
+                      Column(
+                        children: [
+                          // Section with smooth background color
+                          Container(
+                            padding: const EdgeInsets.all(15),
+                            decoration: BoxDecoration(
+                              color: Colors.white, // Smooth background color
+                              borderRadius: BorderRadius.circular(10),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: Colors.black.withOpacity(0.1),
+                                  blurRadius: 5,
+                                  offset: const Offset(0, 5),
+                                ),
+                              ],
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                // Store Name
+
+                                _buildInfo(
+                                  label: "Store Name",
+                                  icon: Icon(Icons.store,
+                                      color: AppColors.primaryColor),
+                                  data: controller.profileDataFromAPi.value
+                                          .outlet_name ??
+                                      'NO DATA',
+                                ),
+
+                                _buildInfo(
+                                  label: "Merchant Name",
+                                  icon: Icon(Icons.perm_identity,
+                                      color: AppColors.primaryColor),
+                                  data: controller.profileDataFromAPi.value
+                                          .customerName ??
+                                      'NO DATA',
+                                ),
+
+                                _buildInfo(
+                                  label: "Email",
+                                  icon: Icon(Icons.email,
+                                      color: AppColors.primaryColor),
+                                  data: controller
+                                          .profileDataFromAPi.value.email ??
+                                      'NO DATA',
+                                ),
+
+                                _buildInfo(
+                                  label: "NID",
+                                  icon: Icon(Icons.credit_card,
+                                      color: AppColors.primaryColor),
+                                  data:
+                                      controller.profileDataFromAPi.value.nid ??
+                                          'NO DATA',
+                                ),
+
+                                _buildInfo(
+                                  label: "Trade",
+                                  icon: Icon(Icons.business,
+                                      color: AppColors.primaryColor),
+                                  data: controller.profileDataFromAPi.value
+                                          .tradeLicenseNum ??
+                                      'NO DATA',
+                                ),
+                                _buildInfo(
+                                  label: "Trade Expiry",
+                                  icon: Icon(Icons.date_range,
+                                      color: AppColors.primaryColor),
+                                  data: controller.profileDataFromAPi.value
+                                          .tradeExpireDate ??
+                                      'NO DATA',
+                                ),
+                              ],
                             ),
                           ),
-                          child: Get.find<AuthService>()
-                                  .currentUser
-                                  .value
-                                  .orgImage!
-                                  .isNotEmpty
-                              ? CachedNetworkImage(
-                                  imageUrl: Get.find<AuthService>()
-                                      .currentUser
-                                      .value
-                                      .orgImage!,
-                                  imageBuilder: (context, imageProvider) =>
-                                      Container(
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(100),
-                                      image: DecorationImage(
-                                        image: imageProvider,
-                                        fit: BoxFit.fill,
+                        ],
+                      ),
+                      //   trade
+                      Container(
+                        padding: const EdgeInsets.only(
+                            top: 10, bottom: 14, left: 20, right: 20),
+                        margin: const EdgeInsets.only(
+                            left: 15, right: 15, top: 10, bottom: 10),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(10),
+                          boxShadow: [
+                            BoxShadow(
+                                color: AppColors.themeAppColor.withOpacity(0.2),
+                                blurRadius: 2,
+                                offset: const Offset(0, 2)),
+                          ],
+                          //   border: Border.all(color: Get.theme.focusColor.withOpacity(0.05))
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            Text(
+                              "add-trade-image-front".tr,
+                              style: TextStyle(
+                                fontSize: 14,
+                              ),
+                            ),
+                            const SizedBox(
+                              height: 10,
+                            ),
+                            controller.profileDataFromAPi.value.tradeFront ==
+                                    null
+                                ? controller.userData.value.trade_license !=
+                                        null
+                                    ? ClipRRect(
+                                        borderRadius: BorderRadius.circular(10),
+                                        child: Image.memory(
+                                          base64Decode(
+                                            controller
+                                                .userData.value.trade_license!,
+                                          ),
+                                          height: Get.size.width * .3,
+                                          width: Get.size.width,
+                                          fit: BoxFit.cover,
+                                        ),
+                                      )
+                                    : Stack(
+                                        children: [
+                                          InkWell(
+                                            onTap: () {
+                                              showPopup(context, 'trade_front');
+                                            },
+                                            child: Image.asset(
+                                              'assets/images/nid.png',
+                                              height: Get.size.width * .35,
+                                              width: Get.size.width,
+                                              color: Colors.grey,
+                                            ),
+                                          ),
+                                          Positioned(
+                                              bottom: 10,
+                                              right: 80,
+                                              child: Container(
+                                                decoration: BoxDecoration(
+                                                    color:
+                                                        AppColors.themeAppColor,
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            50)),
+                                                child: const Padding(
+                                                  padding: EdgeInsets.all(8.0),
+                                                  child: Icon(
+                                                    Icons.camera_alt,
+                                                    color: Colors.white,
+                                                  ),
+                                                ),
+                                              ))
+                                        ],
+                                      )
+                                : InkWell(
+                                    onTap: () {
+                                      showPopup(context, 'trade_front');
+                                    },
+                                    child: CachedNetworkImage(
+                                      imageUrl:
+                                          "https://shl.com.bd/uploads/tradeimages/${controller.profileDataFromAPi.value.tradeFront}",
+                                      imageBuilder: (context, imageProvider) =>
+                                          Container(
+                                        height: Get.height * .3,
+                                        decoration: BoxDecoration(
+                                          borderRadius:
+                                              BorderRadius.circular(10),
+                                          image: DecorationImage(
+                                            image: imageProvider,
+                                            fit: BoxFit.fill,
+                                          ),
+                                        ),
+                                      ),
+                                      placeholder: (context, url) =>
+                                          const Padding(
+                                        padding: EdgeInsets.all(5.0),
+                                        child: Image(
+                                          image: AssetImage(
+                                              'assets/icons/user.png'),
+                                        ),
+                                      ),
+                                      errorWidget: (context, url, error) =>
+                                          const Padding(
+                                        padding: EdgeInsets.all(5.0),
+                                        child: Image(
+                                          image: AssetImage(
+                                              'assets/icons/user.png'),
+                                        ),
                                       ),
                                     ),
-                                  ),
-                                  placeholder: (context, url) => const Padding(
-                                    padding: EdgeInsets.all(5.0),
-                                    child: Image(
-                                      image:
-                                          AssetImage('assets/icons/user.png'),
-                                    ),
-                                  ),
-                                  errorWidget: (context, url, error) =>
-                                      const Padding(
-                                    padding: EdgeInsets.all(5.0),
-                                    child: Image(
-                                      image:
-                                          AssetImage('assets/icons/user.png'),
-                                    ),
-                                  ),
-                                )
-                              : Padding(
-                                  padding: const EdgeInsets.all(2.0),
-                                  child: ClipRRect(
-                                      borderRadius: BorderRadius.circular(30),
-                                      child: Center(
-                                          child: Text(
-                                        "Add Logo",
-                                        style: TextStyle(
-                                            fontWeight: FontWeight.bold),
-                                      ))),
-                                )),
-                      Get.find<AuthService>()
-                              .currentUser
-                              .value
-                              .orgImage!
-                              .isNotEmpty
-                          ? Text(
-                              "Change Logo",
-                              style: TextStyle(fontWeight: FontWeight.bold),
-                            )
-                          : Container()
-                    ],
-                  ),
-                ),
-                const SizedBox(
-                  height: 40,
-                ),
-                controller.kycStatus.value != 2
-                    ? Column(
-                        mainAxisAlignment: MainAxisAlignment.spaceAround,
-                        children: [
-                          Padding(
-                            padding: const EdgeInsets.all(8.0),
-                            child: Text(
-                                "Your Account is not verified yet, For more informations please contact with",
-                                style: TextStyle(color: Colors.red)),
-                          ),
-                          controller.hotline.value.phone == null
-                              ? Container()
-                              : Card(
-                                  color: Colors.white.withOpacity(.4),
-                                  child: Padding(
-                                    padding: const EdgeInsets.all(8.0),
-                                    child: Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceAround,
-                                      children: [
-                                        Container(
-                                          padding: EdgeInsets.only(
-                                              top: 10,
-                                              bottom: 8,
-                                              left: 8,
-                                              right: 8),
-                                          decoration: BoxDecoration(
-                                            color: Colors.white,
-                                            borderRadius:
-                                                BorderRadius.circular(10),
-                                            boxShadow: [
-                                              BoxShadow(
-                                                  color: AppColors.themeAppColor
-                                                      .withOpacity(0.2),
-                                                  blurRadius: 2,
-                                                  offset: Offset(0, 2)),
-                                            ],
-                                            //   border: Border.all(color: Get.theme.focusColor.withOpacity(0.05))
-                                          ),
-                                          child: Column(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.center,
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.center,
-                                            children: [
-                                              Container(
-                                                width: Get.size.width * .3,
-                                                child: Text(
-                                                    controller
-                                                        .hotline.value.phone!,
-                                                    style: TextStyle(
-                                                        fontSize: 14,
-                                                        fontWeight:
-                                                            FontWeight.bold)),
-                                              ),
-                                              GestureDetector(
-                                                onTap: () {
-                                                  launch(
-                                                      "tel://${controller.hotline.value.phone!}");
-                                                },
-                                                child: Container(
-                                                  decoration: BoxDecoration(
-                                                    color: Colors.grey.shade100,
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                            50),
-                                                  ),
-                                                  child: Padding(
-                                                    padding:
-                                                        const EdgeInsets.all(
-                                                            8.0),
-                                                    child: Image(
-                                                      image: AssetImage(
-                                                          'assets/hotline/call.png'),
-                                                      height: 20,
-                                                      width: 20,
-                                                    ),
-                                                  ),
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                        Container(
-                                          padding: EdgeInsets.only(
-                                              top: 10,
-                                              bottom: 8,
-                                              left: 8,
-                                              right: 8),
-                                          decoration: BoxDecoration(
-                                            color: Colors.white,
-                                            borderRadius:
-                                                BorderRadius.circular(10),
-                                            boxShadow: [
-                                              BoxShadow(
-                                                  color: AppColors.themeAppColor
-                                                      .withOpacity(0.2),
-                                                  blurRadius: 2,
-                                                  offset: Offset(0, 2)),
-                                            ],
-                                            //   border: Border.all(color: Get.theme.focusColor.withOpacity(0.05))
-                                          ),
-                                          child: Column(
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.spaceBetween,
-                                            children: [
-                                              Container(
-                                                width: Get.size.width * .5,
-                                                child: Text(
-                                                    controller
-                                                        .hotline.value.email!,
-                                                    style: TextStyle(
-                                                        fontSize: 14,
-                                                        fontWeight:
-                                                            FontWeight.bold)),
-                                              ),
-                                              GestureDetector(
-                                                onTap: () {
-                                                  launch(
-                                                      'mailto:${controller.hotline.value.email!}?subject=&body=');
-                                                },
-                                                child: Container(
-                                                  decoration: BoxDecoration(
-                                                    color: Colors.grey.shade100,
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                            30),
-                                                  ),
-                                                  child: Padding(
-                                                    padding:
-                                                        const EdgeInsets.all(
-                                                            8.0),
-                                                    child: Image(
-                                                      image: AssetImage(
-                                                          'assets/hotline/mail.png'),
-                                                      height: 20,
-                                                      width: 20,
-                                                    ),
-                                                  ),
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                )
-                        ],
-                      )
-                    : Container(),
-                Container(
-                  padding: const EdgeInsets.only(left: 10, right: 20),
-                  margin: const EdgeInsets.only(
-                      left: 15, right: 15, top: 15, bottom: 10),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(10),
-                    boxShadow: [
-                      BoxShadow(
-                          color: AppColors.themeAppColor.withOpacity(0.2),
-                          blurRadius: 2,
-                          offset: const Offset(0, 2)),
-                    ],
-                  ),
-                  child: TextFormField(
-                    //controller: controller.descController,
-                    keyboardType: TextInputType.text,
-                    style: Get.textTheme.bodyMedium,
-
-                    initialValue:
-                        Get.find<AuthService>().currentUser.value.outletName ??
-                            '',
-                    readOnly: true,
-                    obscureText: false,
-                    textAlign: TextAlign.start,
-                    cursorColor: AppColors.themeAppColor,
-                    onChanged: (input) {
-                      controller.name.value = input;
-                    },
-
-                    decoration: InputDecoration(
-                      hintText: "Store Name".tr,
-                      prefixIcon: Container(
-                        height: 20,
-                        width: 20,
-                        decoration: BoxDecoration(
-                          color: Colors.grey.withOpacity(0.3),
-                          borderRadius: BorderRadius.circular(25),
+                                  )
+                          ],
                         ),
-                        child: Center(
-                          child: Image.asset(
-                            'assets/icons/store.png',
-                            height: 25,
-                            width: 25,
-                            color: AppColors.themeAppColor,
-                          ),
-                        ),
-                      ).marginAll(5),
-                      contentPadding: const EdgeInsets.all(0),
-                      focusColor: AppColors.themeAppColor,
-                      border:
-                          const OutlineInputBorder(borderSide: BorderSide.none),
-                      focusedBorder:
-                          const OutlineInputBorder(borderSide: BorderSide.none),
-                      enabledBorder:
-                          const OutlineInputBorder(borderSide: BorderSide.none),
-                    ),
-                  ),
-                ),
-                Container(
-                  padding: const EdgeInsets.only(left: 10, right: 20),
-                  margin: const EdgeInsets.only(
-                      left: 15, right: 15, top: 15, bottom: 10),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(10),
-                    boxShadow: [
-                      BoxShadow(
-                          color: AppColors.themeAppColor.withOpacity(0.2),
-                          blurRadius: 2,
-                          offset: const Offset(0, 2)),
-                    ],
-                  ),
-                  child: TextFormField(
-                    //controller: controller.descController,
-                    keyboardType: TextInputType.text,
-                    style: Get.textTheme.bodyMedium,
-
-                    initialValue: Get.find<AuthService>()
-                            .currentUser
-                            .value
-                            .customerName ??
-                        '',
-                    readOnly: true,
-                    obscureText: false,
-                    textAlign: TextAlign.start,
-                    cursorColor: AppColors.themeAppColor,
-                    onChanged: (input) {
-                      controller.name.value = input;
-                    },
-                    decoration: InputDecoration(
-                      hintText: "Merchant Name".tr,
-                      prefixIcon: Container(
-                        height: 20,
-                        width: 20,
-                        decoration: BoxDecoration(
-                          color: Colors.grey.withOpacity(0.3),
-                          borderRadius: BorderRadius.circular(25),
-                        ),
-                        child: Center(
-                          child: Image.asset(
-                            'assets/images/user.png',
-                            height: 25,
-                            width: 25,
-                            color: AppColors.themeAppColor,
-                          ),
-                        ),
-                      ).marginAll(5),
-                      contentPadding: const EdgeInsets.all(0),
-                      focusColor: AppColors.themeAppColor,
-                      border:
-                          const OutlineInputBorder(borderSide: BorderSide.none),
-                      focusedBorder:
-                          const OutlineInputBorder(borderSide: BorderSide.none),
-                      enabledBorder:
-                          const OutlineInputBorder(borderSide: BorderSide.none),
-                    ),
-                  ),
-                ),
-                Container(
-                  padding: const EdgeInsets.only(left: 10, right: 20),
-                  margin: const EdgeInsets.only(
-                      left: 15, right: 15, top: 10, bottom: 10),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(10),
-                    boxShadow: [
-                      BoxShadow(
-                          color: AppColors.themeAppColor.withOpacity(0.2),
-                          blurRadius: 2,
-                          offset: const Offset(0, 2)),
-                    ],
-                  ),
-                  child: TextFormField(
-                    initialValue:
-                        "ID: ${Get.find<AuthService>().currentUser.value.id.toString()}" ??
-                            '',
-                    //controller: controller.descController,
-                    keyboardType: TextInputType.text,
-                    style: Get.textTheme.bodyMedium,
-                    readOnly: true,
-                    obscureText: false,
-                    textAlign: TextAlign.start,
-                    cursorColor: AppColors.themeAppColor,
-                    onChanged: (input) {
-                      controller.id.value = input;
-                    },
-                    decoration: InputDecoration(
-                      hintText: "Merchant ID".tr,
-                      prefixIcon: Container(
-                        height: 20,
-                        width: 20,
-                        decoration: BoxDecoration(
-                          color: Colors.grey.withOpacity(0.3),
-                          borderRadius: BorderRadius.circular(25),
-                        ),
-                        child: Center(
-                          child: Image.asset(
-                            'assets/images/nid.png',
-                            height: 25,
-                            width: 25,
-                            color: AppColors.themeAppColor,
-                          ),
-                        ),
-                      ).marginAll(5),
-                      contentPadding: const EdgeInsets.all(0),
-                      focusColor: AppColors.themeAppColor,
-                      border:
-                          const OutlineInputBorder(borderSide: BorderSide.none),
-                      focusedBorder:
-                          const OutlineInputBorder(borderSide: BorderSide.none),
-                      enabledBorder:
-                          const OutlineInputBorder(borderSide: BorderSide.none),
-                    ),
-                  ),
-                ),
-                Container(
-                  padding: const EdgeInsets.only(left: 10, right: 20),
-                  margin: const EdgeInsets.only(
-                      left: 15, right: 15, top: 10, bottom: 10),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(10),
-                    boxShadow: [
-                      BoxShadow(
-                          color: AppColors.themeAppColor.withOpacity(0.2),
-                          blurRadius: 2,
-                          offset: const Offset(0, 2)),
-                    ],
-                  ),
-                  child: TextFormField(
-                    initialValue: 'NO DATA',
-                    //controller: controller.descController,
-                    keyboardType: TextInputType.text,
-                    readOnly: true,
-                    style: Get.textTheme.bodyMedium,
-                    obscureText: false,
-                    textAlign: TextAlign.start,
-                    cursorColor: AppColors.themeAppColor,
-                    onChanged: (input) {
-                      controller.email.value = input;
-                    },
-                    decoration: InputDecoration(
-                      hintText: "Merchant Email".tr,
-                      prefixIcon: Container(
-                        height: 20,
-                        width: 20,
-                        decoration: BoxDecoration(
-                          color: Colors.grey.withOpacity(0.3),
-                          borderRadius: BorderRadius.circular(25),
-                        ),
-                        child: Center(
-                          child: Image.asset(
-                            'assets/icons/email.png',
-                            height: 25,
-                            width: 25,
-                            color: AppColors.themeAppColor,
-                          ),
-                        ),
-                      ).marginAll(5),
-                      contentPadding: const EdgeInsets.all(0),
-                      focusColor: AppColors.themeAppColor,
-                      border:
-                          const OutlineInputBorder(borderSide: BorderSide.none),
-                      focusedBorder:
-                          const OutlineInputBorder(borderSide: BorderSide.none),
-                      enabledBorder:
-                          const OutlineInputBorder(borderSide: BorderSide.none),
-                    ),
-                  ),
-                ),
-                Container(
-                  padding: const EdgeInsets.only(left: 10, right: 20),
-                  margin: const EdgeInsets.only(
-                      left: 15, right: 15, top: 10, bottom: 10),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(10),
-                    boxShadow: [
-                      BoxShadow(
-                          color: AppColors.themeAppColor.withOpacity(0.2),
-                          blurRadius: 2,
-                          offset: const Offset(0, 2)),
-                    ],
-                  ),
-                  child: TextFormField(
-                    //controller: controller.descController,
-                    keyboardType: TextInputType.text,
-                    initialValue:
-                        "NID: ${controller.profileDataFromAPi.value.nid}" ?? '',
-                    style: Get.textTheme.bodyMedium,
-                    obscureText: false,
-                    readOnly: true,
-                    textAlign: TextAlign.start,
-                    cursorColor: AppColors.themeAppColor,
-                    onChanged: (input) {
-                      controller.profileDataFromAPi.value.nid = input;
-                    },
-                    decoration: InputDecoration(
-                      hintText: "Merchant NID Number".tr,
-                      prefixIcon: Container(
-                        height: 20,
-                        width: 20,
-                        decoration: BoxDecoration(
-                          color: Colors.grey.withOpacity(0.3),
-                          borderRadius: BorderRadius.circular(25),
-                        ),
-                        child: Center(
-                          child: Image.asset(
-                            'assets/images/nid.png',
-                            height: 20,
-                            width: 20,
-                            color: AppColors.themeAppColor,
-                          ),
-                        ),
-                      ).marginAll(5),
-                      contentPadding: const EdgeInsets.all(0),
-                      focusColor: AppColors.themeAppColor,
-                      border:
-                          const OutlineInputBorder(borderSide: BorderSide.none),
-                      focusedBorder:
-                          const OutlineInputBorder(borderSide: BorderSide.none),
-                      enabledBorder:
-                          const OutlineInputBorder(borderSide: BorderSide.none),
-                    ),
-                  ),
-                ),
-                Container(
-                  padding: const EdgeInsets.only(left: 10, right: 20),
-                  margin: const EdgeInsets.only(
-                      left: 15, right: 15, top: 10, bottom: 10),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(10),
-                    boxShadow: [
-                      BoxShadow(
-                          color: AppColors.themeAppColor.withOpacity(0.2),
-                          blurRadius: 2,
-                          offset: const Offset(0, 2)),
-                    ],
-                  ),
-                  child: TextFormField(
-                    //controller: controller.descController,
-                    keyboardType: TextInputType.text,
-                    initialValue:
-                        "Trade: ${controller.profileDataFromAPi.value.tradeLicenseNum}" ??
-                            'No Data',
-                    style: Get.textTheme.bodyMedium,
-                    obscureText: false,
-                    readOnly: true,
-                    textAlign: TextAlign.start,
-                    cursorColor: AppColors.themeAppColor,
-                    onChanged: (input) {
-                      controller.profileDataFromAPi.value.tradeLicenseNum =
-                          input;
-                    },
-                    decoration: InputDecoration(
-                      hintText: "Merchant TRADE Number".tr,
-                      prefixIcon: Container(
-                        height: 20,
-                        width: 20,
-                        decoration: BoxDecoration(
-                          color: Colors.grey.withOpacity(0.3),
-                          borderRadius: BorderRadius.circular(25),
-                        ),
-                        child: Center(
-                          child: Image.asset(
-                            'assets/images/nid.png',
-                            height: 20,
-                            width: 20,
-                            color: AppColors.themeAppColor,
-                          ),
-                        ),
-                      ).marginAll(5),
-                      contentPadding: const EdgeInsets.all(0),
-                      focusColor: AppColors.themeAppColor,
-                      border:
-                          const OutlineInputBorder(borderSide: BorderSide.none),
-                      focusedBorder:
-                          const OutlineInputBorder(borderSide: BorderSide.none),
-                      enabledBorder:
-                          const OutlineInputBorder(borderSide: BorderSide.none),
-                    ),
-                  ),
-                ),
-                Container(
-                  padding: const EdgeInsets.only(left: 10, right: 20),
-                  margin: const EdgeInsets.only(
-                      left: 15, right: 15, top: 10, bottom: 10),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(10),
-                    boxShadow: [
-                      BoxShadow(
-                          color: AppColors.themeAppColor.withOpacity(0.2),
-                          blurRadius: 2,
-                          offset: const Offset(0, 2)),
-                    ],
-                  ),
-                  child: TextFormField(
-                    //controller: controller.descController,
-                    keyboardType: TextInputType.text,
-                    initialValue:
-                        "Trade Expire: ${controller.profileDataFromAPi.value.tradeExpireDate}" ??
-                            'No Data',
-                    style: Get.textTheme.bodyMedium,
-                    obscureText: false,
-                    readOnly: true,
-                    textAlign: TextAlign.start,
-                    cursorColor: AppColors.themeAppColor,
-                    onChanged: (input) {
-                      controller.profileDataFromAPi.value.tradeLicenseNum =
-                          input;
-                    },
-                    decoration: InputDecoration(
-                      hintText: "Merchant TRADE Number".tr,
-                      prefixIcon: Container(
-                        height: 20,
-                        width: 20,
-                        decoration: BoxDecoration(
-                          color: Colors.grey.withOpacity(0.3),
-                          borderRadius: BorderRadius.circular(25),
-                        ),
-                        child: Center(
-                          child: Image.asset(
-                            'assets/images/nid.png',
-                            height: 20,
-                            width: 20,
-                            color: AppColors.themeAppColor,
-                          ),
-                        ),
-                      ).marginAll(5),
-                      contentPadding: const EdgeInsets.all(0),
-                      focusColor: AppColors.themeAppColor,
-                      border:
-                          const OutlineInputBorder(borderSide: BorderSide.none),
-                      focusedBorder:
-                          const OutlineInputBorder(borderSide: BorderSide.none),
-                      enabledBorder:
-                          const OutlineInputBorder(borderSide: BorderSide.none),
-                    ),
-                  ),
-                ),
-                //   trade
-                Column(
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.only(
-                          top: 10, bottom: 14, left: 20, right: 20),
-                      margin: const EdgeInsets.only(
-                          left: 15, right: 15, top: 10, bottom: 10),
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(10),
-                        boxShadow: [
-                          BoxShadow(
-                              color: AppColors.themeAppColor.withOpacity(0.2),
-                              blurRadius: 2,
-                              offset: const Offset(0, 2)),
-                        ],
-                        //   border: Border.all(color: Get.theme.focusColor.withOpacity(0.05))
                       ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text(
-                                "First Page of Trade License".tr,
-                                style: TextStyle(
-                                  fontSize: 14,
+                      Container(
+                        padding: const EdgeInsets.only(
+                            top: 10, bottom: 14, left: 20, right: 20),
+                        margin: const EdgeInsets.only(
+                            left: 15, right: 15, top: 10, bottom: 10),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(10),
+                          boxShadow: [
+                            BoxShadow(
+                                color: AppColors.themeAppColor.withOpacity(0.2),
+                                blurRadius: 2,
+                                offset: const Offset(0, 2)),
+                          ],
+                          //   border: Border.all(color: Get.theme.focusColor.withOpacity(0.05))
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            Row(
+                              children: [
+                                Text(
+                                  "second-page-of-trd".tr,
+                                  style: Get.textTheme.bodyMedium,
+                                  textAlign: TextAlign.start,
+                                ),
+                                Checkbox(
+                                    value: controller.secondTrade.value,
+                                    onChanged: (e) {
+                                      controller.secondTrade.value = e!;
+                                    })
+                              ],
+                            ),
+                            const SizedBox(
+                              height: 10,
+                            ),
+                            if (controller.secondTrade.value == true)
+                              Container(
+                                padding: const EdgeInsets.only(
+                                    top: 10, bottom: 14, left: 20, right: 20),
+                                margin: const EdgeInsets.only(
+                                    left: 15, right: 15, top: 10, bottom: 10),
+                                decoration: BoxDecoration(
+                                  color: Colors.white,
+                                  borderRadius: BorderRadius.circular(10),
+                                  boxShadow: [
+                                    BoxShadow(
+                                        color: AppColors.themeAppColor
+                                            .withOpacity(0.2),
+                                        blurRadius: 2,
+                                        offset: const Offset(0, 2)),
+                                  ],
+                                  //   border: Border.all(color: Get.theme.focusColor.withOpacity(0.05))
+                                ),
+                                child: Column(
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
+                                  children: [
+                                    const SizedBox(
+                                      height: 10,
+                                    ),
+                                    controller.profileDataFromAPi.value
+                                                .tradeBack ==
+                                            null
+                                        ? controller.userData.value
+                                                    .trade_license2 !=
+                                                null
+                                            ? ClipRRect(
+                                                borderRadius:
+                                                    BorderRadius.circular(10),
+                                                child: Image.memory(
+                                                  base64Decode(
+                                                    controller.userData.value
+                                                        .trade_license2!,
+                                                  ),
+                                                  height: Get.size.width * .3,
+                                                  width: Get.size.width,
+                                                  fit: BoxFit.cover,
+                                                ),
+                                              )
+                                            : Stack(
+                                                children: [
+                                                  InkWell(
+                                                    onTap: () {
+                                                      showPopup(context,
+                                                          'trade_back');
+                                                    },
+                                                    child: Image.asset(
+                                                      'assets/images/nid.png',
+                                                      height:
+                                                          Get.size.width * .35,
+                                                      width: Get.size.width,
+                                                      color: Colors.grey,
+                                                    ),
+                                                  ),
+                                                  Positioned(
+                                                      bottom: 10,
+                                                      right: 80,
+                                                      child: Container(
+                                                        decoration: BoxDecoration(
+                                                            color: AppColors
+                                                                .themeAppColor,
+                                                            borderRadius:
+                                                                BorderRadius
+                                                                    .circular(
+                                                                        50)),
+                                                        child: const Padding(
+                                                          padding:
+                                                              EdgeInsets.all(
+                                                                  8.0),
+                                                          child: Icon(
+                                                            Icons.camera_alt,
+                                                            color: Colors.white,
+                                                          ),
+                                                        ),
+                                                      ))
+                                                ],
+                                              )
+                                        : CachedNetworkImage(
+                                            imageUrl:
+                                                "https://shl.com.bd/uploads/tradeimages/${controller.profileDataFromAPi.value.tradeBack}",
+                                            imageBuilder:
+                                                (context, imageProvider) =>
+                                                    Container(
+                                              height: Get.height * .3,
+                                              decoration: BoxDecoration(
+                                                borderRadius:
+                                                    BorderRadius.circular(10),
+                                                image: DecorationImage(
+                                                  image: imageProvider,
+                                                  fit: BoxFit.fill,
+                                                ),
+                                              ),
+                                            ),
+                                            placeholder: (context, url) =>
+                                                const Padding(
+                                              padding: EdgeInsets.all(5.0),
+                                              child: Image(
+                                                image: AssetImage(
+                                                    'assets/icons/user.png'),
+                                              ),
+                                            ),
+                                            errorWidget:
+                                                (context, url, error) =>
+                                                    const Padding(
+                                              padding: EdgeInsets.all(5.0),
+                                              child: Image(
+                                                image: AssetImage(
+                                                    'assets/icons/user.png'),
+                                              ),
+                                            ),
+                                          )
+                                  ],
                                 ),
                               ),
-                              GestureDetector(
-                                onTap: () {
-                                  showPopup(context, 'trade');
-                                },
-                                child: Container(
-                                    decoration: BoxDecoration(
-                                      color: AppColors.primaryColor,
-                                      borderRadius: BorderRadius.circular(10),
+                          ],
+                        ),
+                      ),
+
+                      Container(
+                        padding: const EdgeInsets.only(
+                            top: 10, bottom: 14, left: 20, right: 20),
+                        margin: const EdgeInsets.only(
+                            left: 15, right: 15, top: 10, bottom: 10),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(10),
+                          boxShadow: [
+                            BoxShadow(
+                                color: AppColors.themeAppColor.withOpacity(0.2),
+                                blurRadius: 2,
+                                offset: const Offset(0, 2)),
+                          ],
+                          //   border: Border.all(color: Get.theme.focusColor.withOpacity(0.05))
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            Text(
+                              "add-shop-image".tr,
+                              style: Get.textTheme.bodyMedium,
+                              textAlign: TextAlign.start,
+                            ),
+                            const SizedBox(
+                              height: 10,
+                            ),
+                            GestureDetector(
+                              onTap: () {
+                                //controller.getImage(ImageSource.camera, 'nid_back');
+
+                                showPicker(context, 'org_image');
+                              },
+                              child: controller
+                                          .profileDataFromAPi.value.orgImage ==
+                                      null
+                                  ? controller.userData.value.org_image != null
+                                      ? ClipRRect(
+                                          borderRadius:
+                                              BorderRadius.circular(10),
+                                          child: Image.memory(
+                                            base64Decode(
+                                              controller
+                                                  .userData.value.org_image!,
+                                            ),
+                                            height: Get.size.width * .3,
+                                            width: Get.size.width,
+                                            fit: BoxFit.cover,
+                                          ),
+                                        )
+                                      : Stack(
+                                          children: [
+                                            Image.asset(
+                                              'assets/images/nid.png',
+                                              height: Get.size.width * .35,
+                                              width: Get.size.width,
+                                              color: Colors.grey,
+                                            ),
+                                            Positioned(
+                                                bottom: 10,
+                                                right: 80,
+                                                child: Container(
+                                                  decoration: BoxDecoration(
+                                                      color: AppColors
+                                                          .themeAppColor,
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                              50)),
+                                                  child: const Padding(
+                                                    padding:
+                                                        EdgeInsets.all(8.0),
+                                                    child: Icon(
+                                                      Icons.camera_alt,
+                                                      color: Colors.white,
+                                                    ),
+                                                  ),
+                                                ))
+                                          ],
+                                        )
+                                  : CachedNetworkImage(
+                                      imageUrl:
+                                          "https://shl.com.bd/uploads/userimages/${controller.profileDataFromAPi.value.orgImage}",
+                                      imageBuilder: (context, imageProvider) =>
+                                          Container(
+                                        height: Get.height * .3,
+                                        decoration: BoxDecoration(
+                                          borderRadius:
+                                              BorderRadius.circular(10),
+                                          image: DecorationImage(
+                                            image: imageProvider,
+                                            fit: BoxFit.fill,
+                                          ),
+                                        ),
+                                      ),
+                                      placeholder: (context, url) =>
+                                          const Padding(
+                                        padding: EdgeInsets.all(5.0),
+                                        child: Image(
+                                          image: AssetImage(
+                                              'assets/icons/user.png'),
+                                        ),
+                                      ),
+                                      errorWidget: (context, url, error) =>
+                                          const Padding(
+                                        padding: EdgeInsets.all(5.0),
+                                        child: Image(
+                                          image: AssetImage(
+                                              'assets/icons/user.png'),
+                                        ),
+                                      ),
                                     ),
-                                    height: Get.height * .03,
-                                    width: Get.width * .25,
-                                    child: Center(
-                                        child: Text("Edit",
-                                            style: TextStyle(
-                                                color: Colors.white)))),
-                              )
+                            )
+                          ],
+                        ),
+                      ),
+
+                      GestureDetector(
+                        onTap: () {
+                          controller.saveInfoo();
+                        },
+                        child: Container(
+                          padding: EdgeInsets.only(
+                              top: 10, bottom: 15, left: 20, right: 20),
+                          margin: EdgeInsets.only(
+                              left: 15, right: 15, top: 10, bottom: 10),
+                          decoration: BoxDecoration(
+                            color: AppColors.themeAppColor,
+                            borderRadius: BorderRadius.circular(10),
+                            boxShadow: [
+                              BoxShadow(
+                                  color:
+                                      AppColors.themeAppColor.withOpacity(0.2),
+                                  blurRadius: 2,
+                                  offset: Offset(0, 2)),
                             ],
                           ),
-                          const SizedBox(
-                            height: 10,
-                          ),
-                          controller.profileDataFromAPi.value.tradeFront == null
-                              ? controller.userData.value.trade_license != null
-                                  ? ClipRRect(
-                                      borderRadius: BorderRadius.circular(10),
-                                      child: Image.memory(
-                                        base64Decode(
-                                          controller
-                                              .userData.value.trade_license!,
-                                        ),
-                                        height: Get.size.width * .3,
-                                        width: Get.size.width,
-                                        fit: BoxFit.cover,
-                                      ),
-                                    )
-                                  : Stack(
-                                      children: [
-                                        Image.asset(
-                                          'assets/images/nid.png',
-                                          height: Get.size.width * .35,
-                                          width: Get.size.width,
-                                          color: Colors.grey,
-                                        ),
-                                        Positioned(
-                                            bottom: 10,
-                                            right: 80,
-                                            child: Container(
-                                              decoration: BoxDecoration(
-                                                  color:
-                                                      AppColors.themeAppColor,
-                                                  borderRadius:
-                                                      BorderRadius.circular(
-                                                          50)),
-                                              child: const Padding(
-                                                padding: EdgeInsets.all(8.0),
-                                                child: Icon(
-                                                  Icons.camera_alt,
-                                                  color: Colors.white,
-                                                ),
-                                              ),
-                                            ))
-                                      ],
-                                    )
-                              : CachedNetworkImage(
-                                  imageUrl:
-                                      "https://shl.com.bd/uploads/nid/${controller.profileDataFromAPi.value.tradeFront}",
-                                  imageBuilder: (context, imageProvider) =>
-                                      Container(
-                                    height: Get.height * .3,
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(10),
-                                      image: DecorationImage(
-                                        image: imageProvider,
-                                        fit: BoxFit.fill,
-                                      ),
-                                    ),
-                                  ),
-                                  placeholder: (context, url) => const Padding(
-                                    padding: EdgeInsets.all(5.0),
-                                    child: Image(
-                                      image:
-                                          AssetImage('assets/icons/user.png'),
-                                    ),
-                                  ),
-                                  errorWidget: (context, url, error) =>
-                                      const Padding(
-                                    padding: EdgeInsets.all(5.0),
-                                    child: Image(
-                                      image:
-                                          AssetImage('assets/icons/user.png'),
-                                    ),
-                                  ),
-                                )
-                        ],
+                          child: Center(
+                              child: Text(
+                            'Save Information'.tr,
+                            style: TextStyle(
+                              color: Colors.white,
+                            ),
+                            textAlign: TextAlign.center,
+                          )),
+                        ),
                       ),
-                    ),
-                    Container(
-                      padding: const EdgeInsets.only(
-                          top: 10, bottom: 14, left: 20, right: 20),
-                      margin: const EdgeInsets.only(
-                          left: 15, right: 15, top: 10, bottom: 10),
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(10),
-                        boxShadow: [
-                          BoxShadow(
-                              color: AppColors.themeAppColor.withOpacity(0.2),
-                              blurRadius: 2,
-                              offset: const Offset(0, 2)),
-                        ],
-                        //   border: Border.all(color: Get.theme.focusColor.withOpacity(0.05))
+                      const SizedBox(
+                        height: 20,
                       ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          Row(
-                            children: [
-                              Text(
-                                "Second Page of Trade License".tr,
-                                style: Get.textTheme.bodyMedium,
-                                textAlign: TextAlign.start,
-                              ),
-                              Checkbox(
-                                  value: controller.secondTrade.value,
-                                  onChanged: (e) {
-                                    controller.secondTrade.value = e!;
-                                  })
-                            ],
-                          ),
-                          const SizedBox(
-                            height: 10,
-                          ),
-                          controller.secondTrade.value == false
-                              ? Container()
-                              : GestureDetector(
-                                  onTap: () {
-                                    //controller.getImage(ImageSource.camera, 'nid_back');
-
-                                    showPopup(context, 'trade');
-                                  },
-                                  child: controller.profileDataFromAPi.value
-                                              .tradeBack ==
-                                          null
-                                      ? controller.userData.value
-                                                  .trade_license !=
-                                              null
-                                          ? ClipRRect(
-                                              borderRadius:
-                                                  BorderRadius.circular(10),
-                                              child: Image.memory(
-                                                base64Decode(
-                                                  controller.userData.value
-                                                      .trade_license!,
-                                                ),
-                                                height: Get.size.width * .3,
-                                                width: Get.size.width,
-                                                fit: BoxFit.cover,
-                                              ),
-                                            )
-                                          : Stack(
-                                              children: [
-                                                Image.asset(
-                                                  'assets/images/nid.png',
-                                                  height: Get.size.width * .35,
-                                                  width: Get.size.width,
-                                                  color: Colors.grey,
-                                                ),
-                                                Positioned(
-                                                    bottom: 10,
-                                                    right: 80,
-                                                    child: Container(
-                                                      decoration: BoxDecoration(
-                                                          color: AppColors
-                                                              .themeAppColor,
-                                                          borderRadius:
-                                                              BorderRadius
-                                                                  .circular(
-                                                                      50)),
-                                                      child: const Padding(
-                                                        padding:
-                                                            EdgeInsets.all(8.0),
-                                                        child: Icon(
-                                                          Icons.camera_alt,
-                                                          color: Colors.white,
-                                                        ),
-                                                      ),
-                                                    ))
-                                              ],
-                                            )
-                                      : CachedNetworkImage(
-                                          imageUrl:
-                                              "https://shl.com.bd/uploads/nid/${controller.profileDataFromAPi.value.tradeBack}",
-                                          imageBuilder:
-                                              (context, imageProvider) =>
-                                                  Container(
-                                            height: Get.height * .3,
-                                            decoration: BoxDecoration(
-                                              borderRadius:
-                                                  BorderRadius.circular(10),
-                                              image: DecorationImage(
-                                                image: imageProvider,
-                                                fit: BoxFit.fill,
-                                              ),
-                                            ),
-                                          ),
-                                          placeholder: (context, url) =>
-                                              const Padding(
-                                            padding: EdgeInsets.all(5.0),
-                                            child: Image(
-                                              image: AssetImage(
-                                                  'assets/icons/user.png'),
-                                            ),
-                                          ),
-                                          errorWidget: (context, url, error) =>
-                                              const Padding(
-                                            padding: EdgeInsets.all(5.0),
-                                            child: Image(
-                                              image: AssetImage(
-                                                  'assets/icons/user.png'),
-                                            ),
-                                          ),
-                                        ),
-                                )
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-
-                //  trade licese end
-
-                // Container(
-                //   padding: EdgeInsets.only(left: 10, right: 20),
-                //   margin: EdgeInsets.only(left: 15, right: 15, top: 10, bottom: 10),
-                //   decoration: BoxDecoration(
-                //     color: Colors.white,
-                //     borderRadius: BorderRadius.circular(10),
-                //     boxShadow: [
-                //       BoxShadow(color: AppColors.themeAppColor.withOpacity(0.2), blurRadius: 2, offset: Offset(0, 2)),
-                //     ],
-                //   ),
-                //   child: DropdownSearch<String>(
-                //     mode: Mode.MENU,
-                //     showSelectedItems: true,
-                //     items: controller.divisions.value.map((e) => e.divisionName!).toList(),
-                //     onChanged: (input) {
-                //       for (var item in controller.divisions.value) {
-                //         if (item.divisionName == input) {
-                //           controller.divisionId.value = item.id!.toString();
-                //         }
-                //       }
-                //       controller.getDistrict();
-                //     },
-                //     selectedItem: 'Division'.tr,
-                //     dropdownSearchDecoration: InputDecoration(
-                //       //   hintText: "Division".tr,
-                //       prefixIcon: Container(
-                //         height: 20,
-                //         width: 20,
-                //         decoration: BoxDecoration(
-                //           color: Colors.grey.withOpacity(0.3),
-                //           borderRadius: BorderRadius.circular(25),
-                //         ),
-                //         child: Center(
-                //           child: Image.asset(
-                //             'assets/images/map.png',
-                //             height: 20,
-                //             width: 20,
-                //             color: AppColors.themeAppColor,
-                //           ),
-                //         ),
-                //       ).marginAll(5),
-                //       contentPadding: EdgeInsets.all(0),
-                //       focusColor: AppColors.themeAppColor,
-                //       border: OutlineInputBorder(borderSide: BorderSide.none),
-                //       focusedBorder: OutlineInputBorder(borderSide: BorderSide.none),
-                //       enabledBorder: OutlineInputBorder(borderSide: BorderSide.none),
-                //     ),
-                //   ),
-                // ),
-                // Container(
-                //   padding: EdgeInsets.only(left: 10, right: 20),
-                //   margin: EdgeInsets.only(left: 15, right: 15, top: 10, bottom: 10),
-                //   decoration: BoxDecoration(
-                //     color: Colors.white,
-                //     borderRadius: BorderRadius.circular(10),
-                //     boxShadow: [
-                //       BoxShadow(color: AppColors.themeAppColor.withOpacity(0.2), blurRadius: 2, offset: Offset(0, 2)),
-                //     ],
-                //   ),
-                //   child: DropdownSearch<String>(
-                //     mode: Mode.MENU,
-                //     showSelectedItems: true,
-                //     items: controller.districts.value.map((e) => e.districtName!).toList(),
-                //     onChanged: (input) {
-                //       for (var item in controller.districts.value) {
-                //         if (item.districtName == input) {
-                //           controller.districtId.value = item.id!.toString();
-                //         }
-                //       }
-                //       controller.getThana();
-                //     },
-                //     selectedItem: 'District'.tr,
-                //     dropdownSearchDecoration: InputDecoration(
-                //       //   hintText: "Division".tr,
-                //       prefixIcon: Container(
-                //         height: 20,
-                //         width: 20,
-                //         decoration: BoxDecoration(
-                //           color: Colors.grey.withOpacity(0.3),
-                //           borderRadius: BorderRadius.circular(25),
-                //         ),
-                //         child: Center(
-                //           child: Image.asset(
-                //             'assets/images/map.png',
-                //             height: 20,
-                //             width: 20,
-                //             color: AppColors.themeAppColor,
-                //           ),
-                //         ),
-                //       ).marginAll(5),
-                //       contentPadding: EdgeInsets.all(0),
-                //       focusColor: AppColors.themeAppColor,
-                //       border: OutlineInputBorder(borderSide: BorderSide.none),
-                //       focusedBorder: OutlineInputBorder(borderSide: BorderSide.none),
-                //       enabledBorder: OutlineInputBorder(borderSide: BorderSide.none),
-                //     ),
-                //   ),
-                // ),
-                // Container(
-                //   padding: EdgeInsets.only(left: 10, right: 20),
-                //   margin: EdgeInsets.only(left: 15, right: 15, top: 10, bottom: 10),
-                //   decoration: BoxDecoration(
-                //     color: Colors.white,
-                //     borderRadius: BorderRadius.circular(10),
-                //     boxShadow: [
-                //       BoxShadow(color: AppColors.themeAppColor.withOpacity(0.2), blurRadius: 2, offset: Offset(0, 2)),
-                //     ],
-                //   ),
-                //   child: DropdownSearch<String>(
-                //     mode: Mode.MENU,
-                //     showSelectedItems: true,
-                //     items: controller.thanas.value.map((e) => e.upazilaName!).toList(),
-                //     onChanged: (input) {
-                //       for (var item in controller.thanas.value) {
-                //         if (item.upazilaName == input) {
-                //           controller.thanaId.value = item.id!.toString();
-                //         }
-                //       }
-                //       controller.getUnion();
-                //     },
-                //     selectedItem: 'Thana'.tr,
-                //     dropdownSearchDecoration: InputDecoration(
-                //       //   hintText: "Division".tr,
-                //       prefixIcon: Container(
-                //         height: 20,
-                //         width: 20,
-                //         decoration: BoxDecoration(
-                //           color: Colors.grey.withOpacity(0.3),
-                //           borderRadius: BorderRadius.circular(25),
-                //         ),
-                //         child: Center(
-                //           child: Image.asset(
-                //             'assets/images/map.png',
-                //             height: 20,
-                //             width: 20,
-                //             color: AppColors.themeAppColor,
-                //           ),
-                //         ),
-                //       ).marginAll(5),
-                //       contentPadding: EdgeInsets.all(0),
-                //       focusColor: AppColors.themeAppColor,
-                //       border: OutlineInputBorder(borderSide: BorderSide.none),
-                //       focusedBorder: OutlineInputBorder(borderSide: BorderSide.none),
-                //       enabledBorder: OutlineInputBorder(borderSide: BorderSide.none),
-                //     ),
-                //   ),
-                // ),
-                // Container(
-                //   padding: EdgeInsets.only(left: 10, right: 20),
-                //   margin: EdgeInsets.only(left: 15, right: 15, top: 10, bottom: 10),
-                //   decoration: BoxDecoration(
-                //     color: Colors.white,
-                //     borderRadius: BorderRadius.circular(10),
-                //     boxShadow: [
-                //       BoxShadow(color: AppColors.themeAppColor.withOpacity(0.2), blurRadius: 2, offset: Offset(0, 2)),
-                //     ],
-                //   ),
-                //   child: DropdownSearch<String>(
-                //     mode: Mode.MENU,
-                //     showSelectedItems: true,
-                //     items: controller.unions.value.map((e) => e.unionName!).toList(),
-                //     onChanged: (input) {
-                //       for (var item in controller.unions.value) {
-                //         if (item.unionName == input) {
-                //           controller.unionId.value = item.id!.toString();
-                //         }
-                //       }
-                //     },
-                //     selectedItem: 'Union'.tr,
-                //     dropdownSearchDecoration: InputDecoration(
-                //       //   hintText: "Division".tr,
-                //       prefixIcon: Container(
-                //         height: 20,
-                //         width: 20,
-                //         decoration: BoxDecoration(
-                //           color: Colors.grey.withOpacity(0.3),
-                //           borderRadius: BorderRadius.circular(25),
-                //         ),
-                //         child: Center(
-                //           child: Image.asset(
-                //             'assets/images/map.png',
-                //             height: 20,
-                //             width: 20,
-                //             color: AppColors.themeAppColor,
-                //           ),
-                //         ),
-                //       ).marginAll(5),
-                //       contentPadding: EdgeInsets.all(0),
-                //       focusColor: AppColors.themeAppColor,
-                //       border: OutlineInputBorder(borderSide: BorderSide.none),
-                //       focusedBorder: OutlineInputBorder(borderSide: BorderSide.none),
-                //       enabledBorder: OutlineInputBorder(borderSide: BorderSide.none),
-                //     ),
-                //   ),
-                // ),
-                // Padding(
-                //   padding: EdgeInsets.only(left: 15, right: 15, top: 10, bottom: 10),
-                //   child: TextFormField(
-                //     keyboardType: TextInputType.text,
-                //     onChanged: (input) {
-                //       controller.wordNo.value = input;
-                //     },
-                //     validator: (input) {},
-                //     obscureText: false,
-                //     initialValue: '',
-                //     cursorColor: AppColors.themeAppColor,
-                //     decoration: InputDecoration(
-                //       labelText: 'Word'.tr,
-                //       labelStyle: TextStyle(
-                //         color: AppColors.themeAppColor,
-                //       ),
-                //       floatingLabelBehavior: FloatingLabelBehavior.always,
-                //       focusColor: AppColors.themeAppColor,
-                //       focusedBorder: OutlineInputBorder(
-                //         borderSide: const BorderSide(color: AppColors.themeAppColor, width: 2.0),
-                //         borderRadius: BorderRadius.circular(10.0),
-                //       ),
-                //       border: OutlineInputBorder(
-                //         borderRadius: const BorderRadius.all(
-                //           const Radius.circular(10.0),
-                //         ),
-                //         borderSide: BorderSide(
-                //           width: 2,
-                //           // style: BorderStyle.solid,
-                //           color: AppColors.themeAppColor,
-                //         ),
-                //       ),
-                //     ),
-                //   ),
-                // ),
-                // Padding(
-                //   padding: EdgeInsets.only(left: 15, right: 15, top: 10, bottom: 10),
-                //   child: TextFormField(
-                //     keyboardType: TextInputType.text,
-                //     onChanged: (input) {
-                //       controller.permanentAddress.value = input;
-                //     },
-                //     validator: (input) {},
-                //     obscureText: false,
-                //     initialValue: '',
-                //     cursorColor: AppColors.themeAppColor,
-                //     decoration: InputDecoration(
-                //       labelText: 'Enter Permanent Address'.tr,
-                //       labelStyle: TextStyle(
-                //         color: AppColors.themeAppColor,
-                //       ),
-                //       floatingLabelBehavior: FloatingLabelBehavior.always,
-                //       focusColor: AppColors.themeAppColor,
-                //       focusedBorder: OutlineInputBorder(
-                //         borderSide: const BorderSide(color: AppColors.themeAppColor, width: 2.0),
-                //         borderRadius: BorderRadius.circular(10.0),
-                //       ),
-                //       border: OutlineInputBorder(
-                //         borderRadius: const BorderRadius.all(
-                //           const Radius.circular(10.0),
-                //         ),
-                //         borderSide: BorderSide(
-                //           width: 2,
-                //           // style: BorderStyle.solid,
-                //           color: AppColors.themeAppColor,
-                //         ),
-                //       ),
-                //     ),
-                //   ),
-                // ),
-                // Padding(
-                //   padding: EdgeInsets.only(left: 15, right: 15, top: 10, bottom: 10),
-                //   child: TextFormField(
-                //     keyboardType: TextInputType.text,
-                //     onChanged: (input) {
-                //       controller.presentAddress.value = input;
-                //     },
-                //     validator: (input) {},
-                //     obscureText: false,
-                //     initialValue: '',
-                //     cursorColor: AppColors.themeAppColor,
-                //     decoration: InputDecoration(
-                //       labelText: 'Enter Present Address'.tr,
-                //       labelStyle: TextStyle(
-                //         color: AppColors.themeAppColor,
-                //       ),
-                //       floatingLabelBehavior: FloatingLabelBehavior.always,
-                //       focusColor: AppColors.themeAppColor,
-                //       focusedBorder: OutlineInputBorder(
-                //         borderSide: const BorderSide(color: AppColors.themeAppColor, width: 2.0),
-                //         borderRadius: BorderRadius.circular(10.0),
-                //       ),
-                //       border: OutlineInputBorder(
-                //         borderRadius: const BorderRadius.all(
-                //           const Radius.circular(10.0),
-                //         ),
-                //         borderSide: BorderSide(
-                //           width: 2,
-                //           // style: BorderStyle.solid,
-                //           color: AppColors.themeAppColor,
-                //         ),
-                //       ),
-                //     ),
-                //   ),
-                // ),
-                GestureDetector(
-                  onTap: () {
-                    controller.saveInfoo();
-                  },
-                  child: Container(
-                    padding: EdgeInsets.only(
-                        top: 10, bottom: 15, left: 20, right: 20),
-                    margin: EdgeInsets.only(
-                        left: 15, right: 15, top: 10, bottom: 10),
-                    decoration: BoxDecoration(
-                      color: AppColors.themeAppColor,
-                      borderRadius: BorderRadius.circular(10),
-                      boxShadow: [
-                        BoxShadow(
-                            color: AppColors.themeAppColor.withOpacity(0.2),
-                            blurRadius: 2,
-                            offset: Offset(0, 2)),
-                      ],
-                    ),
-                    child: Center(
-                        child: Text(
-                      'Save Information'.tr,
-                      style: TextStyle(
-                        color: Colors.white,
-                      ),
-                      textAlign: TextAlign.center,
-                    )),
+                    ],
                   ),
-                ),
-                const SizedBox(
-                  height: 20,
-                ),
-              ],
-            ),
-          );
-        } else {
-          return Center(
-            child: Ui.customLoader(),
-          );
-        }
+                )));
       }),
     );
   }
@@ -1383,6 +711,84 @@ class AccountSettingView extends GetView<AccountSettingController> {
             // ],
             );
       },
+    );
+  }
+
+  Widget _buildInfo({
+    required String label,
+    required Icon icon,
+    required String data,
+  }) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 10),
+      child: Row(
+        children: [
+          icon,
+          SizedBox(width: 10),
+          SizedBox(width: Get.width * .3, child: Text(label)),
+          SizedBox(width: 10),
+          Text(
+            data ?? "No Data",
+            style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildContactCard({
+    required String label,
+    required String icon,
+    required VoidCallback onTap,
+    required bool isPhone,
+  }) {
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 6),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(10),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.themeAppColor.withOpacity(0.2),
+            blurRadius: 5,
+            offset: Offset(0, 2),
+          ),
+        ],
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Text(
+            label,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.bold,
+              color: isPhone ? Colors.blue : Colors.green,
+            ),
+          ),
+          const SizedBox(height: 8),
+          GestureDetector(
+            onTap: onTap,
+            child: Container(
+              decoration: BoxDecoration(
+                color: Colors.grey.shade100,
+                shape: BoxShape.circle,
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(4.0),
+                child: Image.asset(
+                  icon,
+                  height: 12,
+                  width: 12,
+                  color: isPhone ? Colors.blue : Colors.green,
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
