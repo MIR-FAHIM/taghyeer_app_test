@@ -22,6 +22,7 @@ class BankInformationController extends GetxController implements BankInformatio
   // final bankRouting = ''.obs;
   //
   final bankAccountController = TextEditingController().obs;
+  final changeBankAccountController = TextEditingController().obs;
 
   final accountNoController = TextEditingController().obs;
 
@@ -79,22 +80,30 @@ class BankInformationController extends GetxController implements BankInformatio
     _bankInfoRepositoryInterface.saveBankInfo(selectedBankId.value, bankAccountController.value.text, accountNoController.value.text, routingController.text).then((resp) {
       Get.back();
       if (resp['result'] == 'success') {
-        buildSuccessDialog();
+        Get.showSnackbar(Ui.SuccessSnackBar(
+            message: resp['message'], title: 'Success'.tr));
+        refresh();
+        Get.back();
+        Get.toNamed(Routes.WITHDRAW);
       } else {
         Get.showSnackbar(Ui.ErrorSnackBar(message: resp['message'], title: 'Error'.tr));
       }
     });
   }
   @override
-  Future editBankDetails(String selectAcccountId) async {
+  Future editBankDetails({String? selectAcccountId,String? accountName,String? accountNo,String? routingNo,}) async {
     Get.focusScope!.unfocus();
+    print("my info are $selectAcccountId, $accountName ");
     Ui.customLoaderDialog();
-    _bankInfoRepositoryInterface.editBankInfo(selectAcccountId.toString(), bankAccountController.value.text, accountNoController.value.text, routingController.text).then((resp) {
+    _bankInfoRepositoryInterface.editBankInfo(selectAcccountId.toString(), accountName!, accountNo!, routingNo!).then((resp) {
       Get.back();
       print("bank update response is ${resp['result']}");
       if (resp['result'] == 'success') {
         Get.find<WithdrawController>().getUserBankInfo();
-        buildSuccessDialog();
+        refresh();
+        Get.back();
+        Get.toNamed(Routes.WITHDRAW);
+        //buildSuccessDialog();
       } else {
         Get.showSnackbar(Ui.ErrorSnackBar(message: resp['message'], title: 'Error'.tr));
       }
@@ -108,14 +117,15 @@ class BankInformationController extends GetxController implements BankInformatio
       Get.back();
       if (resp['result'] == 'success') {
         Get.find<WithdrawController>().getUserBankInfo();
-        buildSuccessDialog();
+        Get.toNamed(Routes.WITHDRAW);
+
       } else {
         Get.showSnackbar(Ui.ErrorSnackBar(message: resp['message'], title: 'Error'.tr));
       }
     });
   }
   @override
-  buildSuccessDialog() {
+  buildSuccessDialog({String? selectAcccountId,String? accountName,String? accountNo,String? routingNo,}) {
     return Get.defaultDialog(
         title: '',
         titlePadding: const EdgeInsets.only(left: 20, right: 20),
@@ -139,9 +149,12 @@ class BankInformationController extends GetxController implements BankInformatio
         actions: [
           GestureDetector(
             onTap: () {
-              refresh();
-              Get.back();
-              Get.toNamed(Routes.WITHDRAW);
+              editBankDetails(selectAcccountId:selectAcccountId,
+                accountName:accountName,
+                accountNo:accountNo,
+                routingNo:routingNo);
+
+
             },
             child: Container(
               decoration: Ui.getBoxDecoration(color:  AppColors.themeAppColor, radius: 8),
@@ -149,7 +162,50 @@ class BankInformationController extends GetxController implements BankInformatio
                 padding: const EdgeInsets.only(left: 8.0, right: 8, top: 5, bottom: 5),
                 child: Center(
                   child: Text(
-                    'Okay'.tr,
+                    'Continue'.tr,
+                    style: const TextStyle(color: Colors.white),
+                  ),
+                ),
+              ),
+            ),
+          )
+        ]);
+  }
+  buildSuccessDialogForAddAccount() {
+    return Get.defaultDialog(
+        title: '',
+        titlePadding: const EdgeInsets.only(left: 20, right: 20),
+        contentPadding: const EdgeInsets.all(10),
+        radius: 8,
+        content: Container(
+          width: Get.size.width,
+          decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(8)),
+          child: Padding(
+            padding: const EdgeInsets.only(bottom: 20.0),
+            child: Text(
+              'Bank info success'.tr,
+              style:  TextStyle(
+                fontSize: 15,
+                color: AppColors.themeAppColor,
+              ),
+              textAlign: TextAlign.center,
+            ),
+          ),
+        ),
+        actions: [
+          GestureDetector(
+            onTap: () {
+              saveBankDetails();
+
+
+            },
+            child: Container(
+              decoration: Ui.getBoxDecoration(color:  AppColors.themeAppColor, radius: 8),
+              child: Padding(
+                padding: const EdgeInsets.only(left: 8.0, right: 8, top: 5, bottom: 5),
+                child: Center(
+                  child: Text(
+                    'Continue'.tr,
                     style: const TextStyle(color: Colors.white),
                   ),
                 ),

@@ -1,18 +1,15 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_downloader/flutter_downloader.dart';
-import 'package:flutter_inappwebview/flutter_inappwebview.dart';
-import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
+
 import 'package:get/get.dart';
 import 'package:paystation/app/models/operator_model.dart';
+import 'package:paystation/app/modules/account_setting/controllers/account_setting_controller.dart';
 import 'package:paystation/app/modules/global_widgets/block_button_widget.dart';
-import 'package:paystation/app/modules/global_widgets/main_drawer_widget.dart';
+
 import 'package:paystation/app/modules/qr/controllers/qr_controller.dart';
 import 'package:paystation/app/routes/app_pages.dart';
-import 'package:paystation/common/Color.dart';
-import 'package:paystation/app/services/auth_service.dart';
-import 'package:paystation/common/ui.dart';
+
 
 class BanglaQRView extends GetView<QRController> {
   const BanglaQRView({Key? key}) : super(key: key);
@@ -43,16 +40,16 @@ class BanglaQRView extends GetView<QRController> {
                       padding: EdgeInsets.all(8),
                       decoration: BoxDecoration(
                         color: Colors.white,
-                        borderRadius: BorderRadius.circular(15),
-
+                        shape: BoxShape.circle, // Make the container circular
                       ),
-                      child: ClipOval(
-                        child: Image.asset(
-                          "assets/icons/ky.png",
-                          fit: BoxFit.contain,
-                          height: Get.height * 0.1,
-                          width: Get.width * 0.4,
+                      child: CircleAvatar(
+                        radius: Get.height * 0.05, // Adjust size
+                        backgroundColor: Colors.grey[200], // Placeholder background
+                        backgroundImage: CachedNetworkImageProvider(
+                          "https://shl.com.bd/uploads/userimages/${Get.find<AccountSettingController>().profileDataFromAPi.value.orgImage}",
                         ),
+                        onBackgroundImageError: (_, __) {}, // Prevent errors
+
                       ),
                     ),
                     SizedBox(height: 20),

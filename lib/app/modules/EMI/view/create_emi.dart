@@ -42,14 +42,14 @@ class CreateEMIView extends GetView<EMIController> {
             //       CupertinoIcons.bell,
             //       color: Colors.white70,
             //     )),
-            IconButton(
-                onPressed: () {
-                  Get.toNamed(Routes.CALCULATOREMI);
-                },
-                icon: Icon(
-                  Icons.calculate,
-                  color: Colors.white70,
-                )),
+            // IconButton(
+            //     onPressed: () {
+            //       Get.toNamed(Routes.CALCULATOREMI);
+            //     },
+            //     icon: Icon(
+            //       Icons.calculate,
+            //       color: Colors.white70,
+            //     )),
           ],
         ),
       ),
@@ -65,7 +65,7 @@ class CreateEMIView extends GetView<EMIController> {
                   width: _size.width,
                   height: controller.selectedBank.value == "The City"
                       ? _size.height * .8
-                      : _size.height * .75,
+                      : _size.height * .8,
                   decoration:
                       Ui.getBoxDecoration(color: Colors.white, radius: 10),
                   child: Padding(
@@ -176,51 +176,74 @@ class CreateEMIView extends GetView<EMIController> {
                               height: 10,
                             ),
                             Container(
-                              height: controller.loadTenure.value == true ? 80 : 80,
+                              height:  Get.height*.18,
                               decoration: Ui.getBoxDecoration(color: Colors.white, radius: 10),
                               child: Padding(
                                 padding: const EdgeInsets.all(8.0),
                                 child: controller.loadTenure.value == true
                                     ? SizedBox(child: Ui.customLoader())
-                                    :  Padding(
-                                      padding: const EdgeInsets.all(16.0),
-                                      child: controller.loadTenure.value
-                                          ? Center(child: CircularProgressIndicator())
-                                          : DropdownButton<String>(
-                                        isExpanded: true,
-                                          underline:Container(),
-                                        hint: Text('Select Tenure'),
-                                        value: controller.selectedTenure.value.isNotEmpty
-                                            ? controller.selectedTenure.value
-                                            : null,
-                                        onChanged: (String? input) {
-
-                                            controller.selectedTenure.value = input ?? '';
-
-                                            // Find the corresponding tenure from the list
-                                            List<DatumTenureCal> a = controller.emiBankCalculatorTenureList
-                                                .where((element) =>
-                                            element.tenure.toString() == input)
-                                                .toList();
-
-                                            if (a.isNotEmpty) {
-                                              controller.tenureID.value = a[0].id!.toString();
-                                              controller.tenureRate.value = a[0].rate!.toString();
-                                            }
-
-                                        },
-                                        items: controller.emiBankCalculatorTenureList.isNotEmpty
-                                            ? controller.emiBankCalculatorTenureList
-                                            .map<DropdownMenuItem<String>>((item) {
-                                          return DropdownMenuItem<String>(
-                                            value: item.tenure!.toString(),
-                                            child: Text(item.tenure!.toString()),
-                                          );
-                                        }).toList()
-                                            : [],
-                                      ),
+                                    : Padding(
+                                  padding: const EdgeInsets.all(16.0),
+                                  child: controller.loadTenure.value
+                                      ? Center(child: CircularProgressIndicator())
+                                      : GridView.builder(
+                                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                                      crossAxisCount: 6,  // Set number of columns
+                                      crossAxisSpacing: 8,  // Space between columns
+                                      mainAxisSpacing: 8,  // Space between rows
                                     ),
-                              )),
+                                    itemCount: controller.emiBankCalculatorTenureList.length,
+                                    itemBuilder: (context, index) {
+                                      final item = controller.emiBankCalculatorTenureList[index];
+                                      return Obx(
+                                        () {
+                                          return GestureDetector(
+                                            onTap: () {
+                                              controller.selectedTenure.value = item.tenure!.toString();
+
+                                              // Find the corresponding tenure from the list
+                                              List<DatumTenureCal> a = controller.emiBankCalculatorTenureList
+                                                  .where((element) =>
+                                              element.tenure.toString() == item.tenure!.toString())
+                                                  .toList();
+
+                                              if (a.isNotEmpty) {
+                                                controller.tenureID.value = a[0].id!.toString();
+                                                controller.tenureRate.value = a[0].rate!.toString();
+                                              }
+                                            },
+                                            child: Container(
+                                              padding: const EdgeInsets.all(8),
+                                              decoration: BoxDecoration(
+                                                borderRadius: BorderRadius.circular(8),
+                                                border: Border.all(
+                                                  color: Colors.grey,
+                                                ),
+                                                color: controller.selectedTenure.value == item.tenure!.toString()
+                                                    ? Colors.blue.shade100
+                                                    : Colors.white,
+                                              ),
+                                              child: Center(
+                                                child: Text(
+                                                  item.tenure!.toString(),
+                                                  style: TextStyle(
+                                                    color: controller.selectedTenure.value == item.tenure!.toString()
+                                                        ? Colors.blue
+                                                        : Colors.black,
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
+                                          );
+                                        }
+                                      );
+                                    },
+                                  ),
+                                ),
+                              ),
+                            ),
+
+
 
 
                             SizedBox(
@@ -448,7 +471,7 @@ class CreateEMIView extends GetView<EMIController> {
                     // controller.getPaymentCollectionUrl(false);
                   },
                   color: AppColors.themeAppColor,
-                  text: Text(
+                  text: controller.loadCreate.value == true ? CircularProgressIndicator(): Text(
                     "Collect EMI".tr,
                     style: Get.textTheme.bodyMedium!
                         .merge(const TextStyle(color: Colors.white)),

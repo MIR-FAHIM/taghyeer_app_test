@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:paystation/app/models/bank_model.dart';
@@ -114,35 +115,97 @@ class BankWidget extends GetWidget<BankInformationController> {
               ),
             ),
           ),
+
           Container(
             height: 80,
-            width: Get.width*.9,
+            width: Get.width * .9,
             decoration: Ui.getBoxDecoration(
-                color: AppColors.primaryLightColor.withOpacity(.8), radius: 10),
+              color: AppColors.primaryLightColor.withOpacity(.9),
+              radius: 15,
+            ),
             child: Padding(
-              padding: const EdgeInsets.all(0.0),
+              padding: const EdgeInsets.all(8.0),
               child: DropdownButton<BankModel>(
                 underline: Container(),
-                value: controller.bankModel.value,
-                icon: Icon(Icons
-                    .arrow_drop_down), // Icon inside the dropdown button
+                value: controller.bankModel.value,  // Ensure this is being set correctly
+                icon: Icon(
+                  Icons.arrow_drop_down,
+                  color: AppColors.primaryColor,
+                  size: 30, // Adjust icon size for better visibility
+                ),
+                isExpanded: true,  // Ensures that the dropdown takes up full width
                 onChanged: (BankModel? newValue) {
-                  for (var item in controller.bankList) {
-                    if (item.bankName == newValue!.bankName!) {
-                      controller.selectedBankId.value = item.id.toString();
-                    }
+                  if (newValue != null) {
+                    controller.bankModel.value = newValue;  // Update the selected bank model
+
+                    // Update the selectedBankId based on the selected bank
+                    controller.selectedBankId.value = newValue.id.toString();
+
+                    // Optionally, print for debugging
+                    print('Selected Bank ID: ${controller.selectedBankId.value}');
+
                   }
-                  print('bank id: ${controller.selectedBankId.value}');
                 },
-                items: controller.bankList
-                    .map((BankModel model) {
+                items: controller.bankList.map((BankModel model) {
                   return DropdownMenuItem<BankModel>(
                     value: model,
                     child: Container(
-                      width: Get.width * .77,
-                      child: ListTile(
-
-                        title: Text(model.bankName ?? ''),
+                      width: Get.width * .9,
+                      height: Get.height * .1,
+                      padding: EdgeInsets.symmetric(vertical: 5), // Add vertical padding
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(12),  // Rounded corners for dropdown items
+                        color: Colors.white,
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.grey.withOpacity(0.3),
+                            spreadRadius: 2,
+                            blurRadius: 5,
+                            offset: Offset(0, 2), // Shadow position
+                          ),
+                        ],
+                      ),
+                      child: Row(
+                        children: [
+                          CachedNetworkImage(
+                            height: 60,
+                            width: 60,
+                            imageUrl: model.logo ?? '',
+                            imageBuilder: (context, imageProvider) => Container(
+                              decoration: BoxDecoration(
+                                image: DecorationImage(
+                                  image: imageProvider,
+                                  fit: BoxFit.fill,
+                                ),
+                                borderRadius: BorderRadius.circular(8), // Rounded logo
+                              ),
+                            ),
+                            placeholder: (context, url) => const Padding(
+                              padding: EdgeInsets.all(5.0),
+                              child: Image(
+                                image: AssetImage('assets/Logo.png'),
+                              ),
+                            ),
+                            errorWidget: (context, url, error) => const Padding(
+                              padding: EdgeInsets.all(5.0),
+                              child: Image(
+                                image: AssetImage('assets/Logo.png'),
+                              ),
+                            ),
+                          ),
+                          SizedBox(
+                            width: Get.width * .6,
+                            child: Text(
+                              maxLines: 2,
+                              model.bankName ?? '',
+                              style: TextStyle(
+                                fontWeight: FontWeight.w600, // Bold font for bank name
+                                fontSize: 12,  // Font size for the title
+                                color: Colors.black87,
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   );
@@ -150,6 +213,8 @@ class BankWidget extends GetWidget<BankInformationController> {
               ),
             ),
           ),
+
+
 
 
           Padding(

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+import 'package:paystation/app/modules/account_setting/controllers/account_setting_controller.dart';
 import 'package:paystation/app/modules/qr/view/qr_screen.dart';
 import 'package:paystation/app/modules/qr/view/qr_tab_screen.dart';
 import 'package:paystation/app/modules/root/repo/appinfor_repo.dart';
@@ -22,9 +23,11 @@ class RootController extends GetxController {
   @override
   void onInit() {
     super.onInit();
+
+
     getAppInformation();
     advancedStatusCheck();
-
+    Get.put(AccountSettingController());
     // getAppInformation();
   }
 

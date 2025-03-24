@@ -23,7 +23,7 @@ class BankView extends GetView<WithdrawController> {
         child: AppBar(
           backgroundColor: AppColors.themeAppColor,
           centerTitle: true,
-          title: Text('Withdraw'.tr),
+          title: Text('Bank'.tr),
           leading: IconButton(
             icon: Icon(Icons.arrow_back_ios),
             onPressed: () => Get.back(),
@@ -77,7 +77,7 @@ class BankView extends GetView<WithdrawController> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Container(
-                      width: Get.size.width * .7,
+                      width: Get.size.width * .6,
                       child: Text(controller.selectedBankInfo.value.bankName ?? ''),
                     ),
                     Container(
@@ -238,16 +238,16 @@ class BankView extends GetView<WithdrawController> {
               ],
             ),
           ),
-          BlockButtonWidget(
-            onPressed: () {
-              Get.toNamed(Routes.WITHDRAW_AMOUNT);
-            },
-            color: AppColors.themeAppColor,
-            text: Text(
-              "Next".tr,
-              style: Get.textTheme.bodyMedium!.merge(TextStyle(color: Colors.white)),
-            ),
-          ).paddingSymmetric(vertical: 10, horizontal: 20),
+          // BlockButtonWidget(
+          //   onPressed: () {
+          //     Get.toNamed(Routes.WITHDRAW_AMOUNT);
+          //   },
+          //   color: AppColors.themeAppColor,
+          //   text: Text(
+          //     "Next".tr,
+          //     style: Get.textTheme.bodyMedium!.merge(TextStyle(color: Colors.white)),
+          //   ),
+          // ).paddingSymmetric(vertical: 10, horizontal: 20),
         ]),
       ),
     );

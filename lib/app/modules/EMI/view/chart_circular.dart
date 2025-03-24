@@ -32,8 +32,17 @@ class ChartBalanceBoard extends GetView<EMIController> {
                     children: [
                       Text("Payable amount"),
                       SizedBox(height: 10),
+                      controller.grpChargeBeer.value == 0 ?
                       Text(
-                       "BDT ${double.parse(controller.emiCalculatorModel.value.data!.totalPayableAmount).toStringAsFixed(2)}",
+                       "BDT ${double.parse(controller.emiCalculatorModel.value.data!.amountOne)+double.parse(controller.emiCalculatorModel.value.data!.totalEmiCharge)}",
+                        style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                          color: AppColors.primaryColor,
+                          fontWeight: FontWeight.w600,
+                          height: 0.5,
+                        ),
+                      ):
+                      Text(
+                        "BDT ${double.parse(controller.emiCalculatorModel.value.data!.amountOne)}",
                         style: Theme.of(context).textTheme.bodyMedium!.copyWith(
                           color: AppColors.primaryColor,
                           fontWeight: FontWeight.w600,

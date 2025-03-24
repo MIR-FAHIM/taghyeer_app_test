@@ -123,6 +123,7 @@ class EMIController extends GetxController {
       // userData.value.businessType = businessTypes[0].id!.toString();
       selectedBank.value = "Select a bank";
       bankID.value = emiBankList[0].id!.toString();
+      getEmiBankTenureCalculatorListController(bankID.value, '104');
       emiBankModel.value = emiBankList[0];
       dailyReportLoaded.value = true;
     });

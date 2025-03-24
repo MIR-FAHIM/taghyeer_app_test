@@ -58,7 +58,7 @@ class PaymentCollectionView extends GetView<PaymentCollectionController> {
         child: SingleChildScrollView(
           child: SizedBox(
             width: _size.width,
-            height: _size.height*.85,
+            height: _size.height*1.2,
             child: Obx(() {
               return Column(
                 children: [
@@ -98,7 +98,7 @@ class PaymentCollectionView extends GetView<PaymentCollectionController> {
                   ),
                   controller.tabSelect.value == 0
                       ? Container(
-                    height: Get.height*.75,
+                    height: Get.height*1,
                         child: SingleChildScrollView(
                             scrollDirection: Axis.vertical,
                             child: Form(
@@ -361,7 +361,7 @@ class PaymentCollectionView extends GetView<PaymentCollectionController> {
                           ),
                       )
                       : Container(
-                    height: Get.height*.75,
+                    height: Get.height*1,
                         child: SingleChildScrollView(
                             scrollDirection: Axis.vertical,
                             child: Form(

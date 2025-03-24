@@ -221,13 +221,13 @@ class MainDrawerWidget extends StatelessWidget {
                     SizedBox(
                       height: 10,
                     ),
-                    DrawerLinkWidget(
-                      icon: 'assets/drawer/4.png',
-                      text: "Withdraw money".tr,
-                      onTap: (e) {
-                        Get.toNamed(Routes.WITHDRAW);
-                      },
-                    ),
+                    // DrawerLinkWidget(
+                    //   icon: 'assets/drawer/4.png',
+                    //   text: "Withdraw money".tr,
+                    //   onTap: (e) {
+                    //     Get.toNamed(Routes.WITHDRAW);
+                    //   },
+                    // ),
                     SizedBox(
                       height: 10,
                     ),

@@ -23,7 +23,7 @@ class WithdrawView extends GetView<WithdrawController> {
         child: AppBar(
           backgroundColor:  AppColors.themeAppColor,
           centerTitle: true,
-          title: Text('Withdraw'.tr),
+          title: Text('Bank'.tr),
           leading: IconButton(
             icon: const Icon(Icons.arrow_back_ios),
             onPressed: () => Get.back(),
@@ -86,7 +86,7 @@ class WithdrawView extends GetView<WithdrawController> {
                   onTap: () {
                     controller.selectedBankInfo.value = controller.userBankInformation[index];
                     if(controller.selectedBankInfo.value.bankType == 2){
-                      Get.toNamed(Routes.WITHDRAW_AMOUNT);
+                     // Get.toNamed(Routes.WITHDRAW_AMOUNT);
                     } else {
                       Get.toNamed(Routes.BANK_FOR_WITHDRAW);
                     }

@@ -204,7 +204,7 @@ class EMIDetails extends GetView<EMIController> {
                                       ],
                                     ),
                                     Text(
-                                      double.parse(data.data!.totalChargeAmount).toStringAsFixed(2),
+                                      double.parse(data.data!.totalEmiCharge).toStringAsFixed(2),
                                       style: TextStyle(
                                           fontSize: 16,
                                           fontWeight: FontWeight.bold,

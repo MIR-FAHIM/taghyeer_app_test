@@ -568,36 +568,36 @@ class AccountSettingView extends GetView<AccountSettingController> {
                         ),
                       ),
 
-                      GestureDetector(
-                        onTap: () {
-                          controller.saveInfoo();
-                        },
-                        child: Container(
-                          padding: EdgeInsets.only(
-                              top: 10, bottom: 15, left: 20, right: 20),
-                          margin: EdgeInsets.only(
-                              left: 15, right: 15, top: 10, bottom: 10),
-                          decoration: BoxDecoration(
-                            color: AppColors.themeAppColor,
-                            borderRadius: BorderRadius.circular(10),
-                            boxShadow: [
-                              BoxShadow(
-                                  color:
-                                      AppColors.themeAppColor.withOpacity(0.2),
-                                  blurRadius: 2,
-                                  offset: Offset(0, 2)),
-                            ],
-                          ),
-                          child: Center(
-                              child: Text(
-                            'Save Information'.tr,
-                            style: TextStyle(
-                              color: Colors.white,
-                            ),
-                            textAlign: TextAlign.center,
-                          )),
-                        ),
-                      ),
+                      // GestureDetector(
+                      //   onTap: () {
+                      //     controller.saveInfoo();
+                      //   },
+                      //   child: Container(
+                      //     padding: EdgeInsets.only(
+                      //         top: 10, bottom: 15, left: 20, right: 20),
+                      //     margin: EdgeInsets.only(
+                      //         left: 15, right: 15, top: 10, bottom: 10),
+                      //     decoration: BoxDecoration(
+                      //       color: AppColors.themeAppColor,
+                      //       borderRadius: BorderRadius.circular(10),
+                      //       boxShadow: [
+                      //         BoxShadow(
+                      //             color:
+                      //                 AppColors.themeAppColor.withOpacity(0.2),
+                      //             blurRadius: 2,
+                      //             offset: Offset(0, 2)),
+                      //       ],
+                      //     ),
+                      //     child: Center(
+                      //         child: Text(
+                      //       'Save Information'.tr,
+                      //       style: TextStyle(
+                      //         color: Colors.white,
+                      //       ),
+                      //       textAlign: TextAlign.center,
+                      //     )),
+                      //   ),
+                      // ),
                       const SizedBox(
                         height: 20,
                       ),

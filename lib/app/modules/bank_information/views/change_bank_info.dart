@@ -80,7 +80,7 @@ class ChangeBankInformationView extends GetView<BankInformationController> {
                                   child: TextFormField(
                                     keyboardType: TextInputType.text,
                                     controller:
-                                        controller.bankAccountController.value,
+                                        controller.changeBankAccountController.value,
                                     autofocus: true,
                                     validator: (input) => input!.isNotEmpty
                                         ? "This field is required".tr
@@ -158,24 +158,7 @@ class ChangeBankInformationView extends GetView<BankInformationController> {
                           ),
                         ),
                       ),
-                      DropDownWidget(
-                        labelText: "Bank Name".tr,
-                        hintText: "Select Bank".tr,
-                        initialValue: '',
-                        items: controller.bankList
-                            .map((item) => item.bankName!)
-                            .toList(),
-                        onChanged: (input) {
-                          for (var item in controller.bankList) {
-                            if (item.bankName == input) {
-                              controller.selectedBankId.value =
-                                  item.id.toString();
-                            }
-                          }
-                          print('bank id: ${controller.selectedBankId.value}');
-                        },
-                        iconData: null,
-                      ),
+
                       Padding(
                         padding: const EdgeInsets.all(15.0),
                         child: Card(
@@ -243,8 +226,11 @@ class ChangeBankInformationView extends GetView<BankInformationController> {
                               title: 'Error'.tr));
                         }
                       } else {
-                        controller
-                            .editBankDetails(Get.arguments[0].id.toString());
+                        controller.buildSuccessDialog(selectAcccountId:Get.arguments[0].id.toString(),
+                          accountName: controller.changeBankAccountController.value.text.isEmpty ? Get.arguments[0].accName : controller.changeBankAccountController.value.text,
+                          accountNo:controller.accountNoController.value.text.isEmpty ?Get.arguments[0].accNo : controller.accountNoController.value.text,
+                          routingNo:controller.routingController.text.isEmpty?Get.arguments[0].routingNo : controller.routingController.value.text,);
+
                       }
                     },
                     color: AppColors.themeAppColor,

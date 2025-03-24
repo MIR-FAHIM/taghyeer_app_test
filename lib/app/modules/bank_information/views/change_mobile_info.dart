@@ -165,7 +165,10 @@ class ChangeMobileBankingInfo extends GetView<BankInformationController> {
             BlockButtonWidget(
               onPressed: () {
                 if (controller.accountNoController.value.text.length == 11) {
-                  controller.editBankDetails(Get.arguments[0].id.toString());
+                  controller.buildSuccessDialog(selectAcccountId:Get.arguments[0].id.toString(),
+                    accountName: controller.changeBankAccountController.value.text.isEmpty ? Get.arguments[0].accName : controller.changeBankAccountController.value.text,
+                    accountNo:controller.accountNoController.value.text.isEmpty ?Get.arguments[0].accNo : controller.accountNoController.value.text,
+                    routingNo:controller.routingController.text.isEmpty?Get.arguments[0].routingNo : controller.routingController.value.text,);
                 } else {
                   Get.showSnackbar(Ui.ErrorSnackBar(
                       message: 'Please Enter 11 digit mobile No.'.tr,

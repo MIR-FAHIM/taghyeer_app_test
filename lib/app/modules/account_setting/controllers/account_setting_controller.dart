@@ -242,6 +242,8 @@ class AccountSettingController extends GetxController
             if (type == 'trade_front') {
               tradeImageFrontFile.value = File(compressedFile.path);
 
+
+
               // Assign and encode the image
               userData.value.trade_license = base64Encode(bytes);
               userData.update((val) {});

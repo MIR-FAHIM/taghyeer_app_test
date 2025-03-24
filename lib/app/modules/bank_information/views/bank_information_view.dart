@@ -138,7 +138,7 @@ class BankInformationView extends GetView<BankInformationController> {
                           Get.showSnackbar(Ui.ErrorSnackBar(message: 'Please Select a Mobile Bank'.tr, title: 'Error'.tr));
                         }
                       } else {
-                        controller.saveBankDetails();
+                        controller.buildSuccessDialogForAddAccount();
                       }
                     },
                     color:  AppColors.themeAppColor,
