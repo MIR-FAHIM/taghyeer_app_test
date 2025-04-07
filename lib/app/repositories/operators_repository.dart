@@ -86,7 +86,8 @@ class OperatorRepository {
       "emi_charge": emiCharge,
       "emi_rate": emiRate,
       "gateway_charge_bear": gateway_charge_bear,
-      "emi_charge_bear": emi_charge_bear
+      "emi_charge_bear": emi_charge_bear,
+      "emi_app": "1",
     });
 
     print('rmi calculator data: ${response}');

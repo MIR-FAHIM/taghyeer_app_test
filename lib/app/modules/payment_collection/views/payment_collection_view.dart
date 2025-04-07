@@ -8,7 +8,6 @@ import 'package:paystation/app/modules/payment_collection/widgets/payment_collec
 import 'package:paystation/app/routes/app_pages.dart';
 import 'package:paystation/common/Color.dart';
 
-
 import 'package:paystation/common/ui.dart';
 
 import '../controllers/payment_collection_controller.dart';
@@ -58,7 +57,7 @@ class PaymentCollectionView extends GetView<PaymentCollectionController> {
         child: SingleChildScrollView(
           child: SizedBox(
             width: _size.width,
-            height: _size.height*1.2,
+            height: _size.height * 1.2,
             child: Obx(() {
               return Column(
                 children: [
@@ -98,8 +97,8 @@ class PaymentCollectionView extends GetView<PaymentCollectionController> {
                   ),
                   controller.tabSelect.value == 0
                       ? Container(
-                    height: Get.height*1,
-                        child: SingleChildScrollView(
+                          height: Get.height * 1,
+                          child: SingleChildScrollView(
                             scrollDirection: Axis.vertical,
                             child: Form(
                               key: controller.paymentFormKey,
@@ -107,17 +106,22 @@ class PaymentCollectionView extends GetView<PaymentCollectionController> {
                                 crossAxisAlignment: CrossAxisAlignment.stretch,
                                 children: [
                                   Container(
-
                                     padding: const EdgeInsets.only(
-                                        top: 10, bottom: 14, left: 20, right: 20),
+                                        top: 10,
+                                        bottom: 14,
+                                        left: 20,
+                                        right: 20),
                                     margin: const EdgeInsets.only(
-                                        left: 15, right: 15, top: 10, bottom: 10),
+                                        left: 15,
+                                        right: 15,
+                                        top: 10,
+                                        bottom: 10),
                                     decoration: BoxDecoration(
                                       color: Colors.white,
                                       borderRadius: BorderRadius.circular(10),
                                       boxShadow: [
                                         BoxShadow(
-                                            color:  AppColors.themeAppColor
+                                            color: AppColors.themeAppColor
                                                 .withOpacity(0.2),
                                             blurRadius: 2,
                                             offset: const Offset(0, 2)),
@@ -138,29 +142,35 @@ class PaymentCollectionView extends GetView<PaymentCollectionController> {
                                           style: Get.textTheme.bodyMedium,
                                           obscureText: false,
                                           textAlign: TextAlign.start,
-                                          cursorColor:  AppColors.themeAppColor,
+                                          cursorColor: AppColors.themeAppColor,
                                           decoration: Ui.getInputDecoration(
                                             hintText:
                                                 "Enter Product Description".tr,
                                             iconData: null,
-                                            imageData: 'assets/collection/4.png',
+                                            imageData:
+                                                'assets/collection/4.png',
                                           ),
                                         ),
                                       ],
                                     ),
                                   ),
                                   Container(
-
                                     padding: const EdgeInsets.only(
-                                        top: 10, bottom: 14, left: 20, right: 20),
+                                        top: 10,
+                                        bottom: 14,
+                                        left: 20,
+                                        right: 20),
                                     margin: const EdgeInsets.only(
-                                        left: 15, right: 15, top: 10, bottom: 10),
+                                        left: 15,
+                                        right: 15,
+                                        top: 10,
+                                        bottom: 10),
                                     decoration: BoxDecoration(
                                       color: Colors.white,
                                       borderRadius: BorderRadius.circular(10),
                                       boxShadow: [
                                         BoxShadow(
-                                            color:  AppColors.themeAppColor
+                                            color: AppColors.themeAppColor
                                                 .withOpacity(0.2),
                                             blurRadius: 2,
                                             offset: const Offset(0, 2)),
@@ -176,28 +186,32 @@ class PaymentCollectionView extends GetView<PaymentCollectionController> {
                                           textAlign: TextAlign.start,
                                         ),
                                         TextFormField(
-                                          controller: controller.amountController,
+                                          controller:
+                                              controller.amountController,
                                           keyboardType: TextInputType.number,
                                           style: Get.textTheme.bodyMedium,
                                           validator: (input) {
-                                            if (controller
-                                                .amountController.text.isEmpty) {
-                                              return 'Please enter valid amount'.tr;
+                                            if (controller.amountController.text
+                                                .isEmpty) {
+                                              return 'Please enter valid amount'
+                                                  .tr;
                                             } else if (double.parse(controller
                                                     .amountController.text) <=
                                                 0) {
-                                              return 'Please enter valid amount'.tr;
+                                              return 'Please enter valid amount'
+                                                  .tr;
                                             } else {
                                               return null;
                                             }
                                           },
                                           obscureText: false,
                                           textAlign: TextAlign.start,
-                                          cursorColor:  AppColors.themeAppColor,
+                                          cursorColor: AppColors.themeAppColor,
                                           decoration: Ui.getInputDecoration(
                                             hintText: "Enter Amount".tr,
                                             iconData: null,
-                                            imageData: 'assets/collection/2.png',
+                                            imageData:
+                                                'assets/collection/2.png',
                                           ),
                                         ),
                                       ],
@@ -205,15 +219,21 @@ class PaymentCollectionView extends GetView<PaymentCollectionController> {
                                   ),
                                   Container(
                                     padding: const EdgeInsets.only(
-                                        top: 10, bottom: 14, left: 20, right: 20),
+                                        top: 10,
+                                        bottom: 14,
+                                        left: 20,
+                                        right: 20),
                                     margin: const EdgeInsets.only(
-                                        left: 15, right: 15, top: 10, bottom: 10),
+                                        left: 15,
+                                        right: 15,
+                                        top: 10,
+                                        bottom: 10),
                                     decoration: BoxDecoration(
                                       color: Colors.white,
                                       borderRadius: BorderRadius.circular(10),
                                       boxShadow: [
                                         BoxShadow(
-                                            color:  AppColors.themeAppColor
+                                            color: AppColors.themeAppColor
                                                 .withOpacity(0.2),
                                             blurRadius: 2,
                                             offset: const Offset(0, 2)),
@@ -237,16 +257,18 @@ class PaymentCollectionView extends GetView<PaymentCollectionController> {
                                           validator: (input) {
                                             if (controller
                                                 .nameController.text.isEmpty) {
-                                              return 'This field is required'.tr;
+                                              return 'This field is required'
+                                                  .tr;
                                             } else {
                                               return null;
                                             }
                                           },
-                                          cursorColor:  AppColors.themeAppColor,
+                                          cursorColor: AppColors.themeAppColor,
                                           decoration: Ui.getInputDecoration(
                                             hintText: "Enter Customer Name".tr,
                                             iconData: null,
-                                            imageData: 'assets/collection/1.png',
+                                            imageData:
+                                                'assets/collection/1.png',
                                           ),
                                         ),
                                       ],
@@ -254,15 +276,21 @@ class PaymentCollectionView extends GetView<PaymentCollectionController> {
                                   ),
                                   Container(
                                     padding: const EdgeInsets.only(
-                                        top: 10, bottom: 14, left: 20, right: 20),
+                                        top: 10,
+                                        bottom: 14,
+                                        left: 20,
+                                        right: 20),
                                     margin: const EdgeInsets.only(
-                                        left: 15, right: 15, top: 10, bottom: 10),
+                                        left: 15,
+                                        right: 15,
+                                        top: 10,
+                                        bottom: 10),
                                     decoration: BoxDecoration(
                                       color: Colors.white,
                                       borderRadius: BorderRadius.circular(10),
                                       boxShadow: [
                                         BoxShadow(
-                                            color:  AppColors.themeAppColor
+                                            color: AppColors.themeAppColor
                                                 .withOpacity(0.2),
                                             blurRadius: 2,
                                             offset: const Offset(0, 2)),
@@ -278,15 +306,17 @@ class PaymentCollectionView extends GetView<PaymentCollectionController> {
                                           textAlign: TextAlign.start,
                                         ),
                                         TextFormField(
-                                          controller: controller.emailController,
+                                          controller:
+                                              controller.emailController,
                                           keyboardType: TextInputType.text,
                                           style: Get.textTheme.bodyMedium,
                                           obscureText: false,
                                           textAlign: TextAlign.start,
-                                          cursorColor:  AppColors.themeAppColor,
+                                          cursorColor: AppColors.themeAppColor,
                                           decoration: Ui.getInputDecoration(
                                             hintText:
-                                                "Enter Customer Email Address".tr,
+                                                "Enter Customer Email Address"
+                                                    .tr,
                                             iconData: CupertinoIcons.mail,
                                           ),
                                         ),
@@ -295,15 +325,21 @@ class PaymentCollectionView extends GetView<PaymentCollectionController> {
                                   ),
                                   Container(
                                     padding: const EdgeInsets.only(
-                                        top: 10, bottom: 14, left: 20, right: 20),
+                                        top: 10,
+                                        bottom: 14,
+                                        left: 20,
+                                        right: 20),
                                     margin: const EdgeInsets.only(
-                                        left: 15, right: 15, top: 10, bottom: 10),
+                                        left: 15,
+                                        right: 15,
+                                        top: 10,
+                                        bottom: 10),
                                     decoration: BoxDecoration(
                                       color: Colors.white,
                                       borderRadius: BorderRadius.circular(10),
                                       boxShadow: [
                                         BoxShadow(
-                                            color:  AppColors.themeAppColor
+                                            color: AppColors.themeAppColor
                                                 .withOpacity(0.2),
                                             blurRadius: 2,
                                             offset: const Offset(0, 2)),
@@ -319,12 +355,13 @@ class PaymentCollectionView extends GetView<PaymentCollectionController> {
                                           textAlign: TextAlign.start,
                                         ),
                                         TextFormField(
-                                          controller: controller.phoneController,
+                                          controller:
+                                              controller.phoneController,
                                           keyboardType: TextInputType.phone,
                                           style: Get.textTheme.bodyMedium,
                                           validator: (input) {
-                                            if (controller
-                                                    .phoneController.text.length !=
+                                            if (controller.phoneController.text
+                                                    .length !=
                                                 11) {
                                               return 'Invalid phone number'.tr;
                                             } else {
@@ -333,7 +370,7 @@ class PaymentCollectionView extends GetView<PaymentCollectionController> {
                                           },
                                           obscureText: false,
                                           textAlign: TextAlign.start,
-                                          cursorColor:  AppColors.themeAppColor,
+                                          cursorColor: AppColors.themeAppColor,
                                           decoration: Ui.getInputDecoration(
                                             hintText:
                                                 "Enter Customer Mobile No.".tr,
@@ -348,21 +385,22 @@ class PaymentCollectionView extends GetView<PaymentCollectionController> {
                                     onPressed: () {
                                       controller.getPaymentCollectionUrl(false);
                                     },
-                                    color:  AppColors.themeAppColor,
+                                    color: AppColors.themeAppColor,
                                     text: Text(
                                       "Payment Collection".tr,
                                       style: Get.textTheme.bodyMedium!.merge(
                                           const TextStyle(color: Colors.white)),
                                     ),
-                                  ).paddingSymmetric(vertical: 10, horizontal: 20),
+                                  ).paddingSymmetric(
+                                      vertical: 10, horizontal: 20),
                                 ],
                               ),
                             ),
                           ),
-                      )
+                        )
                       : Container(
-                    height: Get.height*1,
-                        child: SingleChildScrollView(
+                          height: Get.height * 1,
+                          child: SingleChildScrollView(
                             scrollDirection: Axis.vertical,
                             child: Form(
                               key: controller.paymentFormKeyShare,
@@ -371,15 +409,21 @@ class PaymentCollectionView extends GetView<PaymentCollectionController> {
                                 children: [
                                   Container(
                                     padding: const EdgeInsets.only(
-                                        top: 10, bottom: 14, left: 20, right: 20),
+                                        top: 10,
+                                        bottom: 14,
+                                        left: 20,
+                                        right: 20),
                                     margin: const EdgeInsets.only(
-                                        left: 15, right: 15, top: 10, bottom: 10),
+                                        left: 15,
+                                        right: 15,
+                                        top: 10,
+                                        bottom: 10),
                                     decoration: BoxDecoration(
                                       color: Colors.white,
                                       borderRadius: BorderRadius.circular(10),
                                       boxShadow: [
                                         BoxShadow(
-                                            color:  AppColors.themeAppColor
+                                            color: AppColors.themeAppColor
                                                 .withOpacity(0.2),
                                             blurRadius: 2,
                                             offset: const Offset(0, 2)),
@@ -400,12 +444,13 @@ class PaymentCollectionView extends GetView<PaymentCollectionController> {
                                           style: Get.textTheme.bodyMedium,
                                           obscureText: false,
                                           textAlign: TextAlign.start,
-                                          cursorColor:  AppColors.themeAppColor,
+                                          cursorColor: AppColors.themeAppColor,
                                           decoration: Ui.getInputDecoration(
                                             hintText:
                                                 "Enter Product Description".tr,
                                             iconData: null,
-                                            imageData: 'assets/collection/4.png',
+                                            imageData:
+                                                'assets/collection/4.png',
                                           ),
                                         ),
                                       ],
@@ -413,15 +458,21 @@ class PaymentCollectionView extends GetView<PaymentCollectionController> {
                                   ),
                                   Container(
                                     padding: const EdgeInsets.only(
-                                        top: 10, bottom: 14, left: 20, right: 20),
+                                        top: 10,
+                                        bottom: 14,
+                                        left: 20,
+                                        right: 20),
                                     margin: const EdgeInsets.only(
-                                        left: 15, right: 15, top: 10, bottom: 10),
+                                        left: 15,
+                                        right: 15,
+                                        top: 10,
+                                        bottom: 10),
                                     decoration: BoxDecoration(
                                       color: Colors.white,
                                       borderRadius: BorderRadius.circular(10),
                                       boxShadow: [
                                         BoxShadow(
-                                            color:  AppColors.themeAppColor
+                                            color: AppColors.themeAppColor
                                                 .withOpacity(0.2),
                                             blurRadius: 2,
                                             offset: const Offset(0, 2)),
@@ -437,28 +488,32 @@ class PaymentCollectionView extends GetView<PaymentCollectionController> {
                                           textAlign: TextAlign.start,
                                         ),
                                         TextFormField(
-                                          controller: controller.amountController,
+                                          controller:
+                                              controller.amountController,
                                           keyboardType: TextInputType.number,
                                           style: Get.textTheme.bodyMedium,
                                           validator: (input) {
-                                            if (controller
-                                                .amountController.text.isEmpty) {
-                                              return 'Please enter valid amount'.tr;
+                                            if (controller.amountController.text
+                                                .isEmpty) {
+                                              return 'Please enter valid amount'
+                                                  .tr;
                                             } else if (double.parse(controller
                                                     .amountController.text) <=
                                                 0) {
-                                              return 'Please enter valid amount'.tr;
+                                              return 'Please enter valid amount'
+                                                  .tr;
                                             } else {
                                               return null;
                                             }
                                           },
                                           obscureText: false,
                                           textAlign: TextAlign.start,
-                                          cursorColor:  AppColors.themeAppColor,
+                                          cursorColor: AppColors.themeAppColor,
                                           decoration: Ui.getInputDecoration(
                                             hintText: "Enter Amount".tr,
                                             iconData: null,
-                                            imageData: 'assets/collection/2.png',
+                                            imageData:
+                                                'assets/collection/2.png',
                                           ),
                                         ),
                                       ],
@@ -466,15 +521,21 @@ class PaymentCollectionView extends GetView<PaymentCollectionController> {
                                   ),
                                   Container(
                                     padding: const EdgeInsets.only(
-                                        top: 10, bottom: 14, left: 20, right: 20),
+                                        top: 10,
+                                        bottom: 14,
+                                        left: 20,
+                                        right: 20),
                                     margin: const EdgeInsets.only(
-                                        left: 15, right: 15, top: 10, bottom: 10),
+                                        left: 15,
+                                        right: 15,
+                                        top: 10,
+                                        bottom: 10),
                                     decoration: BoxDecoration(
                                       color: Colors.white,
                                       borderRadius: BorderRadius.circular(10),
                                       boxShadow: [
                                         BoxShadow(
-                                            color:  AppColors.themeAppColor
+                                            color: AppColors.themeAppColor
                                                 .withOpacity(0.2),
                                             blurRadius: 2,
                                             offset: const Offset(0, 2)),
@@ -498,16 +559,18 @@ class PaymentCollectionView extends GetView<PaymentCollectionController> {
                                           validator: (input) {
                                             if (controller
                                                 .nameController.text.isEmpty) {
-                                              return 'This field is required'.tr;
+                                              return 'This field is required'
+                                                  .tr;
                                             } else {
                                               return null;
                                             }
                                           },
-                                          cursorColor:  AppColors.themeAppColor,
+                                          cursorColor: AppColors.themeAppColor,
                                           decoration: Ui.getInputDecoration(
                                             hintText: "Enter Customer Name".tr,
                                             iconData: null,
-                                            imageData: 'assets/collection/1.png',
+                                            imageData:
+                                                'assets/collection/1.png',
                                           ),
                                         ),
                                       ],
@@ -515,15 +578,21 @@ class PaymentCollectionView extends GetView<PaymentCollectionController> {
                                   ),
                                   Container(
                                     padding: const EdgeInsets.only(
-                                        top: 10, bottom: 14, left: 20, right: 20),
+                                        top: 10,
+                                        bottom: 14,
+                                        left: 20,
+                                        right: 20),
                                     margin: const EdgeInsets.only(
-                                        left: 15, right: 15, top: 10, bottom: 10),
+                                        left: 15,
+                                        right: 15,
+                                        top: 10,
+                                        bottom: 10),
                                     decoration: BoxDecoration(
                                       color: Colors.white,
                                       borderRadius: BorderRadius.circular(10),
                                       boxShadow: [
                                         BoxShadow(
-                                            color:  AppColors.themeAppColor
+                                            color: AppColors.themeAppColor
                                                 .withOpacity(0.2),
                                             blurRadius: 2,
                                             offset: const Offset(0, 2)),
@@ -539,15 +608,17 @@ class PaymentCollectionView extends GetView<PaymentCollectionController> {
                                           textAlign: TextAlign.start,
                                         ),
                                         TextFormField(
-                                          controller: controller.emailController,
+                                          controller:
+                                              controller.emailController,
                                           keyboardType: TextInputType.text,
                                           style: Get.textTheme.bodyMedium,
                                           obscureText: false,
                                           textAlign: TextAlign.start,
-                                          cursorColor:  AppColors.themeAppColor,
+                                          cursorColor: AppColors.themeAppColor,
                                           decoration: Ui.getInputDecoration(
                                             hintText:
-                                                "Enter Customer Email Address".tr,
+                                                "Enter Customer Email Address"
+                                                    .tr,
                                             iconData: CupertinoIcons.mail,
                                           ),
                                         ),
@@ -556,15 +627,21 @@ class PaymentCollectionView extends GetView<PaymentCollectionController> {
                                   ),
                                   Container(
                                     padding: const EdgeInsets.only(
-                                        top: 10, bottom: 14, left: 20, right: 20),
+                                        top: 10,
+                                        bottom: 14,
+                                        left: 20,
+                                        right: 20),
                                     margin: const EdgeInsets.only(
-                                        left: 15, right: 15, top: 10, bottom: 10),
+                                        left: 15,
+                                        right: 15,
+                                        top: 10,
+                                        bottom: 10),
                                     decoration: BoxDecoration(
                                       color: Colors.white,
                                       borderRadius: BorderRadius.circular(10),
                                       boxShadow: [
                                         BoxShadow(
-                                            color:  AppColors.themeAppColor
+                                            color: AppColors.themeAppColor
                                                 .withOpacity(0.2),
                                             blurRadius: 2,
                                             offset: const Offset(0, 2)),
@@ -580,12 +657,13 @@ class PaymentCollectionView extends GetView<PaymentCollectionController> {
                                           textAlign: TextAlign.start,
                                         ),
                                         TextFormField(
-                                          controller: controller.phoneController,
+                                          controller:
+                                              controller.phoneController,
                                           keyboardType: TextInputType.phone,
                                           style: Get.textTheme.bodyMedium,
                                           validator: (input) {
-                                            if (controller
-                                                    .phoneController.text.length !=
+                                            if (controller.phoneController.text
+                                                    .length !=
                                                 11) {
                                               return 'Invalid phone number'.tr;
                                             } else {
@@ -594,7 +672,7 @@ class PaymentCollectionView extends GetView<PaymentCollectionController> {
                                           },
                                           obscureText: false,
                                           textAlign: TextAlign.start,
-                                          cursorColor:  AppColors.themeAppColor,
+                                          cursorColor: AppColors.themeAppColor,
                                           decoration: Ui.getInputDecoration(
                                             hintText:
                                                 "Enter Customer Mobile No.".tr,
@@ -609,7 +687,7 @@ class PaymentCollectionView extends GetView<PaymentCollectionController> {
                                     return Padding(
                                       padding: const EdgeInsets.all(8.0),
                                       child: InkWell(
-                                        onTap: (){
+                                        onTap: () {
                                           print("hjggh");
                                         },
                                         child: RadioListTile(
@@ -619,19 +697,17 @@ class PaymentCollectionView extends GetView<PaymentCollectionController> {
                                           ),
                                           value: 1,
                                           groupValue: controller.grpValue.value,
-
-                                            toggleable : true,
+                                          toggleable: true,
                                           onChanged: (value) {
                                             print("hjggh");
                                             //controller.radioSelect.value = "Lead MarketPlaces";
-                                            if( controller.grpValue.value == 1){
-                                              controller.grpValue.value =0;
-                                            }else{
-                                              controller.grpValue.value=
+                                            if (controller.grpValue.value ==
+                                                1) {
+                                              controller.grpValue.value = 0;
+                                            } else {
+                                              controller.grpValue.value =
                                                   int.parse(value.toString());
                                             }
-
-
                                           },
                                         ),
                                       ),
@@ -641,41 +717,48 @@ class PaymentCollectionView extends GetView<PaymentCollectionController> {
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
                                       BlockButtonWidget(
-                                        width: Get.width *.4 ,
+                                        width: Get.width * .4,
                                         onPressed: () {
                                           print("dfadaksd");
                                           Get.focusScope!.unfocus();
-                                          controller.sharePaymentCollectionUrl(true);
+                                          controller
+                                              .sharePaymentCollectionUrl(true);
                                         },
-                                        color:  AppColors.themeAppColor,
+                                        color: AppColors.themeAppColor,
                                         text: Text(
                                           "Share Link".tr,
-                                          style: Get.textTheme.bodyMedium!.merge(
-                                              const TextStyle(color: Colors.white,fontSize: 12)),
+                                          style: Get.textTheme.bodyMedium!
+                                              .merge(const TextStyle(
+                                                  color: Colors.white,
+                                                  fontSize: 12)),
                                         ),
-                                      ).paddingSymmetric(vertical: 5, horizontal: 10),
+                                      ).paddingSymmetric(
+                                          vertical: 5, horizontal: 10),
                                       BlockButtonWidget(
-                                        width: Get.width *.4 ,
+                                        width: Get.width * .4,
                                         onPressed: () {
                                           print("dfadaksd");
                                           Get.focusScope!.unfocus();
-                                          controller.copyPaymentCollectionUrl(true);
+                                          controller
+                                              .copyPaymentCollectionUrl(true);
                                         },
-                                        color:  AppColors.themeAppColor,
+                                        color: AppColors.themeAppColor,
                                         text: Text(
                                           "Copy Link".tr,
-                                          style: Get.textTheme.bodyMedium!.merge(
-                                              const TextStyle(color: Colors.white,fontSize: 12)),
+                                          style: Get.textTheme.bodyMedium!
+                                              .merge(const TextStyle(
+                                                  color: Colors.white,
+                                                  fontSize: 12)),
                                         ),
-                                      ).paddingSymmetric(vertical: 5, horizontal: 10),
+                                      ).paddingSymmetric(
+                                          vertical: 5, horizontal: 10),
                                     ],
                                   ),
-
                                 ],
                               ),
                             ),
                           ),
-                      )
+                        )
                 ],
               );
             }),

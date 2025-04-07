@@ -63,8 +63,8 @@ class TransactionSuccessful extends StatelessWidget {
                 'Total Paid'.tr + " : ১০০০ ৳",
                 style: TextStyle(fontSize: 13, color: AppColors.homeTextColor2),
               ),
-              SizedBox(height: _size.height * 0.15),
-              Row(
+              SizedBox(height: 20),
+              Column(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
                   BlockButtonWidget(
@@ -89,6 +89,7 @@ class TransactionSuccessful extends StatelessWidget {
                           fontWeight: FontWeight.normal),
                     ),
                   ).paddingSymmetric(vertical: 25, horizontal: 20),
+
                 ],
               ),
             ],

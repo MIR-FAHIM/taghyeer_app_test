@@ -53,6 +53,7 @@ class Data {
   String emiMonthly;
   String totalAmount;
 
+
   Data({
     required this.bankId,
     required this.tenureId,
@@ -74,11 +75,12 @@ class Data {
     tenure: json["tenure"],
     principleAmount: json["principle_amount"],
     rate: json["rate"],
-    interest: json["interest"],
+    interest: json["total_emi_charge_two"],
     principleAmountMonthly: json["principle_amount_monthly"],
     interestMonthly: json["interest_monthly"],
     emiMonthly: json["emi_monthly"],
     totalAmount: json["total_amount"],
+
   );
 
   Map<String, dynamic> toJson() => {
@@ -88,10 +90,11 @@ class Data {
     "tenure": tenure,
     "principle_amount": principleAmount,
     "rate": rate,
-    "interest": interest,
+    "total_emi_charge_two": interest,
     "principle_amount_monthly": principleAmountMonthly,
     "interest_monthly": interestMonthly,
     "emi_monthly": emiMonthly,
     "total_amount": totalAmount,
+
   };
 }

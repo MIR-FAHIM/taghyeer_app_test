@@ -49,10 +49,11 @@ class HomeController extends GetxController implements HomeControllerInterface {
   @override
   Future<void> onInit() async {
     getLanguageSwitch();
+    getAccountData();
     getBalance();
     getAdBanner();
     getDashBoardReport();
-    getAccountData();
+
     super.onInit();
   }
 

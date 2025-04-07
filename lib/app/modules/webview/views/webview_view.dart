@@ -100,9 +100,7 @@ class WebviewView extends GetView<WebviewController> {
                   print("Error loading page: $message");
                 },
               ),
-              controller.isLoaded.isFalse
-                  ? Center(child: Ui.customLoader())
-                  : const SizedBox.shrink(),
+
             ],
           );
         }),

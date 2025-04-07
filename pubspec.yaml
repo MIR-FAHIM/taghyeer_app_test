@@ -1,7 +1,7 @@
 name: paystation
 ## last build - flutter - 3.10.4
 ## last build sep 10 2024 ------3.19.0
-version: 1.0.41+41
+version: 1.0.44+44
 publish_to: none
 description: PayStation.
 environment:
@@ -19,7 +19,7 @@ dependencies:
   card_swiper: ^3.0.1
   flutter_switch: ^0.3.2
   http: ^0.13.4
-  google_ml_kit: any
+  ##google_ml_kit: any
   google_maps_flutter: ^2.1.1
   flutter_staggered_animations: ^1.0.0
   connectivity: ^3.0.6

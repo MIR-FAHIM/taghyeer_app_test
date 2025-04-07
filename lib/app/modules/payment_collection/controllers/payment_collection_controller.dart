@@ -75,6 +75,7 @@ class PaymentCollectionController extends GetxController {
           .then((resp) {
         Get.back();
         if (resp['status'] == 'success') {
+
           paymentUrl.value = resp['payment_url'];
           paymentURlLoaded.value = true;
           refresh();

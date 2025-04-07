@@ -4,7 +4,8 @@ import 'package:get/get.dart';
 import 'package:paystation/app/Page/widget/bottom_tab_bar.dart';
 import 'package:paystation/app/Page/widget/fastSaleWidget.dart';
 import 'package:paystation/app/Page/widget/listSaleWidget.dart';
-import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
+import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/common/Color.dart';
 
 // class SalePage extends StatelessWidget {
 //   @override

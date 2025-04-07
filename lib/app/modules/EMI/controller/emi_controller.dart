@@ -121,8 +121,9 @@ class EMIController extends GetxController {
 
       print("emi bank list are ${emiBankList.value.length}");
       // userData.value.businessType = businessTypes[0].id!.toString();
-      selectedBank.value = "Select a bank";
+
       bankID.value = emiBankList[0].id!.toString();
+      selectedBank.value = emiBankList[0].name!;
       getEmiBankTenureCalculatorListController(bankID.value, '104');
       emiBankModel.value = emiBankList[0];
       dailyReportLoaded.value = true;
@@ -231,6 +232,7 @@ class EMIController extends GetxController {
             tenureId: tenureID.value,
             amount: amountController.value.text)
         .then((resp) {
+          print("emi  response is $resp");
       emiCalculatorModel.value = EmiCalculatorModel.fromJson(resp);
       loadCreate.value = false;
       if (emiCalculatorModel.value.data != null) {

@@ -34,7 +34,7 @@ class ChartBalanceBoard extends GetView<EMIController> {
                       SizedBox(height: 10),
                       controller.grpChargeBeer.value == 0 ?
                       Text(
-                       "BDT ${double.parse(controller.emiCalculatorModel.value.data!.amountOne)+double.parse(controller.emiCalculatorModel.value.data!.totalEmiCharge)}",
+                        "BDT ${(double.parse(controller.emiCalculatorModel.value.data!.amountOne) + double.parse(controller.emiCalculatorModel.value.data!.interest)).toStringAsFixed(2)}",
                         style: Theme.of(context).textTheme.bodyMedium!.copyWith(
                           color: AppColors.primaryColor,
                           fontWeight: FontWeight.w600,

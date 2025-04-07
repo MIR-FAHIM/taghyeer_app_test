@@ -52,9 +52,9 @@ List<IconModel> iconButtonData = [
       title: 'Sales',
       image: "assets/sell.png",
       press: () {
-        Get.showSnackbar(Ui.ErrorSnackBar(
-            message: "Upcoming....", title: 'Error'.tr));
-       // Get.toNamed(Routes.SALES);
+        // Get.showSnackbar(Ui.ErrorSnackBar(
+        //     message: "Upcoming....", title: 'Error'.tr));
+        Get.toNamed(Routes.SALES);
         // Get.to(SalePage());
       }),
   IconModel(

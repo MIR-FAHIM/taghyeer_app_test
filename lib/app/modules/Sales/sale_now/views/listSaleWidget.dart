@@ -168,6 +168,7 @@ class ListSaleWidget extends GetWidget<SaleNowController> {
                                               /// Increasing value of item
                                               InkWell(
                                                 onTap: () {
+                                                 // print("cart item are ${controller.cartList[index].quantity!}");
                                                   if (controller
                                                           .cartList[index].quantity! <
                                                       controller
@@ -177,6 +178,7 @@ class ListSaleWidget extends GetWidget<SaleNowController> {
                                                                 .quantity! +
                                                             1;
                                                     controller.cartList.refresh();
+
                                                   }
                                                 },
                                                 child: Container(
