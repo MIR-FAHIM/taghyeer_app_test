@@ -23,7 +23,7 @@ class _CustomerPaymentUpdateState extends State<CustomerPaymentUpdate> {
           child: AppBar(
             backgroundColor:AppColors.primaryColor,
             centerTitle: true,
-            title: Text('Total due'.tr),
+            title: Text('Customer Total due'.tr),
             elevation: 0,
           ),
         ),

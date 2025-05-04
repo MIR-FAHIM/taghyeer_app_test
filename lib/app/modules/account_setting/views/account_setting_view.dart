@@ -126,6 +126,12 @@ class AccountSettingView extends GetView<AccountSettingController> {
                                           .outlet_name ??
                                       'NO DATA',
                                 ),
+ _buildInfo(
+                                  label: "Account ID",
+                                  icon: Icon(Icons.store,
+                                      color: AppColors.primaryColor),
+                                  data: Get.find<AuthService>().currentUser.value.customerCode ?? "No Data",
+                                ),
 
                                 _buildInfo(
                                   label: "Merchant Name",

@@ -218,9 +218,9 @@ class MainDrawerWidget extends StatelessWidget {
                         Get.toNamed(Routes.BANK_INFORMATION);
                       },
                     ),
-                    SizedBox(
-                      height: 10,
-                    ),
+                    // SizedBox(
+                    //   height: 10,
+                    // ),
                     // DrawerLinkWidget(
                     //   icon: 'assets/drawer/4.png',
                     //   text: "Withdraw money".tr,
@@ -236,6 +236,25 @@ class MainDrawerWidget extends StatelessWidget {
                       text: "Change Account".tr,
                       onTap: (e) {
                         Get.toNamed(Routes.CHANGEACCOUNT);
+                      },
+                    ),
+                    SizedBox(
+                      height: 10,
+                    ),
+                    DrawerLinkWidget(
+                      icon: 'assets/drawer/4.png',
+                      text: "Benificiary".tr,
+                      onTap: (e) {
+                        Get.toNamed(Routes.BENIFICIARY_TAB);
+                      },
+                    ), SizedBox(
+                      height: 10,
+                    ),
+                    DrawerLinkWidget(
+                      icon: 'assets/drawer/4.png',
+                      text: "RTN".tr,
+                      onTap: (e) {
+                        Get.toNamed(Routes.RTN_MERCHANT);
                       },
                     ),
                   ],

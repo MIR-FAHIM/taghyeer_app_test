@@ -1,6 +1,6 @@
 import 'package:get/get.dart';
 
-
+import 'package:flutter_tts/flutter_tts.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:paystation/app/modules/auth/login/controllers/login_controller.dart';
@@ -12,6 +12,7 @@ import '../../common/ui.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 
 class FireBaseMessagingService extends GetxService {
+  final FlutterTts _flutterTts = FlutterTts();
   Future<FireBaseMessagingService> init() async {
     firebaseCloudMessagingListeners();
     // await flutterLocalNotificationsPlugin
@@ -83,6 +84,11 @@ class FireBaseMessagingService extends GetxService {
     FirebaseMessaging.onMessage.listen((RemoteMessage message) async {
       RemoteNotification notification = message.notification!;
       print(notification.title!);
+      print("I am here");
+
+      if(notification.title! == "Bangla QR Payment Received."){
+        _speak(notification.body!);
+      }
 
       flutterLocalNotificationsPlugin.show(
           message.data.hashCode,
@@ -121,7 +127,13 @@ class FireBaseMessagingService extends GetxService {
   Future<void> setDeviceToken() async {
     Get.find<LoginController>().deviceToken.value = (await FirebaseMessaging.instance.getToken())!;
   }
-
+  Future<void> _speak(String text) async {
+    print("i am talking to you >>>>>>>>>");
+    await _flutterTts.setLanguage("en-US");
+    await _flutterTts.setPitch(1.0);
+    await _flutterTts.setSpeechRate(0.5);
+    await _flutterTts.speak(text);
+  }
   void onSelectNotification(String? payload) {
     // print(notification.title!);
     Get.toNamed(Routes.NUMBER_CHECK);

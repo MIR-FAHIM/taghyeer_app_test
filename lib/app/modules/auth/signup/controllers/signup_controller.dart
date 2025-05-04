@@ -50,6 +50,7 @@ class SignupController extends GetxController {
   final faceMatched = false.obs;
   final faceLoad = false.obs;
   final secondTrade = false.obs;
+  final confirmPass = "".obs;
   final hideConfirmPassword = true.obs;
   final userData = UserModel().obs;
   final signupCompleted = true.obs;
@@ -601,9 +602,6 @@ class SignupController extends GetxController {
   checkUserImageWithPorichoy() {
     faceLoad.value = true;
 
-
-
-
     Ui.customLoaderDialog();
     faceMatched.value = false;
     Map data = {
@@ -681,6 +679,43 @@ class SignupController extends GetxController {
     });
   }
 
+  uploadNid(accNo) {
+    Map data = {
+      'nid_image': userData.value.nid_front,
+      'nid_back': userData.value.nid_back,
+      'acc_no': accNo
+    };
+
+    SignupRepository().nidUploadWithoutPass(data).then((response) {
+      print("uploadNid is res ____ $response");
+      if(response['result'] == "success") {
+        Get.showSnackbar(Ui.SuccessSnackBar(
+            message: "NID Uploaded Successfully.", title: 'Success'.tr));
+        Get.toNamed(Routes.ADD_PASS_REG, arguments: [accNo]);
+      }
+    });
+  }
+
+  updatePass(accNo) {
+    Map data = {
+
+      'new_password': userData.value.password,
+
+      'acc_no': accNo
+    };
+
+    SignupRepository().updatePass(data).then((response) {
+
+
+      print("uploadNid is res ____ $response");
+      if(response['result'] == 'success'){
+        Get.showSnackbar(Ui.SuccessSnackBar(
+            message: "Password Updated.", title: 'Success'.tr));
+        Get.toNamed(Routes.LOGIN);
+      }
+    });
+  }
+
   void getImage(ImageSource imageSource, String type) async {
     // Reactive variables
     selectedImagePath = ''.obs;
@@ -691,13 +726,15 @@ class SignupController extends GetxController {
     compressImageSize = ''.obs;
 
     try {
-      final XFile? pickedFile = await ImagePicker().pickImage(source: imageSource);
+      final XFile? pickedFile =
+          await ImagePicker().pickImage(source: imageSource);
 
       if (pickedFile != null) {
         // Set selected image details
         selectedImagePath.value = pickedFile.path;
         selectedImageSize.value =
-            ((await pickedFile.length()) / 1024 / 1024).toStringAsFixed(2) + " Mb";
+            ((await pickedFile.length()) / 1024 / 1024).toStringAsFixed(2) +
+                " Mb";
 
         // Crop the image
         final croppedFile = await ImageCropper().cropImage(
@@ -711,7 +748,7 @@ class SignupController extends GetxController {
           cropImagePath.value = croppedFile.path;
           cropImageSize.value =
               ((File(cropImagePath.value)).lengthSync() / 1024 / 1024)
-                  .toStringAsFixed(2) +
+                      .toStringAsFixed(2) +
                   " Mb";
 
           // Compress the cropped image
@@ -732,7 +769,7 @@ class SignupController extends GetxController {
             compressImagePath.value = compressedFile.path;
             compressImageSize.value =
                 ((File(compressImagePath.value)).lengthSync() / 1024 / 1024)
-                    .toStringAsFixed(2) +
+                        .toStringAsFixed(2) +
                     " Mb";
 
             // Read bytes and encode to Base64
@@ -764,7 +801,8 @@ class SignupController extends GetxController {
 
             // Debug information
             print(userData.value.nid_front);
-            debugPrint('nid_front : ${userData.value.nid_front}', wrapWidth: 2024);
+            debugPrint('nid_front : ${userData.value.nid_front}',
+                wrapWidth: 2024);
             log('data: ${userData.value.nid_front}');
           }
         }
@@ -789,6 +827,7 @@ class SignupController extends GetxController {
       );
     }
   }
+
   void getImageAndroid13(ImageSource imageSource, String type) async {
     // Reactive variables
     selectedImagePath = ''.obs;
@@ -799,13 +838,15 @@ class SignupController extends GetxController {
     compressImageSize = ''.obs;
 
     try {
-      final XFile? pickedFile = await ImagePicker().pickImage(source: imageSource);
+      final XFile? pickedFile =
+          await ImagePicker().pickImage(source: imageSource);
 
       if (pickedFile != null) {
         // Set selected image details
         selectedImagePath.value = pickedFile.path;
         selectedImageSize.value =
-            ((await pickedFile.length()) / 1024 / 1024).toStringAsFixed(2) + " Mb";
+            ((await pickedFile.length()) / 1024 / 1024).toStringAsFixed(2) +
+                " Mb";
 
         // Crop the image
         final croppedFile = await ImageCropper().cropImage(
@@ -819,7 +860,7 @@ class SignupController extends GetxController {
           cropImagePath.value = croppedFile.path;
           cropImageSize.value =
               ((File(cropImagePath.value)).lengthSync() / 1024 / 1024)
-                  .toStringAsFixed(2) +
+                      .toStringAsFixed(2) +
                   " Mb";
 
           // Compress the cropped image
@@ -840,7 +881,7 @@ class SignupController extends GetxController {
             compressImagePath.value = compressedFile.path;
             compressImageSize.value =
                 ((File(compressImagePath.value)).lengthSync() / 1024 / 1024)
-                    .toStringAsFixed(2) +
+                        .toStringAsFixed(2) +
                     " Mb";
 
             // Read bytes and encode to Base64
@@ -872,7 +913,8 @@ class SignupController extends GetxController {
 
             // Debug information
             print(userData.value.nid_front);
-            debugPrint('nid_front : ${userData.value.nid_front}', wrapWidth: 2024);
+            debugPrint('nid_front : ${userData.value.nid_front}',
+                wrapWidth: 2024);
             log('data: ${userData.value.nid_front}');
           }
         }
@@ -918,7 +960,8 @@ class SignupController extends GetxController {
         // Set selected image details
         selectedImagePath.value = pickedFile.path;
         selectedImageSize.value =
-            ((await pickedFile.length()) / 1024 / 1024).toStringAsFixed(2) + " Mb";
+            ((await pickedFile.length()) / 1024 / 1024).toStringAsFixed(2) +
+                " Mb";
 
         // Crop the image
         final croppedFile = await ImageCropper().cropImage(
@@ -932,7 +975,7 @@ class SignupController extends GetxController {
           cropImagePath.value = croppedFile.path;
           cropImageSize.value =
               ((File(cropImagePath.value)).lengthSync() / 1024 / 1024)
-                  .toStringAsFixed(2) +
+                      .toStringAsFixed(2) +
                   " Mb";
 
           // Compress the cropped image
@@ -953,7 +996,7 @@ class SignupController extends GetxController {
             compressImagePath.value = compressedFile.path;
             compressImageSize.value =
                 ((File(compressImagePath.value)).lengthSync() / 1024 / 1024)
-                    .toStringAsFixed(2) +
+                        .toStringAsFixed(2) +
                     " Mb";
 
             // Read bytes and encode to Base64
@@ -967,7 +1010,8 @@ class SignupController extends GetxController {
 
             // Debugging information
             print(userData.value.nid_front);
-            debugPrint('nid_front : ${userData.value.nid_front}', wrapWidth: 2024);
+            debugPrint('nid_front : ${userData.value.nid_front}',
+                wrapWidth: 2024);
             log('data: ${userData.value.nid_front}');
           }
         }
@@ -992,9 +1036,6 @@ class SignupController extends GetxController {
       );
     }
   }
-
-
-
 
   changeSimLogo() {
     simOperators.map((item) {

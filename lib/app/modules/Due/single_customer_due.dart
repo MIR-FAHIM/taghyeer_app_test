@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:paystation/app/modules/Due/Widget/tab_bar.dart';
+import 'package:paystation/app/modules/global_widgets/block_button_widget.dart';
 import 'package:paystation/common/Color.dart';
 
 import 'package:get/get.dart';
@@ -57,7 +58,7 @@ class _SingleCustomerDueState extends State<SingleCustomerDue>
           child: AppBar(
             backgroundColor: AppColors.themeAppColor,
             centerTitle: true,
-            title: Text('Total due'.tr),
+            title: Text('Customer Due'.tr),
             elevation: 0,
           ),
         ),
@@ -127,7 +128,7 @@ class _SingleCustomerDueState extends State<SingleCustomerDue>
                 SizedBox(height: 30),
 
                 Container(
-                    height: _size.height * 0.65,
+                    height: _size.height * 0.5,
                     width: _size.width,
                     child: Column(
                       children: [
@@ -391,35 +392,43 @@ class _SingleCustomerDueState extends State<SingleCustomerDue>
                       ),
                     ],
                   ),
+
                 ),
-                //     Padding(
-                //   padding: const EdgeInsets.all(25),
-                //   child: SingleChildScrollView(
-                //     child: Table(
-                //       columnWidths: const {
-                //         0: FixedColumnWidth(50),
-                //         1: FlexColumnWidth(),
-                //       },
-                //       children: _users.map((user) {
-                //         return TableRow(children: [
-                //           Container(
-                //               color: _users.indexOf(user) % 2 == 0
-                //                   ? Colors.blue[50]
-                //                   : Colors.amber[50],
-                //               padding: const EdgeInsets.all(15),
-                //               child: Text(user['id'].toString())),
-                //           Container(
-                //               color: _users.indexOf(user) % 2 == 0
-                //                   ? Colors.blue[50]
-                //                   : Colors.amber[50],
-                //               padding: const EdgeInsets.all(15),
-                //               child: Text(user['name']))
-                //         ]);
-                //       }).toList(),
-                //       border: TableBorder.all(width: 1, color: Colors.black),
-                //     ),
-                //   ),
-                // ))
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    BlockButtonWidget(
+                      width: Get.width * .4,
+                      onPressed: () {
+
+                      },
+                      color: AppColors.themeAppColor,
+                      text: Text(
+                        "Share Link".tr,
+                        style: Get.textTheme.bodyMedium!
+                            .merge(const TextStyle(
+                            color: Colors.white,
+                            fontSize: 12)),
+                      ),
+                    ).paddingSymmetric(
+                        vertical: 5, horizontal: 10),
+                    BlockButtonWidget(
+                      width: Get.width * .4,
+                      onPressed: () {
+
+                      },
+                      color: AppColors.themeAppColor,
+                      text: Text(
+                        "Copy Link".tr,
+                        style: Get.textTheme.bodyMedium!
+                            .merge(const TextStyle(
+                            color: Colors.white,
+                            fontSize: 12)),
+                      ),
+                    ).paddingSymmetric(
+                        vertical: 5, horizontal: 10),
+                  ],
+                ),
               ],
             ),
           ),

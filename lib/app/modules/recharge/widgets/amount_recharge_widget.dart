@@ -249,87 +249,91 @@ class AmountRechargeWidget extends GetWidget<RechargeController> {
                                 }
                               } else {
                                 showDialog(
-                                    context: Get.context!,
-                                    builder: (BuildContext context) {
-                                      return AlertDialog(
-                                          contentPadding: EdgeInsets.zero,
-                                          content: SizedBox(
-                                            height: Get.size.height*.3,
-                                            width: Get.size.width,
-                                            child: Padding(
-                                              padding: const EdgeInsets.all(8.0),
-                                              child: Column(
-                                                crossAxisAlignment:
-                                                    CrossAxisAlignment.start,
-                                                children: [
-                                                  Text(
-                                                    "You don't have sufficient balance".tr,style: TextStyle(fontWeight: FontWeight.bold),),
-                                                  Text(
-                                                    "Do you want to continue?".tr,style: TextStyle(fontWeight: FontWeight.bold),),
-
-                                                  SizedBox(height: 30,),
-                                                  Text(
-                                                      "Balance ${Get.find<HomeController>().balance} Tk", style: TextStyle(fontSize: 14,fontWeight: FontWeight.normal),),
-                                                  SizedBox(
-                                                    height: 30,
+                                  context: Get.context!,
+                                  builder: (BuildContext context) {
+                                    return AlertDialog(
+                                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                                      contentPadding: const EdgeInsets.all(16),
+                                      content: SizedBox(
+                                        height: Get.size.height * 0.3,
+                                        width: Get.size.width,
+                                        child: Column(
+                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                          children: [
+                                            Row(
+                                              children: [
+                                                Icon(Icons.warning_amber_rounded, color: Colors.orange, size: 28),
+                                                SizedBox(width: 8),
+                                                Expanded(
+                                                  child: Text(
+                                                    "Insufficient Balance".tr,
+                                                    style: TextStyle(
+                                                      fontSize: 18,
+                                                      fontWeight: FontWeight.bold,
+                                                      color: Colors.black87,
+                                                    ),
                                                   ),
-                                                  Row(
-                                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                                    children: [
-                                                      Padding(
-                                                        padding: const EdgeInsets
-                                                            .symmetric(
-                                                          horizontal: 4.0,
-                                                          vertical: 4,
-                                                        ),
-                                                        child: BlockButtonWidget(
-                                                          width: Get.width*.3,
-                                                          onPressed: () {
-                                                            Get.back();
-                                                          },
-                                                          color: Colors.red.withOpacity(.5),
-                                                          text: Text(
-                                                            'Cancel'.tr,
-                                                            style:
-                                                                const TextStyle(
-                                                              color: Colors.white,
-                                                            ),
-                                                          ),
-                                                        ),
-                                                      ),
-                                                      Padding(
-                                                        padding: const EdgeInsets
-                                                            .symmetric(
-                                                          horizontal: 4.0,
-                                                          vertical: 4
-                                                        ),
-                                                        child: BlockButtonWidget(
-                                                          width: Get.width*.3,
-                                                          onPressed: () {
-                                                           controller.getPaymentCollectionUrl();
-                                                          },
-                                                          color: Get
-                                                              .theme.primaryColor,
-                                                          text: Text(
-                                                            'Continue'.tr,
-                                                            style:
-                                                                const TextStyle(
-                                                              color: Colors.white,
-                                                            ),
-                                                          ),
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  )
-                                                ],
-                                              ),
+                                                ),
+                                              ],
                                             ),
-                                          )
-                                          // actions: <Widget>[
+                                            SizedBox(height: 12),
+                                            Text(
+                                              "You don't have sufficient balance to complete this action.".tr,
+                                              style: TextStyle(fontSize: 14, color: Colors.black54),
+                                            ),
+                                            SizedBox(height: 12),
+                                            Text(
+                                              "Balance: ${Get.find<HomeController>().balance} Tk",
+                                              style: TextStyle(fontSize: 14, color: Colors.black87),
+                                            ),
+                                            SizedBox(height: 20),
+                                            Divider(thickness: 1, color: Colors.grey.shade300),
+                                            SizedBox(height: 10),
+                                            Row(
+                                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                                              children: [
+                                                Expanded(
+                                                  child: ElevatedButton.icon(
+                                                    onPressed: () {
+                                                      Get.back();
+                                                    },
+                                                    icon: Icon(Icons.close, size: 18),
+                                                    label: Text('Cancel'.tr),
+                                                    style: ElevatedButton.styleFrom(
+                                                      foregroundColor: Colors.white,
+                                                      backgroundColor: Colors.redAccent,
+                                                      shape: RoundedRectangleBorder(
+                                                        borderRadius: BorderRadius.circular(10),
+                                                      ),
+                                                    ),
+                                                  ),
+                                                ),
+                                                SizedBox(width: 12),
+                                                Expanded(
+                                                  child: ElevatedButton.icon(
+                                                    onPressed: () {
+                                                      controller.getPaymentCollectionUrl();
+                                                    },
+                                                    icon: Icon(Icons.arrow_forward, size: 18),
+                                                    label: Text('Continue'.tr),
+                                                    style: ElevatedButton.styleFrom(
+                                                      foregroundColor: Colors.white,
+                                                      backgroundColor: Get.theme.primaryColor,
+                                                      shape: RoundedRectangleBorder(
+                                                        borderRadius: BorderRadius.circular(10),
+                                                      ),
+                                                    ),
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    );
+                                  },
+                                );
 
-                                          // ],
-                                          );
-                                    });
                                 //  Get.showSnackbar(Ui.ErrorSnackBar(message: "You don't have sufficient balance".tr, title: 'Error'.tr));
                               }
 

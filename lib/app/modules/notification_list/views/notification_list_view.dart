@@ -25,93 +25,95 @@ class NotificationListView extends GetView<NotificationListController> {
       body: Obx(() {
         if (controller.notificationLoaded.isTrue) {
           if (controller.notifications.value.data!.isNotEmpty) {
-            return Column(
-              children: List.generate(
-                  controller.notifications.value.data!.length, (index) {
-                return Padding(
-                  padding: const EdgeInsets.all(10.0),
-                  child: Container(
-                    width: Get.size.width,
-                    decoration: Ui.getBoxDecoration(
-                      color: Colors.white,
-                      radius: 10,
-                    ),
-                    child: Padding(
-                      padding: const EdgeInsets.all(10.0),
-                      child: SizedBox(
-                          width: _size.width,
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Row(
-                                children: [
-                                  Expanded(
-                                    flex: 1,
-                                    child: Container(
-                                      height: _size.width * .15,
-                                      width: _size.width * .15,
-                                      decoration: BoxDecoration(
-                                        color: Colors.grey.shade100,
-                                        borderRadius: BorderRadius.circular(50),
-                                      ),
-                                      child: const Padding(
-                                        padding: EdgeInsets.all(8.0),
-                                        child: Icon(
-                                          Icons.notifications,
+            return SingleChildScrollView(
+              child: Column(
+                children: List.generate(
+                    controller.notifications.value.data!.length, (index) {
+                  return Padding(
+                    padding: const EdgeInsets.all(10.0),
+                    child: Container(
+                      width: Get.size.width,
+                      decoration: Ui.getBoxDecoration(
+                        color: Colors.white,
+                        radius: 10,
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.all(10.0),
+                        child: SizedBox(
+                            width: _size.width,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  children: [
+                                    Expanded(
+                                      flex: 1,
+                                      child: Container(
+                                        height: _size.width * .15,
+                                        width: _size.width * .15,
+                                        decoration: BoxDecoration(
+                                          color: Colors.grey.shade100,
+                                          borderRadius: BorderRadius.circular(50),
+                                        ),
+                                        child: const Padding(
+                                          padding: EdgeInsets.all(8.0),
+                                          child: Icon(
+                                            Icons.notifications,
+                                          ),
                                         ),
                                       ),
                                     ),
-                                  ),
-                                  Expanded(
-                                    flex: 5,
-                                    child: Padding(
-                                      padding: const EdgeInsets.only(
-                                          left: 10.0, right: 10),
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Text(
-                                            controller.notifications.value
-                                                .data![index].title!,
-                                            style: TextStyle(
-                                                fontSize: 16,
-                                                fontWeight: FontWeight.w600,
-                                                color: Get.theme.textTheme
-                                                    .bodyMedium!.color),
-                                          ),
-                                          Text(
-                                            controller.notifications.value
-                                                .data![index].message!,
-                                            maxLines: 3,
-                                            style:
-                                                const TextStyle(fontSize: 12),
-                                          ),
-                                        ],
+                                    Expanded(
+                                      flex: 5,
+                                      child: Padding(
+                                        padding: const EdgeInsets.only(
+                                            left: 10.0, right: 10),
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Text(
+                                              controller.notifications.value
+                                                  .data![index].title!,
+                                              style: TextStyle(
+                                                  fontSize: 16,
+                                                  fontWeight: FontWeight.w600,
+                                                  color: Get.theme.textTheme
+                                                      .bodyMedium!.color),
+                                            ),
+                                            Text(
+                                              controller.notifications.value
+                                                  .data![index].message!,
+                                              maxLines: 3,
+                                              style:
+                                                  const TextStyle(fontSize: 12),
+                                            ),
+                                          ],
+                                        ),
                                       ),
-                                    ),
-                                  )
-                                ],
-                              ),
-                              const SizedBox(
-                                height: 5,
-                              ),
-                              Padding(
-                                padding: EdgeInsets.only(
-                                  left: _size.width * .15 + 10,
+                                    )
+                                  ],
                                 ),
-                                child: Text(
-                                  controller.notifications.value.data![index]
-                                      .dateTime!,
-                                  style: const TextStyle(fontSize: 12),
+                                const SizedBox(
+                                  height: 5,
                                 ),
-                              ),
-                            ],
-                          )),
+                                Padding(
+                                  padding: EdgeInsets.only(
+                                    left: _size.width * .15 + 10,
+                                  ),
+                                  child: Text(
+                                    controller.notifications.value.data![index]
+                                        .dateTime!,
+                                    style: const TextStyle(fontSize: 12),
+                                  ),
+                                ),
+                              ],
+                            )),
+                      ),
                     ),
-                  ),
-                );
-              }),
+                  );
+                }),
+              ),
             );
           } else {
             return SizedBox(

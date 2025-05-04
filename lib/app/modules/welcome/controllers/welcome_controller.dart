@@ -4,6 +4,7 @@ class WelcomeController extends GetxController {
   //TODO: Implement WelcomeController
 
   final count = 0.obs;
+  final countTest = 0.obs;
   @override
   void onInit() {
     super.onInit();

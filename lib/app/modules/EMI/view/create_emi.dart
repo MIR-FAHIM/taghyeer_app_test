@@ -464,6 +464,10 @@ class CreateEMIView extends GetView<EMIController> {
                       Get.showSnackbar(Ui.ErrorSnackBar(
                           message: "Please select tenure period",
                           title: 'Error'.tr));
+                    }else if(int.parse(controller.amountController.value.text) < 4999){
+                      Get.showSnackbar(Ui.ErrorSnackBar(
+                          message: "Anount can not be less than 5000 taka.",
+                          title: 'Error'.tr));
                     } else {
                       controller.creatEmiCalculatorController();
                     }

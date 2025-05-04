@@ -14,6 +14,9 @@ abstract class Routes {
   static const PHONE_VERIFICATION = _Paths.PHONE_VERIFICATION;
   static const PAYMENT_COLLECTION_TAB_BAR = _Paths.PAYMENT_COLLECTION_TAB_BAR;
   static const QRTAB = _Paths.QRTAB;
+  static const BENIFICIARY_TAB = _Paths.BENIFICIARY_TAB;
+  static const RTN_MERCHANT = _Paths.RTN_MERCHANT;
+  static const RTN_HISTORY = _Paths.RTN_HISTORY;
 
   static const RECHARGE = _Paths.RECHARGE;
   static const START_AFTER_REGISTRATION = _Paths.START_AFTER_REGISTRATION;
@@ -62,6 +65,7 @@ abstract class Routes {
   static const PAYMENT_COLLECTION_BANK_SELECT =
       _Paths.PAYMENT_COLLECTION_BANK_SELECT;
   static const E_TICKET = _Paths.E_TICKET;
+  static const NID_IMAGE_UPLOAD_REG = _Paths.NID_IMAGE_UPLOAD_REG;
   static const TRANSACTION_HISTORY = _Paths.TRANSACTION_HISTORY;
   static const WEBVIEW = _Paths.WEBVIEW;
   static const ACCOUNT_SETTING = _Paths.ACCOUNT_SETTING;
@@ -84,6 +88,8 @@ abstract class Routes {
   static const Transaction_Successful = _Paths.Transaction_Successful;
 
   static const SIGNUP_WEBVIEW = _Paths.SIGNUP_WEBVIEW;
+
+  static const ADD_PASS_REG = _Paths.ADD_PASS_REG;
   static const SIGNUP_SERVICE_FEE = _Paths.SIGNUP_SERVICE_FEE;
   static const SIGNUP_SERVICE_FEE_CONFIRM = _Paths.SIGNUP_SERVICE_FEE_CONFIRM;
   static const BILLPAY_REPORT = _Paths.BILLPAY_REPORT;
@@ -119,6 +125,7 @@ abstract class Routes {
 // buy sell +++++++++++++++++ start ++++++++++++++++++
 
   static const SALES = _Paths.SALES;
+  static const NID_INFO_REG = _Paths.NID_INFO_REG;
   static const CUSTOMERS = _Paths.CUSTOMERS;
   static const VENDORS = _Paths.VENDORS;
   static const Add_New_Product = _Paths.Add_New_Product;
@@ -133,6 +140,8 @@ abstract class Routes {
   static const PRODUCT_LIST_FOR_BUY = _Paths.PRODUCT_LIST_FOR_BUY;
   static const PRODUCT_DETAILS = _Paths.PRODUCT_DETAILS;
   static const ADD_PRODUCT = _Paths.ADD_PRODUCT;
+  static const RTN_BANK_LIST = _Paths.RTN_BANK_LIST;
+  static const RTN_PREVIEW = _Paths.RTN_PREVIEW;
 
   static const SALE_NOW = _Paths.SALE_NOW;
   static const BUY_PRODUCT = _Paths.BUY_PRODUCT;
@@ -154,20 +163,26 @@ abstract class _Paths {
   static const nesco_From_View = '/nesco-form-view';
   static const Nesco_Bill_View = '/nesco-billview';
   static const LOGIN = '/login';
+  static const RTN_MERCHANT = '/RTN_MERCHANT';
+  static const RTN_BANK_LIST = '/RTN_BANK_LIST';
   static const MBANKINGFAIL = '/m-banking-fail';
   static const SIGNUP = '/signup';
   static const PAYMENT_COLLECTION_TAB_BAR = '/payment-collection-tab-bar';
   static const ROOT = '/root';
+  static const NID_INFO_REG = '/NID_INFO_REG';
   static const SPLASHSCREEN = '/splashscreen';
   static const WELCOME = '/welcome';
+  static const NID_IMAGE_UPLOAD_REG = '/NID_IMAGE_UPLOAD_REG';
   static const PHONE_VERIFICATION = '/phone-verification';
   static const RECHARGE = '/recharge';
   static const BILLPAYWEB = '/BILLPAYWEB';
+  static const RTN_PREVIEW = '/RTN_PREVIEW';
   static const RECHARGEPIN = '/recharge/pin';
   static const RECHARGESUCCESS = '/recharge/success';
   static const START_AFTER_REGISTRATION = '/start-after-registration';
   static const akash_From_View = '/akash_From_View';
   static const PAYMENT_COLLECTION = '/payment-collection';
+  static const ADD_PASS_REG = '/ADD_PASS_REG';
   static const MAKE_BILL_FOR_PAYMENT_COLLECTION =
       '/payment-collection/make_bill';
   static const LINK_SHARE_FOR_PAYMENT_COLLECTION =
@@ -177,6 +192,7 @@ abstract class _Paths {
   static const BILL_PAYMENT = '/bill-payment';
   static const PAYMENT_DETAILS_BEFORE_PAY = '/PAYMENT_DETAILS_BEFORE_PAY';
   static const BUS_TICKET = '/BUS_TICKET';
+  static const RTN_HISTORY = '/RTN_HISTORY';
 
   static const PAYMENTFAILEDVIEW = '/PAYMENTFAILEDVIEW';
   static const QRTAB = '/QRTAB';
@@ -195,6 +211,7 @@ abstract class _Paths {
   static const CREATEEMI = '/create-emi';
   static const CALCULATOREMI = '/calculator-emi';
   static const BPDBFORMVIEW = '/BPDBFORMVIEW';
+  static const BENIFICIARY_TAB = '/ADD_BENIFICIARY';
 
   static const ELECTRICITY_BILL = '/electricity_bill';
   static const RECHARGEFAILEDGATEWAY = '/RECHARGEFAILEDGATEWAY';

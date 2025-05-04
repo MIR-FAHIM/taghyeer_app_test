@@ -181,6 +181,7 @@ class RechargeController extends GetxController {
   }
 
   getPaymentCollectionUrl() async {
+
     Map dataMap = {
       "number": rechargeNumberController.value.text,
       "amount": amountController.value.text,
@@ -189,6 +190,7 @@ class RechargeController extends GetxController {
       "pin": "123456",
       "remark": "Merchant"
     };
+    Get.back();
     Ui.customLoaderDialog();
     RechargeRepository()
         .getPaymentCollectionUrl(

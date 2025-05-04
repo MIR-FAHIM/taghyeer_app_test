@@ -16,6 +16,30 @@ class BankInfoRepository extends BankInfoRepositoryInterface {
     print('bank list: ${response}');
     return List.from(response.map((item) => BankModel.fromJson(item)));
   }
+ Future getMyBenificiary() async {
+    final response = await _apiManagerInterface.getWithHeader(ApiClient.getMyBenificiary, {'token':Get.find<AuthService>().currentUser.value.token!});
+
+    print('my benificiary list: ${response}');
+    return response;
+  }
+Future getBenificiaryInfo(mobile) async {
+    final response = await _apiManagerInterface.getWithHeader(ApiClient.getBenificiaryInfo+mobile,{'token':Get.find<AuthService>().currentUser.value.token!});
+
+    print('my benificiary info: ${response}');
+    return response;
+  }
+Future addBenificiaryInfo(acc_id) async {
+    final response = await _apiManagerInterface.postAPICallWithHeader(ApiClient.addBenificiary, {'added_acc' :acc_id }, {'token':Get.find<AuthService>().currentUser.value.token!});
+
+    print('add benificiary info: ${response}');
+    return response;
+  }
+Future balanceTransferBenificiary(Map data) async {
+    final response = await _apiManagerInterface.postAPICallWithHeader(ApiClient.balanceTransferBenificiary, data, {'token':Get.find<AuthService>().currentUser.value.token!});
+
+    print('balance transfer info: ${response}');
+    return response;
+  }
 
   @override
   Future saveBankInfo(String bankId, String accountName, String accounNo, String routingNo) async {

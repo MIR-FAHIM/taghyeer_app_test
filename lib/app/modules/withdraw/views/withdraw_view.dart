@@ -86,7 +86,7 @@ class WithdrawView extends GetView<WithdrawController> {
                   onTap: () {
                     controller.selectedBankInfo.value = controller.userBankInformation[index];
                     if(controller.selectedBankInfo.value.bankType == 2){
-                     // Get.toNamed(Routes.WITHDRAW_AMOUNT);
+                      Get.toNamed(Routes.WITHDRAW_AMOUNT);
                     } else {
                       Get.toNamed(Routes.BANK_FOR_WITHDRAW);
                     }

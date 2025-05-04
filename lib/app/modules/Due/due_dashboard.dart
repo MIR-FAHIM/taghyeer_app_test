@@ -1,934 +1,276 @@
 import 'package:flutter/material.dart';
-import 'package:paystation/app/modules/Due/Widget/piecart.dart';
-import 'package:paystation/app/modules/Due/customer_wise_due_list.dart';
-
-import 'package:flutter/cupertino.dart';
-import 'package:paystation/app/modules/Due/one_month_due_report.dart';
-import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
-
-import 'package:paystation/common/Color.dart';
-
 import 'package:get/get.dart';
-import 'package:paystation/app/modules/Due/Widget/tab_bar.dart';
+import 'package:paystation/app/modules/Due/Controller/due_dashboard_controller.dart';
+import 'package:paystation/app/modules/Due/Three_month_due_report.dart';
+import 'package:paystation/app/modules/Due/customer_wise_due_list.dart';
+import 'package:paystation/app/modules/Due/one_month_due_report.dart';
 
-class DueDashBoard extends StatefulWidget {
-  const DueDashBoard({Key? key}) : super(key: key);
-
-  @override
-  State<DueDashBoard> createState() => _DueDashBoardState();
-}
-
-class _DueDashBoardState extends State<DueDashBoard>
-    with TickerProviderStateMixin {
-  TabController? tabController;
-  int currentTabIndex = 0;
-  void onTabChange() {
-    setState(() {
-      currentTabIndex = tabController!.index;
-      print(currentTabIndex);
-    });
-  }
-
-  @override
-  void initState() {
-    tabController = TabController(length: 2, vsync: this);
-
-    // tabController.addListener(() {
-    //   onTabChange();
-    // });
-
-    super.initState();
-  }
-
-  Map<String, double> dataMap = {
-    '1 month'.tr: 5,
-    '3 month'.tr: 3,
-    '6 month'.tr: 2,
-    '1 year'.tr: 2,
-  };
-  final colorList = <Color>[
-    Color.fromARGB(201, 10, 199, 73),
-    Color.fromARGB(255, 131, 2, 143),
-    Color.fromARGB(230, 255, 164, 80),
-    Color.fromARGB(221, 250, 87, 87),
-  ];
-
+class DueDashboard extends GetView<DueDashboardController> {
   @override
   Widget build(BuildContext context) {
-    final _size = Get.size;
+    String? selectedCustomer;
+
     return Scaffold(
-        backgroundColor: Colors.white,
-        appBar: PreferredSize(
-          preferredSize: Size(65, 65),
-          child: AppBar(
-            backgroundColor: AppColors.themeAppColor,
-            centerTitle: true,
-            title: Text('Transactions'.tr),
-            elevation: 0,
-            actions: [
-              IconButton(
-                  onPressed: () {
-                    Get.toNamed(Routes.Notification_View);
-                  },
-                  icon: Icon(
-                    CupertinoIcons.bell,
-                    color: Colors.white70,
-                  )),
+      appBar: AppBar(title: Text("Due Dashboard")),
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: SingleChildScrollView(
+          child: Column(
+            children: [
+              Obx(() => Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                  _buildStatCard("Collection", controller.totalDue.value, false),
+                  _buildStatCard("Collected Amount", controller.todayDue.value, false),
+                ],
+              )),
+              // Total Due & Today's Due
+              Obx(() => Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                  _buildStatCard("Total Due", controller.totalDue.value, true),
+                  _buildStatCard("Today's Due", controller.todayDue.value, true),
+                ],
+              )),
+              SizedBox(height: 20),
+
+
+// Quick Report Buttons Row
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  _reportShortcut(
+                    label: '1 Month',
+                    color: Color(0xFF00AEF0),
+                    iconPath: 'assets/due/hand.png',
+                    onTap: () => Get.to(OneMonthReport()),
+                  ),
+                  _reportShortcut(
+                    label: '3 Months',
+                    color: Color(0xFF00A653),
+                    iconPath: 'assets/due/hand.png',
+                    onTap: () => Get.to(ThreeMonthReport()),
+                  ),
+
+                  _reportShortcut(
+                    label: 'Customer',
+                    color: Color(0xFFE61A23),
+                    iconPath: 'assets/due/hand.png',
+                    onTap: () => Get.to(CustomerWiseDueList()),
+                  ),
+                ],
+              ),
+
+              SizedBox(height: Get.height*.05),
+              // Customer Dropdown
+              Obx(() => Container(
+                padding: EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: Colors.white, // Background color of the container
+                  borderRadius: BorderRadius.circular(12), // Rounded corners
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black26, // Shadow color
+                      blurRadius: 6, // Spread of the shadow
+                      offset: Offset(0, 4), // Shadow position
+                    ),
+                  ],
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: DropdownButtonFormField<String>(
+                            decoration: InputDecoration(labelText: "Select Customer"),
+                            value: controller.selectedCustomer.value,
+                            items: controller.customers.map((customer) {
+                              return DropdownMenuItem(
+                                value: customer,
+                                child: Text(customer),
+                              );
+                            }).toList(),
+                            onChanged: (value) {
+                              controller.selectedCustomer.value = value!;
+                            },
+                          ),
+                        ),
+                        IconButton(
+                          icon: Icon(Icons.contacts, color: Colors.blue),
+                          onPressed: () => _showAddCustomerDialog(context),
+                        ),
+                      ],
+                    ),
+                    SizedBox(height: 10),
+                    // Amount
+                    TextField(
+                      controller: controller.amountController.value,
+                      keyboardType: TextInputType.number,
+                      decoration: InputDecoration(labelText: "Amount"),
+                    ),
+                    SizedBox(height: 10),
+                    // Details
+                    TextField(
+                      controller: controller.detailsController.value,
+                      decoration: InputDecoration(labelText: "Details"),
+                    ),
+                  ],
+                ),
+              )),
+
+
+              SizedBox(height: Get.height*.1),
+
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                children: [
+                  ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.green.shade100, // Smooth green color
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8), // Rounded corners for smoothness
+                      ),
+                    ),
+                    onPressed: () => controller.addDue(),
+                    child: Text("Collect Cash"),
+                  ),
+
+                  ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.red.shade50, // Smooth red color
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8), // Rounded corners for smoothness
+                      ),
+                    ),
+                    onPressed: () => controller.addDue(),
+                    child: Text("Add Due"),
+                  ),
+                ],
+              ),
+
+
+
             ],
           ),
         ),
-        body: Container(
-          width: _size.width,
-          // margin: EdgeInsets.all(20),
-          margin: EdgeInsets.only(left: 20, top: 5, right: 20, bottom: 20),
-          // decoration: Ui.getBoxDecoration(color: Colors.white),
+      ),
+    );
+  }
+
+  void _showAddCustomerDialog(BuildContext context) {
+    Get.dialog(
+      AlertDialog(
+        title: Text("Add New Customer"),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextField(
+              controller: controller.nameController.value,
+              decoration: InputDecoration(labelText: "Name"),
+            ),
+            TextField(
+              controller: controller.mobileController.value,
+              keyboardType: TextInputType.phone,
+              decoration: InputDecoration(labelText: "Mobile"),
+            ),
+            TextField(
+              controller: controller.emailController.value,
+              keyboardType: TextInputType.emailAddress,
+              decoration: InputDecoration(labelText: "Email"),
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Get.back(),
+            child: Text("Cancel"),
+          ),
+          ElevatedButton(
+            onPressed: () {
+              final name = controller.nameController.value.text.trim();
+              final mobile = controller.mobileController.value.text.trim();
+              final email = controller.emailController.value.text.trim();
+
+              controller.addNewCustomer(name, mobile, email);
+              controller.nameController.value.clear();
+              controller.mobileController.value.clear();
+              controller.emailController.value.clear();
+            },
+            child: Text("Add"),
+          ),
+        ],
+      ),
+    );
+  }
+  Widget _reportShortcut({
+    required String label,
+    required Color color,
+    required String iconPath,
+    required VoidCallback onTap,
+  }) {
+    return Expanded(
+      child: InkWell(
+        onTap: onTap,
+        child: Container(
+          margin: EdgeInsets.symmetric(horizontal: 4),
+          padding: EdgeInsets.symmetric(vertical: 10),
+          decoration: BoxDecoration(
+            color: Color(0xFFF2F3F3),
+            borderRadius: BorderRadius.circular(5),
+          ),
           child: Column(
             children: [
-              DashBoardTabBar(tabController: tabController!),
-              Container(),
-              Expanded(
-                child: Container(
-                  child: TabBarView(
-                    controller: tabController,
-                    children: [
-                      //পাওনা হিসাব
-                      Container(
-                        child: Column(
-                          children: [
-                            Expanded(
-                                flex: 4,
-                                child: Container(
-                                  child: PieChartSample2(),
-                                )),
-                            Expanded(
-                              flex: 1,
-                              child: Container(
-                                // width: _size.width * 0.45,
-                                height: 100,
-                                // color: AppColors.primaryColor,
-                                child: Padding(
-                                  padding: const EdgeInsets.only(top: 15),
-                                  child: Text(
-                                    'Total debit in amount'.tr +
-                                        ' ' +
-                                        ':' +
-                                        ' ' +
-                                        '10,500'.tr,
-                                    style: TextStyle(
-                                        color: AppColors.homeTextColor1,
-                                        fontSize: 16,
-                                        fontWeight: FontWeight.bold),
-                                  ),
-                                ),
-                              ),
-                            ),
-                            Expanded(
-                              flex: 6,
-                              child: Container(
-                                  width: _size.width,
-                                  child: SingleChildScrollView(
-                                    child: Column(
-                                      children: [
-                                        SizedBox(
-                                          height: 5,
-                                        ),
-                                        InkWell(
-                                          onTap: () {
-                                            Get.to(OneMonthReport());
-                                          },
-                                          child: Container(
-                                            width: MediaQuery.of(context)
-                                                    .size
-                                                    .width *
-                                                0.95,
-                                            // height: 35,
-                                            decoration: BoxDecoration(
-                                              color: Color(0xFFF2F3F3),
-                                              // border: Border.all(
-                                              //     color: Theme.of(context)
-                                              //         .primaryColor,
-                                              //     width: 1),
-                                              borderRadius:
-                                                  BorderRadius.circular(5),
-                                            ),
-                                            child: Padding(
-                                              padding: const EdgeInsets.only(
-                                                right: 8,
-                                              ),
-                                              child: Row(
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment
-                                                        .spaceBetween,
-                                                children: [
-                                                  Row(
-                                                    children: [
-                                                      Container(
-                                                        width: 45,
-                                                        height: 45,
-                                                        decoration:
-                                                            BoxDecoration(
-                                                          color:
-                                                              Color(0xFFE2E2E2),
-                                                          borderRadius:
-                                                              BorderRadius
-                                                                  .circular(5),
-                                                        ),
-                                                        child: Row(
-                                                          mainAxisAlignment:
-                                                              MainAxisAlignment
-                                                                  .center,
-                                                          children: [
-                                                            Image.asset(
-                                                              'assets/due/hand.png',
-                                                              width: 25,
-                                                              height: 25,
-                                                              color: Color(
-                                                                  0xFF00AEF0),
-                                                            ),
-                                                          ],
-                                                        ),
-                                                      ),
-                                                      Padding(
-                                                        padding:
-                                                            const EdgeInsets
-                                                                .only(left: 8),
-                                                        child: Text(
-                                                          '1 month due'.tr,
-                                                          style: TextStyle(
-                                                              color: Color(
-                                                                  0xFF00AEF0),
-                                                              fontWeight:
-                                                                  FontWeight
-                                                                      .bold),
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  ),
-                                                  Row(
-                                                    children: [
-                                                      Text(
-                                                        "১০,২০০",
-                                                        style: TextStyle(
-                                                            color: Color(
-                                                                0xFF00AEF0),
-                                                            fontWeight:
-                                                                FontWeight
-                                                                    .bold),
-                                                      ),
-                                                      Padding(
-                                                        padding:
-                                                            const EdgeInsets
-                                                                    .only(
-                                                                bottom: 5),
-                                                        child: Image.asset(
-                                                          'assets/due/৳.png',
-                                                          height: 13,
-                                                          width: 13,
-                                                          color:
-                                                              Color(0xFF00AEF0),
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  )
-                                                ],
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                        SizedBox(
-                                          height: 15,
-                                        ),
-                                        InkWell(
-                                          onTap: () {
-                                            Get.to(OneMonthReport());
-                                          },
-                                          child: Container(
-                                            width: MediaQuery.of(context)
-                                                    .size
-                                                    .width *
-                                                0.95,
-                                            // height: 35,
-                                            decoration: BoxDecoration(
-                                              color: Color(0xFFF2F3F3),
-                                              // border: Border.all(
-                                              //     color: Theme.of(context)
-                                              //         .primaryColor,
-                                              //     width: 1),
-                                              borderRadius:
-                                                  BorderRadius.circular(5),
-                                            ),
-                                            child: Padding(
-                                              padding: const EdgeInsets.only(
-                                                right: 8,
-                                              ),
-                                              child: Row(
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment
-                                                        .spaceBetween,
-                                                children: [
-                                                  Row(
-                                                    children: [
-                                                      Container(
-                                                        width: 45,
-                                                        height: 45,
-                                                        decoration:
-                                                            BoxDecoration(
-                                                          color:
-                                                              Color(0xFFE2E2E2),
-                                                          borderRadius:
-                                                              BorderRadius
-                                                                  .circular(5),
-                                                        ),
-                                                        child: Row(
-                                                          mainAxisAlignment:
-                                                              MainAxisAlignment
-                                                                  .center,
-                                                          children: [
-                                                            Image.asset(
-                                                              'assets/due/hand.png',
-                                                              width: 25,
-                                                              height: 25,
-                                                              color: Color(
-                                                                  0xFF00A653),
-                                                            ),
-                                                          ],
-                                                        ),
-                                                      ),
-                                                      Padding(
-                                                        padding:
-                                                            const EdgeInsets
-                                                                .only(left: 8),
-                                                        child: Text(
-                                                          '3 month due'.tr,
-                                                          style: TextStyle(
-                                                              color: Color(
-                                                                  0xFF00A653),
-                                                              fontWeight:
-                                                                  FontWeight
-                                                                      .bold),
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  ),
-                                                  Row(
-                                                    children: [
-                                                      Text(
-                                                        "১০,২০০",
-                                                        style: TextStyle(
-                                                            color: Color(
-                                                                0xFF00A653),
-                                                            fontWeight:
-                                                                FontWeight
-                                                                    .bold),
-                                                      ),
-                                                      Padding(
-                                                        padding:
-                                                            const EdgeInsets
-                                                                    .only(
-                                                                bottom: 5),
-                                                        child: Image.asset(
-                                                          'assets/due/৳.png',
-                                                          height: 13,
-                                                          width: 13,
-                                                          color:
-                                                              Color(0xFF00A653),
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  )
-                                                ],
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                        SizedBox(
-                                          height: 15,
-                                        ),
-                                        InkWell(
-                                          onTap: () {
-                                            Get.to(OneMonthReport());
-                                          },
-                                          child: Container(
-                                            width: MediaQuery.of(context)
-                                                    .size
-                                                    .width *
-                                                0.95,
-                                            // height: 35,
-                                            decoration: BoxDecoration(
-                                              color: Color(0xFFF2F3F3),
-                                              // border: Border.all(
-                                              //     color: Theme.of(context)
-                                              //         .primaryColor,
-                                              //     width: 1),
-                                              borderRadius:
-                                                  BorderRadius.circular(5),
-                                            ),
-                                            child: Padding(
-                                              padding: const EdgeInsets.only(
-                                                right: 8,
-                                              ),
-                                              child: Row(
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment
-                                                        .spaceBetween,
-                                                children: [
-                                                  Row(
-                                                    children: [
-                                                      Container(
-                                                        width: 45,
-                                                        height: 45,
-                                                        decoration:
-                                                            BoxDecoration(
-                                                          color:
-                                                              Color(0xFFE2E2E2),
-                                                          borderRadius:
-                                                              BorderRadius
-                                                                  .circular(5),
-                                                        ),
-                                                        child: Row(
-                                                          mainAxisAlignment:
-                                                              MainAxisAlignment
-                                                                  .center,
-                                                          children: [
-                                                            Image.asset(
-                                                              'assets/due/hand.png',
-                                                              width: 25,
-                                                              height: 25,
-                                                              color: Color(
-                                                                  0xFF2F3192),
-                                                            ),
-                                                          ],
-                                                        ),
-                                                      ),
-                                                      Padding(
-                                                        padding:
-                                                            const EdgeInsets
-                                                                .only(left: 8),
-                                                        child: Text(
-                                                          '6 month due'.tr,
-                                                          style: TextStyle(
-                                                              color: Color(
-                                                                  0xFF2F3192),
-                                                              fontWeight:
-                                                                  FontWeight
-                                                                      .bold),
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  ),
-                                                  Row(
-                                                    children: [
-                                                      Text(
-                                                        "১০,২০০",
-                                                        style: TextStyle(
-                                                            color: Color(
-                                                                0xFF2F3192),
-                                                            fontWeight:
-                                                                FontWeight
-                                                                    .bold),
-                                                      ),
-                                                      Padding(
-                                                        padding:
-                                                            const EdgeInsets
-                                                                    .only(
-                                                                bottom: 5),
-                                                        child: Image.asset(
-                                                          'assets/due/৳.png',
-                                                          height: 13,
-                                                          width: 13,
-                                                          color:
-                                                              Color(0xFF2F3192),
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  )
-                                                ],
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                        SizedBox(
-                                          height: 15,
-                                        ),
-                                        InkWell(
-                                          onTap: () {
-                                            Get.to(OneMonthReport());
-                                          },
-                                          child: Container(
-                                            width: MediaQuery.of(context)
-                                                    .size
-                                                    .width *
-                                                0.95,
-                                            // height: 35,
-                                            decoration: BoxDecoration(
-                                              color: Color(0xFFF2F3F3),
-                                              // border: Border.all(
-                                              //     color: Theme.of(context)
-                                              //         .primaryColor,
-                                              //     width: 1),
-                                              borderRadius:
-                                                  BorderRadius.circular(5),
-                                            ),
-                                            child: Padding(
-                                              padding: const EdgeInsets.only(
-                                                right: 8,
-                                              ),
-                                              child: Row(
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment
-                                                        .spaceBetween,
-                                                children: [
-                                                  Row(
-                                                    children: [
-                                                      Container(
-                                                        width: 45,
-                                                        height: 45,
-                                                        decoration:
-                                                            BoxDecoration(
-                                                          color:
-                                                              Color(0xFFE2E2E2),
-                                                          borderRadius:
-                                                              BorderRadius
-                                                                  .circular(5),
-                                                        ),
-                                                        child: Row(
-                                                          mainAxisAlignment:
-                                                              MainAxisAlignment
-                                                                  .center,
-                                                          children: [
-                                                            Image.asset(
-                                                              'assets/due/hand.png',
-                                                              width: 25,
-                                                              height: 25,
-                                                              color: Color(
-                                                                  0xFFE61A23),
-                                                            ),
-                                                          ],
-                                                        ),
-                                                      ),
-                                                      Padding(
-                                                        padding:
-                                                            const EdgeInsets
-                                                                .only(left: 8),
-                                                        child: Text(
-                                                          '6 month due'.tr,
-                                                          style: TextStyle(
-                                                              color: Color(
-                                                                  0xFFE61A23),
-                                                              fontWeight:
-                                                                  FontWeight
-                                                                      .bold),
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  ),
-                                                  Row(
-                                                    children: [
-                                                      Text(
-                                                        "১০,২০০",
-                                                        style: TextStyle(
-                                                            color: Color(
-                                                                0xFFE61A23),
-                                                            fontWeight:
-                                                                FontWeight
-                                                                    .bold),
-                                                      ),
-                                                      Padding(
-                                                        padding:
-                                                            const EdgeInsets
-                                                                    .only(
-                                                                bottom: 5),
-                                                        child: Image.asset(
-                                                          'assets/due/৳.png',
-                                                          height: 13,
-                                                          width: 13,
-                                                          color:
-                                                              Color(0xFFE61A23),
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  )
-                                                ],
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                        SizedBox(
-                                          height: 30,
-                                        ),
-                                      ],
-                                    ),
-                                  )),
-                            ),
-                            Expanded(
-                              flex: 1,
-                              child: Padding(
-                                padding: const EdgeInsets.only(top: 3),
-                                child: InkWell(
-                                  onTap: () {
-                                    Get.to(CustomerWiseDueList());
-                                  },
-                                  child: Container(
-                                    width: MediaQuery.of(context).size.width *
-                                        0.95,
-                                    height: 50,
-                                    decoration: BoxDecoration(
-                                      color: AppColors.primaryColor,
-                                      borderRadius: BorderRadius.circular(10),
-                                    ),
-                                    child: Padding(
-                                      padding: const EdgeInsets.all(8.0),
-                                      child: Center(
-                                        child: Text(
-                                          'Due according to customer'.tr,
-                                          style: TextStyle(
-                                              color: AppColors.homeCardBg,
-                                              fontWeight: FontWeight.bold),
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-
-                      Container(),
-                      //দেনা হিসাব
-                      // Container(
-                      //   child: Column(
-                      //     children: [
-                      //       Expanded(
-                      //         flex: 1,
-                      //         child: Container(
-                      //           // width: _size.width * 0.45,
-                      //           height: 100,
-                      //           // color: AppColors.primaryColor,
-                      //           child: Padding(
-                      //             padding: const EdgeInsets.only(top: 15),
-                      //             child: Text(
-                      //               'Total Credit in amount'.tr,
-                      //               style: TextStyle(
-                      //                   color: AppColors.homeTextColor2,
-                      //                   fontSize: 22,
-                      //                   fontWeight: FontWeight.bold),
-                      //             ),
-                      //           ),
-                      //         ),
-                      //       ),
-                      //       Expanded(
-                      //         flex: 3,
-                      //         child: Container(
-                      //           // width: _size.width * 0.45,
-                      //           child: PieChart(
-                      //             dataMap: dataMap,
-                      //             colorList: colorList,
-                      //             legendOptions: LegendOptions(
-                      //               showLegendsInRow: false,
-                      //               legendPosition: LegendPosition.right,
-                      //               showLegends: true,
-                      //               legendTextStyle: TextStyle(
-                      //                 fontWeight: FontWeight.bold,
-                      //               ),
-                      //             ),
-                      //             chartValuesOptions: ChartValuesOptions(
-                      //               showChartValueBackground: true,
-                      //               showChartValues: true,
-                      //               showChartValuesInPercentage: true,
-                      //               showChartValuesOutside: false,
-                      //               decimalPlaces: 1,
-                      //             ),
-                      //           ),
-                      //         ),
-                      //       ),
-                      //       Expanded(
-                      //         flex: 6,
-                      //         child: Container(
-                      //             width: _size.width,
-                      //             child: Column(
-                      //               children: [
-                      //                 SizedBox(
-                      //                   height: 25,
-                      //                 ),
-                      //                 InkWell(
-                      //                   onTap: () {
-                      //                     Get.to(OneMonthCreditReport());
-                      //                   },
-                      //                   child: Container(
-                      //                     width: MediaQuery.of(context)
-                      //                             .size
-                      //                             .width *
-                      //                         0.95,
-                      //                     decoration: BoxDecoration(
-                      //                       color: AppColors.primaryLightColor,
-                      //                       border: Border.all(
-                      //                           color: Theme.of(context)
-                      //                               .primaryColor,
-                      //                           width: 1),
-                      //                       borderRadius:
-                      //                           BorderRadius.circular(10),
-                      //                     ),
-                      //                     child: Padding(
-                      //                       padding: const EdgeInsets.all(8.0),
-                      //                       child: Row(
-                      //                         mainAxisAlignment:
-                      //                             MainAxisAlignment
-                      //                                 .spaceBetween,
-                      //                         children: [
-                      //                           Text(
-                      //                             '1 month debit'.tr,
-                      //                             style: TextStyle(
-                      //                                 color: AppColors
-                      //                                     .primaryColor,
-                      //                                 fontWeight:
-                      //                                     FontWeight.bold),
-                      //                           ),
-                      //                           Row(
-                      //                             children: [
-                      //                               Text(
-                      //                                 "১০,২০০/=",
-                      //                                 style: TextStyle(
-                      //                                     color: Color.fromARGB(
-                      //                                         239, 7, 150, 54),
-                      //                                     fontWeight:
-                      //                                         FontWeight.bold),
-                      //                               ),
-                      //                               Icon(
-                      //                                 Icons.arrow_forward,
-                      //                                 size: 25,
-                      //                                 color: AppColors.themeAppColor,
-                      //                               ),
-                      //                             ],
-                      //                           )
-                      //                         ],
-                      //                       ),
-                      //                     ),
-                      //                   ),
-                      //                 ),
-                      //                 SizedBox(
-                      //                   height: 15,
-                      //                 ),
-                      //                 InkWell(
-                      //                   onTap: () {
-                      //                     Get.to(OneMonthCreditReport());
-                      //                   },
-                      //                   child: Container(
-                      //                     width: MediaQuery.of(context)
-                      //                             .size
-                      //                             .width *
-                      //                         0.95,
-                      //                     decoration: BoxDecoration(
-                      //                       color: AppColors.primaryLightColor,
-                      //                       border: Border.all(
-                      //                           color: Theme.of(context)
-                      //                               .primaryColor,
-                      //                           width: 1),
-                      //                       borderRadius:
-                      //                           BorderRadius.circular(10),
-                      //                     ),
-                      //                     child: Padding(
-                      //                       padding: const EdgeInsets.all(8.0),
-                      //                       child: Row(
-                      //                         mainAxisAlignment:
-                      //                             MainAxisAlignment
-                      //                                 .spaceBetween,
-                      //                         children: [
-                      //                           Text(
-                      //                             '3 month debit'.tr,
-                      //                             style: TextStyle(
-                      //                                 color: AppColors
-                      //                                     .primaryColor,
-                      //                                 fontWeight:
-                      //                                     FontWeight.bold),
-                      //                           ),
-                      //                           Row(
-                      //                             children: [
-                      //                               Text(
-                      //                                 "৫,৩০০/=",
-                      //                                 style: TextStyle(
-                      //                                     color: Color.fromARGB(
-                      //                                         255,
-                      //                                         162,
-                      //                                         18,
-                      //                                         175),
-                      //                                     fontWeight:
-                      //                                         FontWeight.bold),
-                      //                               ),
-                      //                               Icon(
-                      //                                 Icons.arrow_forward,
-                      //                                 size: 25,
-                      //                                 color: AppColors.themeAppColor,
-                      //                               ),
-                      //                             ],
-                      //                           )
-                      //                         ],
-                      //                       ),
-                      //                     ),
-                      //                   ),
-                      //                 ),
-                      //                 SizedBox(
-                      //                   height: 15,
-                      //                 ),
-                      //                 InkWell(
-                      //                   onTap: () {
-                      //                     Get.to(OneMonthCreditReport());
-                      //                   },
-                      //                   child: Container(
-                      //                     width: MediaQuery.of(context)
-                      //                             .size
-                      //                             .width *
-                      //                         0.95,
-                      //                     decoration: BoxDecoration(
-                      //                       color: AppColors.primaryLightColor,
-                      //                       border: Border.all(
-                      //                           color: Theme.of(context)
-                      //                               .primaryColor,
-                      //                           width: 1),
-                      //                       borderRadius:
-                      //                           BorderRadius.circular(10),
-                      //                     ),
-                      //                     child: Padding(
-                      //                       padding: const EdgeInsets.all(8.0),
-                      //                       child: Row(
-                      //                         mainAxisAlignment:
-                      //                             MainAxisAlignment
-                      //                                 .spaceBetween,
-                      //                         children: [
-                      //                           Text(
-                      //                             '6 month debit'.tr,
-                      //                             style: TextStyle(
-                      //                                 color: AppColors
-                      //                                     .primaryColor,
-                      //                                 fontWeight:
-                      //                                     FontWeight.bold),
-                      //                           ),
-                      //                           Row(
-                      //                             children: [
-                      //                               Text(
-                      //                                 "৩,৩২০/=",
-                      //                                 style: TextStyle(
-                      //                                     color: Color.fromARGB(
-                      //                                         230, 230, 114, 7),
-                      //                                     fontWeight:
-                      //                                         FontWeight.bold),
-                      //                               ),
-                      //                               Icon(
-                      //                                 Icons.arrow_forward,
-                      //                                 size: 25,
-                      //                                 color: AppColors.themeAppColor,
-                      //                               ),
-                      //                             ],
-                      //                           )
-                      //                         ],
-                      //                       ),
-                      //                     ),
-                      //                   ),
-                      //                 ),
-                      //                 SizedBox(
-                      //                   height: 15,
-                      //                 ),
-                      //                 InkWell(
-                      //                   onTap: () {
-                      //                     Get.to(OneMonthCreditReport());
-                      //                   },
-                      //                   child: Container(
-                      //                     width: MediaQuery.of(context)
-                      //                             .size
-                      //                             .width *
-                      //                         0.95,
-                      //                     decoration: BoxDecoration(
-                      //                       color: AppColors.primaryLightColor,
-                      //                       border: Border.all(
-                      //                           color: Theme.of(context)
-                      //                               .primaryColor,
-                      //                           width: 1),
-                      //                       borderRadius:
-                      //                           BorderRadius.circular(10),
-                      //                     ),
-                      //                     child: Padding(
-                      //                       padding: const EdgeInsets.all(8.0),
-                      //                       child: Row(
-                      //                         mainAxisAlignment:
-                      //                             MainAxisAlignment
-                      //                                 .spaceBetween,
-                      //                         children: [
-                      //                           Text(
-                      //                             '1 year debit'.tr,
-                      //                             style: TextStyle(
-                      //                                 color: AppColors
-                      //                                     .primaryColor,
-                      //                                 fontWeight:
-                      //                                     FontWeight.bold),
-                      //                           ),
-                      //                           Row(
-                      //                             children: [
-                      //                               Text(
-                      //                                 "৩০৫০/=",
-                      //                                 style: TextStyle(
-                      //                                     color: Color.fromARGB(
-                      //                                         221, 250, 87, 87),
-                      //                                     fontWeight:
-                      //                                         FontWeight.bold),
-                      //                               ),
-                      //                               Icon(
-                      //                                 Icons.arrow_forward,
-                      //                                 size: 25,
-                      //                                 color: AppColors.themeAppColor,
-                      //                               ),
-                      //                             ],
-                      //                           )
-                      //                         ],
-                      //                       ),
-                      //                     ),
-                      //                   ),
-                      //                 ),
-                      //                 SizedBox(
-                      //                   height: 30,
-                      //                 ),
-                      //                 InkWell(
-                      //                   onTap: () {
-                      //                     Get.to(CustomerWiseDueList());
-                      //                   },
-                      //                   child: Container(
-                      //                     width: MediaQuery.of(context)
-                      //                             .size
-                      //                             .width *
-                      //                         0.95,
-                      //                     height: 50,
-                      //                     decoration: BoxDecoration(
-                      //                       color: AppColors.primaryColor,
-                      //                       borderRadius:
-                      //                           BorderRadius.circular(10),
-                      //                     ),
-                      //                     child: Padding(
-                      //                       padding: const EdgeInsets.all(8.0),
-                      //                       child: Center(
-                      //                         child: Text(
-                      //                           'supplier according to customer'
-                      //                               .tr,
-                      //                           style: TextStyle(
-                      //                               color: AppColors.homeCardBg,
-                      //                               fontWeight:
-                      //                                   FontWeight.bold),
-                      //                         ),
-                      //                       ),
-                      //                     ),
-                      //                   ),
-                      //                 ),
-                      //               ],
-                      //             )),
-                      //       )
-                      //     ],
-                      //   ),
-                      // ),
-                    ],
+              Container(
+                width: 35,
+                height: 35,
+                decoration: BoxDecoration(
+                  color: Color(0xFFE2E2E2),
+                  borderRadius: BorderRadius.circular(5),
+                ),
+                child: Center(
+                  child: Image.asset(
+                    iconPath,
+                    width: 20,
+                    height: 20,
+                    color: color,
                   ),
                 ),
               ),
+              SizedBox(height: 4),
+              Text(
+                label,
+                style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                  fontSize: 12,
+                  color: color,
+                ),
+              )
             ],
           ),
-        ));
+        ),
+      ),
+    );
+  }
+  Widget _buildStatCard(String title, double value, isRed) {
+    return Card(
+
+      elevation: 3,
+      child: Container(
+        color:  isRed ?Colors.redAccent.withOpacity(.05):Colors.transparent,
+        width: 150,
+        height: 80,
+        padding: EdgeInsets.all(12),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(title, style: TextStyle(fontWeight: FontWeight.bold)),
+            SizedBox(height: 6),
+            Text("${value.toStringAsFixed(2)} Tk",
+                style: TextStyle(fontSize: 18, color: Colors.green)),
+          ],
+        ),
+      ),
+    );
   }
 }

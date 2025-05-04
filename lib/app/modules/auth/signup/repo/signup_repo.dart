@@ -63,4 +63,18 @@ class SignupRepository implements SignupRepositoryInterface {
     print('user registration: ${_response['Status']}');
     return _response;
   }
+
+  @override
+  Future nidUploadWithoutPass(userModel) async {
+    final _response = await _apiManagerInterface.postAPICall(ApiClient.uploadNidImage, userModel);
+
+    print('nid upload : ${_response['Status']}');
+    return _response;
+  }
+  Future updatePass(userModel) async {
+    final _response = await _apiManagerInterface.postAPICall(ApiClient.updatePass, userModel);
+
+    print('nid upload : ${_response['Status']}');
+    return _response;
+  }
 }

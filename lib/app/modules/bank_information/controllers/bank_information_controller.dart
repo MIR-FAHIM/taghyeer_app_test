@@ -5,7 +5,8 @@ import 'package:paystation/app/modules/bank_information/controllers/interface.da
 import 'package:paystation/app/modules/bank_information/repo/bank_info_repo.dart';
 import 'package:paystation/app/modules/bank_information/repo/interface.dart';
 import 'package:paystation/app/modules/withdraw/controllers/withdraw_controller.dart';
-import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
+import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/common/Color.dart';
 import 'package:paystation/app/services/auth_service.dart';
 import 'package:paystation/common/ui.dart';
 

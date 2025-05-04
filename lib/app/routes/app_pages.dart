@@ -1,8 +1,11 @@
 import 'package:get/get.dart';
+import 'package:paystation/app/modules/Due/Binding/due_dashboard_binding.dart';
+import 'package:paystation/app/modules/Due/due_dashboard.dart';
 import 'package:paystation/app/modules/EMI/binding/emi_binding.dart';
 import 'package:paystation/app/modules/EMI/view/emi_calculator.dart';
 import 'package:paystation/app/modules/EMI/view/emi_details.dart';
 import 'package:paystation/app/modules/Sales/Buy/add_new_product.dart';
+//import 'package:paystation/app/modules/Sales/Due/due_dashboard.dart';
 import 'package:paystation/app/modules/Sales/add_new_expenses/bindings/add_new_expenses_binding.dart';
 import 'package:paystation/app/modules/Sales/add_new_expenses/views/add_new_expenses_view.dart';
 import 'package:paystation/app/modules/Sales/add_product/bindings/add_product_binding.dart';
@@ -47,11 +50,16 @@ import 'package:paystation/app/modules/auth/local_auth/view/local_auth_view.dart
 import 'package:paystation/app/modules/auth/login/bindings/login_binding.dart';
 
 import 'package:paystation/app/modules/auth/login/views/login_view.dart';
+import 'package:paystation/app/modules/auth/register_by_password/add_password.dart';
+import 'package:paystation/app/modules/auth/register_by_password/nid_info_reg.dart';
+import 'package:paystation/app/modules/auth/register_by_password/nid_upload_reg.dart';
 import 'package:paystation/app/modules/auth/signup/bindings/signup_binding.dart';
 import 'package:paystation/app/modules/auth/signup/views/signup_view.dart';
 import 'package:paystation/app/modules/auth/signup/views/start_after_registration.dart';
 import 'package:paystation/app/modules/bank_information/views/change_bank_info.dart';
 import 'package:paystation/app/modules/bank_information/views/change_mobile_info.dart';
+import 'package:paystation/app/modules/benificiary/binding/benificiary_binding.dart';
+import 'package:paystation/app/modules/benificiary/view/benificiary_tab.dart';
 import 'package:paystation/app/modules/bill_payment/views/akash/akash_form.dart';
 import 'package:paystation/app/modules/bill_payment/views/akash/binding/akash_payment_binding.dart';
 import 'package:paystation/app/modules/bill_payment/views/bill_pay_web.dart';
@@ -73,6 +81,11 @@ import 'package:paystation/app/modules/qr/view/qr_tab_screen.dart';
 import 'package:paystation/app/modules/recharge/views/paymnet_failed_web.dart';
 import 'package:paystation/app/modules/recharge/views/recharge_failed_web.dart';
 import 'package:paystation/app/modules/recharge/widgets/recharge_web_view.dart';
+import 'package:paystation/app/modules/rtn/binding/rtn_binding.dart';
+import 'package:paystation/app/modules/rtn/view/merchant_list.dart';
+import 'package:paystation/app/modules/rtn/view/rtn_bank_list.dart';
+import 'package:paystation/app/modules/rtn/view/rtn_history.dart';
+import 'package:paystation/app/modules/rtn/view/rtn_preview.dart';
 
 import 'package:paystation/app/modules/withdraw/views/change_account_view.dart';
 import 'package:paystation/app/modules/withdraw/views/failed_page_transfer.dart';
@@ -83,8 +96,8 @@ import '../Page/Transaction_successful.dart';
 import '../Page/fast_sale_view.dart';
 import '../Page/sale_payment_system.dart';
 
-import '../modules/Due/due_dashboard.dart';
 import '../modules/EMI/view/create_emi.dart';
+
 import '../modules/Sales/bindings/sales_binding.dart';
 import '../modules/Sales/expense/add_new_expense.dart';
 import '../modules/Sales/views/sales_view.dart';
@@ -473,6 +486,29 @@ class AppPages {
       page: () => ChangeBankInformationView(),
       binding: BankInformationBinding(),
     ),
+
+    GetPage(
+      name: _Paths.RTN_MERCHANT,
+      page: () => RtnMerchantList(),
+      binding: RtnBinding(),
+    ),
+
+    GetPage(
+      name: _Paths.RTN_HISTORY,
+      page: () => RtnHistory(),
+      binding: RtnBinding(),
+    ),
+    GetPage(
+      name: _Paths.RTN_BANK_LIST,
+      page: () => RtnBankListView(),
+      binding: RtnBinding(),
+    ),
+    GetPage(
+      name: _Paths.RTN_PREVIEW,
+      page: () => RtnPreview(),
+      binding: RtnBinding(),
+    ),
+
     GetPage(
       name: _Paths.WITHDRAW,
       page: () => WithdrawView(),
@@ -523,6 +559,21 @@ class AppPages {
       name: _Paths.CHECK_PHONE_NUMBER,
       page: () => CheckPhoneNumberView(),
       binding: CheckPhoneNumberBinding(),
+    ),
+GetPage(
+      name: _Paths.ADD_PASS_REG,
+      page: () => AddPasswordReg(),
+      binding: SignupBinding(),
+    ),
+GetPage(
+      name: _Paths.NID_INFO_REG,
+      page: () => NIDInputWidgetReg(),
+      binding: SignupBinding(),
+    ),
+GetPage(
+      name: _Paths.NID_IMAGE_UPLOAD_REG,
+      page: () => NidVerificationWidgetReg(),
+      binding: SignupBinding(),
     ),
 
     GetPage(
@@ -628,10 +679,14 @@ class AppPages {
     ),
     GetPage(
       name: _Paths.Due_DashBoard,
-      page: () => DueDashBoard(),
-      binding: DailyReportBinding(),
+      page: () => DueDashboard(),
+      binding: DueDashboardBinding(),
     ),
-
+ GetPage(
+      name: _Paths.BENIFICIARY_TAB,
+      page: () => BenificiaryTabBar(),
+      binding: BenificiaryBinding(),
+    ),
 
     GetPage(
       name: _Paths.SIGNUP_SERVICE_FEE,
@@ -678,7 +733,7 @@ class AppPages {
     ),
     GetPage(
       name: _Paths.QR,
-      page: () => const QRView(),
+      page: () =>  QRView(),
       binding: QRBinding(),
     ),
     GetPage(
@@ -702,7 +757,7 @@ class AppPages {
       binding: NotificationListBinding(),
     ),
 
-    // buy sell +++++++++++++++++++++++++++++++++++++++++++++ START ++++++++++++++++++++
+
     GetPage(
       name: _Paths.CUSTOMERS,
       page: () => const CustomersView(),
@@ -784,7 +839,6 @@ class AppPages {
       page: () => SMSView(),
       binding: SMSBinding(),
     ),
-
 
     // buy sell +++++++++++++++++++++++++++++++++++++++++++++ END ++++++++++++++++++++
   ];

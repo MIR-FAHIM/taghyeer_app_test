@@ -7,12 +7,20 @@ class ApiClient {
   static const String appInfo = 'https://shl.com.bd/api/appapi/appUpdateCheck/merchant/';
   static const String loginWithImei = '${baseUrl}api/appapi/login';
   static const String registration = '${baseUrl}api/appapi/agent-registration';
+  static const String uploadNidImage = '${baseUrl}api/appapi/upload-nid-image';
+  static const String updatePass = '${baseUrl}api/appapi/update-password';
   static const String numberDuplicacyCheck = '${baseUrl}api/appapi/numberDuplicacyCheck';
   static const String otpSend = '${baseUrl}api/appapi/sendOTP';
   static const String verifyOTP = '${baseUrl}api/appapi/OTPVerify';
   static const String verifyOTPwithNID = '${baseUrl}api/appapi/check-otp-nid-dob';
   static const String businessType = '${baseUrl}api/appapi/businessType';
   static const String operators = '${baseUrl}api/appapi/operator-list';
+
+  static const String rtnBankList =
+      '${baseUrl}api/appapi/bankListRTN';
+
+  static const String rtnHistory =
+      'https://merchant.paystation.com.bd/api/appapi/rtn-deposit-history/';
   //emi
   static const String emiBankList = '${baseUrl}api/appapi/emi/bank-list';
   static const String emiBankTenure = '${baseUrl}api/appapi/emi/tenure-list';
@@ -21,11 +29,13 @@ class ApiClient {
   static const String calculateEmi = '${baseUrl}api/appapi/emi/calculate';
   static const String calculatorEMI = 'https://merchant.paystation.com.bd/api/appapi/getGatewayChargeAmount';
   static const String emiPayLink = '${baseUrl}api/appapi/emi/payment-link';
+  static const String createBanglaQR = '${baseUrl}api/appapi/mybanglaqr/';
 
   static const String newEmiPayLink = 'https://merchant.paystation.com.bd/api/appapi/emi-payment-link/save';
   static const String balanceCheck = '${baseUrl}api/appapi/customer-balance-check';
   static const String recharge = '${baseUrl}api/appapi/recharge';
   static const String hotline = '${baseUrl}api/appapi/hotline-information';
+  static const String getRtnMerchantList = 'https://admin.paystation.com.bd/api/appapi/rtn-merchants';
   static const String packages = '${baseUrl}api/appapi/offer-list-post';
   static const String advertisementBanner = '${baseUrl}api/appapi/advertise-images';
   static const String rechargeReport = '${baseUrl}api/appapi/reschargeHistory';
@@ -34,6 +44,10 @@ class ApiClient {
   static const String amountOffer = '${baseUrl}api/appapi/offer-list-all/';
   static const String cashbackOffer = '${baseUrl}api/appapi/cashback-offer';
   static const String pinChange = '${baseUrl}api/appapi/pin-change';
+  static const String addBenificiary = '${baseUrl}api/appapi/addBenificiary';
+  static const String getBenificiaryInfo = '${baseUrl}api/appapi/getBenificiaryInfo/';
+  static const String getMyBenificiary = '${baseUrl}api/appapi/myBenificiaryList';
+  static const String balanceTransferBenificiary = '${baseUrl}api/appapi/beneficiary-transfer';
 
   static const String forgetPassword = '${baseUrl}api/appapi/save-new-password';
 

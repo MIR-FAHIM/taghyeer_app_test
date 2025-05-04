@@ -1,7 +1,7 @@
 name: paystation
 ## last build - flutter - 3.10.4
 ## last build sep 10 2024 ------3.19.0
-version: 1.0.44+44
+version: 1.0.60+60
 publish_to: none
 description: PayStation.
 environment:
@@ -10,6 +10,9 @@ environment:
 dependencies:
   cupertino_icons: ^1.0.2
   get: ^4.6.6
+  qr_flutter: ^4.0.0
+  flutter_tts: ^4.2.2
+  share_plus: ^7.2.1
 
   paystation_ps: ^0.0.12
   shimmer: ^3.0.0

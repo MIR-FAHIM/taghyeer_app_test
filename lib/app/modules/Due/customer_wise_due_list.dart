@@ -5,6 +5,7 @@ import 'package:get_storage/get_storage.dart';
 import 'package:paystation/app/modules/Due/Widget/tab_bar.dart';
 import 'package:paystation/app/modules/Due/customer_update_payment.dart';
 import 'package:paystation/app/modules/Due/single_customer_due.dart';
+import 'package:paystation/app/modules/global_widgets/block_button_widget.dart';
 import 'package:paystation/common/Color.dart';
 
 import 'package:get/get.dart';
@@ -177,10 +178,10 @@ class _CustomerWiseDueListState extends State<CustomerWiseDueList>
                                 ),
                               ],
                             ),
-                            SizedBox(height: 30),
+                            SizedBox(height: 20),
 
                             Container(
-                                height: 430,
+                                height: _size.height*.45,
                                 width: _size.width,
                                 child: Column(
                                   children: [
@@ -226,12 +227,21 @@ class _CustomerWiseDueListState extends State<CustomerWiseDueList>
                                         mainAxisAlignment:
                                             MainAxisAlignment.spaceBetween,
                                         children: [
+                                          SizedBox(
+                                            width:50,
+                                            height:50,
+                                            child: Checkbox(
+                                                value:true,
+                                              onChanged: (bool? value) {  },
+
+                                            ),
+                                          ),
                                           InkWell(
                                             onTap: () {
                                               Get.to(SingleCustomerDue());
                                             },
                                             child: Container(
-                                              width: _size.width * 0.85,
+                                              width: _size.width * 0.65,
                                               child: Row(
                                                 mainAxisAlignment:
                                                     MainAxisAlignment
@@ -242,7 +252,7 @@ class _CustomerWiseDueListState extends State<CustomerWiseDueList>
                                                         const EdgeInsets.only(
                                                             left: 15),
                                                     child: Container(
-                                                      width: _size.width * 0.55,
+                                                      width: _size.width * 0.45,
                                                       child: Column(
                                                         mainAxisAlignment:
                                                             MainAxisAlignment
@@ -310,192 +320,306 @@ class _CustomerWiseDueListState extends State<CustomerWiseDueList>
                                       ),
                                     ),
 
-                                    InkWell(
-                                      onTap: () {
-                                        Get.to(SingleCustomerDue());
-                                      },
-                                      child: Container(
-                                        width: _size.width,
-                                        height: 50,
-                                        color: AppColors.tableRowColor,
-                                        child: Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.spaceBetween,
-                                          children: [
-                                            Padding(
-                                              padding: const EdgeInsets.only(
-                                                  left: 15),
-                                              child: Container(
-                                                width: _size.width * 0.55,
-                                                child: Column(
-                                                  mainAxisAlignment:
-                                                      MainAxisAlignment.center,
-                                                  crossAxisAlignment:
-                                                      CrossAxisAlignment.start,
-                                                  children: [
-                                                    Text(
-                                                      "মো. হানিফ",
+                                    Container(
+                                      width: _size.width,
+                                      height: 50,
+                                      color: Colors.white,
+                                      child: Row(
+                                        mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          SizedBox(
+                                            width:50,
+                                            height:50,
+                                            child: Checkbox(
+                                              value:true,
+                                              onChanged: (bool? value) {  },
+
+                                            ),
+                                          ),
+                                          InkWell(
+                                            onTap: () {
+                                              Get.to(SingleCustomerDue());
+                                            },
+                                            child: Container(
+                                              width: _size.width * 0.65,
+                                              child: Row(
+                                                mainAxisAlignment:
+                                                MainAxisAlignment
+                                                    .spaceBetween,
+                                                children: [
+                                                  Padding(
+                                                    padding:
+                                                    const EdgeInsets.only(
+                                                        left: 15),
+                                                    child: Container(
+                                                      width: _size.width * 0.45,
+                                                      child: Column(
+                                                        mainAxisAlignment:
+                                                        MainAxisAlignment
+                                                            .center,
+                                                        crossAxisAlignment:
+                                                        CrossAxisAlignment
+                                                            .start,
+                                                        children: [
+                                                          Text(
+                                                            "মো. আবদুল",
+                                                            style: TextStyle(
+                                                                color: AppColors
+                                                                    .homeTextColor1,
+                                                                fontSize: 14),
+                                                          ),
+                                                          Text(
+                                                            "+৮৮০১৪০০০০০০০০",
+                                                            style: TextStyle(
+                                                                color: AppColors
+                                                                    .homeTextColor3,
+                                                                fontSize: 11),
+                                                          ),
+                                                        ],
+                                                      ),
+                                                    ),
+                                                  ),
+                                                  Padding(
+                                                    padding:
+                                                    const EdgeInsets.only(
+                                                        right: 20),
+                                                    child: Text(
+                                                      "০০.০০",
                                                       style: TextStyle(
                                                           color: AppColors
                                                               .homeTextColor1,
                                                           fontSize: 14),
                                                     ),
-                                                    Text(
-                                                      "+৮৮০১৪০০০০০০০০",
-                                                      style: TextStyle(
-                                                          color: AppColors
-                                                              .homeTextColor3,
-                                                          fontSize: 11),
-                                                    ),
-                                                  ],
+                                                  ),
+                                                ],
+                                              ),
+                                            ),
+                                          ),
+                                          Padding(
+                                            padding:
+                                            const EdgeInsets.only(right: 0),
+                                            child: InkWell(
+                                              onTap: () {
+                                                Get.to(CustomerPaymentUpdate());
+                                              },
+                                              child: Container(
+                                                height: 15,
+                                                width: _size.width * 0.14,
+                                                // color: Colors.blue,
+                                                child: Image.asset(
+                                                  'assets/icons/edit_icon.png',
+                                                  height: 15,
+                                                  width: 15,
+                                                  color:
+                                                  AppColors.homeTextColor1,
                                                 ),
                                               ),
                                             ),
-                                            Text(
-                                              "০০.০০",
-                                              style: TextStyle(
-                                                  color:
-                                                      AppColors.homeTextColor1,
-                                                  fontSize: 14),
-                                            ),
-                                            Padding(
-                                              padding: const EdgeInsets.only(
-                                                  right: 18),
-                                              child: Image.asset(
-                                                'assets/icons/edit_icon.png',
-                                                height: 15,
-                                                width: 15,
-                                                color: AppColors.homeTextColor1,
-                                              ),
-                                            ),
-                                          ],
-                                        ),
+                                          ),
+                                        ],
                                       ),
                                     ),
 
-                                    InkWell(
-                                      onTap: () {
-                                        Get.to(SingleCustomerDue());
-                                      },
-                                      child: Container(
-                                        width: _size.width,
-                                        height: 50,
-                                        color: Colors.white,
-                                        child: Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.spaceBetween,
-                                          children: [
-                                            Padding(
-                                              padding: const EdgeInsets.only(
-                                                  left: 15),
-                                              child: Container(
-                                                width: _size.width * 0.55,
-                                                child: Column(
-                                                  mainAxisAlignment:
-                                                      MainAxisAlignment.center,
-                                                  crossAxisAlignment:
-                                                      CrossAxisAlignment.start,
-                                                  children: [
-                                                    Text(
-                                                      "করিম বেপারি",
+                                    Container(
+                                      width: _size.width,
+                                      height: 50,
+                                      color: Colors.white,
+                                      child: Row(
+                                        mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          SizedBox(
+                                            width:50,
+                                            height:50,
+                                            child: Checkbox(
+                                              value:true,
+                                              onChanged: (bool? value) {  },
+
+                                            ),
+                                          ),
+                                          InkWell(
+                                            onTap: () {
+                                              Get.to(SingleCustomerDue());
+                                            },
+                                            child: Container(
+                                              width: _size.width * 0.65,
+                                              child: Row(
+                                                mainAxisAlignment:
+                                                MainAxisAlignment
+                                                    .spaceBetween,
+                                                children: [
+                                                  Padding(
+                                                    padding:
+                                                    const EdgeInsets.only(
+                                                        left: 15),
+                                                    child: Container(
+                                                      width: _size.width * 0.45,
+                                                      child: Column(
+                                                        mainAxisAlignment:
+                                                        MainAxisAlignment
+                                                            .center,
+                                                        crossAxisAlignment:
+                                                        CrossAxisAlignment
+                                                            .start,
+                                                        children: [
+                                                          Text(
+                                                            "মো. আবদুল",
+                                                            style: TextStyle(
+                                                                color: AppColors
+                                                                    .homeTextColor1,
+                                                                fontSize: 14),
+                                                          ),
+                                                          Text(
+                                                            "+৮৮০১৪০০০০০০০০",
+                                                            style: TextStyle(
+                                                                color: AppColors
+                                                                    .homeTextColor3,
+                                                                fontSize: 11),
+                                                          ),
+                                                        ],
+                                                      ),
+                                                    ),
+                                                  ),
+                                                  Padding(
+                                                    padding:
+                                                    const EdgeInsets.only(
+                                                        right: 20),
+                                                    child: Text(
+                                                      "০০.০০",
                                                       style: TextStyle(
                                                           color: AppColors
                                                               .homeTextColor1,
                                                           fontSize: 14),
                                                     ),
-                                                    Text(
-                                                      "+৮৮০১৪০০০০০০০০",
-                                                      style: TextStyle(
-                                                          color: AppColors
-                                                              .homeTextColor3,
-                                                          fontSize: 11),
-                                                    ),
-                                                  ],
+                                                  ),
+                                                ],
+                                              ),
+                                            ),
+                                          ),
+                                          Padding(
+                                            padding:
+                                            const EdgeInsets.only(right: 0),
+                                            child: InkWell(
+                                              onTap: () {
+                                                Get.to(CustomerPaymentUpdate());
+                                              },
+                                              child: Container(
+                                                height: 15,
+                                                width: _size.width * 0.14,
+                                                // color: Colors.blue,
+                                                child: Image.asset(
+                                                  'assets/icons/edit_icon.png',
+                                                  height: 15,
+                                                  width: 15,
+                                                  color:
+                                                  AppColors.homeTextColor1,
                                                 ),
                                               ),
                                             ),
-                                            Text(
-                                              "০০.০০",
-                                              style: TextStyle(
-                                                  color:
-                                                      AppColors.homeTextColor1,
-                                                  fontSize: 14),
-                                            ),
-                                            Padding(
-                                              padding: const EdgeInsets.only(
-                                                  right: 18),
-                                              child: Image.asset(
-                                                'assets/icons/edit_icon.png',
-                                                height: 15,
-                                                width: 15,
-                                                color: AppColors.homeTextColor1,
-                                              ),
-                                            ),
-                                          ],
-                                        ),
+                                          ),
+                                        ],
                                       ),
                                     ),
 
-                                    InkWell(
-                                      onTap: () {
-                                        Get.to(SingleCustomerDue());
-                                      },
-                                      child: Container(
-                                        width: _size.width,
-                                        height: 50,
-                                        color: AppColors.tableRowColor,
-                                        child: Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.spaceBetween,
-                                          children: [
-                                            Padding(
-                                              padding: const EdgeInsets.only(
-                                                  left: 15),
-                                              child: Container(
-                                                width: _size.width * 0.55,
-                                                child: Column(
-                                                  mainAxisAlignment:
-                                                      MainAxisAlignment.center,
-                                                  crossAxisAlignment:
-                                                      CrossAxisAlignment.start,
-                                                  children: [
-                                                    Text(
-                                                      "হাসেম আলী",
+                                    Container(
+                                      width: _size.width,
+                                      height: 50,
+                                      color: Colors.white,
+                                      child: Row(
+                                        mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          SizedBox(
+                                            width:50,
+                                            height:50,
+                                            child: Checkbox(
+                                              value:true,
+                                              onChanged: (bool? value) {  },
+
+                                            ),
+                                          ),
+                                          InkWell(
+                                            onTap: () {
+                                              Get.to(SingleCustomerDue());
+                                            },
+                                            child: Container(
+                                              width: _size.width * 0.65,
+                                              child: Row(
+                                                mainAxisAlignment:
+                                                MainAxisAlignment
+                                                    .spaceBetween,
+                                                children: [
+                                                  Padding(
+                                                    padding:
+                                                    const EdgeInsets.only(
+                                                        left: 15),
+                                                    child: Container(
+                                                      width: _size.width * 0.45,
+                                                      child: Column(
+                                                        mainAxisAlignment:
+                                                        MainAxisAlignment
+                                                            .center,
+                                                        crossAxisAlignment:
+                                                        CrossAxisAlignment
+                                                            .start,
+                                                        children: [
+                                                          Text(
+                                                            "মো. আবদুল",
+                                                            style: TextStyle(
+                                                                color: AppColors
+                                                                    .homeTextColor1,
+                                                                fontSize: 14),
+                                                          ),
+                                                          Text(
+                                                            "+৮৮০১৪০০০০০০০০",
+                                                            style: TextStyle(
+                                                                color: AppColors
+                                                                    .homeTextColor3,
+                                                                fontSize: 11),
+                                                          ),
+                                                        ],
+                                                      ),
+                                                    ),
+                                                  ),
+                                                  Padding(
+                                                    padding:
+                                                    const EdgeInsets.only(
+                                                        right: 20),
+                                                    child: Text(
+                                                      "০০.০০",
                                                       style: TextStyle(
                                                           color: AppColors
                                                               .homeTextColor1,
                                                           fontSize: 14),
                                                     ),
-                                                    Text(
-                                                      "+৮৮০১৪০০০০০০০০",
-                                                      style: TextStyle(
-                                                          color: AppColors
-                                                              .homeTextColor3,
-                                                          fontSize: 11),
-                                                    ),
-                                                  ],
+                                                  ),
+                                                ],
+                                              ),
+                                            ),
+                                          ),
+                                          Padding(
+                                            padding:
+                                            const EdgeInsets.only(right: 0),
+                                            child: InkWell(
+                                              onTap: () {
+                                                Get.to(CustomerPaymentUpdate());
+                                              },
+                                              child: Container(
+                                                height: 15,
+                                                width: _size.width * 0.14,
+                                                // color: Colors.blue,
+                                                child: Image.asset(
+                                                  'assets/icons/edit_icon.png',
+                                                  height: 15,
+                                                  width: 15,
+                                                  color:
+                                                  AppColors.homeTextColor1,
                                                 ),
                                               ),
                                             ),
-                                            Text(
-                                              "০০.০০",
-                                              style: TextStyle(
-                                                  color:
-                                                      AppColors.homeTextColor1,
-                                                  fontSize: 14),
-                                            ),
-                                            Padding(
-                                              padding: const EdgeInsets.only(
-                                                  right: 18),
-                                              child: Image.asset(
-                                                'assets/icons/edit_icon.png',
-                                                height: 15,
-                                                width: 15,
-                                                color: AppColors.homeTextColor1,
-                                              ),
-                                            ),
-                                          ],
-                                        ),
+                                          ),
+                                        ],
                                       ),
                                     ),
                                   ],
@@ -509,6 +633,7 @@ class _CustomerWiseDueListState extends State<CustomerWiseDueList>
                               color: Colors.grey,
                             ),
                             lineGap(),
+                            SizedBox(height: 30),
                             Container(
                               width: MediaQuery.of(context).size.width,
                               child: Row(
@@ -541,6 +666,43 @@ class _CustomerWiseDueListState extends State<CustomerWiseDueList>
                                   ),
                                 ],
                               ),
+                            ),
+
+
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                BlockButtonWidget(
+                                  width: Get.width * .4,
+                                  onPressed: () {
+
+                                  },
+                                  color: AppColors.themeAppColor,
+                                  text: Text(
+                                    "Share Link".tr,
+                                    style: Get.textTheme.bodyMedium!
+                                        .merge(const TextStyle(
+                                        color: Colors.white,
+                                        fontSize: 12)),
+                                  ),
+                                ).paddingSymmetric(
+                                    vertical: 5, horizontal: 10),
+                                BlockButtonWidget(
+                                  width: Get.width * .4,
+                                  onPressed: () {
+
+                                  },
+                                  color: AppColors.themeAppColor,
+                                  text: Text(
+                                    "Copy Link".tr,
+                                    style: Get.textTheme.bodyMedium!
+                                        .merge(const TextStyle(
+                                        color: Colors.white,
+                                        fontSize: 12)),
+                                  ),
+                                ).paddingSymmetric(
+                                    vertical: 5, horizontal: 10),
+                              ],
                             ),
                           ],
                         ),
