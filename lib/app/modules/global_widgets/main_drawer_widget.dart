@@ -14,7 +14,7 @@ import 'package:paystation/common/ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'drawer_link_widget.dart';
 
-class MainDrawerWidget extends StatelessWidget {
+class MainDrawerWidget extends GetWidget<HomeController> {
   final _size = Get.size;
   final userdata = GetStorage();
   @override
@@ -241,6 +241,8 @@ class MainDrawerWidget extends StatelessWidget {
                     SizedBox(
                       height: 10,
                     ),
+
+                    controller.getPermissionModel.value.data!.allowBeneficiary == 0 ? Container():
                     DrawerLinkWidget(
                       icon: 'assets/drawer/4.png',
                       text: "Benificiary".tr,
@@ -250,6 +252,7 @@ class MainDrawerWidget extends StatelessWidget {
                     ), SizedBox(
                       height: 10,
                     ),
+                    controller.getPermissionModel.value.data!.allowRTN == 0 ? Container():
                     DrawerLinkWidget(
                       icon: 'assets/drawer/4.png',
                       text: "RTN".tr,

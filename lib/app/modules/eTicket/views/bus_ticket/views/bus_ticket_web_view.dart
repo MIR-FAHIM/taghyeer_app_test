@@ -65,7 +65,7 @@ class _InAppWebViewExampleScreenState extends State<BusTicketWeb> {
           inAppWebViewController.goBack();
           return false;
         } else {
-          Get.offAllNamed(Routes.HOME);
+          Get.offAllNamed(Routes.ROOT);
         }
         return true;
       },

@@ -16,7 +16,6 @@ import 'package:paystation/app/modules/recharge/widgets/minute_packages_widget.d
 import 'package:paystation/app/modules/recharge/widgets/special_rate_widget.dart';
 import 'package:paystation/app/routes/app_pages.dart';
 import 'package:paystation/app/services/auth_service.dart';
-import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';
 
 class RechargeController extends GetxController {

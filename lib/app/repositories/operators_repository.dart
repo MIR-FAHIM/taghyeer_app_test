@@ -1,7 +1,10 @@
+import 'package:get/get.dart';
 import 'package:paystation/app/api_providers/api_manager.dart';
 import 'package:paystation/app/api_providers/api_url.dart';
 import 'package:paystation/app/models/emi/emi_calculator_tenure_model.dart';
+import 'package:paystation/app/models/get_permission_model.dart';
 import 'package:paystation/app/models/operator_model.dart';
+import 'package:paystation/app/services/auth_service.dart';
 import '../models/emi/bank_tenure_model.dart';
 import '../models/emi/emi_bank_list_model.dart';
 import '../models/emi/emi_calculate_model.dart';
@@ -14,7 +17,19 @@ class OperatorRepository {
     print('operators number: ${response}');
     return List.from(response.map((item) => OperatorModel.fromJson(item)));
   }
+  Future<GetPermissionModel> getDisablePermission() async {
+    String token = Get.find<AuthService>().currentUser.value.token!;
 
+    var headers = {'token': token};
+
+    print(headers);
+
+    APIManager _manager = APIManager();
+    final response = await _manager.postAPICallWithHeader(ApiClient.getPermissionData, {},headers);
+
+    print('permission data ****** ****** ******: ${response}');
+    return GetPermissionModel.fromJson(response);
+  }
   Future<List<DatumEmiBank>> getEmiBankList() async {
     APIManager _manager = APIManager();
     final response = await _manager.postAPICall(ApiClient.emiBankList, {});

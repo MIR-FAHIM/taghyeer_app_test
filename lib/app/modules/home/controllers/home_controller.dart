@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:paystation/app/models/ad_banner_model.dart';
 import 'package:paystation/app/models/dashboardReportModel.dart';
+import 'package:paystation/app/models/get_permission_model.dart';
 import 'package:paystation/app/modules/account_setting/repo/interface.dart';
 import 'package:paystation/app/modules/home/controllers/interface.dart';
 import 'package:paystation/app/modules/home/repo/home_repo.dart';
 import 'package:paystation/app/modules/home/repo/interface.dart';
 import 'package:paystation/app/modules/settings/controllers/language_controller.dart';
+import 'package:paystation/app/repositories/operators_repository.dart';
 import 'package:paystation/app/routes/app_pages.dart';
 import 'package:paystation/app/services/auth_service.dart';
 import 'package:paystation/common/ui.dart';
@@ -24,7 +26,7 @@ class HomeController extends GetxController implements HomeControllerInterface {
   final balance = '0.0'.obs;
   final kycStatus = 0.obs;
   final status = false.obs;
-
+  final getPermissionModel = GetPermissionModel().obs;
   final AdBanner = <AdBannerModel>[].obs;
   final AdBannerLoad = false.obs;
 
@@ -52,6 +54,7 @@ class HomeController extends GetxController implements HomeControllerInterface {
     getAccountData();
     getBalance();
     getAdBanner();
+    getAllDisablePermission();
     getDashBoardReport();
 
     super.onInit();
@@ -87,7 +90,13 @@ class HomeController extends GetxController implements HomeControllerInterface {
       dashboardReport.value = resp;
     });
   }
-
+  getAllDisablePermission() async {
+    print("hlw all permission");
+    OperatorRepository().getDisablePermission().then((resp) {
+      print("My All permission are ${resp.data!.allowMoneyout.toString()}");
+      getPermissionModel.value = resp;
+    });
+  }
   getAccountData() async {
     print("imhere");
     _settingRepositoryInterface.accountInfo().then((resp) {

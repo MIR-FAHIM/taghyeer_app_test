@@ -72,7 +72,8 @@ class ApiClient {
   static const String getBankInformation = '${baseUrl}api/appapi/get-bank-information';
 
   static const String withdrawMoneyApi = '${baseUrl}api/appapi/withdraw-request';
-
+  static const String getPermissionData =
+      '${baseUrl}api/appapi/checkDisabledServiceByAcc';
   static const String withdrawHistory = '${baseUrl}api/appapi/withdraw-history';
   static const String moneyTransfer = '${baseUrl}api/appapi/mbanking/money-transfer';
   static const String paymentCollectionUrl = '${baseUrl}api/appapi/payment-collection';

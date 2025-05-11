@@ -10,6 +10,7 @@ import 'package:paystation/app/modules/Sales/expense/expense_dashboard.dart';
 import 'package:paystation/app/modules/Sales/views/fast_sale.dart';
 import 'package:paystation/app/modules/contacts_list/contact_list_view.dart';
 import 'package:paystation/app/modules/eTicket/views/bus_ticket/views/bus_ticket_web_view.dart';
+import 'package:paystation/app/modules/home/controllers/home_controller.dart';
 
 import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';
@@ -52,8 +53,14 @@ List<IconModel> iconButtonData = [
       title: 'Sales',
       image: "assets/sell.png",
       press: () {
-        Get.showSnackbar(Ui.ErrorSnackBar(
-            message: "Upcoming....", title: 'Error'.tr));
+
+       if(Get.find<HomeController>().getPermissionModel.value.data!.allowSales == 0) {
+         Get.showSnackbar(Ui.ErrorSnackBar(
+             message: "Upcoming....", title: 'Error'.tr));
+       }else{
+         Get.toNamed(Routes.SALES);
+       }
+
        // Get.toNamed(Routes.SALES);
       // Get.toNamed(Routes.Due_DashBoard);
         // Get.to(SalePage());
