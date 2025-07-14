@@ -1,6 +1,13 @@
 import 'package:get/get.dart';
 import 'package:paystation/app/modules/Due/Binding/due_dashboard_binding.dart';
 import 'package:paystation/app/modules/Due/due_dashboard.dart';
+import 'package:paystation/app/modules/Due/due_paid_history.dart';
+import 'package:paystation/app/modules/Due/due_payment_history.dart';
+import 'package:paystation/app/modules/Due/one_month_due_report.dart';
+import 'package:paystation/app/modules/Due/single_customer_due.dart';
+import 'package:paystation/app/modules/Due/view/navana/company_list.dart';
+import 'package:paystation/app/modules/Due/view/navana/due_list.dart';
+import 'package:paystation/app/modules/Due/view/navana/navana_history.dart';
 import 'package:paystation/app/modules/EMI/binding/emi_binding.dart';
 import 'package:paystation/app/modules/EMI/view/emi_calculator.dart';
 import 'package:paystation/app/modules/EMI/view/emi_details.dart';
@@ -365,6 +372,16 @@ class AppPages {
       page: () => BillPayWebviewView(),
       binding: WebviewBinding(),
     ),
+GetPage(
+      name: _Paths.SINGLECUSTOMERDUE,
+      page: () => SingleCustomerDue(),
+      binding: DueDashboardBinding(),
+    ),
+GetPage(
+      name: _Paths.ONEMONTHDUE,
+      page: () => OneMonthReport(),
+      binding: DueDashboardBinding(),
+    ),
 
     GetPage(
       name: _Paths.BPDBBILLVIEW,
@@ -626,6 +643,29 @@ GetPage(
       page: () => EMICalculator(),
       binding: EMIBinding(),
     ),
+
+    GetPage(
+      name: _Paths.NAVANADUE,
+      page: () => CompanyList(),
+      binding: DueDashboardBinding(),
+    ),
+
+    GetPage(
+      name: _Paths.PAIDDUEHISTORY,
+      page: () => DuePaidHistory(),
+      binding: DueDashboardBinding(),
+    ),
+GetPage(
+      name: _Paths.NAVANADUEHISTORY,
+      page: () => NavanaDueHistory(),
+      binding: DueDashboardBinding(),
+    ),
+
+    GetPage(
+      name: _Paths.NAVANADUELIST,
+      page: () => DueList(),
+      binding: DueDashboardBinding(),
+    ),
     GetPage(
       name: _Paths.NUMBER_CHECK,
       page: () => NumberCheckView(),
@@ -680,6 +720,12 @@ GetPage(
     GetPage(
       name: _Paths.Due_DashBoard,
       page: () => DueDashboard(),
+      binding: DueDashboardBinding(),
+    ),
+
+    GetPage(
+      name: _Paths.DUEPAYMENTHISTORY,
+      page: () => DuePaymentHistory(),
       binding: DueDashboardBinding(),
     ),
  GetPage(

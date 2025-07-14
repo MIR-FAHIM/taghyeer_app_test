@@ -303,7 +303,7 @@ class CheckPhoneNumberView extends GetView<CheckPhoneNumberController> {
 
   launchURL() async {
     final String googleMapslocationUrl =
-        "https://www.paystation.com.bd/terms-and-conditions.php";
+        "http://paystation.com.bd/Payment_Facilitation_Agreement_Sample_v2.pdf";
     final String encodedURl = Uri.encodeFull(googleMapslocationUrl);
     if (await canLaunch(encodedURl)) {
       await launch(encodedURl);

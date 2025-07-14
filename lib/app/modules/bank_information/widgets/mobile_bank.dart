@@ -34,7 +34,7 @@ class MobileBankingWidget extends GetWidget<BankInformationController> {
                     child: FadeInAnimation(
                       child: Padding(
                         padding: const EdgeInsets.only(
-                            left: 15.0, right: 15, bottom: 10, top: 10),
+                            left: 8.0, right: 8, bottom: 10, top: 10),
                         child: Container(
                           width: _size.width * .24,
                           height: 100,
@@ -92,7 +92,7 @@ class MobileBankingWidget extends GetWidget<BankInformationController> {
                     child: FadeInAnimation(
                       child: Padding(
                         padding: const EdgeInsets.only(
-                            left: 15.0, right: 15, bottom: 10, top: 10),
+                            left: 8.0, right: 8, bottom: 10, top: 10),
                         child: Container(
                           width: _size.width * .24,
                           height: 100,
@@ -153,7 +153,7 @@ class MobileBankingWidget extends GetWidget<BankInformationController> {
                     child: FadeInAnimation(
                       child: Padding(
                         padding: const EdgeInsets.only(
-                            left: 15.0, right: 15, bottom: 10, top: 10),
+                            left: 8.0, right: 8, bottom: 10, top: 10),
                         child: Container(
                           width: _size.width * .24,
                           height: 100,
@@ -199,132 +199,7 @@ class MobileBankingWidget extends GetWidget<BankInformationController> {
               ),
             ],
           ),
-          Row(
-            children: [
-              //inactive
 
-              GestureDetector(
-                onTap: () {
-                  Get.showSnackbar(Ui.ErrorSnackBar(
-                      message: "Upcoming....", title: 'Error'.tr));
-                  // controller.mobileBank.value = mobileBank[3].title!;
-                  // controller.selectedBankId.value = '62';
-                },
-                child: AnimationConfiguration.staggeredGrid(
-                  position: 0,
-                  duration: const Duration(milliseconds: 475),
-                  columnCount: 1,
-                  child: SlideAnimation(
-                    horizontalOffset: 50.0,
-                    child: FadeInAnimation(
-                      child: Padding(
-                        padding: const EdgeInsets.only(
-                            left: 15.0, right: 15, bottom: 10, top: 10),
-                        child: Container(
-                          width: _size.width * .24,
-                          height: 100,
-                          decoration: Ui.getBoxDecoration(
-                              radius: 10, color: Colors.white),
-                          child: ClipRRect(
-                              borderRadius: BorderRadius.circular(10),
-                              child: Stack(
-                                children: [
-                                  Center(
-                                    child: Image(
-                                      image: AssetImage(mobileBank[3].image!),
-                                      fit: BoxFit.cover,
-                                    ),
-                                  ),
-                                  controller.mobileBank.value ==
-                                          mobileBank[3].title
-                                      ? Positioned(
-                                          top: 10,
-                                          right: 10,
-                                          child: Container(
-                                            decoration: BoxDecoration(
-                                              borderRadius:
-                                                  BorderRadius.circular(20),
-                                              color: AppColors.themeAppColor,
-                                            ),
-                                            child: Center(
-                                              child: Icon(
-                                                Icons.done,
-                                                color: Colors.white,
-                                              ),
-                                            ),
-                                          ),
-                                        )
-                                      : Wrap()
-                                ],
-                              )),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-              // GestureDetector(
-              //   onTap: () {
-              //     Get.showSnackbar(Ui.ErrorSnackBar(
-              //         message: "Upcoming....", title: 'Error'.tr));
-              //     // controller.mobileBank.value = mobileBank[4].title!;
-              //     // controller.selectedBankId.value = '63';
-              //   },
-              //   child: AnimationConfiguration.staggeredGrid(
-              //     position: 1,
-              //     duration: const Duration(milliseconds: 475),
-              //     columnCount: 2,
-              //     child: SlideAnimation(
-              //       horizontalOffset: 50.0,
-              //       child: FadeInAnimation(
-              //         child: Padding(
-              //           padding: const EdgeInsets.only(
-              //               left: 15.0, right: 15, bottom: 10, top: 10),
-              //           child: Container(
-              //             width: _size.width * .24,
-              //             height: 100,
-              //             decoration: Ui.getBoxDecoration(
-              //                 radius: 10, color: Colors.white),
-              //             child: ClipRRect(
-              //                 borderRadius: BorderRadius.circular(10),
-              //                 child: Stack(
-              //                   children: [
-              //                     Center(
-              //                       child: Image(
-              //                         image: AssetImage(mobileBank[4].image!),
-              //                         fit: BoxFit.cover,
-              //                       ),
-              //                     ),
-              //                     controller.mobileBank.value ==
-              //                             mobileBank[4].title
-              //                         ? Positioned(
-              //                             top: 10,
-              //                             right: 10,
-              //                             child: Container(
-              //                               decoration: BoxDecoration(
-              //                                 borderRadius:
-              //                                     BorderRadius.circular(20),
-              //                                 color: AppColors.themeAppColor,
-              //                               ),
-              //                               child: Center(
-              //                                 child: Icon(
-              //                                   Icons.done,
-              //                                   color: Colors.white,
-              //                                 ),
-              //                               ),
-              //                             ),
-              //                           )
-              //                         : Wrap()
-              //                   ],
-              //                 )),
-              //           ),
-              //         ),
-              //       ),
-              //     ),
-              //   ),
-              // ),
-            ],
-          ),
         ],
       ));
     });

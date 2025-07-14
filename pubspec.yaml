@@ -1,7 +1,7 @@
 name: paystation
 ## last build - flutter - 3.10.4
 ## last build sep 10 2024 ------3.19.0
-version: 1.0.61+61
+version: 1.0.69+69
 publish_to: none
 description: PayStation.
 environment:
@@ -13,7 +13,6 @@ dependencies:
   qr_flutter: ^4.0.0
   flutter_tts: ^4.2.2
   share_plus: ^7.2.1
-
   paystation_ps: ^0.0.12
   shimmer: ^3.0.0
   flutter_svg: any
@@ -51,7 +50,7 @@ dependencies:
   flutter_share: ^2.0.0
   device_info_plus: ^11.1.1
   #ml_kit_ocr: ^0.0.3+1
-  google_mlkit_text_recognition: ^0.14.0
+  google_mlkit_text_recognition: ^0.15.0
   pie_chart: ^5.3.0
   fl_chart: ^0.69.0
   flutter_local_notifications: ^18.0.1

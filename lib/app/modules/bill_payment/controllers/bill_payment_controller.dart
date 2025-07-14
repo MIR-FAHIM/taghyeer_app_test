@@ -131,18 +131,22 @@ class BillPaymentController extends GetxController {
       String? serviceCharge,
       String? onlineCharge,
       String? totalAmount,
-      String? pin}) async {
-    Map dataMap = {
-      billPaymentID: billPaymentID,
-      billRefId: billRefId,
-      billAmount: billAmount,
-      serviceCharge: serviceCharge,
-      onlineCharge: onlineCharge,
-      totalAmount: totalAmount,
+      String? pin}) async
+  {
+    Map <String, dynamic> dataMap = {
+      'billPaymentID': billPaymentID,
+      'billRefId': billRefId,
+      'billAmount': billAmount,
+      'serviceCharge': serviceCharge,
+      'onlineCharge': onlineCharge,
+      'totalAmount': totalAmount,
       "remark": "Merchant"
     };
 
     Ui.customLoaderDialog();
+    print("bill pay payment is calling $billPaymentID");
+
+    print("My data map for bill is ${dataMap['billPaymentID']}");
     RechargeRepository()
         .getPaymentCollectionUrl(
       amount: billAmount,

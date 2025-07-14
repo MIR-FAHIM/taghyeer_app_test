@@ -14,6 +14,7 @@ class DailyReportController extends GetxController implements DailyReportControl
   final count = 0.obs;
   final fromDate = ''.obs;
   final toDate = ''.obs;
+  final tableView = false.obs;
   final dailyReport = [].obs;
   final reportDetailTable = <DatumTable>[].obs;
   final dailyReportDetails = DailyReportModel().obs;
@@ -82,7 +83,9 @@ class DailyReportController extends GetxController implements DailyReportControl
 
     ///2022-03-25
     if (type == 'from') {
+
       fromDate.value = DateFormat('yyyy-MM-dd').format(selectedDate);
+      getReportDetailController();
     } else {
       toDate.value = DateFormat('yyyy-MM-dd').format(selectedDate);
       getReportDetailController();

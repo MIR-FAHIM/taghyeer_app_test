@@ -22,6 +22,23 @@ class UserDetailsAddressWidget extends GetWidget<SignupController> {
 
           return Column(
             children: [
+              TextFieldWidget(
+                keyboardType: TextInputType.text,
+                initialValue: controller.postalCode.value,
+                labelText: "address".tr,
+                hintText: "address".tr,
+                onChanged: (value) {
+                  controller.addresses.value = value;
+                  controller.userData.value.outletAddress = value;
+                },
+
+                // onSaved: (input) =>
+                // controller.currentUser.value.email = input,
+                // validator: (input) => !input!.contains('@') ? "Should be a valid email".tr : null,
+
+                iconData: CupertinoIcons.location_solid,
+                // imageData: 'assets/bill/account.png',
+              ),
               //জেলা
               Container(
                 padding: EdgeInsets.only(bottom: 14, left: 20, right: 0),

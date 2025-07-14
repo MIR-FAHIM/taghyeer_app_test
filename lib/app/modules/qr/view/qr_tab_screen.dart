@@ -13,44 +13,48 @@ class QrTabPage extends GetView<QRController> {
   const QrTabPage({Key? key}) : super(key: key);
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      endDrawer: MainDrawerWidget(),
-      appBar: PreferredSize(
-        preferredSize: const Size(65, 65),
-        child: AppBar(
-          backgroundColor: AppColors.themeAppColor,
-          centerTitle: true,
-          title: Text('QR Code'.tr, style: TextStyle(color: Colors.white)),
-          automaticallyImplyLeading: false,
-          elevation: 0,
-          actions: [
-            IconButton(
-                onPressed: () {
-                  Get.toNamed(Routes.Notification_View);
-                },
-                icon: const Icon(
-                  CupertinoIcons.bell,
-                  color: Colors.white70,
-                )),
-            IconButton(
-                onPressed: () => {Scaffold.of(context).openEndDrawer()},
-                icon: const Icon(
-                  Icons.menu,
-                  color: Colors.white70,
-                )),
-          ],
-        ),
-      ),
-      body: DefaultTabController(
-        length: 2,
-        child: Padding(
-          padding: const EdgeInsets.all(8.0),
+    return PopScope(
+      canPop: false,
+      onPopInvoked: (didPop)  {
+        // Navigate to Routes.ROOT when the back button is pressed
+        Get.offAllNamed(Routes.ROOT);
+
+      },
+      child: Scaffold(
+        backgroundColor: Colors.white,
+
+
+        body: DefaultTabController(
+          length: 2,
           child: SingleChildScrollView(
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
+
+
+
+                Container(
+                  height: Get.height*.12,
+                  color: AppColors.primaryColor,
+                  child: Padding(
+                    padding: const EdgeInsets.only(top: 20),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceAround,
+                      children: [
+                        Text('QR Code'.tr, style: TextStyle(color: Colors.white)),
+                        Image.asset(
+                          "assets/Logo.png",
+
+                          color: Colors.white,
+                          width: Get.width*.3,
+                          fit: BoxFit.fitWidth,
+                        ),
+
+                      ],
+                    ),
+                  ),
+                ),
                 SizedBox(
                   height: Get.height * .65,
                   child: TabBarView(

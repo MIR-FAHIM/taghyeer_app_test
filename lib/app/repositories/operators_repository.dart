@@ -30,6 +30,20 @@ class OperatorRepository {
     print('permission data ****** ****** ******: ${response}');
     return GetPermissionModel.fromJson(response);
   }
+
+  Future<GetPermissionModel> getFeaturePermissionOnCustomer() async {
+    String token = Get.find<AuthService>().currentUser.value.token!;
+
+    var headers = {'token': token};
+
+    print(headers);
+
+    APIManager _manager = APIManager();
+    final response = await _manager.postAPICallWithHeader(ApiClient.appFeaturePermissionOnCustomer, {},headers);
+
+    print('permission data customer feature****** ****** ******: ${response}');
+    return GetPermissionModel.fromJson(response);
+  }
   Future<List<DatumEmiBank>> getEmiBankList() async {
     APIManager _manager = APIManager();
     final response = await _manager.postAPICall(ApiClient.emiBankList, {});

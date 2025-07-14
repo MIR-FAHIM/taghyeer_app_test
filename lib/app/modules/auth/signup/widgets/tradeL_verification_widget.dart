@@ -17,6 +17,12 @@ class TradeLVerificationWidget extends GetWidget<SignupController> {
     return Obx(() {
       return Column(
         children: [
+          controller.isClearImage.value == true ? Container():
+          Text(
+            controller.errorText.value,
+            style: Get.textTheme.bodyMedium,
+            textAlign: TextAlign.center,
+          ),
           Container(
             padding:
                 const EdgeInsets.only(top: 10, bottom: 14, left: 20, right: 20),

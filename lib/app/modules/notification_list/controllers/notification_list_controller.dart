@@ -6,6 +6,7 @@ class NotificationListController extends GetxController {
   //TODO: Implement NotificationListController
 
   final notifications = NotificationModel().obs;
+  final notificationList = <Data>[].obs;
   final notificationLoaded = false.obs;
   @override
   void onInit() {
@@ -25,6 +26,8 @@ class NotificationListController extends GetxController {
     NotificationRepository().getNotifications().then((resp) {
       if (resp.result == 'success') {
         notifications.value = resp;
+        notificationList.value = resp.data!;
+
       }
       notificationLoaded.value = true;
     });

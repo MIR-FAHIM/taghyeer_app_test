@@ -1,18 +1,18 @@
 import 'dart:convert';
 import 'package:paystation/app/modules/auth/signup/controllers/signup_controller.dart';
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:paystation/common/Color.dart';
-import 'package:permission_handler/permission_handler.dart';
+import 'package:paystation/common/ui.dart';
+
 
 class NidVerificationWidgetReg extends GetWidget<SignupController> {
   RangeValues _currentRangeValues = const RangeValues(0, 12);
 
-// /appapi/upload-nid-image
+//  appapi/upload-nid-image
 //  nid_image
-// nid_back
+//  nid_back
 //  acc_no
   @override
   Widget build(BuildContext context) {
@@ -173,7 +173,13 @@ class NidVerificationWidgetReg extends GetWidget<SignupController> {
             ),
             GestureDetector(
               onTap: () {
-controller.uploadNid(Get.arguments[0]);
+                if(controller.isClearImage.value ==  false){
+                  Get.showSnackbar(Ui.ErrorSnackBar(
+                      message: "The image is not a clear image. We can not read any text.", title: 'Error'.tr));
+                }else{
+                  controller.uploadNid(Get.arguments[0]);
+                }
+
               },
               child: Container(
                 width: Get.width,

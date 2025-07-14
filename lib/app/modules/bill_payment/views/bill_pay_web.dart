@@ -63,7 +63,12 @@ class BillPayWebviewView extends GetView<WebviewController> {
                   controller.webcontroller.complete(webViewController);
                 },
                 onLoadStart: (controller, url) async {
-                  print("Page started loading: $url");
+                  //status=Successful
+                  print("Page started loading for bill payment +++++++: $url");
+                  print("bill_refer_id is: ${data["bill_payment_id"]}");
+                  print("bill_payment_id is: ${data["bill_payment_id"]}");
+                  print("bill payment is: ${data["bill_amount"]}");
+
                   if (url != null && url.toString().contains("status=Successful")) {
                     Get.find<BillPaymentController>().billPaymentController(
                       billPaymentID: data["bill_payment_id"],

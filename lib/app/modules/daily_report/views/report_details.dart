@@ -5,6 +5,7 @@ import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 
 import 'package:get/get.dart';
 import 'package:paystation/app/modules/daily_report/widget/report_detail_report_table.dart';
+import 'package:paystation/app/modules/daily_report/widget/report_view_by_card.dart';
 import 'package:paystation/app/modules/global_widgets/square_card_widget.dart';
 import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/custom_data.dart';
@@ -50,14 +51,14 @@ class DetailReportView extends GetView<DailyReportController> {
                       controller.selectDateRange('from');
                     },
                     child: Padding(
-                      padding: const EdgeInsets.all(8.0),
+                      padding: const EdgeInsets.all(4.0),
                       child: Card(
                         elevation: 2,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: SizedBox(
-                          width: size.width * .4,
+                          width: size.width * .35,
                           child: Padding(
                             padding: const EdgeInsets.symmetric(vertical: 15.0),
                             child: Row(
@@ -90,19 +91,29 @@ class DetailReportView extends GetView<DailyReportController> {
                       ),
                     ),
                   ),
+
+                  IconButton(onPressed: (){
+                    if(controller.tableView.value == true){
+                      controller.tableView.value = false;
+                    }else{
+                      controller.tableView.value = true;
+                    }
+
+                  },
+                      icon: Icon(Icons.table_chart)),
                   GestureDetector(
                     onTap: () {
                       controller.selectDateRange('to');
                     },
                     child: Padding(
-                      padding: const EdgeInsets.all(8.0),
+                      padding: const EdgeInsets.all(4.0),
                       child: Card(
                         elevation: 2,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: SizedBox(
-                          width: size.width * .4,
+                          width: size.width * .35,
                           child: Padding(
                             padding: const EdgeInsets.symmetric(vertical: 15.0),
                             child: Row(
@@ -147,10 +158,10 @@ class DetailReportView extends GetView<DailyReportController> {
                 return Padding(
                   padding: const EdgeInsets.all(10.0),
                   child: Container(
-                    height: _size.height,
+                    height: _size.height*.75,
                     width: _size.width,
                     color: Colors.white,
-                    child:DataTableWidget(),
+                    child: controller.tableView.value == false ? DataCardWidget() : DataTableWidget(),
                   ),
                 );
               } else {

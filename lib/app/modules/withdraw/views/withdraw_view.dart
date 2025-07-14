@@ -32,49 +32,17 @@ class WithdrawView extends GetView<WithdrawController> {
           actions: [
             IconButton(
                 onPressed: () {
-                  Get.toNamed(Routes.Notification_View);
+                  Get.toNamed(Routes.WITHDRAW_HISTORY);
                 },
                 icon: const Icon(
-                  CupertinoIcons.bell,
+                  Icons.history,
                   color: Colors.white70,
                 )),
-            Builder(
-              builder: (context) => // Ensure Scaffold is in context
-                  IconButton(
-                      onPressed: () => {Scaffold.of(context).openEndDrawer()},
-                      icon: const Icon(
-                        Icons.menu,
-                        color: Colors.white70,
-                      )),
-            )
+
           ],
         ),
       ),
-      // body: Obx(() {
-      //   return SingleChildScrollView(
-      //     scrollDirection: Axis.vertical,
-      //     child: Column(
-      //       crossAxisAlignment: CrossAxisAlignment.stretch,
-      //       children: [
-      //         controller.bodyWidget[controller.bodyPageIndex.value],
-      //         controller.bodyPageIndex.value < 2
-      //             ? BlockButtonWidget(
-      //                 onPressed: () {
-      //                   if (controller.bodyPageIndex.value < 2) {
-      //                     controller.bodyPageIndex.value++;
-      //                   }
-      //                 },
-      //                 color: AppColors.themeAppColor,
-      //                 text: Text(
-      //                   "Next".tr,
-      //                   style: Get.textTheme.headline6!.merge(TextStyle(color: Colors.white)),
-      //                 ),
-      //               ).paddingSymmetric(vertical: 10, horizontal: 10)
-      //             : Wrap(),
-      //       ],
-      //     ),
-      //   );
-      // })
+
 
       body: Obx(() {
         if (controller.userBankInformation.isNotEmpty) {

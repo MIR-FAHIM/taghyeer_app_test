@@ -205,7 +205,7 @@ class FastSaleViewScreen extends StatelessWidget {
                   Get.offAll(TransactionSuccessful());
                   // controller.getPaymentCollectionUrl(false);
                 },
-                color: AppColors.themeAppColor,
+                color: Colors.white24,
                 text: Text(
                   "Add".tr,
                   style: Get.textTheme.bodyMedium!

@@ -16,7 +16,7 @@ class DescoPrepaidFormView extends GetView {
   BillPaymentController billpaymentController = Get.put(BillPaymentController());
   @override
   Widget build(BuildContext context) {
-    var _title = Get.arguments['title'];
+    var _title = Get.arguments['title'] ?? "";
     var _images = Get.arguments['images'];
     final _size = Get.size;
     return Scaffold(
@@ -125,7 +125,7 @@ class DescoPrepaidFormView extends GetView {
                     onPressed: () {
                       //acc num - 21000135
                       //meter - 66110007244
-                      //
+                      //41185347 mine
 
 
                       var result;
@@ -190,7 +190,7 @@ class DescoPrepaidFormView extends GetView {
 
                             else{
                               Get.showSnackbar(Ui.ErrorSnackBar(
-                                  message: "Please add more than 200 taka",
+                                  message: "Please add more than 500 taka",
                                   title: 'Error'.tr))
                             }
 

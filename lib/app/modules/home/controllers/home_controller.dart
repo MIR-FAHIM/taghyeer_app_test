@@ -27,6 +27,7 @@ class HomeController extends GetxController implements HomeControllerInterface {
   final kycStatus = 0.obs;
   final status = false.obs;
   final getPermissionModel = GetPermissionModel().obs;
+  final getFeaturePermissionOnCustomerModel = GetPermissionModel().obs;
   final AdBanner = <AdBannerModel>[].obs;
   final AdBannerLoad = false.obs;
 
@@ -55,6 +56,7 @@ class HomeController extends GetxController implements HomeControllerInterface {
     getBalance();
     getAdBanner();
     getAllDisablePermission();
+    getFeaturePermissionOnCustomer();
     getDashBoardReport();
 
     super.onInit();
@@ -95,6 +97,14 @@ class HomeController extends GetxController implements HomeControllerInterface {
     OperatorRepository().getDisablePermission().then((resp) {
       print("My All permission are ${resp.data!.allowMoneyout.toString()}");
       getPermissionModel.value = resp;
+    });
+  }
+
+  getFeaturePermissionOnCustomer() async {
+    print("hlw all permission on customer");
+    OperatorRepository().getFeaturePermissionOnCustomer().then((resp) {
+      print("My All permission on feature ${resp.data!.allowWithdraw.toString()}");
+      getFeaturePermissionOnCustomerModel.value = resp;
     });
   }
   getAccountData() async {

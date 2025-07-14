@@ -7,6 +7,7 @@ import 'package:paystation/app/modules/add_balance/repo/interface.dart';
 import 'package:paystation/app/modules/add_balance/repo/mfsPayment_type_repositoy.dart';
 import 'package:paystation/app/modules/bank_information/repo/bank_info_repo.dart';
 import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/services/auth_service.dart';
 import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';
 
@@ -68,20 +69,27 @@ class BenificiaryController extends GetxController {
     return '$masked$last3';
   }
   addBenificiaryInfoController(acc_id) async {
-    BankInfoRepository().addBenificiaryInfo(acc_id).then((resp) {
 
-      if(resp["result"] == true){
-        benificiaryInfoLoaded.value = false;
-        getMyBenificiaryController();
-        Get.showSnackbar(Ui.SuccessSnackBar(
-            message: resp['message'].toString(), title: 'Success'.tr));
-      }else{
-        benificiaryInfoLoaded.value = false;
-        Get.showSnackbar(Ui.ErrorSnackBar(
-            message: resp['message'].toString(), title: 'Failed'.tr));
-      }
-      print("add ___________ benificiary  res is _________________");
-    });
+    if(acc_id == Get.find<AuthService>().currentUser.value.customerCode){
+      Get.showSnackbar(Ui.ErrorSnackBar(
+          message: "You Can not add your account.", title: 'Failed'.tr));
+    }else {
+      BankInfoRepository().addBenificiaryInfo(acc_id).then((resp) {
+
+        if(resp["result"] == true){
+          benificiaryInfoLoaded.value = false;
+          getMyBenificiaryController();
+          Get.showSnackbar(Ui.SuccessSnackBar(
+              message: resp['message'].toString(), title: 'Success'.tr));
+        }else{
+          benificiaryInfoLoaded.value = false;
+          Get.showSnackbar(Ui.ErrorSnackBar(
+              message: resp['message'].toString(), title: 'Failed'.tr));
+        }
+        print("add ___________ benificiary  res is _________________");
+      });
+    }
+
   }
 
   balanceTransferBenificiaryController(acc_id) async {

@@ -29,34 +29,34 @@ class GetPermissionModel {
 }
 
 class Data {
-  int allowRecharge;
-  int allowOtf;
-  int allowUtility;
-  int allowTicket;
-  int allowCollection;
-  int allowCashin;
-  int allowCashout;
-  int allowMoneyout;
-  int allowMbanking;
-  int allowBeneficiary;
-  int allowRTN;
-  int allowSales;
-  int allowWithdraw;
+  int? allowRecharge;
+  int? allowOtf;
+  int? allowUtility;
+  int? allowTicket;
+  int? allowCollection;
+  int? allowCashin;
+  int? allowCashout;
+  int? allowMoneyout;
+  int? allowMbanking;
+  int? allowBeneficiary;
+  int? allowRTN;
+  int? allowSales;
+  int? allowWithdraw;
 
   Data({
-    required this.allowRecharge,
-    required this.allowOtf,
-    required this.allowUtility,
-    required this.allowTicket,
-    required this.allowCollection,
-    required this.allowCashin,
-    required this.allowCashout,
-    required this.allowMoneyout,
-    required this.allowMbanking,
-    required this.allowRTN,
-    required this.allowBeneficiary,
-    required this.allowSales,
-    required this.allowWithdraw
+     this.allowRecharge,
+     this.allowOtf,
+     this.allowUtility,
+     this.allowTicket,
+     this.allowCollection,
+     this.allowCashin,
+     this.allowCashout,
+     this.allowMoneyout,
+     this.allowMbanking,
+     this.allowRTN,
+     this.allowBeneficiary,
+     this.allowSales,
+     this.allowWithdraw
   });
 
   factory Data.fromJson(Map<String, dynamic> json) => Data(

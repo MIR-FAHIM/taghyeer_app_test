@@ -24,11 +24,12 @@ class NotificationListView extends GetView<NotificationListController> {
       ),
       body: Obx(() {
         if (controller.notificationLoaded.isTrue) {
-          if (controller.notifications.value.data!.isNotEmpty) {
+          if (controller.notificationList.isNotEmpty) {
             return SingleChildScrollView(
               child: Column(
                 children: List.generate(
-                    controller.notifications.value.data!.length, (index) {
+                    controller.notificationList.length, (index) {
+
                   return Padding(
                     padding: const EdgeInsets.all(10.0),
                     child: Container(
@@ -73,8 +74,7 @@ class NotificationListView extends GetView<NotificationListController> {
                                               CrossAxisAlignment.start,
                                           children: [
                                             Text(
-                                              controller.notifications.value
-                                                  .data![index].title!,
+                                              controller.notificationList[index].title!,
                                               style: TextStyle(
                                                   fontSize: 16,
                                                   fontWeight: FontWeight.w600,
@@ -82,8 +82,7 @@ class NotificationListView extends GetView<NotificationListController> {
                                                       .bodyMedium!.color),
                                             ),
                                             Text(
-                                              controller.notifications.value
-                                                  .data![index].message!,
+                                              controller.notificationList[index].message!,
                                               maxLines: 3,
                                               style:
                                                   const TextStyle(fontSize: 12),
@@ -102,7 +101,7 @@ class NotificationListView extends GetView<NotificationListController> {
                                     left: _size.width * .15 + 10,
                                   ),
                                   child: Text(
-                                    controller.notifications.value.data![index]
+                                    controller.notificationList[index]
                                         .dateTime!,
                                     style: const TextStyle(fontSize: 12),
                                   ),

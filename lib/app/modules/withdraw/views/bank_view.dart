@@ -238,16 +238,16 @@ class BankView extends GetView<WithdrawController> {
               ],
             ),
           ),
-          // BlockButtonWidget(
-          //   onPressed: () {
-          //     Get.toNamed(Routes.WITHDRAW_AMOUNT);
-          //   },
-          //   color: AppColors.themeAppColor,
-          //   text: Text(
-          //     "Next".tr,
-          //     style: Get.textTheme.bodyMedium!.merge(TextStyle(color: Colors.white)),
-          //   ),
-          // ).paddingSymmetric(vertical: 10, horizontal: 20),
+          BlockButtonWidget(
+            onPressed: () {
+              Get.toNamed(Routes.WITHDRAW_AMOUNT);
+            },
+            color: AppColors.themeAppColor,
+            text: Text(
+              "Next".tr,
+              style: Get.textTheme.bodyMedium!.merge(TextStyle(color: Colors.white)),
+            ),
+          ).paddingSymmetric(vertical: 10, horizontal: 20),
         ]),
       ),
     );

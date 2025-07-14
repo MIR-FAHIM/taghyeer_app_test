@@ -3,17 +3,19 @@ import 'package:get/get.dart';
 import 'package:paystation/common/custom_data.dart';
 
 class BlockButtonWidget extends StatelessWidget {
-  const BlockButtonWidget({Key? key, this.color, this.text, this.width, this.radius, this.onPressed}) : super(key: key);
+  const BlockButtonWidget({Key? key, this.color, this.text, this.width, this.radius, this.onPressed, this.height}) : super(key: key);
 
   final Color? color;
   final Widget? text;
   final double? radius;
   final double? width;
+  final double? height;
   final VoidCallback? onPressed;
 
   @override
   Widget build(BuildContext context) {
     return Container(
+      height: height ?? size.width * .12,
       width: width ?? size.width * .8,
       decoration: this.onPressed != null
           ? BoxDecoration(

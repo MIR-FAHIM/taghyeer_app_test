@@ -221,13 +221,13 @@ class MainDrawerWidget extends GetWidget<HomeController> {
                     // SizedBox(
                     //   height: 10,
                     // ),
-                    // DrawerLinkWidget(
-                    //   icon: 'assets/drawer/4.png',
-                    //   text: "Withdraw money".tr,
-                    //   onTap: (e) {
-                    //     Get.toNamed(Routes.WITHDRAW);
-                    //   },
-                    // ),
+                    DrawerLinkWidget(
+                      icon: 'assets/drawer/4.png',
+                      text: "Withdraw money".tr,
+                      onTap: (e) {
+                        Get.toNamed(Routes.WITHDRAW);
+                      },
+                    ),
                     SizedBox(
                       height: 10,
                     ),
@@ -242,7 +242,7 @@ class MainDrawerWidget extends GetWidget<HomeController> {
                       height: 10,
                     ),
 
-                    controller.getPermissionModel.value.data!.allowBeneficiary == 0 ? Container():
+                    controller.getFeaturePermissionOnCustomerModel.value.data!.allowBeneficiary! == 0 ? Container():
                     DrawerLinkWidget(
                       icon: 'assets/drawer/4.png',
                       text: "Benificiary".tr,
@@ -252,7 +252,7 @@ class MainDrawerWidget extends GetWidget<HomeController> {
                     ), SizedBox(
                       height: 10,
                     ),
-                    controller.getPermissionModel.value.data!.allowRTN == 0 ? Container():
+                    controller.getFeaturePermissionOnCustomerModel.value.data!.allowRTN == 0 ? Container():
                     DrawerLinkWidget(
                       icon: 'assets/drawer/4.png',
                       text: "RTN".tr,
@@ -313,6 +313,16 @@ class MainDrawerWidget extends GetWidget<HomeController> {
                       text: "Payment Policy".tr,
                       onTap: (e) {
                         launchURL();
+                      },
+                    ),
+                    SizedBox(
+                      height: 10,
+                    ),
+                    DrawerLinkWidget(
+                      icon: 'assets/drawer/term_condition.png',
+                      text: "Version:67",
+                      onTap: (e) {
+
                       },
                     ),
                   ],

@@ -561,6 +561,7 @@ class WithdrawAmount extends GetView<WithdrawController> {
                                   if (controller.pinController.value.text.isNotEmpty) {
                                     if(controller.selectedBankInfo.value.bankType == 1){
                                       controller.withdrawMoney();
+
                                     }else{
                                       controller.moneyTransferController(accountNo:  controller.selectedBankInfo.value.accNo,
                                           gatewayID: controller.selectedBankInfo.value.bankName);

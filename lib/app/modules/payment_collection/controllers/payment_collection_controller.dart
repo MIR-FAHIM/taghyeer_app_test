@@ -95,6 +95,8 @@ class PaymentCollectionController extends GetxController {
     grpValue.value = value;
   }
 
+
+  // https://api.paystation.com.bd/checkout/12117482381137092/46zGjRRgSTjPDDCxnxL7oBWxcNilJCpQVMQ4L635OUT5z123fW?name=Fahim%20Store&logo=https://shl.com.bd/uploads/userimages/org_image_1742703734032.jpg
   sharePaymentCollectionUrl(bool isShare) async {
     if (paymentFormKeyShare.currentState!.validate()) {
       Ui.customLoaderDialog();
@@ -109,7 +111,14 @@ class PaymentCollectionController extends GetxController {
           .then((resp) {
         Get.back();
         if (resp['status'] == 'success') {
-          paymentUrl.value = resp['payment_url'];
+          final user = Get.find<AuthService>().currentUser.value;
+          final uri = Uri.parse(resp['payment_url']).replace(
+            queryParameters: {
+              'name': user.outletName,
+              'logo': user.orgImage,
+            },
+          );
+          paymentUrl.value = uri.toString();
           paymentURlLoaded.value = true;
           copyToClipboard(paymentUrl.value);
           refresh();
@@ -137,7 +146,14 @@ class PaymentCollectionController extends GetxController {
           .then((resp) {
         Get.back();
         if (resp['status'] == 'success') {
-          paymentUrl.value = resp['payment_url'];
+          final user = Get.find<AuthService>().currentUser.value;
+          final uri = Uri.parse(resp['payment_url']).replace(
+            queryParameters: {
+              'name': user.outletName,
+              'logo': user.orgImage,
+            },
+          );
+          paymentUrl.value = uri.toString();
           paymentURlLoaded.value = true;
           copyToClipboard(paymentUrl.value);
           //  refresh();

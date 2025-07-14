@@ -11,59 +11,41 @@ import '../controllers/inbox_controller.dart';
 class InboxView extends GetView<InboxController> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      endDrawer: MainDrawerWidget(),
-      appBar: PreferredSize(
-        preferredSize: const Size(65, 65),
-        child: AppBar(
-          backgroundColor: AppColors.themeAppColor,
-          centerTitle: true,
-          title: Text('Inbox'.tr),
-          automaticallyImplyLeading: false,
-          elevation: 0,
-          actions: [
-            IconButton(
-                onPressed: () {
-                  Get.toNamed(Routes.Notification_View);
-                },
-                icon: const Icon(
-                  CupertinoIcons.bell,
-                  color: Colors.white70,
-                )),
-            IconButton(
-                onPressed: () => {Scaffold.of(context).openEndDrawer()},
-                icon: const Icon(
-                  Icons.menu,
-                  color: Colors.white70,
-                )),
-          ],
+    return PopScope(
+      canPop: false,
+      onPopInvoked: (d){
+        Get.offAllNamed(Routes.ROOT);
+      },
+      child: Scaffold(
+        backgroundColor: Colors.white,
+        endDrawer: MainDrawerWidget(),
+        appBar: PreferredSize(
+          preferredSize: const Size(65, 65),
+          child: AppBar(
+            backgroundColor: AppColors.themeAppColor,
+            centerTitle: true,
+            title: Text('Inbox'.tr),
+            automaticallyImplyLeading: false,
+            elevation: 0,
+            actions: [
+              IconButton(
+                  onPressed: () {
+                    Get.toNamed(Routes.Notification_View);
+                  },
+                  icon: const Icon(
+                    CupertinoIcons.bell,
+                    color: Colors.white70,
+                  )),
+              IconButton(
+                  onPressed: () => {Scaffold.of(context).openEndDrawer()},
+                  icon: const Icon(
+                    Icons.menu,
+                    color: Colors.white70,
+                  )),
+            ],
+          ),
         ),
-      ),
-      body: WillPopScope(
-        onWillPop: () async {
-          final value = await showDialog(
-              context: context,
-              builder: (context) {
-                return AlertDialog(
-                  content: const Text('Are you sure you want to exit?'),
-                  actions: [
-                    ElevatedButton(
-                      onPressed: () => Navigator.of(context).pop(false),
-                      //return false when click on "NO"
-                      child: const Text('No'),
-                    ),
-                    ElevatedButton(
-                      onPressed: () => Navigator.of(context).pop(true),
-                      //return true when click on "Yes"
-                      child: const Text('Yes'),
-                    ),
-                  ],
-                );
-              });
-          return value == true;
-        },
-        child: RefreshIndicator(
+        body: RefreshIndicator(
           color: AppColors.themeAppColor,
           onRefresh: () async {
             await controller.getTransactionTypes();

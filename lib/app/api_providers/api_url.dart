@@ -72,6 +72,7 @@ class ApiClient {
   static const String getBankInformation = '${baseUrl}api/appapi/get-bank-information';
 
   static const String withdrawMoneyApi = '${baseUrl}api/appapi/withdraw-request';
+  static const String appFeaturePermissionOnCustomer = '${baseUrl}api/appapi/checkDisabledServiceCustomer';
   static const String getPermissionData =
       '${baseUrl}api/appapi/checkDisabledServiceByAcc';
   static const String withdrawHistory = '${baseUrl}api/appapi/withdraw-history';
@@ -165,4 +166,17 @@ class ApiClient {
   static const String addProduct = '${baseUrl}public/api/appapi/addEditItem';
 
   static const String subCategories = '${baseUrl}public/api/appapi/subCats/';
+
+
+  //due management
+  static const String addCustomerForDue = '${baseUrl}public/api/appapi/customer/add';
+  static const String getCustomerForDue = '${baseUrl}public/api/appapi/customer/list';
+  static const String deleteCustomerForDue = '${baseUrl}public/api/appapi/customer/delete/4';
+  static const String updateCustomerForDue = '${baseUrl}public/api/appapi/customer/update/4';
+  static const String addDueAmountForCustomer = '${baseUrl}public/api/appapi/customer/due/add';
+  static const String dueSummary = '${baseUrl}public/api/appapi/report/due-summary';
+  static const String dueByCustomer = '${baseUrl}public/api/appapi/due/by-customer/';
+  static const String dueByDate = '${baseUrl}public/api/appapi/due/list-by-date';
+  static const String generateDuePaymentSmsLink = '${baseUrl}public/api/appapi/due/generate-payment-link-sms-due';
+  static const String duePaymentHistory = '${baseUrl}public/api/appapi/due/due-payment-history';
 }

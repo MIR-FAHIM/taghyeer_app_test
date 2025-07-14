@@ -47,6 +47,7 @@ class SignupController extends GetxController {
       SignupRepository();
   final count = 0.obs;
   final hidePassword = true.obs;
+  final isClearImage = false.obs;
   final faceMatched = false.obs;
   final faceLoad = false.obs;
   final secondTrade = false.obs;
@@ -54,6 +55,7 @@ class SignupController extends GetxController {
   final hideConfirmPassword = true.obs;
   final userData = UserModel().obs;
   final signupCompleted = true.obs;
+  final errorText = "".obs;
 
   final nidData = NIDDataModel().obs;
 
@@ -220,7 +222,41 @@ class SignupController extends GetxController {
       }
     } else {}
   }
+  Future<bool> _isImageClear(File imageFile, count) async {
+    isClearImage.value = false;
+    // Convert the image to an InputImage format
+    final inputImage = InputImage.fromFilePath(imageFile.path);
+    final textRecognizer = TextRecognizer();
+    // Recognize the text from the image
+    final RecognizedText recognizedText = await textRecognizer.processImage(inputImage);
 
+    // Count the number of text blocks (lines or words) detected
+    final textBlocks = recognizedText.blocks;
+
+    print("read text are ${textBlocks.length}");
+
+    // Check if at least 10 text blocks are detected
+    if (textBlocks.length >= count) {
+      isClearImage.value = true;
+      return isClearImage.value;  // Image has enough text to be considered clear
+    } else {
+      return isClearImage.value; // Image is not clear enough
+    }
+  }
+
+  uploadTradeFrontController(image) {
+    print("trade uploaded 1111");
+    AccountSettingRepository()
+        .uplaodTradeFrontImage(org_image: image)
+        .then((value) {
+      if (value["result"] == "success") {
+        print("trade uploaded");
+        Get.showSnackbar(Ui.SuccessSnackBar(
+            message: 'Trade Image Uploaded'.tr, title: 'Success'.tr));
+
+      }
+    });
+  }
   nidReadNew() async {
     final inputImage = InputImage.fromFilePath(selectedNIDFront.value.path);
 
@@ -781,15 +817,43 @@ class SignupController extends GetxController {
                 selectedNIDFront.value = File(compressedFile.path);
                 nidReadNew();
                 userData.value.nid_front = base64Encode(bytes);
+                errorText.value = "Your NID front image is not Clear. We can not recognize your text on image.";
+                _isImageClear(File(compressedFile.path), 3).then((v){
+                  if(v== false){
+                    Get.showSnackbar(Ui.ErrorSnackBar(
+                        message: "The image is not a clear image. We can not read any text.", title: 'Error'.tr));
+                  }
+                });
                 break;
               case 'nid_back':
                 userData.value.nid_back = base64Encode(bytes);
+                _isImageClear(File(compressedFile.path), 0).then((v){
+                  errorText.value = "Your NID back image is not Clear. We can not recognize your text on image.";
+                  if(v== false){
+                    Get.showSnackbar(Ui.ErrorSnackBar(
+                        message: "The image is not a clear image. We can not read any text.", title: 'Error'.tr));
+                  }
+                });
                 break;
               case 'trade':
                 userData.value.trade_license = base64Encode(bytes);
+                _isImageClear(File(compressedFile.path), 3).then((v){
+                  errorText.value = "Your Trade license front image is not Clear. We can not recognize your text on image.";
+                  if(v== false){
+                    Get.showSnackbar(Ui.ErrorSnackBar(
+                        message: "The image is not a clear image. We can not read any text.", title: 'Error'.tr));
+                  }
+                });
                 break;
               case 'trade2':
                 userData.value.trade_license2 = base64Encode(bytes);
+                errorText.value = "Your Trade license back image is not Clear. We can not recognize your text on image.";
+                _isImageClear(File(compressedFile.path), 0).then((v){
+                  if(v== false){
+                    Get.showSnackbar(Ui.ErrorSnackBar(
+                        message: "The image is not a clear image. We can not read any text.", title: 'Error'.tr));
+                  }
+                });
                 break;
               case 'user':
                 userImage.value = base64Encode(bytes);
@@ -1128,7 +1192,17 @@ class SignupController extends GetxController {
   //   });
   //   update();
   // }
+  uploadTradeBackController(image) {
+    AccountSettingRepository()
+        .uplaodTradeBackImage(org_image: image)
+        .then((value) {
+      if (value["result"] == "success") {
+        Get.showSnackbar(Ui.SuccessSnackBar(
+            message: 'Trade Image Uploaded'.tr, title: 'Success'.tr));
 
+      }
+    });
+  }
   void register(num) async {
     Get.focusScope!.unfocus();
     if (Get.find<LocationService>().currentLocation['lat'] == null) {
@@ -1152,7 +1226,7 @@ class SignupController extends GetxController {
         'trade_license_expire_date': dateInputTLExpired.text,
         'trade_license_number': tradeNumber.value,
         'outlet_name': userData.value.outletName,
-        'outlet_address': 'Bangladesh',
+        'outlet_address': userData.value.outletAddress,
         'business_type': userData.value.businessType,
         'district_id': userData.value.districts,
         'thana_id': userData.value.thana,
@@ -1174,6 +1248,8 @@ class SignupController extends GetxController {
       try {
         _signupRepositoryInterface.userRegistration(data).then((response) {
           if (response['result'] == 'success') {
+            uploadTradeFrontController(userData.value.trade_license);
+            uploadTradeBackController(userData.value.trade_license2);
             Get.back();
             Get.showSnackbar(Ui.SuccessSnackBar(
               message: 'Registration Successful',

@@ -96,17 +96,11 @@ class WithdrawController extends GetxController {
 
       if (resp['result'] == 'success') {
         Get.offNamed(Routes.WITHDRAW_SUCCESS, arguments: [resp['message']]);
-        numberController.value.clear();
-        withdrawController.value.clear();
-        pinController.value.clear();
+     clearData();
 
         //  Get.showSnackbar(Ui.SuccessSnackBar(message: resp['message'], title: 'Success'.tr));
       } else {
-        // Get.toNamed(Routes.WITHDRAW_SUCCESS,arguments: [resp['message']]);
-        // Get.showSnackbar(Ui.ErrorSnackBar(message: resp['message'], title: 'Error'.tr));
-        numberController.value.clear();
-        withdrawController.value.clear();
-        pinController.value.clear();
+        clearData();
         Get.offNamed(Routes.MBANKINGFAIL, arguments: [resp['message']]);
       }
     }).catchError((onError) {});
@@ -181,7 +175,13 @@ class WithdrawController extends GetxController {
       contactListClicked.value = true;
     }
   }
+void clearData(){
+    pinController.value.clear();
+    withdrawController.value.clear();
+    numberController.value.clear();
+    amount.value ='';
 
+}
   Future withdrawMoney() async {
     Ui.customLoaderDialog();
     WithdrawRepository()
@@ -190,10 +190,10 @@ class WithdrawController extends GetxController {
         .then((resp) {
       Get.back();
       if (resp['result'] == 'success') {
-        withdrawController.value.clear();
-        pinController.value.clear();
+        clearData();
         Get.offNamed(Routes.WITHDRAW_SUCCESS, arguments: [resp['message']]);
       } else {
+        clearData();
         Get.offNamed(Routes.MBANKINGFAIL, arguments: [resp['message']]);
       }
     }).catchError((onError) {

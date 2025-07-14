@@ -118,7 +118,7 @@ class NIDInputWidget extends GetWidget<SignupController> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                Text(
-                        "Match your NID Image".tr,
+                        "Add Your Image".tr,
                         style: Get.textTheme.bodyMedium,
                         textAlign: TextAlign.start,
                       ),
@@ -209,6 +209,7 @@ class NIDInputWidget extends GetWidget<SignupController> {
               ),
               child: Wrap(
                 children: <Widget>[
+                  type == 'user' ? Container():
                   ListTile(
                       leading: const Icon(Icons.photo_library),
                       title: Text('Photo Library'.tr),

@@ -1,8 +1,11 @@
 import 'dart:convert';
 import 'dart:io';
+import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 import 'package:paystation/app/api_providers/api_manager_ineterface.dart';
 import 'package:paystation/app/api_providers/customExceptions.dart';
+import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/services/auth_service.dart';
 
 class APIManager extends APIManagerInterface {
   @override
@@ -19,6 +22,16 @@ class APIManager extends APIManagerInterface {
       await http.post(Uri.parse(url), body: param, headers: headerData);
       responseJson = apiresponse(response);
       print("response from api manager $responseJson");
+
+      if(responseJson['message'] == 'Invalid token.' ){
+        String phone =
+            Get.find<AuthService>().currentUser.value.mobileNumber ?? '';
+        Get.find<AuthService>().removeCurrentUser();
+        Get.find<AuthService>().setFirstLoggedOrNot(false);
+        Get.find<AuthService>().deleteCacheDir();
+        Get.find<AuthService>().deleteAppDir();
+        Get.offAllNamed(Routes.SPLASHSCREEN, arguments: phone);
+      }
     } on SocketException {
       throw FetchDataException('No Internet connection');
     } catch (e) {
@@ -41,6 +54,15 @@ class APIManager extends APIManagerInterface {
       print(response);
       responseJson = apiresponse(response);
       print(responseJson);
+      if(responseJson['message'] == 'Invalid token.' ){
+        String phone =
+            Get.find<AuthService>().currentUser.value.mobileNumber ?? '';
+        Get.find<AuthService>().removeCurrentUser();
+        Get.find<AuthService>().setFirstLoggedOrNot(false);
+        Get.find<AuthService>().deleteCacheDir();
+        Get.find<AuthService>().deleteAppDir();
+        Get.offAllNamed(Routes.SPLASHSCREEN, arguments: phone);
+      }
     } on SocketException {
       throw FetchDataException('No Internet connection');
     }
@@ -61,6 +83,15 @@ class APIManager extends APIManagerInterface {
       print(response);
       responseJson = apiresponse(response);
       print(responseJson);
+      if(responseJson['message'] == 'Invalid token.' ){
+        String phone =
+            Get.find<AuthService>().currentUser.value.mobileNumber ?? '';
+        Get.find<AuthService>().removeCurrentUser();
+        Get.find<AuthService>().setFirstLoggedOrNot(false);
+        Get.find<AuthService>().deleteCacheDir();
+        Get.find<AuthService>().deleteAppDir();
+        Get.offAllNamed(Routes.SPLASHSCREEN, arguments: phone);
+      }
     } on SocketException {
       throw FetchDataException('No Internet connection');
     }
@@ -80,6 +111,15 @@ class APIManager extends APIManagerInterface {
       print(response);
       responseJson = apiresponse(response);
       print(responseJson);
+      if(responseJson['message'] == 'Invalid token.' ){
+        String phone =
+            Get.find<AuthService>().currentUser.value.mobileNumber ?? '';
+        Get.find<AuthService>().removeCurrentUser();
+        Get.find<AuthService>().setFirstLoggedOrNot(false);
+        Get.find<AuthService>().deleteCacheDir();
+        Get.find<AuthService>().deleteAppDir();
+        Get.offAllNamed(Routes.SPLASHSCREEN, arguments: phone);
+      }
     } on SocketException {
       throw FetchDataException('No Internet connection');
     }
@@ -145,6 +185,15 @@ class APIManager extends APIManagerInterface {
       print("$response");
       responseJson = apiresponse(response);
       print(responseJson);
+      if(responseJson['message'] == 'Invalid token.' ){
+        String phone =
+            Get.find<AuthService>().currentUser.value.mobileNumber ?? '';
+        Get.find<AuthService>().removeCurrentUser();
+        Get.find<AuthService>().setFirstLoggedOrNot(false);
+        Get.find<AuthService>().deleteCacheDir();
+        Get.find<AuthService>().deleteAppDir();
+        Get.offAllNamed(Routes.SPLASHSCREEN, arguments: phone);
+      }
     } on SocketException {
       throw FetchDataException('No Internet connection');
     }
@@ -178,6 +227,15 @@ class APIManager extends APIManagerInterface {
       final response = await http.get(Uri.parse(url));
       print(response.body);
       responseJson = apiresponse(response);
+      if(responseJson['message'] == 'Invalid token.' ){
+        String phone =
+            Get.find<AuthService>().currentUser.value.mobileNumber ?? '';
+        Get.find<AuthService>().removeCurrentUser();
+        Get.find<AuthService>().setFirstLoggedOrNot(false);
+        Get.find<AuthService>().deleteCacheDir();
+        Get.find<AuthService>().deleteAppDir();
+        Get.offAllNamed(Routes.SPLASHSCREEN, arguments: phone);
+      }
     } on SocketException {
       throw FetchDataException('No Internet connection');
     }
@@ -195,6 +253,15 @@ class APIManager extends APIManagerInterface {
       final response = await http.get(Uri.parse(url), headers: headerData);
       print(response.body);
       responseJson = apiresponse(response);
+      if(responseJson['message'] == 'Invalid token.' ){
+        String phone =
+            Get.find<AuthService>().currentUser.value.mobileNumber ?? '';
+        Get.find<AuthService>().removeCurrentUser();
+        Get.find<AuthService>().setFirstLoggedOrNot(false);
+        Get.find<AuthService>().deleteCacheDir();
+        Get.find<AuthService>().deleteAppDir();
+        Get.offAllNamed(Routes.SPLASHSCREEN, arguments: phone);
+      }
     } on SocketException {
       throw FetchDataException('No Internet connection');
     }

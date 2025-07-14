@@ -210,6 +210,7 @@ class AccountSettingView extends GetView<AccountSettingController> {
                             const SizedBox(
                               height: 10,
                             ),
+
                             controller.profileDataFromAPi.value.tradeFront ==
                                     null
                                 ? controller.userData.value.trade_license !=

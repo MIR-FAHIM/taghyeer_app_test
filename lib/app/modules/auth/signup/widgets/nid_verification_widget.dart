@@ -14,6 +14,16 @@ class NidVerificationWidget extends GetWidget<SignupController> {
     return Obx(() {
       return Column(
         children: [
+
+          controller.isClearImage.value == true ? Container():
+          Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: Text(
+              controller.errorText.value,
+              style: TextStyle(color: Colors.red),
+              textAlign: TextAlign.center,
+            ),
+          ),
           Container(
             padding:
                 const EdgeInsets.only(top: 10, bottom: 14, left: 20, right: 20),
@@ -327,13 +337,13 @@ class NidVerificationWidget extends GetWidget<SignupController> {
               ),
               child: Wrap(
                 children: <Widget>[
-                  ListTile(
-                      leading: const Icon(Icons.photo_library),
-                      title: Text('Photo Library'.tr),
-                      onTap: () {
-                        controller.getImageAndroid13(ImageSource.gallery, type);
-                        Get.back();
-                      }),
+                  // ListTile(
+                  //     leading: const Icon(Icons.photo_library),
+                  //     title: Text('Photo Library'.tr),
+                  //     onTap: () {
+                  //       controller.getImageAndroid13(ImageSource.gallery, type);
+                  //       Get.back();
+                  //     }),
                   ListTile(
                     leading: const Icon(Icons.photo_camera),
                     title: Text('Camera'.tr),

@@ -1,18 +1,14 @@
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:paystation/app/Page/Transaction_successful.dart';
-import 'package:paystation/app/Page/cash_payment.dart';
 import 'package:paystation/app/Page/installment_page.dart';
 import 'package:paystation/app/Page/sale_page.dart';
 import 'package:paystation/app/modules/Sales/Buy/buy_item_list.dart';
 import 'package:paystation/app/modules/Sales/expense/expense_dashboard.dart';
-
-import 'package:paystation/app/modules/Sales/views/fast_sale.dart';
 import 'package:paystation/app/modules/contacts_list/contact_list_view.dart';
 import 'package:paystation/app/modules/eTicket/views/bus_ticket/views/bus_ticket_web_view.dart';
 import 'package:paystation/app/modules/home/controllers/home_controller.dart';
-
-import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
+import 'package:paystation/app/routes/app_pages.dart';
 import 'package:paystation/common/ui.dart';
 
 class IconModel {
@@ -49,16 +45,24 @@ List<IconModel> iconButtonData = [
       press: () {
         Get.toNamed(Routes.E_TICKET);
       }),
+
   IconModel(
-      title: 'Sales',
-      image: "assets/sell.png",
+      title: 'Withdraw',
+      image: "assets/drawer/4.png",
+      press: () {
+        Get.toNamed(Routes.WITHDRAW);
+      }),
+  IconModel(
+      title: 'Due',
+      image: "assets/sales/pending.png",
+
       press: () {
 
-       if(Get.find<HomeController>().getPermissionModel.value.data!.allowSales == 0) {
+       if(Get.find<HomeController>().getFeaturePermissionOnCustomerModel.value.data!.allowSales == 0) {
          Get.showSnackbar(Ui.ErrorSnackBar(
              message: "Upcoming....", title: 'Error'.tr));
        }else{
-         Get.toNamed(Routes.SALES);
+         Get.toNamed(Routes.Due_DashBoard);
        }
 
        // Get.toNamed(Routes.SALES);
@@ -79,6 +83,19 @@ List<IconModel> iconButtonData = [
         Get.showSnackbar(Ui.ErrorSnackBar(
             message: "Upcoming....", title: 'Error'.tr));
         // Get.toNamed(Routes.Due_DashBoard);
+      }),
+
+  IconModel(
+      title: 'Distributor',
+      image: "assets/sell.png",
+      press: () {
+        if(Get.find<HomeController>().getFeaturePermissionOnCustomerModel.value.data!.allowSales == 0) {
+          Get.showSnackbar(Ui.ErrorSnackBar(
+              message: "Upcoming....", title: 'Error'.tr));
+        }else{
+          Get.toNamed(Routes.NAVANADUE);
+        }
+        //Get.toNamed(Routes.NAVANADUE);
       }),
 ];
 

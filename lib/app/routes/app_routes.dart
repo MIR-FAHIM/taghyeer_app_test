@@ -122,9 +122,12 @@ abstract class Routes {
   static const PAYMENTFAILEDVIEW = _Paths.PAYMENTFAILEDVIEW;
   static const PAYMENT_DETAILS_BEFORE_PAY = _Paths.PAYMENT_DETAILS_BEFORE_PAY;
   static const BUS_TICKET = _Paths.BUS_TICKET;
+  static const ONEMONTHDUE = _Paths.ONEMONTHDUE;
+  static const PAIDDUEHISTORY = _Paths.PAIDDUEHISTORY;
 // buy sell +++++++++++++++++ start ++++++++++++++++++
 
   static const SALES = _Paths.SALES;
+  static const SINGLECUSTOMERDUE = _Paths.SINGLECUSTOMERDUE;
   static const NID_INFO_REG = _Paths.NID_INFO_REG;
   static const CUSTOMERS = _Paths.CUSTOMERS;
   static const VENDORS = _Paths.VENDORS;
@@ -142,6 +145,7 @@ abstract class Routes {
   static const ADD_PRODUCT = _Paths.ADD_PRODUCT;
   static const RTN_BANK_LIST = _Paths.RTN_BANK_LIST;
   static const RTN_PREVIEW = _Paths.RTN_PREVIEW;
+  static const DUEPAYMENTHISTORY = _Paths.DUEPAYMENTHISTORY;
 
   static const SALE_NOW = _Paths.SALE_NOW;
   static const BUY_PRODUCT = _Paths.BUY_PRODUCT;
@@ -150,6 +154,9 @@ abstract class Routes {
   static const EXPENSES_REPORT = _Paths.EXPENSES_REPORT;
   static const EXPENSES_DETAILS_BY_HEAD = _Paths.EXPENSES_DETAILS_BY_HEAD;
   static const ADD_NEW_EXPENSES = _Paths.ADD_NEW_EXPENSES;
+  static const NAVANADUE = _Paths.NAVANADUE;
+  static const NAVANADUELIST = _Paths.NAVANADUELIST;
+  static const NAVANADUEHISTORY = _Paths.NAVANADUEHISTORY;
 
 // buy sell +++++++++++++++++ end ++++++++++++++++++
 }
@@ -158,6 +165,7 @@ abstract class _Paths {
   static const HOME = '/home';
   static const CHANGEACCOUNT = '/change-account';
   static const Reb_Postpaid_Form_View = '/reb-postpaid';
+  static const NAVANADUEHISTORY = '/NAVANADUEHISTORY';
   static const Reb_Postpaid_Bill_View = '/reb-bill-view';
   static const DESCOPREPAIDDETAILS = '/desco-pre-details';
   static const nesco_From_View = '/nesco-form-view';
@@ -172,9 +180,11 @@ abstract class _Paths {
   static const NID_INFO_REG = '/NID_INFO_REG';
   static const SPLASHSCREEN = '/splashscreen';
   static const WELCOME = '/welcome';
+  static const SINGLECUSTOMERDUE = '/SINGLECUSTOMERDUE';
   static const NID_IMAGE_UPLOAD_REG = '/NID_IMAGE_UPLOAD_REG';
   static const PHONE_VERIFICATION = '/phone-verification';
   static const RECHARGE = '/recharge';
+  static const ONEMONTHDUE = '/ONEMONTHDUE';
   static const BILLPAYWEB = '/BILLPAYWEB';
   static const RTN_PREVIEW = '/RTN_PREVIEW';
   static const RECHARGEPIN = '/recharge/pin';
@@ -193,6 +203,7 @@ abstract class _Paths {
   static const PAYMENT_DETAILS_BEFORE_PAY = '/PAYMENT_DETAILS_BEFORE_PAY';
   static const BUS_TICKET = '/BUS_TICKET';
   static const RTN_HISTORY = '/RTN_HISTORY';
+  static const DUEPAYMENTHISTORY = '/DUEPAYMENTHISTORY';
 
   static const PAYMENTFAILEDVIEW = '/PAYMENTFAILEDVIEW';
   static const QRTAB = '/QRTAB';
@@ -203,6 +214,7 @@ abstract class _Paths {
   static const WITHDRAW = '/withdraw';
   static const MOBILE_BANK_FOR_WITHDRAW = '/withdraw/mobile_bank';
   static const BANK_FOR_WITHDRAW = '/withdraw/bank';
+  static const PAIDDUEHISTORY = '/PAIDDUEHISTORY';
   static const WITHDRAW_AMOUNT = '/withdraw/withdraw_amount';
   static const WITHDRAW_SUCCESS = '/withdraw/success';
   static const INBOX = '/inbox';
@@ -243,6 +255,8 @@ abstract class _Paths {
   static const Forget_password = '/forget-password';
   static const Forget_pass_otp = '/forget-pass-otp';
   static const RECHARGEWEBVIEW = '/RECHARGEWEBVIEW';
+  static const NAVANADUE = '/NAVANADUE';
+  static const NAVANADUELIST = '/NAVANADUELIST';
 
 
   static const Biller_List_View = '/biller-list';

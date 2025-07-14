@@ -22,10 +22,8 @@ import 'package:url_launcher/url_launcher.dart';
 
 class QRController extends GetxController {
   final HomeCheckRepositoryInterface _homeCheckRepositoryInterface = HomeRepository();
-
   // WebView controller
   late InAppWebViewController inAppWebViewController;
-
   // State observables
   final offerBanner = <AdBannerModel>[].obs;
   final offerBannerLoaded = false.obs;
@@ -37,7 +35,6 @@ class QRController extends GetxController {
   final qrUrlBangla = ''.obs;
   final isBanglaQR = false.obs;
 
-  // Page views
   final qrPages = [
     QRView(),
     BanglaQRView(),
@@ -133,8 +130,8 @@ class QRController extends GetxController {
 
         } else {
           isBanglaQR.value = false;
-          Get.showSnackbar(
-              Ui.ErrorSnackBar(message: resp['message'], title: 'Error'.tr));
+          // Get.showSnackbar(
+          //     Ui.ErrorSnackBar(message: resp['message'], title: 'Error'.tr));
         }
       });
     }

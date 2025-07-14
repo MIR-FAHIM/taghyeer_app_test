@@ -392,7 +392,7 @@ class DescoPrepaidBillView extends GetView<BillPaymentController> {
                                       fontWeight: FontWeight.bold),
                                 ),
                                 Text(
-                                  '৳ ' + _total.toString(),
+                                  '৳ ' + _total.toStringAsFixed(2),
                                   style: TextStyle(
                                     fontSize: 16,
                                     color: AppColors.homeTextColor3,
@@ -710,7 +710,7 @@ class DescoPrepaidBillView extends GetView<BillPaymentController> {
                             ),
                             const SizedBox(height: 3),
                             Text(
-                              '৳ ' + totalAmount,
+                              '৳ ${double.parse(totalAmount).toStringAsFixed(4)}',
                               style: TextStyle(
                                   fontSize: 12, fontWeight: FontWeight.bold),
                             ),
