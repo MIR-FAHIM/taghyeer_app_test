@@ -32,20 +32,20 @@ class DatumTenureCal {
   int id;
   int bankId;
   int tenureId;
-  String rate;
-  String rateBank;
-  int totalCharge;
-  int paystationCharge;
+  String? rate;
+  String? rateBank;
+  double? totalCharge;
+  double? paystationCharge;
   int tenure;
 
   DatumTenureCal({
     required this.id,
     required this.bankId,
     required this.tenureId,
-    required this.rate,
-    required this.rateBank,
-    required this.totalCharge,
-    required this.paystationCharge,
+     this.rate,
+     this.rateBank,
+     this.totalCharge,
+     this.paystationCharge,
     required this.tenure,
   });
 
@@ -55,7 +55,7 @@ class DatumTenureCal {
     tenureId: json["tenure_id"],
     rate: json["rate"],
     rateBank: json["rate_bank"],
-    totalCharge: json["total_charge"],
+    totalCharge: json["total_charge"].toDouble(),
     paystationCharge: json["paystation_charge"],
     tenure: json["tenure"],
   );

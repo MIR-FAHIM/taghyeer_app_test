@@ -2,15 +2,12 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:paystation/app/modules/Due/Controller/due_dashboard_controller.dart';
 import 'package:paystation/app/modules/Due/customer_update_payment.dart';
-import 'package:paystation/app/modules/Due/gas.dart';
-import 'package:paystation/app/modules/Due/single_customer_due.dart';
-import 'package:paystation/app/modules/global_widgets/block_button_widget.dart';
+
 import 'package:paystation/common/Color.dart';
 import 'package:get/get.dart';
 
 class CustomerWiseDueList  extends GetView<DueDashboardController>{
   const CustomerWiseDueList({super.key});
-
 
 
 
@@ -234,7 +231,8 @@ class CustomerWiseDueList  extends GetView<DueDashboardController>{
                                         const EdgeInsets.only(right: 0),
                                         child: InkWell(
                                           onTap: () {
-                                            Get.to(CustomerPaymentUpdate());
+                                            controller.singleCustomerDue(data.customerId.toString());
+                                           // Get.to(CustomerPaymentUpdate());
                                           },
                                           child: Container(
                                             height: 15,

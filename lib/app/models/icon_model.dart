@@ -73,7 +73,14 @@ List<IconModel> iconButtonData = [
       title: 'EMI',
       image: "assets/emi.png",
       press: () {
+        // if(Get.find<HomeController>().getFeaturePermissionOnCustomerModel.value.data!.allowEmi == 0) {
+        //   Get.showSnackbar(Ui.ErrorSnackBar(
+        //       message: "You are not allowed yet....", title: 'Error'.tr));
+        // }else{
+        //   Get.toNamed(Routes.CREATEEMI);
+        // }
         Get.toNamed(Routes.CREATEEMI);
+
         // Get.to(SalePage());
       }),
   IconModel(

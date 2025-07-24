@@ -105,6 +105,7 @@ abstract class Routes {
   static const CREATEEMI = _Paths.CREATEEMI;
   static const EMIDETAILS = _Paths.EMIDETAILS;
   static const MBANKINGFAIL = _Paths.MBANKINGFAIL;
+  static const DUEDETAILS = _Paths.DUEDETAILS;
   static const CHANGE_MOBILE_BANK_INFORMATION =
       _Paths.CHANGE_MOBILE_BANK_INFORMATION;
   static const CHANGE_BANK_INFORMATION = _Paths.CHANGE_BANK_INFORMATION;
@@ -178,6 +179,7 @@ abstract class _Paths {
   static const PAYMENT_COLLECTION_TAB_BAR = '/payment-collection-tab-bar';
   static const ROOT = '/root';
   static const NID_INFO_REG = '/NID_INFO_REG';
+  static const DUEDETAILS = '/DUEDETAILS';
   static const SPLASHSCREEN = '/splashscreen';
   static const WELCOME = '/welcome';
   static const SINGLECUSTOMERDUE = '/SINGLECUSTOMERDUE';

@@ -35,22 +35,22 @@ class DuePaymentHistoryModel {
 class DatumDuePayment {
   int dueId;
   int merchantId;
-  dynamic duePaymentHistoryId;
-  dynamic paidAmount;
-  dynamic trxId;
-  dynamic remainingAmount;
-  dynamic createdAt;
+  int? duePaymentHistoryId;
+  double? paidAmount;
+  String? trxId;
+  double? remainingAmount;
+  String? createdAt;
   String dueCustomerName;
   String dueCustomerMobile;
 
   DatumDuePayment({
     required this.dueId,
     required this.merchantId,
-    required this.duePaymentHistoryId,
-    required this.paidAmount,
-    required this.trxId,
-    required this.remainingAmount,
-    required this.createdAt,
+     this.duePaymentHistoryId,
+     this.paidAmount,
+     this.trxId,
+     this.remainingAmount,
+     this.createdAt,
     required this.dueCustomerName,
     required this.dueCustomerMobile,
   });
@@ -59,9 +59,9 @@ class DatumDuePayment {
     dueId: json["due_id"],
     merchantId: json["merchant_id"],
     duePaymentHistoryId: json["due_payment_history_id"],
-    paidAmount: json["paid_amount"],
+    paidAmount:json["paid_amount"] == null ? 0.0: double.parse(json["paid_amount"]),
     trxId: json["trx_id"],
-    remainingAmount: json["remaining_amount"],
+    remainingAmount:json["remaining_amount"] ==  null ? 0.0 : double.parse(json["remaining_amount"]),
     createdAt: json["created_at"],
     dueCustomerName: json["due_customer_name"],
     dueCustomerMobile: json["due_customer_mobile"],

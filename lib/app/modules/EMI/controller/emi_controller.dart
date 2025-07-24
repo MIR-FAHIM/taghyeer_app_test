@@ -13,7 +13,8 @@ import 'package:paystation/app/models/mfsPaymentType.dart';
 import 'package:paystation/app/modules/add_balance/controllers/interface.dart';
 import 'package:paystation/app/modules/add_balance/repo/interface.dart';
 import 'package:paystation/app/modules/add_balance/repo/mfsPayment_type_repositoy.dart';
-import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
+import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/common/Color.dart';
 import 'package:paystation/app/services/auth_service.dart';
 import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';
@@ -45,6 +46,7 @@ class EMIController extends GetxController {
   var operator = '+'.obs;
   final rate = 0.0.obs;
   final paymentURlLoaded = false.obs;
+  final buttonClick = false.obs;
   final payWithCharge = false.obs;
   final payWithOutCharge = false.obs;
   final amountController = TextEditingController().obs;
@@ -145,19 +147,17 @@ class EMIController extends GetxController {
     _mfsPaymentTypeRepositoryInterface
         .getBankTenureCalculatorList(id, merchantId)
         .then((resp) {
-          if(resp != null){
-            print("i am here 0111");
-            tenureID.value = "";
-            selectedTenure.value ="";
-            emiBankCalculatorTenureList.value = resp;
-            print(emiBankCalculatorTenureList.value.length);
-            loadTenure.value = false;
-          }else{
-            print("i am here 02221");
-            loadTenure.value = false;
-          }
-
-
+      if (resp != null) {
+        print("i am here 0111");
+        tenureID.value = "";
+        selectedTenure.value = "";
+        emiBankCalculatorTenureList.value = resp;
+        print(emiBankCalculatorTenureList.value.length);
+        loadTenure.value = false;
+      } else {
+        print("i am here 02221");
+        loadTenure.value = false;
+      }
     });
   }
 
@@ -218,13 +218,11 @@ class EMIController extends GetxController {
   }
 
   creatEmiCalculatorController() async {
+    print("tenure rate is ${tenureRate.value}");
     loadCreate.value = true;
     _mfsPaymentTypeRepositoryInterface
         .emiCalculator(
-            emiCharge: (double.parse(amountController.value.text) *
-                    (double.parse(tenureRate.value)) /
-                    100)
-                .toString(),
+            emiCharge: '425',
             emiRate: tenureRate.value,
             emi_charge_bear: grpChargeBeer.value == 0 ? "customer" : "merchant",
             gateway_charge_bear:
@@ -232,7 +230,7 @@ class EMIController extends GetxController {
             tenureId: tenureID.value,
             amount: amountController.value.text)
         .then((resp) {
-          print("emi  response is $resp");
+      print("emi  response is $resp");
       emiCalculatorModel.value = EmiCalculatorModel.fromJson(resp);
       loadCreate.value = false;
       if (emiCalculatorModel.value.data != null) {
@@ -594,13 +592,15 @@ class EMIController extends GetxController {
       rate: emiRate,
     )
         .then((resp) {
+      buttonClick.value = true;
       if (resp["result"] == 'success') {
         paymentUrl.value = resp["payment_url"];
         paymentURlLoaded.value = true;
+        buttonClick.value = false;
         print(paymentUrl.value);
         copyToClipboard(paymentUrl.value);
         refresh();
-
+        clearData();
         share();
         // if (Uri.parse(paymentUrl.value).isAbsolute) {
         //   var data = {
@@ -618,6 +618,12 @@ class EMIController extends GetxController {
     });
   }
 
+  clearData() {
+    cusNameController.value.clear();
+    cusMobileController.value.clear();
+    cusEmailController.value.clear();
+  }
+
   copyEmiLink(
       {String? amount, String? emiRate, String? gwCharge, String? emiC}) async {
     _mfsPaymentTypeRepositoryInterface
@@ -633,16 +639,17 @@ class EMIController extends GetxController {
       charge: grpPaymentbearByValueCus.value == 1 ? "0" : "1", //0 mer
       send_method: "0",
       rate: emiRate,
-
-
-
     )
         .then((resp) {
+      buttonClick.value = true;
       if (resp["result"] == 'success') {
         paymentUrl.value = resp["payment_url"];
         paymentURlLoaded.value = true;
+        buttonClick.value = false;
         print(paymentUrl.value);
+
         copyToClipboard(paymentUrl.value);
+        clearData();
         // if (Uri.parse(paymentUrl.value).isAbsolute) {
         //   var data = {
         //     "paymentURL": paymentUrl.value,

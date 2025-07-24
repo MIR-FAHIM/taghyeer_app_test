@@ -307,7 +307,7 @@ class EMIDetails extends GetView<EMIController> {
                           gwCharge: data.data!.totalPgCharge,);
                       },
                       color:  AppColors.themeAppColor,
-                      text: Text(
+                      text:  controller.buttonClick.value == true?CircularProgressIndicator(): Text(
                         "Share Link".tr,
                         style: Get.textTheme.bodyMedium!.merge(
                             const TextStyle(color: Colors.white,fontSize: 12)),
@@ -322,7 +322,7 @@ class EMIDetails extends GetView<EMIController> {
                           gwCharge: data.data!.totalPgCharge,);
                       },
                       color:  AppColors.themeAppColor,
-                      text: Text(
+                      text:controller.buttonClick.value == true?CircularProgressIndicator():  Text(
                         "Copy Link".tr,
                         style: Get.textTheme.bodyMedium!.merge(
                             const TextStyle(color: Colors.white,fontSize: 12)),

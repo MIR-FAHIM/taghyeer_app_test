@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 import 'package:paystation/app/modules/Due/Binding/due_dashboard_binding.dart';
 import 'package:paystation/app/modules/Due/due_dashboard.dart';
+import 'package:paystation/app/modules/Due/due_details.dart';
 import 'package:paystation/app/modules/Due/due_paid_history.dart';
 import 'package:paystation/app/modules/Due/due_payment_history.dart';
 import 'package:paystation/app/modules/Due/one_month_due_report.dart';
@@ -653,6 +654,12 @@ GetPage(
     GetPage(
       name: _Paths.PAIDDUEHISTORY,
       page: () => DuePaidHistory(),
+      binding: DueDashboardBinding(),
+    ),
+
+    GetPage(
+      name: _Paths.DUEDETAILS,
+      page: () => DueDetails(),
       binding: DueDashboardBinding(),
     ),
 GetPage(

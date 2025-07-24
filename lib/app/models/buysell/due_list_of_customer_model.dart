@@ -33,6 +33,8 @@ class DatumCustomerDue {
   int customerId;
   int merchantId;
   String amount;
+  String? paidAmountTotal;
+  String pendingAmountTotal;
   String details;
   dynamic productId;
   String status;
@@ -51,6 +53,8 @@ class DatumCustomerDue {
     required this.customerId,
     required this.merchantId,
     required this.amount,
+    this.paidAmountTotal,
+    required this.pendingAmountTotal,
     required this.details,
     required this.productId,
     required this.status,
@@ -70,6 +74,8 @@ class DatumCustomerDue {
     customerId: json["customer_id"],
     merchantId: json["merchant_id"],
     amount: json["amount"],
+    paidAmountTotal: json["paid_amount_total"] ,
+    pendingAmountTotal: json["pending_amount_total"] ?? json["amount"],
     details: json["details"],
     productId: json["product_id"],
     status: json["status"],
@@ -89,6 +95,8 @@ class DatumCustomerDue {
     "customer_id": customerId,
     "merchant_id": merchantId,
     "amount": amount,
+    "pending_amount_total": pendingAmountTotal,
+    "paid_amount_total": paidAmountTotal,
     "details": details,
     "product_id": productId,
     "status": status,

@@ -33,40 +33,44 @@ class DueListByDateModel {
 }
 
 class DatumDue {
-  int id;
-  int customerId;
-  int merchantId;
-  String amount;
-  String details;
-  int productId;
-  String status;
-  int isPaid;
-  int isActive;
-  int isSmsSent;
-  int isPartials;
+  int? id;
+  int? customerId;
+  int? merchantId;
+  String? amount;
+  String? paidAmountTotal;
+  String? pendingAmountTotal;
+  String? details;
+  int? productId;
+  String? status;
+  int? isPaid;
+  int? isActive;
+  int? isSmsSent;
+  int? isPartials;
   String? dueLastDate;
-  DateTime createdAt;
-  DateTime updatedAt;
-  String name;
-  String mobile;
+  DateTime? createdAt;
+  DateTime? updatedAt;
+  String? name;
+  String? mobile;
 
   DatumDue({
-    required this.id,
-    required this.customerId,
-    required this.merchantId,
-    required this.amount,
-    required this.details,
-    required this.productId,
-    required this.status,
-    required this.isPaid,
-    required this.isActive,
-    required this.isSmsSent,
-    required this.isPartials,
-    required this.dueLastDate,
-    required this.createdAt,
-    required this.updatedAt,
-    required this.name,
-    required this.mobile,
+     this.id,
+     this.customerId,
+     this.merchantId,
+     this.amount,
+     this.paidAmountTotal,
+     this.pendingAmountTotal,
+     this.details,
+     this.productId,
+     this.status,
+     this.isPaid,
+     this.isActive,
+     this.isSmsSent,
+     this.isPartials,
+     this.dueLastDate,
+     this.createdAt,
+     this.updatedAt,
+     this.name,
+     this.mobile,
   });
 
   factory DatumDue.fromJson(Map<String, dynamic> json) => DatumDue(
@@ -74,6 +78,8 @@ class DatumDue {
     customerId: json["customer_id"],
     merchantId: json["merchant_id"],
     amount: json["amount"],
+    paidAmountTotal: json["paid_amount_total"] ,
+    pendingAmountTotal: json["pending_amount_total"] ?? json["amount"],
     details: json["details"],
     productId: json["product_id"] ?? 0,
     status: json["status"],
@@ -93,6 +99,8 @@ class DatumDue {
     "customer_id": customerId,
     "merchant_id": merchantId,
     "amount": amount,
+    "pending_amount_total": pendingAmountTotal,
+    "paid_amount_total": paidAmountTotal,
     "details": details,
     "product_id": productId,
     "status": status,
@@ -101,8 +109,8 @@ class DatumDue {
     "is_sms_sent": isSmsSent,
     "is_partials": isPartials,
     "due_last_date": dueLastDate,
-    "created_at": createdAt.toIso8601String(),
-    "updated_at": updatedAt.toIso8601String(),
+    "created_at": createdAt!.toIso8601String(),
+    "updated_at": updatedAt!.toIso8601String(),
     "name": name,
     "mobile": mobile,
   };

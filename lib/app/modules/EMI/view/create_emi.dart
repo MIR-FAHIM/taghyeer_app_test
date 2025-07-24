@@ -182,7 +182,7 @@ class CreateEMIView extends GetView<EMIController> {
                                 padding: const EdgeInsets.all(8.0),
                                 child: controller.loadTenure.value == true
                                     ? SizedBox(child: Ui.customLoader())
-                                    : Padding(
+                                    :controller.emiBankCalculatorTenureList.isEmpty? Text('No Data'): Padding(
                                   padding: const EdgeInsets.all(16.0),
                                   child: controller.loadTenure.value
                                       ? Center(child: CircularProgressIndicator())
@@ -208,8 +208,10 @@ class CreateEMIView extends GetView<EMIController> {
                                                   .toList();
 
                                               if (a.isNotEmpty) {
+
                                                 controller.tenureID.value = a[0].id!.toString();
-                                                controller.tenureRate.value = a[0].rate!.toString();
+
+                                                controller.tenureRate.value =a[0].totalCharge == null? '0.0': a[0].totalCharge!.toString();
                                               }
                                             },
                                             child: Container(

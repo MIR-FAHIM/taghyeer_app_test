@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_share/flutter_share.dart';
 import 'package:get/get.dart';
 import 'package:paystation/app/models/buysell/due_customer_list_model.dart';
 import 'package:paystation/app/models/buysell/due_list_by_date_model.dart';
@@ -6,6 +7,7 @@ import 'package:paystation/app/models/buysell/due_list_of_customer_model.dart';
 import 'package:paystation/app/models/buysell/due_payment_link_history_model.dart';
 import 'package:paystation/app/models/buysell/due_report_model.dart';
 import 'package:paystation/app/modules/Due/due_learning.dart';
+import 'package:paystation/app/modules/global_widgets/block_button_widget.dart';
 import 'package:paystation/app/modules/payment_collection/repo/payment_collection.dart';
 import 'package:paystation/app/repositories/buysell_repository.dart';
 import 'package:paystation/app/routes/app_pages.dart';
@@ -17,6 +19,8 @@ class DueDashboardController extends GetxController {
   var totalDue = 0.0.obs;
   var todayDue = 0.0.obs;
   var pendingDue = "".obs;
+  var selectedMonth = "".obs;
+  var allCheck = false.obs;
   var collectedDue = "".obs;
   var selectedStartDate = "".obs;
   var selectedEndDate = "".obs;
@@ -26,9 +30,11 @@ class DueDashboardController extends GetxController {
   var customerDueListPaid = <DatumCustomerDue>[].obs;
   var duePaymentHistoryList = <DatumDuePayment>[].obs;
   var customerList = <DatumCustomer>[].obs;
+  RxList<MonthlyDueData> monthlyDueChartData = <MonthlyDueData>[].obs;
   var customerListReport = <DatumCustomerReport>[].obs;
   var dueListByDate = <DatumDue>[].obs;
   var grandTotalByDate = GrandTotalsBydate().obs;
+  var dueDetailsData = DatumDue().obs;
   var dueList = <Due>[].obs;
   var dueListID = <AddDueId>[].obs;
   var selectedDueListIDModel = <DatumCustomerDue>[].obs;
@@ -55,6 +61,7 @@ class DueDashboardController extends GetxController {
     getDueCustomerList();
     dueSummary();
     duePaymentHistoryOfMerchant();
+    fetchMonthlyDueSummary();
     // Dummy data for testing
     companyList.value = [
       Company(
@@ -100,7 +107,13 @@ class DueDashboardController extends GetxController {
       // More dues...
     ];
   }
-
+  @override
+  void onClose() {
+    dueListID.clear();
+    dueListByDate.clear(); // Clear the list when the page is popped
+    print('CreateNewDueController closed and tempDueItems cleared');
+    super.onClose();
+  }
   getPaymentCollectionUrl() async {
     PaymentCollectionRepository()
         .getPaymentCollectionUrl('500', 'karim', '01726315133',
@@ -121,7 +134,12 @@ class DueDashboardController extends GetxController {
       }
     });
   }
-
+clearData(){
+  dueListID.clear();
+  dueListByDate.clear(); // Clear the list when the page is popped
+  selectedDueListIDModelByDate.clear(); // Clear the list when the page is popped
+  selectedDueListIDModel.clear(); // Clear the list when the page is popped
+}
   void addDue() {
     if (selectedCustomer.value != null &&
         amountController.value.text.isNotEmpty) {
@@ -149,7 +167,19 @@ class DueDashboardController extends GetxController {
       Get.snackbar("Error", "Please select a customer and enter amount.");
     }
   }
-
+  void fetchMonthlyDueSummary() {
+    // This is dummy data. Replace with your actual logic to aggregate
+    // dueListByDate.value into month-wise created and collected amounts.
+    monthlyDueChartData.value = [
+      MonthlyDueData(month: 'Jan', createdAmount: 0.0, collectedAmount: 0.0),
+      MonthlyDueData(month: 'Feb', createdAmount: 0.0, collectedAmount: 0.0),
+      MonthlyDueData(month: 'Mar', createdAmount: 0.0, collectedAmount: 0.0),
+      MonthlyDueData(month: 'Apr', createdAmount: 2000.0, collectedAmount: 1700.0),
+      MonthlyDueData(month: 'May', createdAmount: 1600.0, collectedAmount: 1400.0),
+      MonthlyDueData(month: 'Jun', createdAmount: 2200.0, collectedAmount: 1900.0),
+      // Add more months
+    ];
+  }
   void addNewCustomerDue(String name, String mobile, String email) {
     if (name.isNotEmpty && !customers.contains(name)) {
       Map<String, String> data = {
@@ -198,20 +228,20 @@ class DueDashboardController extends GetxController {
     });
   }
 
-
-
-
   void duePaymentHistoryOfMerchant() {
-print("i am here 888");
-    BuySellRepository().duePaymentHistory('0', Get.find<AuthService>().currentUser.value.customerCode!).then((e) {
+    print("i am here 888");
+    BuySellRepository()
+        .duePaymentHistory(
+            '0', Get.find<AuthService>().currentUser.value.customerCode!)
+        .then((e) {
       print("due payment response is $e");
       if (e['success'] == true) {
         DuePaymentHistoryModel model = DuePaymentHistoryModel.fromJson(e);
-       duePaymentHistoryList.value = model.data!;
-
+        duePaymentHistoryList.value = model.data!;
       } else {}
     });
   }
+
   void pickEndDate(BuildContext context) async {
     final DateTime? picked = await showDatePicker(
       context: context,
@@ -237,6 +267,7 @@ print("i am here 888");
       getDueByDate(0);
     }
   }
+
   void getDueByDate(type) {
     Map<String, String> data = {
       'start_date': selectedStartDate.value,
@@ -248,12 +279,58 @@ print("i am here 888");
       print("getDueByDate response is $e");
       if (e['success'] == true) {
         DueListByDateModel model = DueListByDateModel.fromJson(e);
-        dueListByDate.value = model.data!.where((e)=>e.isPaid == 0).toList();
+        dueListByDate.value = model.data!;
         grandTotalByDate.value = model.grandTotals!;
 
-        if(type == 1){
+        if (type == 1) {
           Get.toNamed(Routes.ONEMONTHDUE);
         }
+      } else {}
+    });
+  }
+
+  Future<void> share() async {
+    await FlutterShare.share(
+      title:
+          'Due Collection Link from ${Get.find<AuthService>().currentUser.value.outletName}',
+      text:
+          'Due Collection Link from ${Get.find<AuthService>().currentUser.value.outletName}',
+      linkUrl: paymentUrl.value,
+      chooserTitle:
+          'Due Collection Link from ${Get.find<AuthService>().currentUser.value.outletName}',
+    );
+  }
+
+  void makeDuePaymentShare() {
+    Map<String, String> data = {
+      'due_id_list[]': dueListID.value[0].dueId.toString(),
+      'is_sms_need': '0',
+    };
+    print("makeDuePaymentShare+++++++++++++++++++=");
+    BuySellRepository().makeDuePaymentShare(data).then((e) {
+      print("makeDuePaymentShare response is $e");
+      if (e['success'] == true) {
+        paymentUrl.value = e['payment_links'][0];
+
+        print("makeDuePaymentShare response is ${paymentUrl.value}");
+        share();
+      } else {}
+    });
+  }
+ void updateDue() {
+    Map<String, String> data = {
+
+      'customer_id': dueListID.value[0].dueId.toString(),
+      'merchant_id': '0',
+
+      'status': 'completed',
+    };
+    print("makeDuePaymentShare+++++++++++++++++++=");
+    BuySellRepository().updateDue(dueDetailsData.value.id.toString(),data).then((e) {
+      print("makeDuePaymentShare response is $e");
+      if (e['success'] == true) {
+        Get.showSnackbar(
+            Ui.SuccessSnackBar(message: e['message'], title: 'Success'));
 
       } else {}
     });
@@ -270,7 +347,7 @@ print("i am here 888");
 
   // You can also add a formatted string getter if you prefer
   String get formattedTotalDueAmount {
-    return 'Total Due: ৳${totalDueAmount.toStringAsFixed(2)}'; // Format to 2 decimal places
+    return '৳${totalDueAmount.toStringAsFixed(2)}'; // Format to 2 decimal places
   }
 
   void toggleDueSelection(dynamic data) {
@@ -307,13 +384,115 @@ print("i am here 888");
     BuySellRepository().singleCustomerDue(id).then((e) {
       if (e['success'] == true) {
         DueListOfCustomerModel model = DueListOfCustomerModel.fromJson(e);
-        customerDueList.value = model.data!.where((e)=>e.isPaid == 0).toList();
-        customerDueListPaid.value = model.data!.where((e)=>e.isPaid == 1).toList();
+        customerDueList.value = model.data!;
+        customerDueListPaid.value =
+            model.data!.where((e) => e.isPaid == 1).toList();
 
         Get.toNamed(Routes.SINGLECUSTOMERDUE);
       } else {}
       print("due report response is $e");
     });
+  }
+ void smsDueHistory(String id) {
+    BuySellRepository().singleCustomerDue(id).then((e) {
+      if (e['success'] == true) {
+        DueListOfCustomerModel model = DueListOfCustomerModel.fromJson(e);
+        customerDueList.value = model.data!;
+        customerDueListPaid.value =
+            model.data!.where((e) => e.isPaid == 1).toList();
+
+        Get.toNamed(Routes.SINGLECUSTOMERDUE);
+      } else {}
+      print("due report response is $e");
+    });
+  }
+
+  alertSMSConfirm(BuildContext context) {
+    Get.dialog(AlertDialog(
+        contentPadding: EdgeInsets.zero,
+        content: SizedBox(
+          height: Get.size.width - 100,
+          width: Get.size.width,
+          child: Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Text(
+                  "SMS Alert".tr,
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
+
+                SizedBox(
+                  height: 30,
+                ),
+                Text(
+                  "Sending this SMS request will cost you".tr,
+                ),
+                Text(
+                  "around".tr,
+                ),
+                SizedBox(
+                  height: 30,
+                ),
+                Text(
+                  "${(dueListID.value.length*.35).toStringAsFixed(2)} taka".tr,
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
+
+                SizedBox(
+                  height: 30,
+                ),
+               
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 4.0,
+                        vertical: 4,
+                      ),
+                      child: BlockButtonWidget(
+                        width: Get.width * .3,
+                        onPressed: () {
+                          Get.back();
+                        },
+                        color: Colors.red,
+                        text: Text(
+                          'Cancel'.tr,
+                          style: const TextStyle(
+                            color: Colors.white,
+                          ),
+                        ),
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 4.0, vertical: 4),
+                      child: BlockButtonWidget(
+                        width: Get.width * .3,
+                        onPressed: () {
+                          sendDueSMS();
+                        },
+                        color: Get.theme.primaryColor,
+                        text: Text(
+                          'Continue'.tr,
+                          style: const TextStyle(
+                            color: Colors.white,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                )
+              ],
+            ),
+          ),
+        )
+        // actions: <Widget>[
+
+        // ],
+        ));
   }
 
   void sendDueSMS() {
@@ -322,6 +501,7 @@ print("i am here 888");
       if (e != null && e['success'] == true) {
         // Always null-check response
         Get.back(); // Navigate back on success
+        dueListID.value.clear();
         Get.showSnackbar(
             Ui.SuccessSnackBar(message: e['message'], title: 'Success'));
       } else {
@@ -343,7 +523,6 @@ print("i am here 888");
       AlertDialog(
         title: Text("Learn Due Module"),
         content: LearnDue(),
-
       ),
     );
   }
@@ -406,4 +585,11 @@ class AddDueId {
       'dueId': dueId,
     };
   }
+}
+class MonthlyDueData {
+  final String month; // e.g., 'Jan', 'Feb'
+  final double createdAmount;
+  final double collectedAmount;
+
+  MonthlyDueData({required this.month, required this.createdAmount, required this.collectedAmount});
 }

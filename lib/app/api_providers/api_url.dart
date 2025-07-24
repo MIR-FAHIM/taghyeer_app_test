@@ -179,4 +179,7 @@ class ApiClient {
   static const String dueByDate = '${baseUrl}public/api/appapi/due/list-by-date';
   static const String generateDuePaymentSmsLink = '${baseUrl}public/api/appapi/due/generate-payment-link-sms-due';
   static const String duePaymentHistory = '${baseUrl}public/api/appapi/due/due-payment-history';
+  static const String makeDuePaymentShare = '${baseUrl}public/api/appapi/due/generate-payment-link-sms-due';
+  static const String smsHistoryDue = '${baseUrl}public/api/appapi/due-sms-history/7/6054/2025-01-01/2025-09-01';
+  static const String dueUpdate = '${baseUrl}public/api/appapi/due/update/';
 }

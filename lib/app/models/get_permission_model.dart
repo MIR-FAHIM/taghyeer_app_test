@@ -41,6 +41,7 @@ class Data {
   int? allowBeneficiary;
   int? allowRTN;
   int? allowSales;
+  int? allowEmi;
   int? allowWithdraw;
 
   Data({
@@ -56,6 +57,7 @@ class Data {
      this.allowRTN,
      this.allowBeneficiary,
      this.allowSales,
+     this.allowEmi,
      this.allowWithdraw
   });
 
@@ -64,6 +66,7 @@ class Data {
     allowOtf: json["allow_otf"],
     allowUtility: json["allow_utility"],
     allowTicket: json["allow_ticket"],
+    allowEmi: json["allow_emi"],
     allowCollection: json["allow_collection"],
     allowCashin: json["allow_cashin"],
     allowCashout: json["allow_cashout"],
@@ -80,6 +83,7 @@ class Data {
     "allow_otf": allowOtf,
     "allow_utility": allowUtility,
     "allow_ticket": allowTicket,
+    "allow_emi": allowEmi,
     "allow_collection": allowCollection,
     "allow_cashin": allowCashin,
     "allow_cashout": allowCashout,

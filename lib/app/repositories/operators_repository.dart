@@ -68,7 +68,7 @@ class OperatorRepository {
     print("id $id and merchant id $merchantId");
     APIManager _manager = APIManager();
     final response =
-        await _manager.getWithoutHeader("${ApiClient.emiBankCalculatorTenure}?id=$id",);
+        await _manager.getWithoutHeader("${ApiClient.emiBankCalculatorTenure}?acc_no=${Get.find<AuthService>().currentUser.value.customerCode}&id=$id",);
     print('tenure data for calculator: ${response}');
     return List.from(
         response["data"].map((item) => DatumTenureCal.fromJson(item)));
@@ -107,16 +107,18 @@ class OperatorRepository {
       String? gateway_charge_bear,
       String? emi_charge_bear}) async {
     APIManager _manager = APIManager();
-    print("calculator data are +++++++++emi rate $emiRate, amount $amount");
+    print("calculator data are ${Get.find<AuthService>().currentUser.value.customerCode}+++++++++emi rate $emiRate, amount $amount");
     final response = await _manager.postAPICall(ApiClient.calculatorEMI, {
       "card_id": "1",
       "merchant_id": "104",
+      "acc_no":Get.find<AuthService>().currentUser.value.customerCode,
       "amount": amount,
       "emi_charge": emiCharge,
       "emi_rate": emiRate,
       "gateway_charge_bear": gateway_charge_bear,
       "emi_charge_bear": emi_charge_bear,
       "emi_app": "1",
+
     });
 
     print('rmi calculator data: ${response}');
@@ -169,6 +171,7 @@ class OperatorRepository {
     final response = await _manager.postAPICallWithoutHeader(ApiClient.newEmiPayLink, {
    "amount": amount,
     "name": name,
+    "acc_no": Get.find<AuthService>().currentUser.value.customerCode,
     "mobile": mobile,
     "remark":  remark,
     "email": email,
