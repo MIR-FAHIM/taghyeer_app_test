@@ -33,7 +33,7 @@ class WithdrawRepository {
 
     var headers = {'token': token};
     APIManager _manager = APIManager();
-    final response = await _manager.postAPICallWithHeader(ApiClient.moneyTransfer, body, headers);
+    final response = await _manager.postAPICallWithHeader(ApiClient.moneyWithdrawMfs, body, headers);
 
     print('money transfer: ${response}');
 

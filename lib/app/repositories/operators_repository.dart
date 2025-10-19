@@ -155,7 +155,9 @@ class OperatorRepository {
 
 
     Future newEmiPayLink(
-      {String? amount,
+      {
+        String? amount,
+        String? totalCalculatedAmount,
         String? name,
         String?  mobile,
         String? remark,
@@ -170,6 +172,7 @@ class OperatorRepository {
     APIManager _manager = APIManager();
     final response = await _manager.postAPICallWithoutHeader(ApiClient.newEmiPayLink, {
    "amount": amount,
+      "total_calculated_amount": totalCalculatedAmount,
     "name": name,
     "acc_no": Get.find<AuthService>().currentUser.value.customerCode,
     "mobile": mobile,

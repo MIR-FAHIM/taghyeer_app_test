@@ -350,7 +350,7 @@ class TradeLVerificationWidget extends GetWidget<SignupController> {
                       leading: const Icon(Icons.photo_library),
                       title: Text('Photo Library'.tr),
                       onTap: () {
-                        controller.getImageAndroid13(ImageSource.gallery, type);
+                        controller.getImage(ImageSource.gallery, type);
                         Get.back();
                       }),
                   ListTile(

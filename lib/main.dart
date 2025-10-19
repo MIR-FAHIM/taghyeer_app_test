@@ -36,7 +36,7 @@ const AndroidNotificationChannel channel = AndroidNotificationChannel(
     // 'This channel is used for important notifications.', // description
     importance: Importance.high,
     playSound: true);
-
+//
 final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
     FlutterLocalNotificationsPlugin();
 
@@ -48,14 +48,14 @@ initServices() async {
   if (kIsWeb) {
   } else {
     await Firebase.initializeApp();
-    await Get.putAsync(() => FireBaseMessagingService().init());
-    FirebaseMessaging.onBackgroundMessage(backgroundHander);
-
-    ///remove
-    await flutterLocalNotificationsPlugin
-        .resolvePlatformSpecificImplementation<
-            AndroidFlutterLocalNotificationsPlugin>()
-        ?.createNotificationChannel(channel);
+    // await Get.putAsync(() => FireBaseMessagingService().init());
+    // FirebaseMessaging.onBackgroundMessage(backgroundHander);
+    //
+    // ///remove
+    // await flutterLocalNotificationsPlugin
+    //     .resolvePlatformSpecificImplementation<
+    //         AndroidFlutterLocalNotificationsPlugin>()
+    //     ?.createNotificationChannel(channel);
   }
 
   ///remove

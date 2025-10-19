@@ -1,17 +1,13 @@
 import 'package:flutter/services.dart';
-import 'package:flutter_share/flutter_share.dart';
 import 'package:get/get.dart';
-import 'package:paystation/app/models/transaction_report_model.dart';
 import 'package:paystation/app/models/user_model.dart';
-
+import 'package:share_plus/share_plus.dart';
 import 'package:paystation/app/modules/payment_collection/widgets/card.dart';
 import 'package:paystation/app/modules/payment_collection/widgets/mobile_bank.dart';
 import 'package:paystation/app/modules/payment_collection/widgets/net_bank.dart';
 import 'package:flutter/material.dart';
-import 'package:paystation/app/modules/notification_list/repo/notification_repository.dart';
 import 'package:paystation/app/modules/payment_collection/repo/payment_collection.dart';
 import 'package:paystation/app/routes/app_pages.dart';
-import 'package:paystation/common/Color.dart';
 import 'package:paystation/app/services/auth_service.dart';
 import 'package:paystation/common/ui.dart';
 
@@ -166,15 +162,20 @@ class PaymentCollectionController extends GetxController {
   }
 
   Future<void> share() async {
-    await FlutterShare.share(
-      title:
+    final outletName = Get.find<AuthService>().currentUser.value.outletName;
+    final message = 'Payment Collection Link from $outletName\n${paymentUrl.value}';
+    await SharePlus.instance.share(
+        ShareParams(
+          title:
           'Payment Collection Link from ${Get.find<AuthService>().currentUser.value.outletName}',
-      text:
+          text:
+          message,
+
+          subject:
           'Payment Collection Link from ${Get.find<AuthService>().currentUser.value.outletName}',
-      linkUrl: paymentUrl.value,
-      chooserTitle:
-          'Payment Collection Link from ${Get.find<AuthService>().currentUser.value.outletName}',
+        )
     );
+
   }
 
   // Future<void> shareFile() async {

@@ -70,7 +70,7 @@ class RechargeWebviewView extends GetView<WebviewController> {
               )),
               //
               initialUrlRequest:
-                  URLRequest(url: Uri.parse(controller.paymentUrl.value)),
+                  URLRequest(url: WebUri(controller.paymentUrl.value)),
               onLoadStop: (InAppWebViewController webcontroller, string) {
                 print("i am here 11");
                 print(

@@ -24,7 +24,14 @@ List<IconModel> iconButtonData = [
       title: 'Payment Collection',
       image: "assets/images/hand.png",
       press: () {
-        Get.toNamed(Routes.PAYMENT_COLLECTION);
+
+        if(Get.find<HomeController>().getFeaturePermissionOnCustomerModel.value.data!.allowCollection == 0) {
+          Get.showSnackbar(Ui.ErrorSnackBar(
+              message: "You are not permitted for this feature now.", title: 'Error'.tr));
+        }else{
+          Get.toNamed(Routes.PAYMENT_COLLECTION);
+        }
+
       }),
   IconModel(
       title: 'Mobile Recharge',
@@ -50,7 +57,14 @@ List<IconModel> iconButtonData = [
       title: 'Withdraw',
       image: "assets/drawer/4.png",
       press: () {
-        Get.toNamed(Routes.WITHDRAW);
+
+        if(Get.find<HomeController>().getFeaturePermissionOnCustomerModel.value.data!.allowSales == 0) {
+          Get.showSnackbar(Ui.ErrorSnackBar(
+              message: "Upcoming....", title: 'Error'.tr));
+        }else{
+          Get.toNamed(Routes.WITHDRAW);
+        }
+
       }),
   IconModel(
       title: 'Due',
@@ -79,7 +93,14 @@ List<IconModel> iconButtonData = [
         // }else{
         //   Get.toNamed(Routes.CREATEEMI);
         // }
-        Get.toNamed(Routes.CREATEEMI);
+
+        if(Get.find<HomeController>().getFeaturePermissionOnCustomerModel.value.data!.allowEmi == 0) {
+          Get.showSnackbar(Ui.ErrorSnackBar(
+              message: "You are not allowed for EMI.", title: 'Error'.tr));
+        }else{
+          Get.toNamed(Routes.CREATEEMI);
+        }
+
 
         // Get.to(SalePage());
       }),
@@ -102,7 +123,7 @@ List<IconModel> iconButtonData = [
         }else{
           Get.toNamed(Routes.NAVANADUE);
         }
-        //Get.toNamed(Routes.NAVANADUE);
+
       }),
 ];
 

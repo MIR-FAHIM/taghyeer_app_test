@@ -245,7 +245,7 @@ class _dashboardWebViewClassState extends State<PaymentWeb> {
                 transparentBackground: true,
               )),
               //
-              initialUrlRequest: URLRequest(url: Uri.parse(widget.url!)),
+              initialUrlRequest: URLRequest(url: WebUri(widget.url!)),
               onLoadStop: (InAppWebViewController controller, url) {
                 print("i am here 11");
 

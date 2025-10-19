@@ -1,11 +1,10 @@
 import 'dart:io';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
-
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
-import 'package:flutter_share/flutter_share.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:get/get.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:paystation/app/models/ad_banner_model.dart';
@@ -15,10 +14,8 @@ import 'package:paystation/app/modules/payment_collection/repo/payment_collectio
 import 'package:paystation/app/modules/qr/view/bangla_qr.dart';
 import 'package:paystation/app/modules/qr/view/qr_screen.dart';
 import 'package:paystation/app/services/auth_service.dart';
-import 'package:paystation/common/ui.dart';
-import 'package:permission_handler/permission_handler.dart';
-import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
+
 
 class QRController extends GetxController {
   final HomeCheckRepositoryInterface _homeCheckRepositoryInterface = HomeRepository();
@@ -68,17 +65,42 @@ class QRController extends GetxController {
   }
 
   Future<void> share(qr) async {
-    await FlutterShare.share(
-      title:
-      'Bangla QR Link Generated from ${Get.find<AuthService>().currentUser.value.outletName}',
-      text:
-      'Bangla QR Link Generated from ${Get.find<AuthService>().currentUser.value.outletName}',
-      linkUrl: qr,
-      chooserTitle:
-      'Bangla QR Link Generated from ${Get.find<AuthService>().currentUser.value.outletName}',
+    final outletName = Get.find<AuthService>().currentUser.value.outletName;
+    final message = 'General QR Generated from $outletName\n$qr';
+   await SharePlus.instance.share(
+        ShareParams(
+          title:
+          'General QR Generated from ${Get.find<AuthService>().currentUser.value.outletName}',
+          text:
+          message,
+
+          subject:
+          'General QR Generated from ${Get.find<AuthService>().currentUser.value.outletName}',
+        )
     );
+
+  }
+
+  Future<void> shareBnQr(qr) async {
+    final outletName = Get.find<AuthService>().currentUser.value.outletName;
+    final message = 'Bangla QR Generated from $outletName\n$qr';
+   await SharePlus.instance.share(
+        ShareParams(
+          title:
+          'Bangla QR Generated from ${Get.find<AuthService>().currentUser.value.outletName}',
+          text:
+          message,
+
+          subject:
+          'Bangla QR Generated from ${Get.find<AuthService>().currentUser.value.outletName}',
+        )
+    );
+
   }
   shareBanglaQR(String qr){
+    shareBnQr(qr);
+  }
+  shareGeneralQR(String qr){
     share(qr);
   }
   Future<void> saveAndShareQr(BuildContext context) async {

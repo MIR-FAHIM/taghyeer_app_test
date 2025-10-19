@@ -1,21 +1,11 @@
 import 'dart:ui';
-
-import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
-
 import 'package:get/get.dart';
 import 'package:paystation/app/models/emi/emi_calculator_model.dart';
 import 'package:paystation/app/modules/EMI/controller/emi_controller.dart';
-import 'package:paystation/app/modules/global_widgets/square_card_widget.dart';
-import 'package:paystation/app/routes/app_pages.dart';
 import 'package:paystation/common/Color.dart';
-import 'package:paystation/common/Color.dart';
-import 'package:paystation/common/custom_data.dart';
 import 'package:paystation/common/ui.dart';
 import 'package:flutter/cupertino.dart';
-import '../../../models/emi/emi_calculate_model.dart';
-import '../../bank_information/widgets/bank.dart';
 import '../../global_widgets/block_button_widget.dart';
 import 'chart_circular.dart';
 
@@ -29,7 +19,7 @@ class EMIDetails extends GetView<EMIController> {
         appBar: PreferredSize(
           preferredSize: Size(65, 65),
           child: AppBar(
-            backgroundColor: AppColors.themeAppColor,
+            backgroundColor: AppColors.themeAppColor,  
             centerTitle: true,
             title: Text('EMI Details'.tr),
             elevation: 0,
@@ -298,36 +288,58 @@ class EMIDetails extends GetView<EMIController> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    BlockButtonWidget(
-                      width: Get.width *.4 ,
-                      onPressed: () {
-                        print("dfadaksd");
-                        Get.focusScope!.unfocus();
-                        controller.shareEmiLink(amount: data.data!.amountOne!, emiRate: data.data!.emiRate!,
-                          gwCharge: data.data!.totalPgCharge,);
-                      },
-                      color:  AppColors.themeAppColor,
-                      text:  controller.buttonClick.value == true?CircularProgressIndicator(): Text(
-                        "Share Link".tr,
-                        style: Get.textTheme.bodyMedium!.merge(
-                            const TextStyle(color: Colors.white,fontSize: 12)),
-                      ),
-                    ).paddingSymmetric(vertical: 5, horizontal: 10),
-                    BlockButtonWidget(
-                      width: Get.width *.4 ,
-                      onPressed: () {
-                        print("dfadaksd");
-                        Get.focusScope!.unfocus();
-                        controller.copyEmiLink(amount: data.data!.amountOne!, emiRate: data.data!.emiRate!,
-                          gwCharge: data.data!.totalPgCharge,);
-                      },
-                      color:  AppColors.themeAppColor,
-                      text:controller.buttonClick.value == true?CircularProgressIndicator():  Text(
-                        "Copy Link".tr,
-                        style: Get.textTheme.bodyMedium!.merge(
-                            const TextStyle(color: Colors.white,fontSize: 12)),
-                      ),
-                    ).paddingSymmetric(vertical: 5, horizontal: 10),
+                    Obx(
+                   () {
+                        return BlockButtonWidget(
+                          width: Get.width *.4 ,
+                          onPressed: () {
+                            print("dfadaksd");
+
+                            controller.shareEmiLink(
+                              totalCalculatedAmount: data.data!.totalPayableAmount!,
+                              amount: data.data!.amountOne!, emiRate: data.data!.emiRate!,
+                              gwCharge: data.data!.totalPgCharge,);
+                          },
+                          color:  AppColors.themeAppColor,
+                          text:  controller.buttonClick.value == true?
+                          CircularProgressIndicator(
+                            color: Colors.white,
+                              strokeWidth:2,
+                          )
+                              : Text(
+                            "Share Link".tr,
+                            style: Get.textTheme.bodyMedium!.merge(
+                                const TextStyle(color: Colors.white,fontSize: 12)),
+                          ),
+                        ).paddingSymmetric(vertical: 5, horizontal: 10);
+                      }
+                    ),
+                    Obx(
+                      () {
+                        return BlockButtonWidget(
+                          width: Get.width *.4 ,
+                          onPressed: () {
+                            print("copy emi link calling");
+
+                            controller.copyEmiLink(
+                              totalCalculatedAmount: data.data!.totalPayableAmount!,
+                              amount: data.data!.amountOne!, emiRate: data.data!.emiRate!,
+                              gwCharge: data.data!.totalPgCharge,);
+                          },
+                          color:  AppColors.themeAppColor,
+                          text:controller.copyEmibuttonClick.value == true?
+                          CircularProgressIndicator(
+                            color: Colors.white,
+                            strokeWidth:2,
+                          )
+                              :  Text(
+                            "Copy Link".tr,
+                            style: Get.textTheme.bodyMedium!.merge(
+                                const TextStyle(color: Colors.white,fontSize: 12)),
+                          ),
+                        ).paddingSymmetric(vertical: 5, horizontal: 10);
+                      }
+                    ),
                   ],
                 ),
 

@@ -1,17 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-
 import 'package:get/get.dart';
-import 'package:get_storage/get_storage.dart';
-import 'package:paystation/app/models/icon_model.dart';
-import 'package:paystation/app/modules/global_widgets/block_button_widget.dart';
-import 'package:paystation/app/modules/global_widgets/text_field_widget.dart';
 import 'package:paystation/common/Color.dart';
-import 'package:paystation/common/custom_data.dart';
-import 'package:paystation/common/ui.dart';
-import 'package:paystation/service/sharedpref_service.dart';
-import 'package:url_launcher/url_launcher.dart';
-
 import '../controllers/check_phone_number_controller.dart';
 
 class TermsAndCondition extends GetView<CheckPhoneNumberController> {

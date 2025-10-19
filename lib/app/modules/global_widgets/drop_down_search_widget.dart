@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:paystation/common/Color.dart';
 
-import '../../../common/ui.dart';
 
 class DropDownWidget extends StatelessWidget {
   const DropDownWidget({

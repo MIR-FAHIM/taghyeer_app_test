@@ -1,4 +1,5 @@
-import 'package:device_information/device_information.dart';
+import 'package:device_info_plus/device_info_plus.dart';
+import 'package:flutter_device_imei/flutter_device_imei.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
@@ -43,8 +44,9 @@ class CheckPhoneNumberController extends GetxController
   @override
   getDeviceInfo() async {
     try {
-      String platformVersion = await DeviceInformation.platformVersion;
-      imei.value = await DeviceInformation.deviceIMEINumber;
+      imei.value ='12345678';
+      print("Device IMEI/Identifier: ${imei.value}");
+
 
       print('imei: ${imei.value}');
     } on PlatformException {

@@ -98,83 +98,52 @@ class NIDInputWidget extends GetWidget<SignupController> {
             );
           }),
 
-          Container(
-            padding:
-                const EdgeInsets.only(top: 10, bottom: 14, left: 20, right: 20),
-            margin:
-                const EdgeInsets.only(left: 15, right: 15, top: 10, bottom: 10),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(10),
-              boxShadow: [
-                BoxShadow(
-                    color: AppColors.themeAppColor.withOpacity(0.2),
-                    blurRadius: 2,
-                    offset: const Offset(0, 2)),
-              ],
-              //   border: Border.all(color: Get.theme.focusColor.withOpacity(0.05))
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-               Text(
-                        "Add Your Image".tr,
-                        style: Get.textTheme.bodyMedium,
-                        textAlign: TextAlign.start,
-                      ),
-                const SizedBox(
-                  height: 10,
+          Obx(() {
+            final hasImage = controller.userImage.value.isNotEmpty;
+            return GestureDetector(
+              onTap: () {
+                // Opens your bottom sheet that calls getImage/getImageAndroid13 with 'user'
+                showPopup(context, 'user');
+              },
+              child: hasImage
+                  ? ClipRRect(
+                borderRadius: BorderRadius.circular(10),
+                child: Image.memory(
+                  base64Decode(controller.userImage.value),
+                  height: Get.size.width * .5,
+                  width: double.infinity,
+                  fit: BoxFit.cover,
+                  gaplessPlayback: true,
                 ),
-                Obx(() {
-                  return GestureDetector(
-                    onTap: () {
-                      //controller.getImage(ImageSource.camera, 'nid_back');
+              )
+                  : Stack(
+                children: [
+                  Image.asset(
+                    'assets/images/nid.png',
+                    height: Get.size.width * .35,
+                    width: double.infinity,
+                    color: Colors.grey,
+                    fit: BoxFit.contain,
+                  ),
+                  Positioned(
+                    bottom: 10,
+                    right: 80,
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: AppColors.themeAppColor,
+                        borderRadius: BorderRadius.circular(50),
+                      ),
+                      child: const Padding(
+                        padding: EdgeInsets.all(8.0),
+                        child: Icon(Icons.camera_alt, color: Colors.white),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            );
+          }),
 
-                      showPopup(context, 'user');
-                    },
-                    child: controller.userImage.value.isNotEmpty
-                        ? ClipRRect(
-                            borderRadius: BorderRadius.circular(10),
-                            child: Image.memory(
-                              base64Decode(
-                                controller.userImage.value,
-                              ),
-                              height: Get.size.width * .5,
-                              width: Get.size.width,
-                              fit: BoxFit.cover,
-                            ),
-                          )
-                        : Stack(
-                            children: [
-                              Image.asset(
-                                'assets/images/nid.png',
-                                height: Get.size.width * .35,
-                                width: Get.size.width,
-                                color: Colors.grey,
-                              ),
-                              Positioned(
-                                  bottom: 10,
-                                  right: 80,
-                                  child: Container(
-                                    decoration: BoxDecoration(
-                                        color: AppColors.themeAppColor,
-                                        borderRadius:
-                                            BorderRadius.circular(50)),
-                                    child: const Padding(
-                                      padding: EdgeInsets.all(8.0),
-                                      child: Icon(
-                                        Icons.camera_alt,
-                                        color: Colors.white,
-                                      ),
-                                    ),
-                                  ))
-                            ],
-                          ),
-                  );
-                })
-              ],
-            ),
-          ),
           // TextFieldWidget(
           //   labelText: "Date of birth".tr,
           //   keyboardType: TextInputType.number,
@@ -214,7 +183,7 @@ class NIDInputWidget extends GetWidget<SignupController> {
                       leading: const Icon(Icons.photo_library),
                       title: Text('Photo Library'.tr),
                       onTap: () {
-                        controller.getImageAndroid13(ImageSource.gallery, type);
+                        controller.getImage(ImageSource.gallery, type);
                         Get.back();
                       }),
                   ListTile(

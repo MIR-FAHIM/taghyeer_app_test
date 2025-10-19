@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_share/flutter_share.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:get/get.dart';
 import 'package:paystation/app/models/buysell/due_customer_list_model.dart';
 import 'package:paystation/app/models/buysell/due_list_by_date_model.dart';
@@ -290,17 +290,31 @@ clearData(){
   }
 
   Future<void> share() async {
-    await FlutterShare.share(
-      title:
-          'Due Collection Link from ${Get.find<AuthService>().currentUser.value.outletName}',
-      text:
-          'Due Collection Link from ${Get.find<AuthService>().currentUser.value.outletName}',
-      linkUrl: paymentUrl.value,
-      chooserTitle:
-          'Due Collection Link from ${Get.find<AuthService>().currentUser.value.outletName}',
+    final user = Get.find<AuthService>().currentUser.value;
+    final title = 'Due Collection Link from ${user.outletName ?? 'Merchant'}';
+
+    final rawUrl = paymentUrl.value.trim();
+    if (rawUrl.isEmpty) {
+      Get.snackbar('Error', 'No payment URL available',
+          snackPosition: SnackPosition.BOTTOM, backgroundColor: Colors.red, colorText: Colors.white);
+      return;
+    }
+
+    final uri = Uri.tryParse(rawUrl);
+    if (uri == null) {
+      Get.snackbar('Error', 'Invalid payment URL',
+          snackPosition: SnackPosition.BOTTOM, backgroundColor: Colors.red, colorText: Colors.white);
+      return;
+    }
+
+    await SharePlus.instance.share(
+      ShareParams(
+        title: title,            // may not be used by all targets
+        subject: title,          // used by e.g. email
+        text: '$title\n$uri',    // <-- include the link here; DO NOT set `uri:`
+      ),
     );
   }
-
   void makeDuePaymentShare() {
     Map<String, String> data = {
       'due_id_list[]': dueListID.value[0].dueId.toString(),

@@ -3,7 +3,7 @@ import 'dart:io';
 
 import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:get/get.dart';
-import 'package:image_cropper/image_cropper.dart';
+
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 import 'package:paystation/app/models/buysell/expense_head_data.dart';
@@ -78,60 +78,68 @@ class AddNewExpensesController extends GetxController {
     }
   }
 
-  void getImage(ImageSource imageSource) async {
-    selectedImagePath = ''.obs;
-    selectedImageSize = ''.obs;
-
-    // Crop code
-    cropImagePath = ''.obs;
-    cropImageSize = ''.obs;
-
-    // Compress code
-    compressImagePath = ''.obs;
-    compressImageSize = ''.obs;
+  Future<void> getImage(ImageSource imageSource) async {
+    // Reset selection/compression state
+    selectedImagePath.value = '';
+    selectedImageSize.value = '';
+    compressImagePath.value = '';
+    compressImageSize.value = '';
 
     final pickedFile = await ImagePicker().pickImage(source: imageSource);
-    if (pickedFile != null) {
-      selectedImagePath.value = pickedFile.path;
-      selectedImageSize.value =
-          ((File(selectedImagePath.value)).lengthSync() / 1024 / 1024)
-                  .toStringAsFixed(2) +
-              " Mb";
 
-      // Crop
-      final cropImageFile = await ImageCropper().cropImage(
-          sourcePath: selectedImagePath.value,
-          maxWidth: 512,
-          maxHeight: 512,
-          compressFormat: ImageCompressFormat.jpg);
-      cropImagePath.value = cropImageFile!.path;
-      cropImageSize.value =
-          ((File(cropImagePath.value)).lengthSync() / 1024 / 1024).toStringAsFixed(2) +
-              " Mb";
-
-      // Compress
-      print('compress path: ${cropImagePath.value}');
-      final dir = Directory.systemTemp;
-      final targetPath = dir.absolute.path + '/' + cropImagePath.value.split('/').last;
-      var compressedFile = await FlutterImageCompress.compressAndGetFile(
-          cropImagePath.value, targetPath,
-          quality: 100, keepExif: false, autoCorrectionAngle: true, rotate: 0);
-      compressImagePath.value = compressedFile!.path;
-      compressImageSize.value =
-          ((File(compressImagePath.value)).lengthSync() / 1024 / 1024)
-                  .toStringAsFixed(2) +
-              " Mb";
-      image.clear();
-      image.add(File(compressedFile.path));
-
-      // uploadImage(compressedFile);
-    } else {
-      Get.snackbar('Error', 'No image selected',
-          snackPosition: SnackPosition.BOTTOM,
-          backgroundColor: Colors.red,
-          colorText: Colors.white);
+    if (pickedFile == null) {
+      Get.snackbar(
+        'Error',
+        'No image selected',
+        snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: Colors.red,
+        colorText: Colors.white,
+      );
+      return;
     }
+
+    // Original selection info
+    selectedImagePath.value = pickedFile.path;
+    selectedImageSize.value =
+        (File(selectedImagePath.value).lengthSync() / (1024 * 1024))
+            .toStringAsFixed(2) +
+            ' Mb';
+
+    // Compress the original (no crop)
+    final dir = Directory.systemTemp;
+    final targetPath =
+        '${dir.absolute.path}/${selectedImagePath.value.split('/').last}';
+
+    final compressedFile = await FlutterImageCompress.compressAndGetFile(
+      selectedImagePath.value,
+      targetPath,
+      quality: 100,
+      keepExif: false,
+      autoCorrectionAngle: true,
+      rotate: 0,
+    );
+
+    // Use compressed if available; otherwise fall back to original
+    final fileToUse = File(compressedFile?.path ?? selectedImagePath.value);
+
+    if (compressedFile != null) {
+      compressImagePath.value = compressedFile.path;
+      compressImageSize.value =
+          (fileToUse.lengthSync() / (1024 * 1024)).toStringAsFixed(2) + ' Mb';
+    } else {
+      // If compression plugin returns null, reflect original as "compressed"
+      compressImagePath.value = selectedImagePath.value;
+      compressImageSize.value = selectedImageSize.value;
+    }
+
+    image
+      ..clear()
+      ..add(fileToUse);
+
+    // Optionally: call your upload here with fileToUse
+    // await uploadImage(fileToUse);
   }
+
 
   addNewExpenses() async {
     Ui.customLoaderDialog();

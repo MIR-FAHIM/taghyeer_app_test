@@ -3,7 +3,6 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:get/get.dart';
-import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 import 'package:paystation/app/models/district_model.dart';
@@ -19,8 +18,6 @@ import 'package:paystation/app/modules/account_setting/repo/interface.dart';
 import 'package:paystation/app/modules/hotline/repo/hotline_repo.dart';
 import 'package:paystation/app/repositories/location_repo/interface.dart';
 import 'package:paystation/app/repositories/location_repo/location_repository.dart';
-import 'package:paystation/app/routes/app_pages.dart';
-import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -36,6 +33,7 @@ class AccountSettingController extends GetxController
   final id = ''.obs;
   final hotline = HotLineModel().obs;
   final kycStatus = 0.obs;
+  final image = [].obs;
   final email = ''.obs;
   final phone = ''.obs;
   final secondTrade = false.obs;
@@ -168,211 +166,80 @@ class AccountSettingController extends GetxController
     });
   }
 
-  void getImage(ImageSource imageSource, String type) async {
-    selectedImagePath = ''.obs;
-    selectedImageSize = ''.obs;
+  Future<void> getImage(ImageSource imageSource, type) async {
+    // Reset selection/compression state
+    selectedImagePath.value = '';
+    selectedImageSize.value = '';
+    compressImagePath.value = '';
+    compressImageSize.value = '';
 
-    // Crop code
-    cropImagePath = ''.obs;
-    cropImageSize = ''.obs;
+    final pickedFile = await ImagePicker().pickImage(source: imageSource);
 
-    // Compress code
-    compressImagePath = ''.obs;
-    compressImageSize = ''.obs;
-
-    try {
-      final XFile? pickedFile =
-          await ImagePicker().pickImage(source: imageSource);
-
-      if (pickedFile != null) {
-        selectedImagePath.value = pickedFile.path;
-        selectedImageSize.value =
-            ((await pickedFile.length()) / 1024 / 1024).toStringAsFixed(2) +
-                " Mb";
-
-        // Crop
-        final croppedFile = await ImageCropper().cropImage(
-          sourcePath: selectedImagePath.value,
-          maxWidth: 512,
-          maxHeight: 512,
-          compressFormat: ImageCompressFormat.jpg,
-        );
-
-        if (croppedFile != null) {
-          cropImagePath.value = croppedFile.path;
-          cropImageSize.value =
-              ((File(cropImagePath.value)).lengthSync() / 1024 / 1024)
-                      .toStringAsFixed(2) +
-                  " Mb";
-
-          // Compress
-          print('Compressing image at path: ${cropImagePath.value}');
-          final dir = Directory.systemTemp;
-          final targetPath =
-              '${dir.absolute.path}/${cropImagePath.value.split('/').last}';
-          final compressedFile = await FlutterImageCompress.compressAndGetFile(
-            cropImagePath.value,
-            targetPath,
-            quality: 100,
-            keepExif: false,
-            autoCorrectionAngle: true,
-            rotate: 0,
-          );
-
-          if (compressedFile != null) {
-            compressImagePath.value = compressedFile.path;
-            compressImageSize.value =
-                ((File(compressImagePath.value)).lengthSync() / 1024 / 1024)
-                        .toStringAsFixed(2) +
-                    " Mb";
-
-            // Convert to bytes
-            List<int> bytes = await compressedFile.readAsBytes();
-
-            if (type == 'org_image') {
-              orgImageFile.value = File(compressedFile.path);
-
-              // Assign and encode the image
-              userData.value.org_image = base64Encode(bytes);
-              userData.update((val) {});
-              uploadImageController(userData.value.org_image);
-            }
-            if (type == 'trade_front') {
-              tradeImageFrontFile.value = File(compressedFile.path);
-
-
-
-              // Assign and encode the image
-              userData.value.trade_license = base64Encode(bytes);
-              userData.update((val) {});
-              uploadTradeFrontController(userData.value.trade_license);
-            }
-
-            if (type == 'trade_back') {
-              tradeImageBackFile.value = File(compressedFile.path);
-
-              // Assign and encode the image
-              userData.value.trade_license2 = base64Encode(bytes);
-              userData.update((val) {});
-              uploadTradeBackController(userData.value.trade_license2);
-            }
-            // Upload the image
-          }
-        }
-      } else {
-        // Handle the case where no image was picked
-        Get.snackbar(
-          'Error',
-          'No image selected',
-          snackPosition: SnackPosition.BOTTOM,
-          backgroundColor: Colors.red,
-          colorText: Colors.white,
-        );
-      }
-    } catch (e) {
-      // Handle errors
+    if (pickedFile == null) {
       Get.snackbar(
         'Error',
-        'Failed to pick image: $e',
+        'No image selected',
         snackPosition: SnackPosition.BOTTOM,
         backgroundColor: Colors.red,
         colorText: Colors.white,
       );
+      return;
     }
+
+    // Original selection info
+    selectedImagePath.value = pickedFile.path;
+    selectedImageSize.value =
+        (File(selectedImagePath.value).lengthSync() / (1024 * 1024))
+            .toStringAsFixed(2) +
+            ' Mb';
+
+    // Compress the original (no crop)
+    final dir = Directory.systemTemp;
+    final targetPath =
+        '${dir.absolute.path}/${selectedImagePath.value.split('/').last}';
+
+    final compressedFile = await FlutterImageCompress.compressAndGetFile(
+      selectedImagePath.value,
+      targetPath,
+      quality: 100,
+      keepExif: false,
+      autoCorrectionAngle: true,
+      rotate: 0,
+    );
+
+    // Use compressed if available; otherwise fall back to original
+    final fileToUse = File(compressedFile?.path ?? selectedImagePath.value);
+
+    if (compressedFile != null) {
+      compressImagePath.value = compressedFile.path;
+      compressImageSize.value =
+          (fileToUse.lengthSync() / (1024 * 1024)).toStringAsFixed(2) + ' Mb';
+    } else {
+      // If compression plugin returns null, reflect original as "compressed"
+      compressImagePath.value = selectedImagePath.value;
+      compressImageSize.value = selectedImageSize.value;
+    }
+
+    image
+      ..clear()
+      ..add(fileToUse);
+
+    // Optionally: call your upload here with fileToUse
+    // await uploadImage(fileToUse);
   }
 
-  void getImageAndroid13(ImageSource imageSource, String type) async {
-    selectedImagePath = ''.obs;
-    selectedImageSize = ''.obs;
-
-    // Crop code
-    cropImagePath = ''.obs;
-    cropImageSize = ''.obs;
-
-    // Compress code
-    compressImagePath = ''.obs;
-    compressImageSize = ''.obs;
+  Future<void> getImageAndroid13(ImageSource imageSource, String type) async {
+    // Reset state (do NOT recreate the observables)
+    selectedImagePath.value = '';
+    selectedImageSize.value = '';
+    compressImagePath.value = '';
+    compressImageSize.value = '';
 
     try {
       final XFile? pickedFile =
-          await ImagePicker().pickImage(source: imageSource);
+      await ImagePicker().pickImage(source: imageSource);
 
-      if (pickedFile != null) {
-        selectedImagePath.value = pickedFile.path;
-        selectedImageSize.value =
-            ((await pickedFile.length()) / 1024 / 1024).toStringAsFixed(2) +
-                " Mb";
-
-        // Crop
-        final croppedFile = await ImageCropper().cropImage(
-          sourcePath: selectedImagePath.value,
-          maxWidth: 512,
-          maxHeight: 512,
-          compressFormat: ImageCompressFormat.jpg,
-        );
-
-        if (croppedFile != null) {
-          cropImagePath.value = croppedFile.path;
-          cropImageSize.value =
-              ((File(cropImagePath.value)).lengthSync() / 1024 / 1024)
-                      .toStringAsFixed(2) +
-                  " Mb";
-
-          // Compress
-          print('Compressing image at path: ${cropImagePath.value}');
-          final dir = Directory.systemTemp;
-          final targetPath =
-              '${dir.absolute.path}/${cropImagePath.value.split('/').last}';
-          final compressedFile = await FlutterImageCompress.compressAndGetFile(
-            cropImagePath.value,
-            targetPath,
-            quality: 100,
-            keepExif: false,
-            autoCorrectionAngle: true,
-            rotate: 0,
-          );
-
-          if (compressedFile != null) {
-            compressImagePath.value = compressedFile.path;
-            compressImageSize.value =
-                ((File(compressImagePath.value)).lengthSync() / 1024 / 1024)
-                        .toStringAsFixed(2) +
-                    " Mb";
-
-            // Convert to bytes
-            List<int> bytes = await compressedFile.readAsBytes();
-
-            if (type == 'org_image') {
-              orgImageFile.value = File(compressedFile.path);
-
-              // Assign and encode the image
-              userData.value.org_image = base64Encode(bytes);
-              userData.update((val) {});
-              uploadImageController(userData.value.org_image);
-            }
-            if (type == 'trade_front') {
-              tradeImageFrontFile.value = File(compressedFile.path);
-
-              // Assign and encode the image
-              userData.value.trade_license = base64Encode(bytes);
-              userData.update((val) {});
-              uploadTradeFrontController(userData.value.trade_license);
-            }
-
-            if (type == 'trade_back') {
-              tradeImageBackFile.value = File(compressedFile.path);
-
-              // Assign and encode the image
-              userData.value.trade_license2 = base64Encode(bytes);
-              userData.update((val) {});
-              uploadTradeBackController(userData.value.trade_license2);
-            }
-
-            // Upload the image
-          }
-        }
-      } else {
-        // Handle the case where no image was picked
+      if (pickedFile == null) {
         Get.snackbar(
           'Error',
           'No image selected',
@@ -380,9 +247,73 @@ class AccountSettingController extends GetxController
           backgroundColor: Colors.red,
           colorText: Colors.white,
         );
+        return;
+      }
+
+      // Original file info
+      selectedImagePath.value = pickedFile.path;
+      selectedImageSize.value =
+          ((await pickedFile.length()) / (1024 * 1024)).toStringAsFixed(2) +
+              ' Mb';
+
+      // ---- Compress (no crop) ----
+      final dir = Directory.systemTemp;
+      final targetPath =
+          '${dir.absolute.path}/${selectedImagePath.value.split('/').last}';
+
+      final compressedFile = await FlutterImageCompress.compressAndGetFile(
+        selectedImagePath.value,
+        targetPath,
+        quality: 100,
+        keepExif: false,
+        autoCorrectionAngle: true,
+        rotate: 0,
+      );
+
+      // Use compressed if available, else fall back to original
+      final File fileToUse =
+      File(compressedFile?.path ?? selectedImagePath.value);
+
+      compressImagePath.value = fileToUse.path;
+      compressImageSize.value =
+          (fileToUse.lengthSync() / (1024 * 1024)).toStringAsFixed(2) + ' Mb';
+
+      // Encode to base64
+      final List<int> bytes = await fileToUse.readAsBytes();
+      final String b64 = base64Encode(bytes);
+
+      // ---- Route by type & upload ----
+      switch (type) {
+        case 'org_image':
+          orgImageFile.value = fileToUse;
+          userData.value.org_image = b64;
+          userData.update((_) {});
+          uploadImageController(userData.value.org_image);
+          break;
+
+        case 'trade_front':
+          tradeImageFrontFile.value = fileToUse;
+          userData.value.trade_license = b64;
+          userData.update((_) {});
+          uploadTradeFrontController(userData.value.trade_license);
+          break;
+
+        case 'trade_back':
+          tradeImageBackFile.value = fileToUse;
+          userData.value.trade_license2 = b64;
+          userData.update((_) {});
+          uploadTradeBackController(userData.value.trade_license2);
+          break;
+
+        default:
+        // Unknown type: still store the file to avoid silent loss
+          Get.snackbar(
+            'Notice',
+            'Unknown image type "$type". Image picked and compressed, but not uploaded.',
+            snackPosition: SnackPosition.BOTTOM,
+          );
       }
     } catch (e) {
-      // Handle errors
       Get.snackbar(
         'Error',
         'Failed to pick image: $e',

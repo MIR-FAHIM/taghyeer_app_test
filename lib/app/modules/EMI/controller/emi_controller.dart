@@ -2,24 +2,19 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_share/flutter_share.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:get/get.dart';
 import 'package:paystation/app/models/emi/bank_tenure_model.dart';
 import 'package:paystation/app/models/emi/emi_bank_list_model.dart';
 import 'package:paystation/app/models/emi/emi_calculator_model.dart';
 import 'package:paystation/app/models/emi/emi_calculator_tenure_model.dart';
 import 'package:paystation/app/models/emi/emi_pay_model.dart';
-import 'package:paystation/app/models/mfsPaymentType.dart';
-import 'package:paystation/app/modules/add_balance/controllers/interface.dart';
-import 'package:paystation/app/modules/add_balance/repo/interface.dart';
-import 'package:paystation/app/modules/add_balance/repo/mfsPayment_type_repositoy.dart';
 import 'package:paystation/app/routes/app_pages.dart';
 import 'package:paystation/common/Color.dart';
 import 'package:paystation/app/services/auth_service.dart';
 import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';
 import 'package:url_launcher/url_launcher.dart';
-
 import '../../../models/emi/emi_calculate_model.dart';
 import '../../../repositories/operators_repository.dart';
 
@@ -47,6 +42,7 @@ class EMIController extends GetxController {
   final rate = 0.0.obs;
   final paymentURlLoaded = false.obs;
   final buttonClick = false.obs;
+  final copyEmibuttonClick = false.obs;
   final payWithCharge = false.obs;
   final payWithOutCharge = false.obs;
   final amountController = TextEditingController().obs;
@@ -222,7 +218,7 @@ class EMIController extends GetxController {
     loadCreate.value = true;
     _mfsPaymentTypeRepositoryInterface
         .emiCalculator(
-            emiCharge: '425',
+            emiCharge: tenureRate.value,
             emiRate: tenureRate.value,
             emi_charge_bear: grpChargeBeer.value == 0 ? "customer" : "merchant",
             gateway_charge_bear:
@@ -538,9 +534,14 @@ class EMIController extends GetxController {
   }
 
   createEmiPayLinkNew(
-      {String? amount, String? emiRate, String? gwCharge, String? emiC}) async {
+      {String? amount,
+      String? totalCalculatedAmount,
+      String? emiRate,
+      String? gwCharge,
+      String? emiC}) async {
     _mfsPaymentTypeRepositoryInterface
         .newEmiPayLink(
+      totalCalculatedAmount: totalCalculatedAmount,
       amount: amount,
       name: cusNameController.value.text,
       mobile: cusMobileController.value.text,
@@ -576,10 +577,16 @@ class EMIController extends GetxController {
   }
 
   shareEmiLink(
-      {String? amount, String? emiRate, String? gwCharge, String? emiC}) async {
+      {String? amount,
+      String? totalCalculatedAmount,
+      String? emiRate,
+      String? gwCharge,
+      String? emiC}) async {
+    buttonClick.value = true;
     _mfsPaymentTypeRepositoryInterface
         .newEmiPayLink(
       amount: amount,
+      totalCalculatedAmount: totalCalculatedAmount,
       name: cusNameController.value.text,
       mobile: cusMobileController.value.text,
       remark: "Merchant",
@@ -592,7 +599,6 @@ class EMIController extends GetxController {
       rate: emiRate,
     )
         .then((resp) {
-      buttonClick.value = true;
       if (resp["result"] == 'success') {
         paymentUrl.value = resp["payment_url"];
         paymentURlLoaded.value = true;
@@ -625,10 +631,16 @@ class EMIController extends GetxController {
   }
 
   copyEmiLink(
-      {String? amount, String? emiRate, String? gwCharge, String? emiC}) async {
+      {String? amount,
+      String? totalCalculatedAmount,
+      String? emiRate,
+      String? gwCharge,
+      String? emiC}) async {
+    copyEmibuttonClick.value = true;
     _mfsPaymentTypeRepositoryInterface
         .newEmiPayLink(
       amount: amount,
+      totalCalculatedAmount: totalCalculatedAmount,
       name: cusNameController.value.text,
       mobile: cusMobileController.value.text,
       remark: "Merchant",
@@ -641,11 +653,12 @@ class EMIController extends GetxController {
       rate: emiRate,
     )
         .then((resp) {
-      buttonClick.value = true;
+
       if (resp["result"] == 'success') {
+        copyEmibuttonClick.value = false;
         paymentUrl.value = resp["payment_url"];
         paymentURlLoaded.value = true;
-        buttonClick.value = false;
+
         print(paymentUrl.value);
 
         copyToClipboard(paymentUrl.value);
@@ -703,15 +716,15 @@ class EMIController extends GetxController {
   }
 
   Future<void> share() async {
-    await FlutterShare.share(
+    await SharePlus.instance.share(ShareParams(
       title:
           'EMI Collection Link from ${Get.find<AuthService>().currentUser.value.outletName}',
       text:
           'EMI Collection Link from ${Get.find<AuthService>().currentUser.value.outletName}',
-      linkUrl: paymentUrl.value,
-      chooserTitle:
+      uri: Uri.parse(paymentUrl.value),
+      subject:
           'EMI Collection Link from ${Get.find<AuthService>().currentUser.value.outletName}',
-    );
+    ));
   }
 
   selectOperation(String operation) {

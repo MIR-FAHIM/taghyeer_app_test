@@ -8,16 +8,13 @@ import 'package:paystation/app/models/emi/bank_tenure_model.dart';
 import 'package:paystation/app/models/emi/emi_bank_list_model.dart';
 import 'package:paystation/app/models/emi/emi_calculator_tenure_model.dart';
 import 'package:paystation/app/modules/EMI/controller/emi_controller.dart';
-import 'package:paystation/app/modules/EMI/view/chart_circular.dart';
-import 'package:paystation/app/modules/global_widgets/square_card_widget.dart';
-import 'package:paystation/app/routes/app_pages.dart';
+
 import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/custom_data.dart';
 import 'package:paystation/common/ui.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:pie_chart/pie_chart.dart';
-import '../../bank_information/widgets/bank.dart';
+
 import '../../global_widgets/block_button_widget.dart';
 
 class CreateEMIView extends GetView<EMIController> {
@@ -182,7 +179,10 @@ class CreateEMIView extends GetView<EMIController> {
                                 padding: const EdgeInsets.all(8.0),
                                 child: controller.loadTenure.value == true
                                     ? SizedBox(child: Ui.customLoader())
-                                    :controller.emiBankCalculatorTenureList.isEmpty? Text('No Data'): Padding(
+                                    :controller.emiBankCalculatorTenureList.isEmpty?
+                                Center(child: Text('You may need to activate EMI', style: TextStyle(color: Colors.red,  fontWeight: FontWeight.bold),))
+                                    :
+                                Padding(
                                   padding: const EdgeInsets.all(16.0),
                                   child: controller.loadTenure.value
                                       ? Center(child: CircularProgressIndicator())
@@ -477,7 +477,9 @@ class CreateEMIView extends GetView<EMIController> {
                     // controller.getPaymentCollectionUrl(false);
                   },
                   color: AppColors.themeAppColor,
-                  text: controller.loadCreate.value == true ? CircularProgressIndicator(): Text(
+                  text: controller.loadCreate.value == true ? CircularProgressIndicator(
+                    color: Colors.white,
+                  ): Text(
                     "Collect EMI".tr,
                     style: Get.textTheme.bodyMedium!
                         .merge(const TextStyle(color: Colors.white)),

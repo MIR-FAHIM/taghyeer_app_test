@@ -225,7 +225,14 @@ class MainDrawerWidget extends GetWidget<HomeController> {
                       icon: 'assets/drawer/4.png',
                       text: "Withdraw money".tr,
                       onTap: (e) {
-                        Get.toNamed(Routes.WITHDRAW);
+
+                        if(Get.find<HomeController>().getFeaturePermissionOnCustomerModel.value.data!.allowSales == 0) {
+                          Get.showSnackbar(Ui.ErrorSnackBar(
+                              message: "You are not allowed for now.", title: 'Error'.tr));
+                        }else{
+                          Get.toNamed(Routes.WITHDRAW);
+                        }
+
                       },
                     ),
                     SizedBox(

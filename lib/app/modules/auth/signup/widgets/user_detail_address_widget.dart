@@ -22,6 +22,8 @@ class UserDetailsAddressWidget extends GetWidget<SignupController> {
 
           return Column(
             children: [
+
+
               TextFieldWidget(
                 keyboardType: TextInputType.text,
                 initialValue: controller.postalCode.value,
@@ -63,14 +65,10 @@ class UserDetailsAddressWidget extends GetWidget<SignupController> {
                       height: 45,
                       color: Colors.white,
                       child: DropdownSearch<String>(
-                        // showSearchBox: true,
-                        // mode: Mode.MENU,
-                        // dropdownSearchDecoration: Ui.getInputDecoration(
-                        //   hintText: '',
-                        //   iconData: CupertinoIcons.location_solid,
-                        // ),
-                        // showSelectedItems: true,
-                        items: (filter, infiniteScrollProps) =>controller.districtsTypes.isNotEmpty
+                                 // or Mode.BOTTOM_SHEET for bottom modal
+                        enabled: true,           // enables search box
+
+                        items:  (filter, infiniteScrollProps) =>controller.districtsTypes.isNotEmpty
                             ? controller.districtsTypes!
                             .map((item) => item.districtName!)
                             .toList()
@@ -79,11 +77,15 @@ class UserDetailsAddressWidget extends GetWidget<SignupController> {
                           for (var item in controller.districtsTypes) {
                             if (item.districtName == input) {
                               controller.userData.value.districts = item.id!.toString();
+                              break;  // stop loop once found
                             }
                           }
                           controller.getThanaUpojila();
                         },
                         selectedItem: "জেলা নির্বাচন করুন".tr,
+                        popupProps: PopupProps.menu(
+                          showSearchBox: true,  // also enable search in popup for some versions
+                        ),
                       ),
                     ),
                     // Text(controller.addresses.value),
@@ -111,6 +113,8 @@ class UserDetailsAddressWidget extends GetWidget<SignupController> {
                       style: Get.textTheme.bodyMedium,
                       textAlign: TextAlign.start,
                     ),
+
+
                     Container(
                       height: 45,
                       color: Colors.white,
@@ -122,6 +126,7 @@ class UserDetailsAddressWidget extends GetWidget<SignupController> {
                         //   iconData: CupertinoIcons.location_solid,
                         // ),
                         // showSelectedItems: true,
+                        enabled: true,
                         items: (filter, infiniteScrollProps) =>controller.thanas.isNotEmpty
                             ? controller.thanas!
                             .map((item) => item.upazilaName!)
@@ -135,6 +140,9 @@ class UserDetailsAddressWidget extends GetWidget<SignupController> {
                           }
                           controller.getUnion();
                         },
+                        popupProps: PopupProps.menu(
+                          showSearchBox: true,  // also enable search in popup for some versions
+                        ),
                         selectedItem: "উপজেলা নির্বাচন করুন".tr,
                       ),
                     ),
@@ -173,6 +181,7 @@ class UserDetailsAddressWidget extends GetWidget<SignupController> {
                         //   iconData: CupertinoIcons.location_solid,
                         // ),
                         // showSelectedItems: true,
+                        enabled: true,
                         items: (filter, infiniteScrollProps) =>controller.unions.isNotEmpty
                             ? controller.unions!
                             .map((item) => item.unionName!)
@@ -185,6 +194,9 @@ class UserDetailsAddressWidget extends GetWidget<SignupController> {
                             }
                           }
                         },
+                        popupProps: PopupProps.menu(
+                          showSearchBox: true,  // also enable search in popup for some versions
+                        ),
                         selectedItem: "ইউনিয়ন নির্বাচন করুন".tr,
                       ),
                     ),

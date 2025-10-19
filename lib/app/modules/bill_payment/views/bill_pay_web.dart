@@ -44,7 +44,7 @@ class BillPayWebviewView extends GetView<WebviewController> {
               InAppWebView(
                 key: webViewKey,
                 initialUrlRequest:
-                URLRequest(url: Uri.parse(controller.paymentUrl.value)),
+                URLRequest(url: WebUri(controller.paymentUrl.value)),
                 initialOptions: InAppWebViewGroupOptions(
                   crossPlatform: InAppWebViewOptions(
                     useShouldOverrideUrlLoading: true,

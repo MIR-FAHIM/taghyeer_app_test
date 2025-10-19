@@ -23,7 +23,7 @@ class APIManager extends APIManagerInterface {
       responseJson = apiresponse(response);
       print("response from api manager $responseJson");
 
-      if(responseJson['message'] == 'Invalid token.' ){
+      if(responseJson is Map && responseJson['message'] == 'Invalid token.' ){
         String phone =
             Get.find<AuthService>().currentUser.value.mobileNumber ?? '';
         Get.find<AuthService>().removeCurrentUser();
@@ -41,7 +41,8 @@ class APIManager extends APIManagerInterface {
   }
 
   Future<dynamic> postAPICallWithEncoded(
-      String url, Map param, Map<String, String> headerData) async {
+      String url, Map param, Map<String, String> headerData)
+  async {
     print("Calling API: $url");
     print("Calling parameters: $param");
     headerData["remark"] = "Merchant";
@@ -54,7 +55,7 @@ class APIManager extends APIManagerInterface {
       print(response);
       responseJson = apiresponse(response);
       print(responseJson);
-      if(responseJson['message'] == 'Invalid token.' ){
+      if(responseJson is Map && responseJson['message'] == 'Invalid token.' ){
         String phone =
             Get.find<AuthService>().currentUser.value.mobileNumber ?? '';
         Get.find<AuthService>().removeCurrentUser();
@@ -75,28 +76,27 @@ class APIManager extends APIManagerInterface {
     print("Calling parameters: $param");
     Map<String, String> headerData = {};
     headerData["remark"] = "Merchant";
-    print("Calling header: $headerData");
-    var responseJson;
+
     try {
-      final response =
-          await http.post(Uri.parse(url), body: param, headers: headerData);
-      print(response);
-      responseJson = apiresponse(response);
-      print(responseJson);
-      if(responseJson['message'] == 'Invalid token.' ){
-        String phone =
-            Get.find<AuthService>().currentUser.value.mobileNumber ?? '';
+      final response = await http.post(Uri.parse(url), body: param, headers: headerData);
+      final responseJson = apiresponse(response);
+
+      // ✅ SAFELY CHECK if responseJson is a Map before accessing keys
+      if (responseJson is Map && responseJson['message'] == 'Invalid token.') {
+        String phone = Get.find<AuthService>().currentUser.value.mobileNumber ?? '';
         Get.find<AuthService>().removeCurrentUser();
         Get.find<AuthService>().setFirstLoggedOrNot(false);
         Get.find<AuthService>().deleteCacheDir();
         Get.find<AuthService>().deleteAppDir();
         Get.offAllNamed(Routes.SPLASHSCREEN, arguments: phone);
       }
+
+      return responseJson;
     } on SocketException {
       throw FetchDataException('No Internet connection');
     }
-    return responseJson;
   }
+
   @override
   Future<dynamic> postAPICallWithoutHeader(String url, Map param) async {
     print("Calling API: $url");
@@ -111,15 +111,7 @@ class APIManager extends APIManagerInterface {
       print(response);
       responseJson = apiresponse(response);
       print(responseJson);
-      if(responseJson['message'] == 'Invalid token.' ){
-        String phone =
-            Get.find<AuthService>().currentUser.value.mobileNumber ?? '';
-        Get.find<AuthService>().removeCurrentUser();
-        Get.find<AuthService>().setFirstLoggedOrNot(false);
-        Get.find<AuthService>().deleteCacheDir();
-        Get.find<AuthService>().deleteAppDir();
-        Get.offAllNamed(Routes.SPLASHSCREEN, arguments: phone);
-      }
+
     } on SocketException {
       throw FetchDataException('No Internet connection');
     }
@@ -185,7 +177,7 @@ class APIManager extends APIManagerInterface {
       print("$response");
       responseJson = apiresponse(response);
       print(responseJson);
-      if(responseJson['message'] == 'Invalid token.' ){
+      if(responseJson is Map && responseJson['message'] == 'Invalid token.' ){
         String phone =
             Get.find<AuthService>().currentUser.value.mobileNumber ?? '';
         Get.find<AuthService>().removeCurrentUser();
@@ -227,7 +219,7 @@ class APIManager extends APIManagerInterface {
       final response = await http.get(Uri.parse(url));
       print(response.body);
       responseJson = apiresponse(response);
-      if(responseJson['message'] == 'Invalid token.' ){
+      if(responseJson is Map && responseJson['message'] == 'Invalid token.' ){
         String phone =
             Get.find<AuthService>().currentUser.value.mobileNumber ?? '';
         Get.find<AuthService>().removeCurrentUser();
@@ -253,7 +245,7 @@ class APIManager extends APIManagerInterface {
       final response = await http.get(Uri.parse(url), headers: headerData);
       print(response.body);
       responseJson = apiresponse(response);
-      if(responseJson['message'] == 'Invalid token.' ){
+      if(responseJson is Map && responseJson['message'] == 'Invalid token.' ){
         String phone =
             Get.find<AuthService>().currentUser.value.mobileNumber ?? '';
         Get.find<AuthService>().removeCurrentUser();

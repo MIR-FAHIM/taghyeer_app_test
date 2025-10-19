@@ -24,6 +24,7 @@ class NidVerificationWidget extends GetWidget<SignupController> {
               textAlign: TextAlign.center,
             ),
           ),
+
           Container(
             padding:
                 const EdgeInsets.only(top: 10, bottom: 14, left: 20, right: 20),

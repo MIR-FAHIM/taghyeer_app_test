@@ -1,4 +1,4 @@
-import 'package:device_information/device_information.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
@@ -11,7 +11,6 @@ import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:paystation/app/routes/app_pages.dart';
 import 'package:paystation/common/Color.dart';
 import 'package:paystation/app/services/auth_service.dart';
-import 'package:paystation/app/services/firebase_messaging_service.dart';
 import 'package:paystation/common/ui.dart';
 import 'package:paystation/service/sharedpref_service.dart';
 
@@ -40,8 +39,8 @@ class LoginController extends GetxController {
 
   getDeviceInfo() async {
     try {
-      String platformVersion = await DeviceInformation.platformVersion;
-      imeiNumber.value = await DeviceInformation.deviceIMEINumber;
+
+      imeiNumber.value = '12345678';
 
       print(imeiNumber.value);
     } on PlatformException {
@@ -51,7 +50,7 @@ class LoginController extends GetxController {
 
   void login() async {
     if (loginFormKey.currentState!.validate()) {
-      Get.find<AuthService>().setFirstLoggedOrNot(true);
+
       loginFormKey.currentState!.save();
       if (kIsWeb) {
         Ui.customLoaderDialog();
@@ -71,12 +70,13 @@ class LoginController extends GetxController {
           }
         });
       } else {
-        await Get.find<FireBaseMessagingService>().setDeviceToken();
+      //  await Get.find<FireBaseMessagingService>().setDeviceToken();
         Ui.customLoaderDialog();
         _authRepositoryInterface
             .userLogin(mobileNumber.value, password.value, imeiNumber.value)
             .then((resp) {
           if (resp['result'] == 'success') {
+            Get.find<AuthService>().setFirstLoggedOrNot(true);
             CustomerModel model = CustomerModel.fromJson(resp);
             Get.find<AuthService>().setUser(model);
             AuthRepository().sendDeviceToken(
@@ -85,10 +85,19 @@ class LoginController extends GetxController {
             SharedPreff.to.prefss
                 .setString("logindate", DateTime.now().toString());
             Get.offAllNamed(Routes.ROOT);
+          }else if(resp['result'] == 'fail'){
+            Get.showSnackbar(
+                Ui.ErrorSnackBar(message:resp['Request_Status'], title: 'Error'.tr));
           } else {
             Get.back();
-            Get.showSnackbar(
-                Ui.ErrorSnackBar(message: resp['message'], title: 'Error'.tr));
+            if(resp['Request_Status'] == 'Invalid Information Provided'){
+              Get.showSnackbar(
+                  Ui.ErrorSnackBar(message:resp['Request_Status'], title: 'Error'.tr));
+            }else{
+              Get.showSnackbar(
+                  Ui.ErrorSnackBar(message: resp['message'], title: 'Error'.tr));
+            }
+
           }
         });
       }

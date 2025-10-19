@@ -1,4 +1,4 @@
-import 'package:device_information/device_information.dart';
+
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
@@ -24,13 +24,13 @@ class LocationService extends GetxService {
       var status = Permission.phone;
       if (await Permission.phone.request().isGranted) {
         //print('imei: ${imei.value}');
-        imei.value = await DeviceInformation.deviceIMEINumber;
+        imei.value = '12345678';
 
         //print('imei: ${imei.value}');
       } else {
         Permission.phone.request();
-        imei.value = await DeviceInformation.deviceIMEINumber;
-        model.value = await DeviceInformation.deviceModel;
+        imei.value = '12345678';
+        model.value = '12345678';
 
         imei.update((val) {});
 

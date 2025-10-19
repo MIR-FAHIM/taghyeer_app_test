@@ -1,10 +1,10 @@
 import 'dart:async';
 import 'package:local_auth/local_auth.dart';
-import 'package:device_information/device_information.dart';
+
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
-import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
-import 'package:paystation/app/services/auth_service.dart';
+import 'package:paystation/app/routes/app_pages.dart';
+
 
 class SplashscreenController extends GetxController {
   //TODO: Implement SplashscreenController

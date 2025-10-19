@@ -39,7 +39,7 @@ class WebviewView extends GetView<WebviewController> {
             children: <Widget>[
               InAppWebView(
                 key: webViewKey,
-                initialUrlRequest: URLRequest(url: Uri.parse(controller.paymentUrl.value)),
+                initialUrlRequest: URLRequest(url: WebUri(controller.paymentUrl.value)),
                 initialOptions: InAppWebViewGroupOptions(
                   crossPlatform: InAppWebViewOptions(
                     useShouldOverrideUrlLoading: true,
@@ -72,7 +72,7 @@ class WebviewView extends GetView<WebviewController> {
                                 topRight: Radius.circular(30),
                               ),
                               child: InAppWebView(
-                                initialUrlRequest: URLRequest(url: Uri.parse(url)),
+                                initialUrlRequest: URLRequest(url: WebUri(url)),
                                 initialOptions: InAppWebViewGroupOptions(
                                   crossPlatform: InAppWebViewOptions(javaScriptEnabled: true),
                                 ),

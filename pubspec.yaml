@@ -1,8 +1,9 @@
 name: paystation
 ## last build - flutter - 3.10.4
 ## last build sep 10 2024 ------3.19.0
-## last build sep 10 2024 ------3.24.3
-version: 1.0.72+72
+## last build sep 10 2024 ------3.32.0
+## last build sep 10 2025 ------3.24.3
+version: 1.0.85+85
 publish_to: none
 description: PayStation.
 environment:
@@ -11,24 +12,22 @@ environment:
 dependencies:
   cupertino_icons: ^1.0.2
   get: ^4.6.6
-
+  flutter_local_notifications: ^19.4.1
   qr_flutter: ^4.0.0
   flutter_tts: ^4.2.2
-  share_plus: ^7.2.1
-  paystation_ps: ^0.0.12
+  share_plus: ^11.1.0
   shimmer: ^3.0.0
   flutter_svg: any
   get_storage: ^2.0.3
   flutter_spinkit: ^5.1.0
   card_swiper: ^3.0.1
   flutter_switch: ^0.3.2
-  http: ^0.13.4
+  http: ^1.5.0
   ##google_ml_kit: any
   google_maps_flutter: ^2.1.1
   flutter_staggered_animations: ^1.0.0
-  connectivity: ^3.0.6
+  connectivity_plus: ^6.1.5
   velocity_x: any
-  image_cropper: ^4.0.1
   flutter_image_compress: ^2.3.0
   image_picker: ^1.1.2
   sms_autofill: ^2.2.0
@@ -38,30 +37,26 @@ dependencies:
   otp_autofill: ^4.0.0
   flutter_downloader: any
   #alt_sms_autofill: ^1.0.0
-  device_information: ^0.0.4
   # ussd_service: ^0.1.1
   geolocator: ^13.0.2
   syncfusion_flutter_datepicker: ^27.2.2
   intl: ^0.19.0
   url_launcher: ^6.0.20
-  contacts_service: ^0.6.3
   firebase_analytics: ^11.3.5
   firebase_messaging: ^15.1.5
   firebase_core: ^3.8.0
   #flutter_inappwebview: ^5.3.2
-  flutter_share: ^2.0.0
   device_info_plus: ^11.1.1
+  flutter_device_imei: ^0.0.4
   #ml_kit_ocr: ^0.0.3+1
   google_mlkit_text_recognition: ^0.15.0
   pie_chart: ^5.3.0
   fl_chart: ^0.69.0
-  flutter_local_notifications: ^18.0.1
-  flutter_inappwebview: ^5.7.2+3
+  flutter_inappwebview: ^6.1.5
   geocoding: ^3.0.0
   month_year_picker: any
   #month_picker_dialog: ^0.4.0
   avatar_glow: ^3.0.1
-  qr_code_scanner: ^1.0.1
   expandable: ^5.0.1
   pdf: ^3.8.1
   flutter_contacts: any
@@ -77,9 +72,6 @@ dependencies:
  # pinput: ^2.2.16
   permission_handler: ^11.3.0
   dropdown_search: ^6.0.1
-  flutter_credit_card: ^4.0.1
-  flutter_card_scanner: ^1.0.4
-  credit_card_scanner: ^1.0.5
   #ml_card_scanner: ^0.1.0
   awesome_dialog: ^3.2.1
   cached_network_image: ^3.3.0

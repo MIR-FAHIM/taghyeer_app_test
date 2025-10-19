@@ -77,6 +77,7 @@ class ApiClient {
       '${baseUrl}api/appapi/checkDisabledServiceByAcc';
   static const String withdrawHistory = '${baseUrl}api/appapi/withdraw-history';
   static const String moneyTransfer = '${baseUrl}api/appapi/mbanking/money-transfer';
+  static const String moneyWithdrawMfs = '${baseUrl}api/appapi/mbanking/money-withdraw';
   static const String paymentCollectionUrl = '${baseUrl}api/appapi/payment-collection';
 
   static const String divisionUrl = '${baseUrl}api/appapi/divisions';

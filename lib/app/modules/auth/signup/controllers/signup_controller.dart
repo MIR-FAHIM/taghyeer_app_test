@@ -11,7 +11,7 @@ import 'package:get/get.dart';
 //import 'package:ml_kit_ocr/ml_kit_ocr.dart';
 //import 'package:google_ml_kit/google_ml_kit.dart';
 import 'package:google_mlkit_text_recognition/google_mlkit_text_recognition.dart';
-import 'package:image_cropper/image_cropper.dart';
+
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 
@@ -50,6 +50,7 @@ class SignupController extends GetxController {
   final isClearImage = false.obs;
   final faceMatched = false.obs;
   final faceLoad = false.obs;
+  final image = [].obs;
   final secondTrade = false.obs;
   final confirmPass = "".obs;
   final hideConfirmPassword = true.obs;
@@ -752,136 +753,143 @@ class SignupController extends GetxController {
     });
   }
 
-  void getImage(ImageSource imageSource, String type) async {
-    // Reactive variables
-    selectedImagePath = ''.obs;
-    selectedImageSize = ''.obs;
-    cropImagePath = ''.obs;
-    cropImageSize = ''.obs;
-    compressImagePath = ''.obs;
-    compressImageSize = ''.obs;
+  Future<void> getImage(ImageSource imageSource, String type) async {
+    // Reset selection/compression state (keep your RxString fields)
+    selectedImagePath.value  = '';
+    selectedImageSize.value  = '';
+    compressImagePath.value  = '';
+    compressImageSize.value  = '';
 
     try {
-      final XFile? pickedFile =
-          await ImagePicker().pickImage(source: imageSource);
-
-      if (pickedFile != null) {
-        // Set selected image details
-        selectedImagePath.value = pickedFile.path;
-        selectedImageSize.value =
-            ((await pickedFile.length()) / 1024 / 1024).toStringAsFixed(2) +
-                " Mb";
-
-        // Crop the image
-        final croppedFile = await ImageCropper().cropImage(
-          sourcePath: selectedImagePath.value,
-          maxWidth: 512,
-          maxHeight: 512,
-          compressFormat: ImageCompressFormat.jpg,
-        );
-
-        if (croppedFile != null) {
-          cropImagePath.value = croppedFile.path;
-          cropImageSize.value =
-              ((File(cropImagePath.value)).lengthSync() / 1024 / 1024)
-                      .toStringAsFixed(2) +
-                  " Mb";
-
-          // Compress the cropped image
-          print('Compressing image at path: ${cropImagePath.value}');
-          final dir = Directory.systemTemp;
-          final targetPath =
-              '${dir.absolute.path}/${cropImagePath.value.split('/').last}';
-          final compressedFile = await FlutterImageCompress.compressAndGetFile(
-            cropImagePath.value,
-            targetPath,
-            quality: 100,
-            keepExif: false,
-            autoCorrectionAngle: true,
-            rotate: 0,
-          );
-
-          if (compressedFile != null) {
-            compressImagePath.value = compressedFile.path;
-            compressImageSize.value =
-                ((File(compressImagePath.value)).lengthSync() / 1024 / 1024)
-                        .toStringAsFixed(2) +
-                    " Mb";
-
-            // Read bytes and encode to Base64
-            List<int> bytes = await compressedFile.readAsBytes();
-
-            // Assign the image based on the type
-            switch (type) {
-              case 'nid_front':
-                selectedNIDFront.value = File(compressedFile.path);
-                nidReadNew();
-                userData.value.nid_front = base64Encode(bytes);
-                errorText.value = "Your NID front image is not Clear. We can not recognize your text on image.";
-                _isImageClear(File(compressedFile.path), 3).then((v){
-                  if(v== false){
-                    Get.showSnackbar(Ui.ErrorSnackBar(
-                        message: "The image is not a clear image. We can not read any text.", title: 'Error'.tr));
-                  }
-                });
-                break;
-              case 'nid_back':
-                userData.value.nid_back = base64Encode(bytes);
-                _isImageClear(File(compressedFile.path), 0).then((v){
-                  errorText.value = "Your NID back image is not Clear. We can not recognize your text on image.";
-                  if(v== false){
-                    Get.showSnackbar(Ui.ErrorSnackBar(
-                        message: "The image is not a clear image. We can not read any text.", title: 'Error'.tr));
-                  }
-                });
-                break;
-              case 'trade':
-                userData.value.trade_license = base64Encode(bytes);
-                _isImageClear(File(compressedFile.path), 3).then((v){
-                  errorText.value = "Your Trade license front image is not Clear. We can not recognize your text on image.";
-                  if(v== false){
-                    Get.showSnackbar(Ui.ErrorSnackBar(
-                        message: "The image is not a clear image. We can not read any text.", title: 'Error'.tr));
-                  }
-                });
-                break;
-              case 'trade2':
-                userData.value.trade_license2 = base64Encode(bytes);
-                errorText.value = "Your Trade license back image is not Clear. We can not recognize your text on image.";
-                _isImageClear(File(compressedFile.path), 0).then((v){
-                  if(v== false){
-                    Get.showSnackbar(Ui.ErrorSnackBar(
-                        message: "The image is not a clear image. We can not read any text.", title: 'Error'.tr));
-                  }
-                });
-                break;
-              case 'user':
-                userImage.value = base64Encode(bytes);
-                break;
-            }
-
-            // Update user data
-            userData.update((val) {});
-
-            // Debug information
-            print(userData.value.nid_front);
-            debugPrint('nid_front : ${userData.value.nid_front}',
-                wrapWidth: 2024);
-            log('data: ${userData.value.nid_front}');
-          }
-        }
-      } else {
-        // Handle case where no image is selected
+      final XFile? picked = await ImagePicker().pickImage(source: imageSource);
+      if (picked == null) {
         Get.snackbar(
-          'Error',
-          'No image selected',
+          'Error', 'No image selected',
           snackPosition: SnackPosition.BOTTOM,
-          backgroundColor: Colors.red,
-          colorText: Colors.white,
+          backgroundColor: Colors.red, colorText: Colors.white,
         );
+        return;
       }
+
+      // Original selection info
+      selectedImagePath.value = picked.path;
+      selectedImageSize.value =
+          ((await picked.length()) / (1024 * 1024)).toStringAsFixed(2) + ' Mb';
+
+      // --- Compress ORIGINAL (no crop) ---
+      final dir        = Directory.systemTemp;
+      final targetPath = '${dir.absolute.path}/${selectedImagePath.value.split('/').last}';
+
+      // Tip: 85–92 is a good quality range for lossy compress without visible artifacts.
+      final compressed = await FlutterImageCompress.compressAndGetFile(
+        selectedImagePath.value,
+        targetPath,
+        quality: 92,
+        keepExif: false,
+        autoCorrectionAngle: true,
+        rotate: 0,
+      );
+
+      // Fallback to original if compression returns null
+      final File fileToUse = File(compressed?.path ?? selectedImagePath.value);
+
+      compressImagePath.value = fileToUse.path;
+      compressImageSize.value =
+          (fileToUse.lengthSync() / (1024 * 1024)).toStringAsFixed(2) + ' Mb';
+
+      // Keep a reference to the last picked (useful if you display previews)
+      image..clear()..add(fileToUse);
+
+      // Encode to base64 once
+      final bytes = await fileToUse.readAsBytes();
+      final b64   = base64Encode(bytes);
+
+      // ---- Route by type & run optional clarity checks ----
+      switch (type) {
+        case 'nid_front':
+          selectedNIDFront.value = fileToUse; // you used this previously
+          // If you still call an OCR precheck:
+          errorText.value = 'Your NID front image is not Clear. We can not recognize your text on image.';
+          _isImageClear(fileToUse, 3).then((ok) {
+            if (!ok) {
+              Get.showSnackbar(Ui.ErrorSnackBar(
+                  message: 'The image is not a clear image. We can not read any text.', title: 'Error'.tr));
+            }
+          });
+          userData.update((u) => u?.nid_front = b64);
+          break;
+
+        case 'nid_back':
+          errorText.value = 'Your NID back image is not Clear. We can not recognize your text on image.';
+          _isImageClear(fileToUse, 0).then((ok) {
+            if (!ok) {
+              Get.showSnackbar(Ui.ErrorSnackBar(
+                  message: 'The image is not a clear image. We can not read any text.', title: 'Error'.tr));
+            }
+          });
+          userData.update((u) => u?.nid_back = b64);
+          break;
+
+        case 'trade': // trade license front
+          errorText.value = 'Your Trade license front image is not Clear. We can not recognize your text on image.';
+          _isImageClear(fileToUse, 3).then((ok) {
+            if (!ok) {
+              Get.showSnackbar(Ui.ErrorSnackBar(
+                  message: 'The image is not a clear image. We can not read any text.', title: 'Error'.tr));
+            }
+          });
+          userData.update((u) => u?.trade_license = b64);
+          // If you upload immediately, call your repo here:
+          // uploadTradeFrontController(userData.value.trade_license);
+          break;
+
+        case 'trade2': // trade license back
+          errorText.value = 'Your Trade license back image is not Clear. We can not recognize your text on image.';
+          _isImageClear(fileToUse, 0).then((ok) {
+            if (!ok) {
+              Get.showSnackbar(Ui.ErrorSnackBar(
+                  message: 'The image is not a clear image. We can not read any text.', title: 'Error'.tr));
+            }
+          });
+          userData.update((u) => u?.trade_license2 = b64);
+          // Optional: uploadTradeBackController(userData.value.trade_license2);
+          break;
+
+        case 'user': // avatar/org user image (if you still use it)
+          userImage.value = b64;
+          userData.update((u) { u?.org_image = b64; });
+          // Optional: uploadImageController(userData.value.org_image);
+          break;
+
+      // If you’re using the simpler keys from your other view:
+        case 'org_image':
+          userImage.value = b64;
+          userData.update((u) { u?.org_image = b64; });
+          // Optional: uploadImageController(userData.value.org_image);
+          break;
+
+        case 'trade_front':
+          userData.update((u) => u?.trade_license = b64);
+          // Optional: uploadTradeFrontController(userData.value.trade_license);
+          break;
+
+        case 'trade_back':
+          userData.update((u) => u?.trade_license2 = b64);
+          // Optional: uploadTradeBackController(userData.value.trade_license2);
+          break;
+
+        default:
+          Get.snackbar(
+            'Notice',
+            'Unknown image type "$type". Image picked and compressed, but not uploaded.',
+            snackPosition: SnackPosition.BOTTOM,
+          );
+          break;
+      }
+
+      // force UI update if any observers rely on userData’s internals
+      userData.update((_) {});
     } catch (e) {
-      // Handle errors
       Get.snackbar(
         'Error',
         'Failed to process image: $e',
@@ -892,214 +900,11 @@ class SignupController extends GetxController {
     }
   }
 
-  void getImageAndroid13(ImageSource imageSource, String type) async {
-    // Reactive variables
-    selectedImagePath = ''.obs;
-    selectedImageSize = ''.obs;
-    cropImagePath = ''.obs;
-    cropImageSize = ''.obs;
-    compressImagePath = ''.obs;
-    compressImageSize = ''.obs;
 
-    try {
-      final XFile? pickedFile =
-          await ImagePicker().pickImage(source: imageSource);
 
-      if (pickedFile != null) {
-        // Set selected image details
-        selectedImagePath.value = pickedFile.path;
-        selectedImageSize.value =
-            ((await pickedFile.length()) / 1024 / 1024).toStringAsFixed(2) +
-                " Mb";
 
-        // Crop the image
-        final croppedFile = await ImageCropper().cropImage(
-          sourcePath: selectedImagePath.value,
-          maxWidth: 512,
-          maxHeight: 512,
-          compressFormat: ImageCompressFormat.jpg,
-        );
 
-        if (croppedFile != null) {
-          cropImagePath.value = croppedFile.path;
-          cropImageSize.value =
-              ((File(cropImagePath.value)).lengthSync() / 1024 / 1024)
-                      .toStringAsFixed(2) +
-                  " Mb";
 
-          // Compress the cropped image
-          print('Compressing image at path: ${cropImagePath.value}');
-          final dir = Directory.systemTemp;
-          final targetPath =
-              '${dir.absolute.path}/${cropImagePath.value.split('/').last}';
-          final compressedFile = await FlutterImageCompress.compressAndGetFile(
-            cropImagePath.value,
-            targetPath,
-            quality: 100,
-            keepExif: false,
-            autoCorrectionAngle: true,
-            rotate: 0,
-          );
-
-          if (compressedFile != null) {
-            compressImagePath.value = compressedFile.path;
-            compressImageSize.value =
-                ((File(compressImagePath.value)).lengthSync() / 1024 / 1024)
-                        .toStringAsFixed(2) +
-                    " Mb";
-
-            // Read bytes and encode to Base64
-            List<int> bytes = await compressedFile.readAsBytes();
-
-            // Assign the image based on the type
-            switch (type) {
-              case 'nid_front':
-                selectedNIDFront.value = File(compressedFile.path);
-                nidReadNew();
-                userData.value.nid_front = base64Encode(bytes);
-                break;
-              case 'nid_back':
-                userData.value.nid_back = base64Encode(bytes);
-                break;
-              case 'trade':
-                userData.value.trade_license = base64Encode(bytes);
-                break;
-              case 'trade2':
-                userData.value.trade_license2 = base64Encode(bytes);
-                break;
-              case 'user':
-                userImage.value = base64Encode(bytes);
-                break;
-            }
-
-            // Update user data
-            userData.update((val) {});
-
-            // Debug information
-            print(userData.value.nid_front);
-            debugPrint('nid_front : ${userData.value.nid_front}',
-                wrapWidth: 2024);
-            log('data: ${userData.value.nid_front}');
-          }
-        }
-      } else {
-        // Handle case where no image is selected
-        Get.snackbar(
-          'Error',
-          'No image selected',
-          snackPosition: SnackPosition.BOTTOM,
-          backgroundColor: Colors.red,
-          colorText: Colors.white,
-        );
-      }
-    } catch (e) {
-      // Handle errors
-      Get.snackbar(
-        'Error',
-        'Failed to process image: $e',
-        snackPosition: SnackPosition.BOTTOM,
-        backgroundColor: Colors.red,
-        colorText: Colors.white,
-      );
-    }
-  }
-
-  void nidImageMatch(ImageSource imageSource, String type) async {
-    // Reactive variables
-    selectedImagePath = ''.obs;
-    selectedImageSize = ''.obs;
-    cropImagePath = ''.obs;
-    cropImageSize = ''.obs;
-    compressImagePath = ''.obs;
-    compressImageSize = ''.obs;
-
-    try {
-      // Picking the image
-      final XFile? pickedFile = await ImagePicker().pickImage(
-        source: imageSource,
-        preferredCameraDevice: CameraDevice.front,
-      );
-
-      if (pickedFile != null) {
-        // Set selected image details
-        selectedImagePath.value = pickedFile.path;
-        selectedImageSize.value =
-            ((await pickedFile.length()) / 1024 / 1024).toStringAsFixed(2) +
-                " Mb";
-
-        // Crop the image
-        final croppedFile = await ImageCropper().cropImage(
-          sourcePath: selectedImagePath.value,
-          maxWidth: 512,
-          maxHeight: 512,
-          compressFormat: ImageCompressFormat.jpg,
-        );
-
-        if (croppedFile != null) {
-          cropImagePath.value = croppedFile.path;
-          cropImageSize.value =
-              ((File(cropImagePath.value)).lengthSync() / 1024 / 1024)
-                      .toStringAsFixed(2) +
-                  " Mb";
-
-          // Compress the cropped image
-          print('Compressing image at path: ${cropImagePath.value}');
-          final dir = Directory.systemTemp;
-          final targetPath =
-              '${dir.absolute.path}/${cropImagePath.value.split('/').last}';
-          final compressedFile = await FlutterImageCompress.compressAndGetFile(
-            cropImagePath.value,
-            targetPath,
-            quality: 100,
-            keepExif: false,
-            autoCorrectionAngle: true,
-            rotate: 0,
-          );
-
-          if (compressedFile != null) {
-            compressImagePath.value = compressedFile.path;
-            compressImageSize.value =
-                ((File(compressImagePath.value)).lengthSync() / 1024 / 1024)
-                        .toStringAsFixed(2) +
-                    " Mb";
-
-            // Read bytes and encode to Base64
-            List<int> bytes = await compressedFile.readAsBytes();
-
-            // Handle based on type
-            if (type == "user") {
-              userImage.value = base64Encode(bytes);
-              checkUserImageWithPorichoy();
-            }
-
-            // Debugging information
-            print(userData.value.nid_front);
-            debugPrint('nid_front : ${userData.value.nid_front}',
-                wrapWidth: 2024);
-            log('data: ${userData.value.nid_front}');
-          }
-        }
-      } else {
-        // Handle case where no image is selected
-        Get.snackbar(
-          'Error',
-          'No image selected',
-          snackPosition: SnackPosition.BOTTOM,
-          backgroundColor: Colors.red,
-          colorText: Colors.white,
-        );
-      }
-    } catch (e) {
-      // Handle any errors
-      Get.snackbar(
-        'Error',
-        'Failed to process image: $e',
-        snackPosition: SnackPosition.BOTTOM,
-        backgroundColor: Colors.red,
-        colorText: Colors.white,
-      );
-    }
-  }
 
   changeSimLogo() {
     simOperators.map((item) {

@@ -56,7 +56,7 @@ class DatumTenureCal {
     rate: json["rate"],
     rateBank: json["rate_bank"],
     totalCharge: json["total_charge"].toDouble(),
-    paystationCharge: json["paystation_charge"],
+    paystationCharge: json["paystation_charge"].toDouble(),
     tenure: json["tenure"],
   );
 

@@ -112,7 +112,7 @@ class MBankingFailedView extends GetView<WithdrawController> {
                       // Get.offAndToNamed(Routes.RECHARGE);
                       // Get.offAllNamed(Routes.RECHARGE);
 
-                      Get.toNamed(Routes.WITHDRAW);
+                      Get.toNamed(Routes.ROOT);
 
                       // controller.amountFocusFocus.requestFocus();
                     },

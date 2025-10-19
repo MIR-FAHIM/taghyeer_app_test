@@ -25,12 +25,20 @@ class SignupRepository implements SignupRepositoryInterface {
   @override
   Future<List<DistrictModel>> getdistrictType() async {
     // var headers = {'token': 'mCSBThHZH1tJxQJi4ifBdIDjTxFD0GBLFd6QpV1i'};
+    print('District ___________hle');
 
-    final response = await _apiManagerInterface.postAPICall(ApiClient.districtType, {});
+    try{
+      final response = await _apiManagerInterface.postAPICall(ApiClient.districtType, {});
 
-    print('District: ${response}');
+      print('Response content: $response');
 
-    return List.from(response.map((item) => DistrictModel.fromJson(item)));
+      return List.from(response.map((item) => DistrictModel.fromJson(item)));
+    }catch(e){
+      throw Exception('Failed to load data *****: $e');
+    }
+
+
+
   }
 
   @override

@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:otp_autofill/otp_autofill.dart';
 import 'package:paystation/app/modules/phoneVerificationWtihOTP/repo/otp_repository.dart';
-import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
+import 'package:paystation/app/routes/app_pages.dart';
 import 'package:paystation/common/ui.dart';
 
 class PhoneVerificationWtihOTPController extends GetxController {
@@ -16,8 +16,7 @@ class PhoneVerificationWtihOTPController extends GetxController {
   final code = ''.obs;
   final codeController = TextEditingController().obs;
   late TextEditingController codeController2;
-  //final registrationInf = RegistrationPaymentInformationModel().obs;
-  String _comingSms = 'Unknown';
+
   final serviceTypeID = ''.obs;
   final newCode = ''.obs;
   @override
