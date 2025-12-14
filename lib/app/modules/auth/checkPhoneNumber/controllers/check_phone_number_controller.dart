@@ -1,14 +1,12 @@
-import 'package:device_info_plus/device_info_plus.dart';
-import 'package:flutter_device_imei/flutter_device_imei.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import 'package:new_version_plus/new_version_plus.dart';
 import 'package:paystation/app/models/user_model.dart';
 import 'package:paystation/app/modules/auth/checkPhoneNumber/controllers/interface.dart';
 import 'package:paystation/app/modules/auth/checkPhoneNumber/repo/interface.dart';
 import 'package:paystation/app/modules/auth/checkPhoneNumber/repo/number_check_repositories.dart';
 import 'package:paystation/app/routes/app_pages.dart';
-import 'package:paystation/common/Color.dart';
 import 'package:paystation/app/services/auth_service.dart';
 import 'package:paystation/app/services/location_service.dart';
 import 'package:paystation/common/ui.dart';
@@ -77,6 +75,7 @@ class CheckPhoneNumberController extends GetxController
 
   @override
   Future checkNumberDuplicacy() async {
+    advancedStatusCheck();
     print("i am here dupli");
     if (mobileFormKey.currentState!.validate()) {
       mobileFormKey.currentState!.save();
@@ -179,6 +178,30 @@ class CheckPhoneNumberController extends GetxController
           });
         }
       }
+    }
+  }
+
+  advancedStatusCheck() async {
+    print("hle broooooo");
+//09613828482
+    final newVersion = NewVersionPlus(
+      //iOSId: 'com.google.Vespa',
+      androidId: 'com.payplus.merchant',
+    );
+    var status = await newVersion.getVersionStatus();
+    print("version status ${status!.appStoreLink}");
+    print(
+        "version update ${status.canUpdate}, local version is ${status.localVersion}");
+    if (status.canUpdate == true) {
+      print("update av");
+      newVersion.showUpdateDialog(
+        // launchMode: LaunchMode.externalApplication,
+        context: Get.context!,
+        allowDismissal: true,
+        versionStatus: status,
+        dialogTitle: 'Update Available!',
+        dialogText: 'Upgrade  ${status.localVersion} to ${status.storeVersion}',
+      );
     }
   }
 }

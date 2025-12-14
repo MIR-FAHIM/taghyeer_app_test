@@ -1,11 +1,9 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:paystation/app/models/icon_model.dart';
-import 'package:paystation/app/modules/Auth/signup/controllers/signup_controller.dart';
 import 'package:paystation/app/modules/global_widgets/block_button_widget.dart';
 import 'package:paystation/app/modules/global_widgets/text_field_widget.dart';
 import 'package:paystation/app/routes/app_pages.dart';
@@ -14,7 +12,6 @@ import 'package:paystation/common/custom_data.dart';
 import 'package:paystation/common/ui.dart';
 import 'package:paystation/service/sharedpref_service.dart';
 import 'package:url_launcher/url_launcher.dart';
-
 import '../controllers/check_phone_number_controller.dart';
 
 class CheckPhoneNumberView extends GetView<CheckPhoneNumberController> {
@@ -47,9 +44,9 @@ class CheckPhoneNumberView extends GetView<CheckPhoneNumberController> {
                           child: SizedBox(
                             height: Get.size.width * .35,
                             width: Get.size.width * .5,
-                            child:new SvgPicture.asset(
+                            child: new SvgPicture.asset(
                               'assets/white.svg',
-                              color:AppColors.primaryColor,
+                              color: AppColors.primaryColor,
                               height: 50.0,
                               width: 150.0,
                               allowDrawingOutsideViewBox: true,
@@ -259,7 +256,6 @@ class CheckPhoneNumberView extends GetView<CheckPhoneNumberController> {
                                   width: size.width * .13,
                                   radius: 50,
                                   onPressed: () {
-
                                     if (controller.isValidPhone.isTrue) {
                                       if (controller.isChecked.value &&
                                           controller.isCheckedPayment.value) {
@@ -288,7 +284,24 @@ class CheckPhoneNumberView extends GetView<CheckPhoneNumberController> {
                                     color: Colors.white,
                                     size: 30,
                                   ),
-                                )))
+                                ))),
+                        SizedBox(
+                          height: 50,
+                        ),
+                        // BlockButtonWidget(
+                        //   width: size.width * .8,
+                        //   radius: 50,
+                        //   onPressed: () {
+                        //
+                        //     Get.toNamed(Routes.WEBVIEW, arguments: {
+                        //       'paymentURL': 'https://teletalk.telepaybd.com/payment',
+                        //       'title': 'Teletalk Recharge'
+                        //     });
+                        //
+                        //   },
+                        //   color: Get.theme.primaryColor,
+                        //   text: Text('TelePay Plus', style: TextStyle(color: Colors.white),),
+                        // )
                       ],
                     ),
                   ),

@@ -94,6 +94,7 @@ import 'package:paystation/app/modules/rtn/view/merchant_list.dart';
 import 'package:paystation/app/modules/rtn/view/rtn_bank_list.dart';
 import 'package:paystation/app/modules/rtn/view/rtn_history.dart';
 import 'package:paystation/app/modules/rtn/view/rtn_preview.dart';
+import 'package:paystation/app/modules/transaction_history/views/pgw_transaction.dart';
 
 import 'package:paystation/app/modules/withdraw/views/change_account_view.dart';
 import 'package:paystation/app/modules/withdraw/views/failed_page_transfer.dart';
@@ -587,6 +588,12 @@ GetPage(
       name: _Paths.NID_INFO_REG,
       page: () => NIDInputWidgetReg(),
       binding: SignupBinding(),
+    ),
+
+    GetPage(
+      name: _Paths.PGW_HISTORY,
+      page: () => PgwTransactionHistoryView(),
+      binding: TransactionHistoryBinding(),
     ),
 GetPage(
       name: _Paths.NID_IMAGE_UPLOAD_REG,

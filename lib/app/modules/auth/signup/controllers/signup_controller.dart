@@ -10,7 +10,7 @@ import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:get/get.dart';
 //import 'package:ml_kit_ocr/ml_kit_ocr.dart';
 //import 'package:google_ml_kit/google_ml_kit.dart';
-import 'package:google_mlkit_text_recognition/google_mlkit_text_recognition.dart';
+
 
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
@@ -47,7 +47,7 @@ class SignupController extends GetxController {
       SignupRepository();
   final count = 0.obs;
   final hidePassword = true.obs;
-  final isClearImage = false.obs;
+  final isClearImage = true.obs;
   final faceMatched = false.obs;
   final faceLoad = false.obs;
   final image = [].obs;
@@ -223,27 +223,27 @@ class SignupController extends GetxController {
       }
     } else {}
   }
-  Future<bool> _isImageClear(File imageFile, count) async {
-    isClearImage.value = false;
-    // Convert the image to an InputImage format
-    final inputImage = InputImage.fromFilePath(imageFile.path);
-    final textRecognizer = TextRecognizer();
-    // Recognize the text from the image
-    final RecognizedText recognizedText = await textRecognizer.processImage(inputImage);
-
-    // Count the number of text blocks (lines or words) detected
-    final textBlocks = recognizedText.blocks;
-
-    print("read text are ${textBlocks.length}");
-
-    // Check if at least 10 text blocks are detected
-    if (textBlocks.length >= count) {
-      isClearImage.value = true;
-      return isClearImage.value;  // Image has enough text to be considered clear
-    } else {
-      return isClearImage.value; // Image is not clear enough
-    }
-  }
+  // Future<bool> _isImageClear(File imageFile, count) async {
+  //   isClearImage.value = false;
+  //   // Convert the image to an InputImage format
+  //   final inputImage = InputImage.fromFilePath(imageFile.path);
+  //   final textRecognizer = TextRecognizer();
+  //   // Recognize the text from the image
+  //   final RecognizedText recognizedText = await textRecognizer.processImage(inputImage);
+  //
+  //   // Count the number of text blocks (lines or words) detected
+  //   final textBlocks = recognizedText.blocks;
+  //
+  //   print("read text are ${textBlocks.length}");
+  //
+  //   // Check if at least 10 text blocks are detected
+  //   if (textBlocks.length >= count) {
+  //     isClearImage.value = true;
+  //     return isClearImage.value;  // Image has enough text to be considered clear
+  //   } else {
+  //     return isClearImage.value; // Image is not clear enough
+  //   }
+  // }
 
   uploadTradeFrontController(image) {
     print("trade uploaded 1111");
@@ -258,66 +258,66 @@ class SignupController extends GetxController {
       }
     });
   }
-  nidReadNew() async {
-    final inputImage = InputImage.fromFilePath(selectedNIDFront.value.path);
-
-    // Initialize Text Recognizer
-    final textRecognizer = TextRecognizer();
-
-    try {
-      // Process the input image to recognize text
-      final RecognizedText recognisedText =
-          await textRecognizer.processImage(inputImage);
-
-      // Loop through each block and line to extract information
-      for (TextBlock block in recognisedText.blocks) {
-        for (TextLine line in block.lines) {
-          print('NID Line: ${line.text}');
-
-          // Extract NID number
-          if (line.text.contains('ID NO:')) {
-            userData.value.nid =
-                line.text.replaceAll('ID NO:', '').trim().replaceAll(' ', '');
-            print('NID No: ${userData.value.nid}');
-          } else {
-            // General extraction using regex for 10+ digit numbers (assuming NID is numeric)
-            final exp = RegExp(r'(\d{10,})');
-            final match = exp.firstMatch(line.text.replaceAll(' ', ''));
-            if (match != null) {
-              userData.value.nid = match.group(0);
-              print('NID No (Regex): ${userData.value.nid}');
-            }
-          }
-
-          // Extract Date of Birth
-          if (line.text.contains('Date of Birthhh:')) {
-            dateOfBirth.value =
-                line.text.replaceAll('Date of Birth:', '').trim();
-            userData.value.dob = formatDOB(dateOfBirth.value);
-            dateInput.value.text = formatDOB(dateOfBirth.value);
-            // dateInput.value.text = userData.value.dob!;
-            print('Date of Birth: ${userData.value.dob}');
-          } else {
-            // Check for other possible DOB formats
-            if (containsMonth(line.text)) {
-              userData.value.dob = formatDOB(line.text);
-              dateInput.value.text = formatDOB(line.text);
-              print('Date of Birth (General): ${userData.value.dob}');
-              //dateInput.value.text = userData.value.dob!;
-            }
-          }
-        }
-      }
-
-      // Check for duplicate NID
-      //duplicateNIDCheck();
-    } catch (e) {
-      print('Error recognizing text: $e');
-    } finally {
-      // Always close the recognizer after use
-      textRecognizer.close();
-    }
-  }
+  // nidReadNew() async {
+  //   final inputImage = InputImage.fromFilePath(selectedNIDFront.value.path);
+  //
+  //   // Initialize Text Recognizer
+  //   final textRecognizer = TextRecognizer();
+  //
+  //   try {
+  //     // Process the input image to recognize text
+  //     final RecognizedText recognisedText =
+  //         await textRecognizer.processImage(inputImage);
+  //
+  //     // Loop through each block and line to extract information
+  //     for (TextBlock block in recognisedText.blocks) {
+  //       for (TextLine line in block.lines) {
+  //         print('NID Line: ${line.text}');
+  //
+  //         // Extract NID number
+  //         if (line.text.contains('ID NO:')) {
+  //           userData.value.nid =
+  //               line.text.replaceAll('ID NO:', '').trim().replaceAll(' ', '');
+  //           print('NID No: ${userData.value.nid}');
+  //         } else {
+  //           // General extraction using regex for 10+ digit numbers (assuming NID is numeric)
+  //           final exp = RegExp(r'(\d{10,})');
+  //           final match = exp.firstMatch(line.text.replaceAll(' ', ''));
+  //           if (match != null) {
+  //             userData.value.nid = match.group(0);
+  //             print('NID No (Regex): ${userData.value.nid}');
+  //           }
+  //         }
+  //
+  //         // Extract Date of Birth
+  //         if (line.text.contains('Date of Birthhh:')) {
+  //           dateOfBirth.value =
+  //               line.text.replaceAll('Date of Birth:', '').trim();
+  //           userData.value.dob = formatDOB(dateOfBirth.value);
+  //           dateInput.value.text = formatDOB(dateOfBirth.value);
+  //           // dateInput.value.text = userData.value.dob!;
+  //           print('Date of Birth: ${userData.value.dob}');
+  //         } else {
+  //           // Check for other possible DOB formats
+  //           if (containsMonth(line.text)) {
+  //             userData.value.dob = formatDOB(line.text);
+  //             dateInput.value.text = formatDOB(line.text);
+  //             print('Date of Birth (General): ${userData.value.dob}');
+  //             //dateInput.value.text = userData.value.dob!;
+  //           }
+  //         }
+  //       }
+  //     }
+  //
+  //     // Check for duplicate NID
+  //     //duplicateNIDCheck();
+  //   } catch (e) {
+  //     print('Error recognizing text: $e');
+  //   } finally {
+  //     // Always close the recognizer after use
+  //     textRecognizer.close();
+  //   }
+  // }
 
 // Helper method to format the Date of Birth
   String formatDOB(String dob) {
@@ -810,34 +810,19 @@ class SignupController extends GetxController {
           selectedNIDFront.value = fileToUse; // you used this previously
           // If you still call an OCR precheck:
           errorText.value = 'Your NID front image is not Clear. We can not recognize your text on image.';
-          _isImageClear(fileToUse, 3).then((ok) {
-            if (!ok) {
-              Get.showSnackbar(Ui.ErrorSnackBar(
-                  message: 'The image is not a clear image. We can not read any text.', title: 'Error'.tr));
-            }
-          });
+
           userData.update((u) => u?.nid_front = b64);
           break;
 
         case 'nid_back':
           errorText.value = 'Your NID back image is not Clear. We can not recognize your text on image.';
-          _isImageClear(fileToUse, 0).then((ok) {
-            if (!ok) {
-              Get.showSnackbar(Ui.ErrorSnackBar(
-                  message: 'The image is not a clear image. We can not read any text.', title: 'Error'.tr));
-            }
-          });
+
           userData.update((u) => u?.nid_back = b64);
           break;
 
         case 'trade': // trade license front
           errorText.value = 'Your Trade license front image is not Clear. We can not recognize your text on image.';
-          _isImageClear(fileToUse, 3).then((ok) {
-            if (!ok) {
-              Get.showSnackbar(Ui.ErrorSnackBar(
-                  message: 'The image is not a clear image. We can not read any text.', title: 'Error'.tr));
-            }
-          });
+
           userData.update((u) => u?.trade_license = b64);
           // If you upload immediately, call your repo here:
           // uploadTradeFrontController(userData.value.trade_license);
@@ -845,12 +830,7 @@ class SignupController extends GetxController {
 
         case 'trade2': // trade license back
           errorText.value = 'Your Trade license back image is not Clear. We can not recognize your text on image.';
-          _isImageClear(fileToUse, 0).then((ok) {
-            if (!ok) {
-              Get.showSnackbar(Ui.ErrorSnackBar(
-                  message: 'The image is not a clear image. We can not read any text.', title: 'Error'.tr));
-            }
-          });
+
           userData.update((u) => u?.trade_license2 = b64);
           // Optional: uploadTradeBackController(userData.value.trade_license2);
           break;

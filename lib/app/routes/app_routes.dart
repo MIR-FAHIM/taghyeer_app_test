@@ -17,6 +17,7 @@ abstract class Routes {
   static const BENIFICIARY_TAB = _Paths.BENIFICIARY_TAB;
   static const RTN_MERCHANT = _Paths.RTN_MERCHANT;
   static const RTN_HISTORY = _Paths.RTN_HISTORY;
+  static const PGW_HISTORY = _Paths.PGW_HISTORY;
 
   static const RECHARGE = _Paths.RECHARGE;
   static const START_AFTER_REGISTRATION = _Paths.START_AFTER_REGISTRATION;
@@ -195,6 +196,7 @@ abstract class _Paths {
   static const akash_From_View = '/akash_From_View';
   static const PAYMENT_COLLECTION = '/payment-collection';
   static const ADD_PASS_REG = '/ADD_PASS_REG';
+  static const PGW_HISTORY = '/PGW_HISTORY';
   static const MAKE_BILL_FOR_PAYMENT_COLLECTION =
       '/payment-collection/make_bill';
   static const LINK_SHARE_FOR_PAYMENT_COLLECTION =

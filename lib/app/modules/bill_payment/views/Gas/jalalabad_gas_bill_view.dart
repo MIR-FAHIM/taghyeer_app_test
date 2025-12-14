@@ -4,10 +4,12 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
+import 'package:paystation/app/api_providers/api_url.dart';
 import 'package:paystation/app/modules/bill_payment/widgets/bill_payment-success_view.dart';
 import 'package:paystation/app/modules/global_widgets/block_button_widget.dart';
 import 'package:paystation/app/modules/home/controllers/home_controller.dart';
-import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
+import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/services/location_service.dart';import 'package:paystation/common/Color.dart';
 import 'package:paystation/app/services/auth_service.dart';
 import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/custom_data.dart';
@@ -378,7 +380,7 @@ class JalalabadBillView extends GetView {
   //     'bill_no': billNumber,
   //   };
 
-  //   var url = 'https://shl.com.bd/api/appapi/billpay/fetch/desco-postpaid';
+  //   var url = '${ApiClient.v3baseUrl}/billpay/fetch/desco-postpaid';
 
   //   // var body = json.encode(data);
 
@@ -425,9 +427,12 @@ class JalalabadBillView extends GetView {
 
     String token = Get.find<AuthService>().currentUser.value.token!;
 
-    var headers = {'token': token};
+    var headers = {
+      'token': Get.find<AuthService>().currentUser.value.token!,
+      'X-Device-IMEI': Get.find<LocationService>().imei.value
+    };
 
-    var url = 'https://shl.com.bd/api/appapi/billpay/pay/bill-payment-common';
+    var url = '${ApiClient.v3baseUrl}/billpay/pay/app-bill-payment-common';
 
     // var body = json.encode(data);
 

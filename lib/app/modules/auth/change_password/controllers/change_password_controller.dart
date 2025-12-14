@@ -41,9 +41,9 @@ class ChangePasswordController extends GetxController implements ChangePasswordC
       if (resp['Request_Status'] == 'Success') {
         Get.showSnackbar(Ui.SuccessSnackBar(message: 'PIN has been updated'.tr, title: 'Success'.tr));
         String phone = Get.find<AuthService>().currentUser.value.mobileNumber ?? '';
-        Get.find<AuthService>().removeCurrentUser();
-        Get.offAllNamed(Routes.LOGIN, arguments: phone);
-        print("Done");
+        Get.find<AuthService>().logOutApi(true);
+       
+       
       } else {
         Get.showSnackbar(Ui.ErrorSnackBar(message: 'Something Went Wrong', title: 'error'.tr));
         print("not done");

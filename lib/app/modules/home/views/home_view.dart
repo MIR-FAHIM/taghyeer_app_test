@@ -327,7 +327,7 @@ class HomeView extends GetView<HomeController> {
                                                     color:
                                                         AppColors.themeAppColor,
                                                     border: Border.all(
-                                                        width: 2,
+                                                        width: 0,
                                                         color: Colors.white)),
                                                 child: Stack(
                                                   alignment: Alignment.center,
@@ -397,17 +397,108 @@ class HomeView extends GetView<HomeController> {
                                                           ),
                                                         ),
                                                         const SizedBox(
-                                                          height: 5,
+                                                          height: 3,
                                                         ),
+
                                                         Text(
-                                                          'Balance'.tr,
+                                                          'UtilityBalance'.tr,
                                                           style: TextStyle(
                                                             color: Colors.white,
                                                             fontSize: 12,
                                                           ),
                                                           overflow: TextOverflow
                                                               .ellipsis,
-                                                        )
+                                                        ) ,
+                                                        controller.pgwBalance.value == '0'
+                                                            || controller.pgwBalance.value == '0.00'
+                                                            || controller.pgwBalance.value == '0.0'? Container():
+                                                        InkWell(
+                                                          onTap: (){
+                                                            Get.toNamed(Routes.PGW_HISTORY);
+                                                          },
+                                                          child: Container(
+                                                            child: Column(
+                                                              crossAxisAlignment:
+                                                              CrossAxisAlignment
+                                                                  .center,
+                                                              mainAxisAlignment:
+                                                              MainAxisAlignment
+                                                                  .center,
+                                                              children: [
+                                                                Divider(),
+                                                                Center(
+                                                                  child: FittedBox(
+                                                                    fit:
+                                                                    BoxFit.fitWidth,
+                                                                    child: Row(
+                                                                      mainAxisAlignment:
+                                                                      MainAxisAlignment
+                                                                          .center,
+                                                                      children: [
+                                                                        const SizedBox(
+                                                                          width: 5,
+                                                                        ),
+                                                                        // const Image(
+                                                                        //   height: 15,
+                                                                        //   width: 15,
+                                                                        //   image: AssetImage('assets/images/taka.png'),
+                                                                        //   color: Colors.white,
+                                                                        // ),
+                                                                        Padding(
+                                                                          padding:
+                                                                          const EdgeInsets
+                                                                              .only(
+                                                                              top:
+                                                                              2.0,
+                                                                              right:
+                                                                              5),
+                                                                          child:
+                                                                          FittedBox(
+                                                                            fit: BoxFit
+                                                                                .fitWidth,
+                                                                            child: Text(
+                                                                              '$uniCodeTk ' +
+                                                                                  controller
+                                                                                      .pgwBalance
+                                                                                      .value
+                                                                                      .toString()
+                                                                                      .replaceAll('tk', ''),
+                                                                              style: const TextStyle(
+                                                                                  color: Colors
+                                                                                      .white,
+                                                                                  fontSize:
+                                                                                  17,
+                                                                                  fontWeight:
+                                                                                  FontWeight.bold),
+                                                                              maxLines:
+                                                                              2,
+                                                                              overflow:
+                                                                              TextOverflow
+                                                                                  .ellipsis,
+                                                                            ),
+                                                                          ),
+                                                                        ),
+                                                                      ],
+                                                                    ),
+                                                                  ),
+                                                                ),
+                                                                const SizedBox(
+                                                                  height: 5,
+                                                                ),
+                                                                Text(
+                                                                  'PGWBalance'.tr,
+                                                                  style: TextStyle(
+                                                                    color: Colors.white,
+                                                                    fontSize: 12,
+                                                                  ),
+                                                                  overflow: TextOverflow
+                                                                      .ellipsis,
+                                                                )
+                                                              ],
+                                                            ),
+                                                          ),
+                                                        ),
+
                                                       ],
                                                     ),
                                                   ],

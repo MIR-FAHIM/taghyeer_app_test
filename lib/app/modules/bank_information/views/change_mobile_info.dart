@@ -17,7 +17,7 @@ class ChangeMobileBankingInfo extends GetView<BankInformationController> {
       appBar: PreferredSize(
         preferredSize: const Size(65, 65),
         child: AppBar(
-          backgroundColor:  AppColors.themeAppColor,
+          backgroundColor: AppColors.themeAppColor,
           centerTitle: true,
           title: Text('Bank Information'.tr),
           leading: IconButton(
@@ -68,29 +68,28 @@ class ChangeMobileBankingInfo extends GetView<BankInformationController> {
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Padding(
-                                padding:
-                                 EdgeInsets.only(left: 25.0, top: 5),
+                                padding: EdgeInsets.only(left: 25.0, top: 5),
                                 child: Row(
                                   children: [
                                     SizedBox(
                                       width: _size.width * .6,
                                       child: TextFormField(
                                         keyboardType: TextInputType.phone,
-                                        controller:
-                                        controller.accountNoController.value,
+                                        controller: controller
+                                            .accountNoController.value,
                                         autofocus: true,
                                         maxLength: 11,
                                         validator: (input) => input!.length < 11
                                             ? 'Please provide valid phone number'
                                             : null,
-                                        style:  TextStyle(
+                                        style: TextStyle(
                                           fontSize: 20.0,
                                           color: AppColors.themeAppColor,
                                         ),
                                         obscureText: false,
                                         textAlign: TextAlign.start,
-                                        cursorColor:  AppColors.themeAppColor,
-                                        decoration:  InputDecoration(
+                                        cursorColor: AppColors.themeAppColor,
+                                        decoration: InputDecoration(
                                           hintText: Get.arguments[0].accNo,
                                           hintStyle: TextStyle(
                                             fontSize: 20,
@@ -165,17 +164,26 @@ class ChangeMobileBankingInfo extends GetView<BankInformationController> {
             BlockButtonWidget(
               onPressed: () {
                 if (controller.accountNoController.value.text.length == 11) {
-                  controller.buildSuccessDialog(selectAcccountId:Get.arguments[0].id.toString(),
-                    accountName: controller.changeBankAccountController.value.text.isEmpty ? Get.arguments[0].accName : controller.changeBankAccountController.value.text,
-                    accountNo:controller.accountNoController.value.text.isEmpty ?Get.arguments[0].accNo : controller.accountNoController.value.text,
-                    routingNo:controller.routingController.text.isEmpty?Get.arguments[0].routingNo : controller.routingController.value.text,);
+                  controller.buildSuccessDialog(
+                    selectAcccountId: Get.arguments[0].id.toString(),
+                    accountName: controller
+                            .changeBankAccountController.value.text.isEmpty
+                        ? Get.arguments[0].accName
+                        : controller.changeBankAccountController.value.text,
+                    accountNo: controller.accountNoController.value.text.isEmpty
+                        ? Get.arguments[0].accNo
+                        : controller.accountNoController.value.text,
+                    routingNo: controller.routingController.text.isEmpty
+                        ? Get.arguments[0].routingNo
+                        : controller.routingController.value.text,
+                  );
                 } else {
                   Get.showSnackbar(Ui.ErrorSnackBar(
                       message: 'Please Enter 11 digit mobile No.'.tr,
                       title: 'Error'.tr));
                 }
               },
-              color:  AppColors.themeAppColor,
+              color: AppColors.themeAppColor,
               text: Text(
                 "Next".tr,
                 style: Get.textTheme.bodyMedium!
@@ -202,7 +210,7 @@ class ChangeMobileBankingInfo extends GetView<BankInformationController> {
             padding: const EdgeInsets.only(bottom: 20.0),
             child: Text(
               'Bank info success'.tr,
-              style:  TextStyle(
+              style: TextStyle(
                 fontSize: 15,
                 color: AppColors.themeAppColor,
               ),
@@ -215,7 +223,7 @@ class ChangeMobileBankingInfo extends GetView<BankInformationController> {
             onTap: () {},
             child: Container(
               decoration: Ui.getBoxDecoration(
-                  color:  AppColors.themeAppColor, radius: 8),
+                  color: AppColors.themeAppColor, radius: 8),
               child: Padding(
                 padding: const EdgeInsets.only(
                     left: 8.0, right: 8, top: 5, bottom: 5),

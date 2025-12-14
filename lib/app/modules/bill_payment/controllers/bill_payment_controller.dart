@@ -1,10 +1,12 @@
 import 'package:get/get.dart';
 import 'dart:convert';
 import 'package:http/http.dart' as http;
+import 'package:paystation/app/api_providers/api_url.dart';
 import 'package:paystation/app/modules/recharge/repo/recharge_repository.dart';
 import 'package:paystation/app/modules/webview/controllers/webview_controller.dart';
 import 'package:paystation/app/routes/app_pages.dart';
 import 'package:paystation/app/services/auth_service.dart';
+import 'package:paystation/app/services/location_service.dart';
 import 'package:paystation/common/ui.dart';
 
 class BillPaymentController extends GetxController {
@@ -48,10 +50,12 @@ class BillPaymentController extends GetxController {
 
     String token = Get.find<AuthService>().currentUser.value.token!;
 
-    // var headers = {'token': token};
-    var headers = {'token': token};
+    var headers = {
+      'token': token,
+      'X-Device-IMEI': Get.find<LocationService>().imei.value
+    };
 
-    var url = 'https://shl.com.bd/api/appapi/billpay/charge/preview';
+    var url = '${ApiClient.v3baseUrl}/billpay/charge/preview';
 
     // var body = json.encode(data);
 
@@ -79,11 +83,12 @@ class BillPaymentController extends GetxController {
 
     // var headers = {'token': token};
     var headers = {
-      'token': "FixedTokenForPGWUsingAsCredentialsCanNotBeChanged"
+      'token': token,
+      'X-Device-IMEI': Get.find<LocationService>().imei.value
     };
 
     var url =
-        'https://shl.com.bd/api/appapi/agent-app/tv/bill/akash/confirm-subscription-payment';
+        '${ApiClient.v3baseUrl}/agent-app/tv/bill/akash/confirm-subscription-payment';
 
     // var body = json.encode(data);
 
@@ -113,9 +118,12 @@ class BillPaymentController extends GetxController {
       'pin': "123456",
     };
 
-    String token = Get.find<AuthService>().currentUser.value.token!;
-    var headers = {'token': token};
-    var url = 'https://shl.com.bd/api/appapi/billpay/pay/bill-payment-common';
+
+    var headers = {
+      'token': Get.find<AuthService>().currentUser.value.token!,
+      'X-Device-IMEI': Get.find<LocationService>().imei.value
+    };
+    var url = '${ApiClient.v3baseUrl}/billpay/pay/app-bill-payment-common';
     // var body = json.encode(data);
     var response =
         await http.post(Uri.parse(url), headers: headers, body: data);

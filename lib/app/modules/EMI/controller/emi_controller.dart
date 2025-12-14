@@ -12,7 +12,6 @@ import 'package:paystation/app/models/emi/emi_pay_model.dart';
 import 'package:paystation/app/routes/app_pages.dart';
 import 'package:paystation/common/Color.dart';
 import 'package:paystation/app/services/auth_service.dart';
-import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../models/emi/emi_calculate_model.dart';
@@ -538,7 +537,8 @@ class EMIController extends GetxController {
       String? totalCalculatedAmount,
       String? emiRate,
       String? gwCharge,
-      String? emiC}) async {
+      String? emiC})
+  async {
     _mfsPaymentTypeRepositoryInterface
         .newEmiPayLink(
       totalCalculatedAmount: totalCalculatedAmount,
@@ -581,7 +581,8 @@ class EMIController extends GetxController {
       String? totalCalculatedAmount,
       String? emiRate,
       String? gwCharge,
-      String? emiC}) async {
+      String? emiC}) async
+  {
     buttonClick.value = true;
     _mfsPaymentTypeRepositoryInterface
         .newEmiPayLink(
@@ -635,7 +636,8 @@ class EMIController extends GetxController {
       String? totalCalculatedAmount,
       String? emiRate,
       String? gwCharge,
-      String? emiC}) async {
+      String? emiC}) async
+  {
     copyEmibuttonClick.value = true;
     _mfsPaymentTypeRepositoryInterface
         .newEmiPayLink(
@@ -653,7 +655,6 @@ class EMIController extends GetxController {
       rate: emiRate,
     )
         .then((resp) {
-
       if (resp["result"] == 'success') {
         copyEmibuttonClick.value = false;
         paymentUrl.value = resp["payment_url"];

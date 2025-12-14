@@ -4,7 +4,7 @@ import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:flutter/services.dart';
-
+import 'package:device_info_plus/device_info_plus.dart';
 class LocationService extends GetxService {
   final currentLocation = {}.obs;
   final imei = ''.obs;
@@ -19,26 +19,17 @@ class LocationService extends GetxService {
     super.onInit();
   }
 
-  getDeviceInfo() async {
+  Future<void> getDeviceInfo() async {
+    final deviceInfo = DeviceInfoPlugin();
     try {
-      var status = Permission.phone;
-      if (await Permission.phone.request().isGranted) {
-        //print('imei: ${imei.value}');
-        imei.value = '12345678';
+      final androidInfo = await deviceInfo.androidInfo;
+      print('Android ID: ${androidInfo.id}');
+      print('Model: ${androidInfo.model}');
 
-        //print('imei: ${imei.value}');
-      } else {
-        Permission.phone.request();
-        imei.value = '12345678';
-        model.value = '12345678';
-
-        imei.update((val) {});
-
-        //print('imei: ${imei.value}');
-      }
-    } on PlatformException catch (e) {
-      // Permission.phone.request();
-      print('Failed to get platform version: $e');
+      imei.value = androidInfo.id; // unique per device+signing key
+      model.value = androidInfo.model;
+    } catch (e) {
+      print('Failed to get device info: $e');
     }
   }
 

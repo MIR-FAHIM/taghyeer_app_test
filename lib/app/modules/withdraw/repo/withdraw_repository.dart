@@ -3,6 +3,7 @@ import 'package:paystation/app/api_providers/api_manager.dart';
 import 'package:paystation/app/api_providers/api_url.dart';
 import 'package:paystation/app/models/withdraw_history_model.dart';
 import 'package:paystation/app/services/auth_service.dart';
+import 'package:paystation/app/services/location_service.dart';
 import 'package:paystation/common/ui.dart';
 
 class WithdrawRepository {
@@ -13,7 +14,11 @@ class WithdrawRepository {
 
     Map withdrawData = {'banking_id': bankId, 'amount': amount, 'pin': pin};
 
-    var headers = {'token': token};
+    var headers = {
+      'token': token,
+      'X-Device-IMEI': Get.find<LocationService>().imei.value
+    };
+
     APIManager _manager = APIManager();
     final response = await _manager.postAPICallWithHeader(ApiClient.withdrawMoneyApi, withdrawData, headers);
 

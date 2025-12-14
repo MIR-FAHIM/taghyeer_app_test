@@ -5,6 +5,7 @@ import 'package:paystation/app/models/emi/emi_calculator_tenure_model.dart';
 import 'package:paystation/app/models/get_permission_model.dart';
 import 'package:paystation/app/models/operator_model.dart';
 import 'package:paystation/app/services/auth_service.dart';
+import 'package:paystation/app/services/location_service.dart';
 import '../models/emi/bank_tenure_model.dart';
 import '../models/emi/emi_bank_list_model.dart';
 import '../models/emi/emi_calculate_model.dart';
@@ -20,7 +21,10 @@ class OperatorRepository {
   Future<GetPermissionModel> getDisablePermission() async {
     String token = Get.find<AuthService>().currentUser.value.token!;
 
-    var headers = {'token': token};
+    var headers = {
+      'token': token,
+      'X-Device-IMEI': Get.find<LocationService>().imei.value
+    };
 
     print(headers);
 
@@ -30,11 +34,30 @@ class OperatorRepository {
     print('permission data ****** ****** ******: ${response}');
     return GetPermissionModel.fromJson(response);
   }
+  Future logOut() async {
+    String token = Get.find<AuthService>().currentUser.value.token!;
 
+    var headers = {
+      'token': token,
+      'X-Device-IMEI': Get.find<LocationService>().imei.value
+    };
+
+    print(headers);
+
+    APIManager _manager = APIManager();
+    final response =
+    await _manager.postAPICallWithHeader(ApiClient.v3logOut, {}, headers);
+
+    print('log out: ${response}');
+    return response;
+  }
   Future<GetPermissionModel> getFeaturePermissionOnCustomer() async {
     String token = Get.find<AuthService>().currentUser.value.token!;
 
-    var headers = {'token': token};
+    var headers = {
+      'token': token,
+      'X-Device-IMEI': Get.find<LocationService>().imei.value
+    };
 
     print(headers);
 
@@ -44,6 +67,28 @@ class OperatorRepository {
     print('permission data customer feature****** ****** ******: ${response}');
     return GetPermissionModel.fromJson(response);
   }
+
+  Future refreshToken() async {
+    String token = Get.find<AuthService>().currentUser.value.token!;
+    var headers = {
+      'token': token,
+      'X-Device-IMEI': Get.find<LocationService>().imei.value
+    };
+    APIManager _manager = APIManager();
+    final response = await _manager.postAPICallWithHeader(
+        ApiClient.refreshToken,
+        {
+          'refresh_token':
+          Get.find<AuthService>().currentUser.value.refreshToken
+        },
+        headers);
+
+    print('refreshToken data: ${response}');
+    return response;
+  }
+
+
+
   Future<List<DatumEmiBank>> getEmiBankList() async {
     APIManager _manager = APIManager();
     final response = await _manager.postAPICall(ApiClient.emiBankList, {});

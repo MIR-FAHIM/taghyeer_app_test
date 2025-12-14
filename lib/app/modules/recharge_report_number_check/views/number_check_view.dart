@@ -128,23 +128,7 @@ class NumberCheckView extends GetView<NumberCheckController> {
                                       scrollDirection: Axis.horizontal,
                                       child: Row(
                                         children: [
-                                          Container(
-                                            decoration: BoxDecoration(
-                                              color: Colors.grey.shade100,
-                                              borderRadius: BorderRadius.circular(50),
-                                            ),
-                                            child: Padding(
-                                              padding: const EdgeInsets.all(8.0),
-                                              child: Image.asset(
-                                                Helper().operatorCheck(controller.rechargeReport.value.data![index].rechargeMobileNumber!),
-                                                height: 25,
-                                                width: 25,
-                                              ),
-                                            ),
-                                          ),
-                                          const SizedBox(
-                                            width: 10,
-                                          ),
+
                                           Column(
                                             crossAxisAlignment: CrossAxisAlignment.start,
                                             children: [

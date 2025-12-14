@@ -110,13 +110,7 @@ class RootController extends GetxController {
     }
   }
 
-  loginDuration() async {
-    String? date = await SharedPreff.to.prefss.getString("logindate");
-    return date;
-    //  print("login duration bro");
-    // int day = DateTime.parse(DateTime.now().toString()).difference(DateTime.parse(date!)).inDays ;
-    // print("my login duration $day");
-  }
+
 
   Future<void> changePageOutRoot(int _index) async {
     currentIndex.value = _index;

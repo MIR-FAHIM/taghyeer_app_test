@@ -2,12 +2,15 @@ import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:paystation/app/models/customer_model.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:paystation/app/repositories/operators_repository.dart';
+import 'package:paystation/app/routes/app_pages.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class AuthService extends GetxService {
   final currentUser = CustomerModel().obs;
   late GetStorage _box;
   final used = false.obs;
+  final newAccessToken = ''.obs;
   final alreadyLogged = false.obs;
   AuthService() {
     _box = GetStorage();
@@ -88,17 +91,55 @@ class AuthService extends GetxService {
     print('customer data: ${currentUser.value.customerName}');
     print('customer data: ${currentUser.value.id}');
   }
-
-  Future removeCurrentUser() async {
+  Future removeCurrentUser(removeLoggedIn) async {
     currentUser.value = CustomerModel();
+    if(removeLoggedIn == true){
+      await _box.remove('alreadyLogged');
+    }
+
     await _box.remove('current_user');
-    await _box.remove('alreadyLogged');
+
     await _box.remove('used');
+    Get.toNamed(Routes.SPLASHSCREEN);
   }
+
 
   bool get isAuth => currentUser.value.token == null ? false : true;
   //
   // bool get isAdmin => currentUser.value.userType == 'admin_api' ? true : false;
   //
   // String get apiToken => currentUser.value.accessToken!;
+  logOutApi(removeLoggedIn) async {
+    OperatorRepository().logOut().then((resp) {
+      print("log out $resp");
+      removeCurrentUser(removeLoggedIn);
+    });
+  }
+
+  void updateToken(String newToken) async {
+    // Update the current model in memory
+    currentUser.update((user) {
+      user?.token = newToken;
+    });
+
+    // Save the updated model back to GetStorage
+    _box.write('current_user', currentUser.value.toJson());
+  }
+
+  refreshToken() async {
+    print("refresh token 23435656");
+    OperatorRepository().refreshToken().then((resp) {
+      if (resp['code'] == 200) {
+        print("refresh token $resp");
+        newAccessToken.value = resp['access_token'];
+        print("new access token is ${newAccessToken.value}");
+
+        updateToken(newAccessToken.value);
+      } else if (resp['message'] == 'Invalid or expired refresh token' ||
+          resp['message'] == 'Invalid Token.') {
+
+        logOutApi(false);
+      }
+    });
+  }
 }

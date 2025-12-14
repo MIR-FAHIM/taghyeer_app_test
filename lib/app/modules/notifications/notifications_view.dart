@@ -1,9 +1,6 @@
 import 'dart:ui';
-
 import 'package:flutter/material.dart';
-
 import 'package:get/get.dart';
-import 'package:paystation/app/modules/Due/Widget/tab_bar.dart';
 import 'package:paystation/app/modules/notifications/widgets/notification_tab_bar.dart';
 import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';

@@ -59,7 +59,7 @@ class LocalAuthController extends GetxController {
       );
       // $2y$12$ld0wsDisPBuROGl5EWEdAe40I43e.Ko9B5Vh90slLfJ2P/c2SmwR2
       if (isAuthenticated.value == true) {
-        if (Get.find<AuthService>().alreadyLogged.value == true) {
+        if (Get.find<AuthService>().alreadyLogged.value == true && Get.find<AuthService>().currentUser.value.token != null) {
           print("i am here in alreadyLogged");
           Get.offAllNamed(Routes.ROOT);
         } else {

@@ -9,6 +9,7 @@ import 'package:paystation/app/modules/auth/login/repo/auth_repositories.dart';
 import 'package:paystation/app/modules/auth/login/repo/interface.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/services/location_service.dart';
 import 'package:paystation/common/Color.dart';
 import 'package:paystation/app/services/auth_service.dart';
 import 'package:paystation/common/ui.dart';
@@ -30,8 +31,7 @@ class LoginController extends GetxController {
   void onInit() {
     mobileNumber.value = Get.arguments ?? '';
     loginFormKey = GlobalKey<FormState>();
-    imeiNumber.value = Get.put(CheckPhoneNumberController()).imei.value;
-    getDeviceInfo();
+
     //printSimCardsData();
     // sendUssdRequest();
     super.onInit();
@@ -73,7 +73,7 @@ class LoginController extends GetxController {
       //  await Get.find<FireBaseMessagingService>().setDeviceToken();
         Ui.customLoaderDialog();
         _authRepositoryInterface
-            .userLogin(mobileNumber.value, password.value, imeiNumber.value)
+            .userLogin(mobileNumber.value, password.value,Get.find<LocationService>().imei.value)
             .then((resp) {
           if (resp['result'] == 'success') {
             Get.find<AuthService>().setFirstLoggedOrNot(true);
@@ -87,12 +87,12 @@ class LoginController extends GetxController {
             Get.offAllNamed(Routes.ROOT);
           }else if(resp['result'] == 'fail'){
             Get.showSnackbar(
-                Ui.ErrorSnackBar(message:resp['Request_Status'], title: 'Error'.tr));
+                Ui.ErrorSnackBar(message:resp['message'], title: 'Error'.tr));
           } else {
             Get.back();
-            if(resp['Request_Status'] == 'Invalid Information Provided'){
+            if(resp['result'] == 'fail'){
               Get.showSnackbar(
-                  Ui.ErrorSnackBar(message:resp['Request_Status'], title: 'Error'.tr));
+                  Ui.ErrorSnackBar(message:resp['message'], title: 'Error'.tr));
             }else{
               Get.showSnackbar(
                   Ui.ErrorSnackBar(message: resp['message'], title: 'Error'.tr));

@@ -5,6 +5,7 @@ import 'package:paystation/app/api_providers/api_url.dart';
 import 'package:paystation/app/models/daily_report_model.dart';
 import 'package:paystation/app/modules/daily_report/repo/interface.dart';
 import 'package:paystation/app/services/auth_service.dart';
+import 'package:paystation/app/services/location_service.dart';
 
 class DailyReportRepo extends DailyReportRepoInterface {
   final APIManagerInterface _apiManagerInterface = APIManager();
@@ -40,7 +41,11 @@ class DailyReportRepo extends DailyReportRepoInterface {
 
     };
 
-    var headers = {'token': token};
+    var headers = {
+      'token': token,
+      'X-Device-IMEI': Get.find<LocationService>().imei.value
+    };
+
     final response = await _apiManagerInterface.postAPICallWithHeader(ApiClient.detailsPgwReportUrl, data, headers);
 
     print('detail table report data ++++++++++++++++: ${response}');

@@ -5,14 +5,18 @@ import 'package:paystation/app/api_providers/api_manager.dart';
 import 'package:paystation/app/api_providers/api_url.dart';
 import 'package:paystation/app/models/favourite_bill_list_model.dart';
 import 'package:paystation/app/models/favourite_bill_list_model.dart';
+import 'package:paystation/app/services/location_service.dart';
 
 import '../services/auth_service.dart';
 
 class BillPaymentRepository {
   Future<FavouriteListModel> getFavBillList() async {
-    // String token = Get.find<AuthService>().currentUser.value.token!;
+     String token = Get.find<AuthService>().currentUser.value.token!;
 
-    var headers = {'token': Get.find<AuthService>().currentUser.value.token!};
+    var headers = {
+      'token': token,
+      'X-Device-IMEI': Get.find<LocationService>().imei.value
+    };
 
     APIManager _manager = APIManager();
     final response =
@@ -21,11 +25,25 @@ class BillPaymentRepository {
     print('Favourite Biller: ${response}');
     return FavouriteListModel.fromJson(response);
   }
-
-  Future<dynamic> deleteFavBiller() async {
+ Future getMerchantPaymentPGwhistory(id) async {
     // String token = Get.find<AuthService>().currentUser.value.token!;
 
-    var headers = {'token': Get.find<AuthService>().currentUser.value.token!};
+    var headers = {'token': 'VLoob2vyTlUqNdO4'};
+    var response = await http.post(Uri.parse(ApiClient.merchantPGWHistory),body: {'acc_no' : id.toString()}, headers: headers);
+    var resp = json.decode(response.body);
+
+
+    print('getMerchantPaymentPGwhistory: ${resp}');
+    return resp;
+  }
+
+  Future<dynamic> deleteFavBiller() async {
+     String token = Get.find<AuthService>().currentUser.value.token!;
+
+    var headers = {
+      'token': token,
+      'X-Device-IMEI': Get.find<LocationService>().imei.value
+    };
 
     APIManager _manager = APIManager();
     final response = await _manager.postAPICallHeader(
@@ -58,9 +76,12 @@ class BillPaymentRepository {
 
     // var headers = {'token': 'IMBkVG1UFCE8VABPg5TI14yY44StEfWqF341OAlh'};
 
-    var headers = {'token': token};
+    var headers = {
+      'token': token,
+      'X-Device-IMEI': Get.find<LocationService>().imei.value
+    };
 
-    var url = 'https://shl.com.bd/api/appapi/billpay/get-favourite-biller';
+    var url = '${ApiClient.v3baseUrl}/billpay/get-favourite-biller';
 
     var response = await http.post(Uri.parse(url), headers: headers);
     var resp = json.decode(response.body);
@@ -69,4 +90,5 @@ class BillPaymentRepository {
 
     return FavouriteListModel.fromJson(resp);
   }
+
 }

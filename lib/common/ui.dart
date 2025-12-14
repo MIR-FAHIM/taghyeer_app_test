@@ -1,6 +1,5 @@
 import 'dart:ui';
 
-import 'package:awesome_dialog/awesome_dialog.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
@@ -467,78 +466,91 @@ class Ui {
     );
   }
 
-  static showAwesomeDialog(String title, String description, Color? color, VoidCallback? onTap,
-      {bool showClose = false, bool isBarrierDismiss = true, String type = 'info', String okay = 'Yes, Proceed'}) {
-    return AwesomeDialog(
+  static Future<void> showAwesomeDialog(
+      String title,
+      String description,
+      Color? color,
+      VoidCallback? onTap, {
+        bool showClose = false,
+        bool isBarrierDismiss = true,
+        String type = 'info',
+        String okay = 'Yes, Proceed',
+      })
+  {
+    return showDialog(
       context: Get.context!,
-     // dialogType: type == 'info' ? DialogType.INFO_REVERSED : DialogType.NO_HEADER,
-      borderSide: BorderSide(
-        color: Get.theme.primaryColor,
-        width: 1,
-      ),
-      btnOkColor: color ?? Colors.yellow.shade500,
-      width: Get.size.width,
-      buttonsBorderRadius: const BorderRadius.all(
-        Radius.circular(25),
-      ),
-      dismissOnTouchOutside: isBarrierDismiss,
-      dismissOnBackKeyPress: false,
-      headerAnimationLoop: false,
-    //  animType: AnimType.BOTTOMSLIDE,
-
-      title: title,
-      titleTextStyle: const TextStyle(
-        fontSize: 18,
-        color: Colors.black,
-        fontWeight: FontWeight.normal,
-      ),
-      desc: description,
-      descTextStyle: const TextStyle(
-        fontSize: 15,
-        color: Colors.black,
-        fontWeight: FontWeight.normal,
-      ),
-      showCloseIcon: false,
-
-      btnCancel: Column(
-        children: [
-          BlockButtonWidget(
-            color: Get.theme.primaryColor,
-            onPressed: onTap,
-            text: Text(
-              okay,
-              style: TextStyle(
-                color: Colors.white,
-              ),
+      barrierDismissible: isBarrierDismiss,
+      builder: (context) {
+        return AlertDialog(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+            side: BorderSide(
+              color: Get.theme.primaryColor,
+              width: 1,
             ),
           ),
-          SizedBox(
-            height: size.width * .03,
+          title: Text(
+            title,
+            style: const TextStyle(
+              fontSize: 18,
+              color: Colors.black,
+              fontWeight: FontWeight.normal,
+            ),
           ),
-          showClose
-              ? BlockButtonWidget(
-                  color: Colors.red,
-                  onPressed: () {
-                    Get.back();
-                  },
-                  text: const Text(
-                    'No, Close',
-                    style: TextStyle(
-                      color: Colors.white,
+          content: Text(
+            description,
+            style: const TextStyle(
+              fontSize: 15,
+              color: Colors.black,
+            ),
+          ),
+          actions: [
+            Column(
+              children: [
+                SizedBox(
+                  width: double.infinity,
+                  child: ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: color ?? Colors.yellow.shade500,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(25),
+                      ),
+                    ),
+                    onPressed: () {
+                      if (onTap != null) onTap();
+                      Navigator.pop(context);
+                    },
+                    child: Text(
+                      okay,
+                      style: const TextStyle(color: Colors.white),
                     ),
                   ),
-                )
-              : Wrap(),
-          SizedBox(
-            height: size.width * .03,
-          ),
-        ],
-      ),
-
-      // btnCancelOnPress: () {
-      //   Get.back();
-      // },
-    ).show();
+                ),
+                const SizedBox(height: 8),
+                if (showClose)
+                  SizedBox(
+                    width: double.infinity,
+                    child: ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.red,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(25),
+                        ),
+                      ),
+                      onPressed: () => Navigator.pop(context),
+                      child: const Text(
+                        'No, Close',
+                        style: TextStyle(color: Colors.white),
+                      ),
+                    ),
+                  ),
+                const SizedBox(height: 8),
+              ],
+            )
+          ],
+        );
+      },
+    );
   }
 
   static Widget offsetPopup() => PopupMenuButton<int>(

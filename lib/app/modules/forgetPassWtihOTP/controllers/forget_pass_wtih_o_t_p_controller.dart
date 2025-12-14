@@ -128,7 +128,9 @@ class ForgetPassWtihOTPController extends GetxController {
   VerifyOTPWithNID() async {
     Ui.customLoaderDialog();
     OTPRepository().verifyOTPWithNID(mobileNumber.value, codeController.text, nidNumber.value, startDate.value).then((resp) {
+      print('is it okay');
       if (resp['result'] == 'success') {
+
         Get.back();
         Get.offNamed(Routes.Forget_password, arguments: imeiNumber.value);
         print(resp['message']);

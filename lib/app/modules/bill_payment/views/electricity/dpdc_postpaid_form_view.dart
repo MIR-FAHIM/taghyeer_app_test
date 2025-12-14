@@ -6,12 +6,14 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
+import 'package:paystation/app/api_providers/api_url.dart';
 //import 'package:month_picker_dialog/month_picker_dialog.dart';
 import 'package:paystation/app/modules/bill_payment/controllers/bill_form_controller.dart';
 import 'package:paystation/app/modules/bill_payment/controllers/bill_payment_controller.dart';
 import 'package:paystation/app/modules/global_widgets/block_button_widget.dart';
 import 'package:paystation/app/modules/global_widgets/text_field_widget.dart';
-import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
+import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/services/location_service.dart';import 'package:paystation/common/Color.dart';
 import 'package:paystation/app/services/auth_service.dart';
 import 'package:paystation/common/Color.dart';
 import 'package:paystation/common/ui.dart';
@@ -356,12 +358,14 @@ class _DPDCPostpaidFormViewState extends State<DPDCPostpaidFormView> {
     };
 
     String token = Get.find<AuthService>().currentUser.value.token!;
-
-    var headers = {'token': token};
+    var headers = {
+      'token': Get.find<AuthService>().currentUser.value.token!,
+      'X-Device-IMEI': Get.find<LocationService>().imei.value
+    };
 
     // var headers = {'token': 'IMBkVG1UFCE8VABPg5TI14yY44StEfWqF341OAlh'};
 
-    var url = 'https://shl.com.bd/api/appapi/billpay/fetch/dpdc-postpaid';
+    var url = '${ApiClient.v3baseUrl}/billpay/fetch/dpdc-postpaid';
 
     // var body = json.encode(data);
 

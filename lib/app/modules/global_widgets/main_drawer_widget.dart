@@ -20,22 +20,50 @@ class MainDrawerWidget extends GetWidget<HomeController> {
   @override
   Widget build(BuildContext context) {
     return Drawer(
-      child: ListView(
+
+      child:  controller.getFeaturePermissionOnCustomerModel.value.data  == null ?
+          ListView(
+            children: [
+              DrawerHeader(
+                  child: Center(
+                    child: SizedBox(
+                      height: Get.size.width * .15,
+                      width: Get.size.width * .5,
+                      child: new SvgPicture.asset(
+                        'assets/white.svg',
+                        color: AppColors.primaryColor,
+                        height: 50.0,
+                        width: 150.0,
+                        allowDrawingOutsideViewBox: true,
+                      ),
+                    ),
+                  )),
+              DrawerLinkWidget(
+                icon: 'assets/drawer/1.png',
+                text: "Sign Out".tr,
+                onTap: (e) {
+                  Get.find<AuthService>().logOutApi(true);
+                },
+              )
+            ],
+          )
+
+          :ListView(
         children: [
           DrawerHeader(
               child: Center(
-                child: SizedBox(
-                  height: Get.size.width * .15,
-                  width: Get.size.width * .5,
-                  child:new SvgPicture.asset(
-                    'assets/white.svg',
-                    color:AppColors.primaryColor,
-                    height: 50.0,
-                    width: 150.0,
-                    allowDrawingOutsideViewBox: true,
-                  ),
-                ),
-              )),
+            child: SizedBox(
+              height: Get.size.width * .15,
+              width: Get.size.width * .5,
+              child: new SvgPicture.asset(
+                'assets/white.svg',
+                color: AppColors.primaryColor,
+                height: 50.0,
+                width: 150.0,
+                allowDrawingOutsideViewBox: true,
+              ),
+            ),
+          )),
           // Obx(() {
           //   return Padding(
           //     padding: const EdgeInsets.symmetric(horizontal: 20.0),
@@ -180,9 +208,6 @@ class MainDrawerWidget extends GetWidget<HomeController> {
             icon: 'assets/drawer/7.png',
             text: "Profile".tr,
             onTap: (e) {
-
-              
-
               Get.toNamed(Routes.ACCOUNT_SETTING);
             },
           ),
@@ -225,14 +250,18 @@ class MainDrawerWidget extends GetWidget<HomeController> {
                       icon: 'assets/drawer/4.png',
                       text: "Withdraw money".tr,
                       onTap: (e) {
-
-                        if(Get.find<HomeController>().getFeaturePermissionOnCustomerModel.value.data!.allowSales == 0) {
+                        if (Get.find<HomeController>()
+                                .getFeaturePermissionOnCustomerModel
+                                .value
+                                .data!
+                                .allowSales ==
+                            0) {
                           Get.showSnackbar(Ui.ErrorSnackBar(
-                              message: "You are not allowed for now.", title: 'Error'.tr));
-                        }else{
+                              message: "You are not allowed for now.",
+                              title: 'Error'.tr));
+                        } else {
                           Get.toNamed(Routes.WITHDRAW);
                         }
-
                       },
                     ),
                     SizedBox(
@@ -249,24 +278,31 @@ class MainDrawerWidget extends GetWidget<HomeController> {
                       height: 10,
                     ),
 
-                    controller.getFeaturePermissionOnCustomerModel.value.data!.allowBeneficiary! == 0 ? Container():
-                    DrawerLinkWidget(
-                      icon: 'assets/drawer/4.png',
-                      text: "Benificiary".tr,
-                      onTap: (e) {
-                        Get.toNamed(Routes.BENIFICIARY_TAB);
-                      },
-                    ), SizedBox(
+                    controller.getFeaturePermissionOnCustomerModel.value.data!
+                                .allowBeneficiary! ==
+                            0
+                        ? Container()
+                        : DrawerLinkWidget(
+                            icon: 'assets/drawer/4.png',
+                            text: "Benificiary".tr,
+                            onTap: (e) {
+                              Get.toNamed(Routes.BENIFICIARY_TAB);
+                            },
+                          ),
+                    SizedBox(
                       height: 10,
                     ),
-                    controller.getFeaturePermissionOnCustomerModel.value.data!.allowRTN == 0 ? Container():
-                    DrawerLinkWidget(
-                      icon: 'assets/drawer/4.png',
-                      text: "RTN".tr,
-                      onTap: (e) {
-                        Get.toNamed(Routes.RTN_MERCHANT);
-                      },
-                    ),
+                    controller.getFeaturePermissionOnCustomerModel.value.data!
+                                .allowRTN ==
+                            0
+                        ? Container()
+                        : DrawerLinkWidget(
+                            icon: 'assets/drawer/4.png',
+                            text: "RTN".tr,
+                            onTap: (e) {
+                              Get.toNamed(Routes.RTN_MERCHANT);
+                            },
+                          ),
                   ],
                 ),
               ),
@@ -278,6 +314,13 @@ class MainDrawerWidget extends GetWidget<HomeController> {
             text: "Report".tr,
             onTap: (e) {
               Get.toNamed(Routes.DAILY_REPORT);
+            },
+          ),
+          DrawerLinkWidget(
+            icon: 'assets/drawer/3.png',
+            text: "Gateway Payment History".tr,
+            onTap: (e) {
+              Get.toNamed(Routes.PGW_HISTORY);
             },
           ),
           DrawerLinkWidget(
@@ -328,9 +371,7 @@ class MainDrawerWidget extends GetWidget<HomeController> {
                     DrawerLinkWidget(
                       icon: 'assets/drawer/term_condition.png',
                       text: "Version:67",
-                      onTap: (e) {
-
-                      },
+                      onTap: (e) {},
                     ),
                   ],
                 ),
@@ -342,15 +383,7 @@ class MainDrawerWidget extends GetWidget<HomeController> {
             icon: 'assets/drawer/1.png',
             text: "Sign Out".tr,
             onTap: (e) {
-              // userdata.remove('imeiNumber');
-              // userdata.remove('mobile_number');
-              String phone =
-                  Get.find<AuthService>().currentUser.value.mobileNumber ?? '';
-              Get.find<AuthService>().removeCurrentUser();
-              Get.find<AuthService>().setFirstLoggedOrNot(false);
-              Get.find<AuthService>().deleteCacheDir();
-              Get.find<AuthService>().deleteAppDir();
-              Get.offAllNamed(Routes.SPLASHSCREEN, arguments: phone);
+              Get.find<AuthService>().logOutApi(true);
             },
           ),
           SizedBox(

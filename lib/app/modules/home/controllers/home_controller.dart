@@ -24,6 +24,7 @@ class HomeController extends GetxController implements HomeControllerInterface {
   final AccountSettingRepositoryInterface _settingRepositoryInterface =
       AccountSettingRepository();
   final balance = '0.0'.obs;
+  final pgwBalance = '0.0'.obs;
   final kycStatus = 0.obs;
   final status = false.obs;
   final getPermissionModel = GetPermissionModel().obs;
@@ -92,6 +93,7 @@ class HomeController extends GetxController implements HomeControllerInterface {
       dashboardReport.value = resp;
     });
   }
+
   getAllDisablePermission() async {
     print("hlw all permission");
     OperatorRepository().getDisablePermission().then((resp) {
@@ -103,10 +105,12 @@ class HomeController extends GetxController implements HomeControllerInterface {
   getFeaturePermissionOnCustomer() async {
     print("hlw all permission on customer");
     OperatorRepository().getFeaturePermissionOnCustomer().then((resp) {
-      print("My All permission on feature ${resp.data!.allowWithdraw.toString()}");
+      print(
+          "My All permission on feature ${resp.data!.allowWithdraw.toString()}");
       getFeaturePermissionOnCustomerModel.value = resp;
     });
   }
+
   getAccountData() async {
     print("imhere");
     _settingRepositoryInterface.accountInfo().then((resp) {
@@ -122,16 +126,8 @@ class HomeController extends GetxController implements HomeControllerInterface {
         //   }, okay: "Continue");
         // }
       } else if (resp['message'] == "Invalid Token.") {
-        Get.find<AuthService>().removeCurrentUser();
-
-        Get.find<AuthService>().setFirstLoggedOrNot(false);
-        Get.find<AuthService>().deleteCacheDir();
-        Get.find<AuthService>().deleteAppDir();
-
-        SharedPreff.to.prefss.remove("logindate");
-        Get.offAllNamed(
-          Routes.SPLASHSCREEN,
-        );}
+        Get.find<AuthService>().refreshToken();
+      }
     });
   }
 
@@ -140,15 +136,11 @@ class HomeController extends GetxController implements HomeControllerInterface {
     print("also calling from ps  button");
     _homeCheckRepositoryInterface.balanceCheck().then((resp) {
       if (resp['message'] == "Invalid Token.") {
-        Get.find<AuthService>().removeCurrentUser();
-
-        SharedPreff.to.prefss.remove("logindate");
-        Get.offAllNamed(
-          Routes.SPLASHSCREEN,
-        );
+        Get.find<AuthService>().refreshToken();
       } else {
         balance.value = resp['balance'].toStringAsFixed(2);
-        print("sahed");
+        pgwBalance.value = resp['pgw_balance'];
+        print("______${resp['pgw_balance']}");
         print(resp);
       }
     });

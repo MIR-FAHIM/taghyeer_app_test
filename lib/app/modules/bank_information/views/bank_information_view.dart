@@ -60,30 +60,43 @@ class BankInformationView extends GetView<BankInformationController> {
                           child: Column(
                             children: [
                               Padding(
-                                padding: const EdgeInsets.symmetric(horizontal: 10.0),
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 10.0),
                                 child: Row(
                                   children: [
                                     Expanded(
                                       child: TabBar(
-                                        onTap: (i){
-                                          if(i == 0){
-                                            controller.paymentMethod.value = "Bank";
+                                        onTap: (i) {
+                                          if (i == 0) {
+                                            controller.paymentMethod.value =
+                                                "Bank";
 
-                                            controller.selectedBankId.value = '';
-                                            controller.selectedBankId.update((val) {});
+                                            controller.selectedBankId.value =
+                                                '';
+                                            controller.selectedBankId
+                                                .update((val) {});
 
-                                            controller.bankAccountController.value.text = '';
-                                            controller.accountNoController.value.text = '';
-                                            controller.routingController.text = '';
-                                          }else{
-                                            controller.paymentMethod.value = "Mobile Banking";
+                                            controller.bankAccountController
+                                                .value.text = '';
+                                            controller.accountNoController.value
+                                                .text = '';
+                                            controller.routingController.text =
+                                                '';
+                                          } else {
+                                            controller.paymentMethod.value =
+                                                "Mobile Banking";
 
-                                            controller.selectedBankId.value = '';
-                                            controller.selectedBankId.update((val) {});
+                                            controller.selectedBankId.value =
+                                                '';
+                                            controller.selectedBankId
+                                                .update((val) {});
 
-                                            controller.bankAccountController.value.text = '';
-                                            controller.accountNoController.value.text = '';
-                                            controller.routingController.text = '';
+                                            controller.bankAccountController
+                                                .value.text = '';
+                                            controller.accountNoController.value
+                                                .text = '';
+                                            controller.routingController.text =
+                                                '';
                                           }
                                         },
                                         indicatorColor: AppColors.themeAppColor,
@@ -91,9 +104,11 @@ class BankInformationView extends GetView<BankInformationController> {
                                         unselectedLabelColor: Colors.black,
                                         isScrollable: true,
                                         labelStyle: TextStyle(
-                                            fontSize: 18, fontWeight: FontWeight.w600),
+                                            fontSize: 18,
+                                            fontWeight: FontWeight.w600),
                                         unselectedLabelStyle: TextStyle(
-                                            fontSize: 14, fontWeight: FontWeight.w400),
+                                            fontSize: 14,
+                                            fontWeight: FontWeight.w400),
                                         tabs: [
                                           Tab(
                                             text: 'Bank',
@@ -109,14 +124,16 @@ class BankInformationView extends GetView<BankInformationController> {
                                 ),
                               ),
                               Container(
-                                height: Get.height*.67,
+                                height: Get.height * .67,
                                 child: TabBarView(children: [
                                   Padding(
-                                    padding: EdgeInsets.symmetric(horizontal: 10.0),
+                                    padding:
+                                        EdgeInsets.symmetric(horizontal: 10.0),
                                     child: BankWidget(),
                                   ),
                                   Padding(
-                                    padding: EdgeInsets.symmetric(horizontal: 10.0),
+                                    padding:
+                                        EdgeInsets.symmetric(horizontal: 10.0),
                                     child: MobileBankingWidget(),
                                   ),
                                 ]),
@@ -125,7 +142,6 @@ class BankInformationView extends GetView<BankInformationController> {
                           ),
                         ),
                       )),
-
                   SizedBox(
                     height: 20,
                   ),
@@ -135,16 +151,19 @@ class BankInformationView extends GetView<BankInformationController> {
                         if (controller.selectedBankId.value != '') {
                           Get.toNamed(Routes.MOBILE_BANK_INFORMATION);
                         } else {
-                          Get.showSnackbar(Ui.ErrorSnackBar(message: 'Please Select a Mobile Bank'.tr, title: 'Error'.tr));
+                          Get.showSnackbar(Ui.ErrorSnackBar(
+                              message: 'Please Select a Mobile Bank'.tr,
+                              title: 'Error'.tr));
                         }
                       } else {
                         controller.buildSuccessDialogForAddAccount();
                       }
                     },
-                    color:  AppColors.themeAppColor,
+                    color: AppColors.themeAppColor,
                     text: Text(
                       "Next".tr,
-                      style: Get.textTheme.bodyMedium!.merge(TextStyle(color: Colors.white)),
+                      style: Get.textTheme.bodyMedium!
+                          .merge(TextStyle(color: Colors.white)),
                     ),
                   ).paddingSymmetric(vertical: 10, horizontal: 20),
                 ],

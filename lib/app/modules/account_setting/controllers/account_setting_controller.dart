@@ -379,7 +379,7 @@ class AccountSettingController extends GetxController
 
   @override
   getAccountData() async {
-    divisionLoaded.value = false;
+
     _settingRepositoryInterface.accountInfo().then((resp) {
       print(resp);
       if (resp['status'] == "success") {

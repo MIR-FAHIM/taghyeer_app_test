@@ -6,7 +6,8 @@ import 'package:http/http.dart' as http;
 import 'package:get/get.dart';
 import 'package:paystation/app/api_providers/api_url.dart';
 import 'package:paystation/app/modules/bill_payment/widgets/bill_drawer.dart';
-import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
+import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/services/location_service.dart';import 'package:paystation/common/Color.dart';
 import 'package:paystation/app/services/auth_service.dart';
 import 'package:paystation/common/ui.dart';
 
@@ -163,9 +164,12 @@ class BillerList extends GetView {
 
     String token = Get.find<AuthService>().currentUser.value.token!;
 
-    var headers = {'token': token};
+    var headers = {
+      'token': token,
+      'X-Device-IMEI': Get.find<LocationService>().imei.value
+    };
 
-    var url = '${ApiClient.baseUrl}api/appapi/billpay/biller-list';
+    var url = '${ApiClient.v3baseUrl}/billpay/app-biller-list';
 
     // var body = json.encode(data);
 

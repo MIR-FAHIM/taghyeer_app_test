@@ -4,10 +4,12 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:get/get.dart';
+import 'package:paystation/app/api_providers/api_url.dart';
 import 'package:paystation/app/modules/bill_payment/views/Gas/bakhrabad_gas_bill_view.dart';
 import 'package:paystation/app/modules/global_widgets/block_button_widget.dart';
 import 'package:paystation/app/modules/global_widgets/text_field_widget.dart';
-import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
+import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/services/location_service.dart';import 'package:paystation/common/Color.dart';
 import 'package:paystation/app/services/auth_service.dart';
 import 'package:paystation/common/ui.dart';
 
@@ -252,11 +254,14 @@ class _BakhrabadGasFormViewState extends State<BakhrabadGasFormView> {
       'bill_type': billType,
     };
 
-    var url = 'https://shl.com.bd/api/appapi/billpay/fetch/bakhrabad-gas';
-
+    var url = '${ApiClient.v3baseUrl}/billpay/fetch/bakhrabad-gas';
+    var headers = {
+      'token': Get.find<AuthService>().currentUser.value.token!,
+      'X-Device-IMEI': Get.find<LocationService>().imei.value
+    };
     // var body = json.encode(data);
 
-    var response = await http.post(Uri.parse(url), headers: {'token': Get.find<AuthService>().currentUser.value.token!}, body: data);
+    var response = await http.post(Uri.parse(url), headers: headers, body: data);
     var resp = json.decode(response.body);
     print('Bill Detail : $resp');
     return resp;

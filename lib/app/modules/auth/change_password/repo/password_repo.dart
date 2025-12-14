@@ -6,6 +6,7 @@ import 'package:paystation/app/api_providers/api_url.dart';
 import 'package:paystation/app/modules/auth/change_password/repo/interface.dart';
 
 import 'package:paystation/app/services/auth_service.dart';
+import 'package:paystation/app/services/location_service.dart';
 
 class PassRepository extends PassRepositoryInterface {
   final userdata = GetStorage();
@@ -18,7 +19,10 @@ class PassRepository extends PassRepositoryInterface {
       'new_pin': newPin,
     };
 
-    var headers = {'token': token};
+    var headers = {
+      'token': token,
+      'X-Device-IMEI': Get.find<LocationService>().imei.value
+    };
 
     final response = await _apiManagerInterface.postAPICallWithHeader(ApiClient.pinChange, pinData, headers);
 

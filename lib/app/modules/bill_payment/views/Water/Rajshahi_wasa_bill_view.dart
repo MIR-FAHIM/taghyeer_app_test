@@ -335,7 +335,7 @@ class RajshahiWasaBillView extends GetView {
   //     'bill_no': billNumber,
   //   };
 
-  //   var url = 'https://shl.com.bd/api/appapi/billpay/fetch/desco-postpaid';
+  //   var url = '${ApiClient.v3baseUrl}/billpay/fetch/desco-postpaid';
 
   //   // var body = json.encode(data);
 

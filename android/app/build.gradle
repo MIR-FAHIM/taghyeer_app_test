@@ -25,7 +25,7 @@ android {
 
     defaultConfig {
         applicationId "com.payplus.merchant"
-        minSdkVersion 21
+        minSdkVersion flutter.minSdkVersion
         targetSdkVersion 35
         versionCode flutterVersionCode.toInteger()
         versionName flutterVersionName
@@ -39,6 +39,13 @@ android {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
         coreLibraryDesugaringEnabled true
+    }
+
+
+    packagingOptions {
+        jniLibs {
+            useLegacyPackaging true
+        }
     }
     kotlinOptions {
         jvmTarget = "17"

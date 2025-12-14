@@ -7,6 +7,7 @@ import 'package:paystation/app/models/thana_model.dart';
 import 'package:paystation/app/models/union_model.dart';
 import 'package:paystation/app/repositories/location_repo/interface.dart';
 import 'package:paystation/app/services/auth_service.dart';
+import 'package:paystation/app/services/location_service.dart';
 
 class LocationRepository extends LocationRepositoryInterface {
   @override
@@ -33,7 +34,10 @@ class LocationRepository extends LocationRepositoryInterface {
 
     Map location = {'division_id': divisionId};
 
-    var headers = {'token': token};
+    var headers = {
+      'token': token,
+      'X-Device-IMEI': Get.find<LocationService>().imei.value
+    };
     APIManager _manager = APIManager();
     final response = await _manager.postAPICallWithHeader(ApiClient.districtUrl, location, headers);
 
@@ -49,7 +53,10 @@ class LocationRepository extends LocationRepositoryInterface {
 
     Map location = {'district_id': districtId};
 
-    var headers = {'token': token};
+    var headers = {
+      'token': token,
+      'X-Device-IMEI': Get.find<LocationService>().imei.value
+    };
     APIManager _manager = APIManager();
     final response = await _manager.postAPICallWithHeader(ApiClient.thanaUrl, location, headers);
 
@@ -64,8 +71,10 @@ class LocationRepository extends LocationRepositoryInterface {
     print(token);
 
     Map location = {'upazilla_id': thanaId};
-
-    var headers = {'token': token};
+    var headers = {
+      'token': token,
+      'X-Device-IMEI': Get.find<LocationService>().imei.value
+    };
     APIManager _manager = APIManager();
     final response = await _manager.postAPICallWithHeader(ApiClient.unionUrl, location, headers);
 

@@ -25,14 +25,30 @@ class WebviewView extends GetView<WebviewController> {
           elevation: 0,
           leading: IconButton(
             icon: const Icon(Icons.arrow_back_ios),
-            onPressed: () => Get.offAllNamed(Routes.ROOT),
+            onPressed: () {
+
+              if(Get.arguments['title'] == 'Teletalk Recharge'){
+                Get.offAllNamed(Routes.CHECK_PHONE_NUMBER);
+
+              }else{
+                Get.offAllNamed(Routes.ROOT);
+
+              }
+
+            },
           ),
         ),
       ),
       body: WillPopScope(
         onWillPop: () {
-          Get.offAllNamed(Routes.ROOT);
-          return Future.value(false);
+          if(Get.arguments['title'] == 'Teletalk Recharge'){
+            Get.offAllNamed(Routes.CHECK_PHONE_NUMBER);
+            return Future.value(false);
+          }else{
+            Get.offAllNamed(Routes.ROOT);
+            return Future.value(false);
+          }
+
         },
         child: Obx(() {
           return Stack(

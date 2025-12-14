@@ -10,7 +10,8 @@ import 'package:paystation/app/modules/bill_payment/controllers/bill_form_contro
 import 'package:paystation/app/modules/bill_payment/controllers/bill_payment_controller.dart';
 import 'package:paystation/app/modules/global_widgets/block_button_widget.dart';
 import 'package:paystation/app/modules/global_widgets/text_field_widget.dart';
-import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
+import 'package:paystation/app/routes/app_pages.dart';
+import 'package:paystation/app/services/location_service.dart';import 'package:paystation/common/Color.dart';
 import 'package:paystation/app/services/auth_service.dart';
 import 'package:paystation/app/services/settings_service.dart';
 import 'package:paystation/common/Color.dart';
@@ -396,7 +397,8 @@ class RebPostpaidFormView extends GetView {
     String token = Get.find<AuthService>().currentUser.value.token!;
 
     var headers = {
-      'token': token
+      'token': token,
+      'X-Device-IMEI': Get.find<LocationService>().imei.value
     };
 
     // var headers = {'token': 'IMBkVG1UFCE8VABPg5TI14yY44StEfWqF341OAlh'};
