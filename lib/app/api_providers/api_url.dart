@@ -20,7 +20,7 @@ class ApiClient {
   static const String businessType = '${baseUrl}api/appapi/businessType';
   static const String operators = '${baseUrl}api/appapi/operator-list';
   static const String refreshToken = '$v3baseUrl/refresh-token';
-  static const String rtnBankList = '${baseUrl}api/appapi/bankListRTN';
+  static const String rtnBankList = '$v3baseUrl/bankListRTN';
   static const String v3logOut = '$v3baseUrl/logout';
   static const String rtnHistory =
       'https://merchant.paystation.com.bd/api/appapi/rtn-deposit-history/';

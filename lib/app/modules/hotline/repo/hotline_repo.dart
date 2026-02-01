@@ -3,6 +3,7 @@ import 'package:paystation/app/api_providers/api_manager.dart';
 import 'package:paystation/app/api_providers/api_url.dart';
 import 'package:paystation/app/models/hotline_model.dart';
 import 'package:paystation/app/services/auth_service.dart';
+import 'package:paystation/app/services/location_service.dart';
 
 class HotLineRepo {
   Future getMerchantList() async {
@@ -27,7 +28,10 @@ class HotLineRepo {
     print('++++++++++++++ hlw bro ++++++++');
     String token = Get.find<AuthService>().currentUser.value.token!;
 
-    var headers = {'token': token};
+    var headers = {
+      'token': token,
+      'X-Device-IMEI': Get.find<LocationService>().imei.value
+    };
     APIManager _manager = APIManager();
     final response = await _manager.postAPICallWithHeader(
         ApiClient.rtnBankList, {}, headers);
