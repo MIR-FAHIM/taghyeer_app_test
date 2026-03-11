@@ -182,14 +182,14 @@ class MainDrawerWidget extends GetWidget<RootController> {
             icon: 'assets/drawer/7.png',
             text: "Profile".tr,
             onTap: (e) {
-              Get.toNamed(Routes.ACCOUNT_SETTING);
+
             },
           ),
           DrawerLinkWidget(
             icon: 'assets/drawer/6.png',
             text: "Change Password".tr,
             onTap: (e) {
-              Get.toNamed(Routes.CHANGE_PASSWORD);
+
             },
           ),
           Padding(
@@ -214,7 +214,7 @@ class MainDrawerWidget extends GetWidget<RootController> {
                       icon: 'assets/drawer/5.png',
                       text: "Bank Information".tr,
                       onTap: (e) {
-                        Get.toNamed(Routes.BANK_INFORMATION);
+
                       },
                     ),
 
@@ -225,7 +225,7 @@ class MainDrawerWidget extends GetWidget<RootController> {
                       icon: 'assets/drawer/4.png',
                       text: "Change Account".tr,
                       onTap: (e) {
-                        Get.toNamed(Routes.CHANGEACCOUNT);
+
                       },
                     ),
                     SizedBox(
@@ -236,7 +236,7 @@ class MainDrawerWidget extends GetWidget<RootController> {
                             icon: 'assets/drawer/4.png',
                             text: "Benificiary".tr,
                             onTap: (e) {
-                              Get.toNamed(Routes.BENIFICIARY_TAB);
+
                             },
                           ),
                     SizedBox(
@@ -246,7 +246,7 @@ class MainDrawerWidget extends GetWidget<RootController> {
                             icon: 'assets/drawer/4.png',
                             text: "RTN".tr,
                             onTap: (e) {
-                              Get.toNamed(Routes.RTN_MERCHANT);
+
                             },
                           ),
                   ],
@@ -259,21 +259,21 @@ class MainDrawerWidget extends GetWidget<RootController> {
             icon: 'assets/drawer/3.png',
             text: "Report".tr,
             onTap: (e) {
-              Get.toNamed(Routes.DAILY_REPORT);
+
             },
           ),
           DrawerLinkWidget(
             icon: 'assets/drawer/3.png',
             text: "Gateway Payment History".tr,
             onTap: (e) {
-              Get.toNamed(Routes.PGW_HISTORY);
+
             },
           ),
           DrawerLinkWidget(
             icon: 'assets/drawer/2.png',
             text: "Hotline".tr,
             onTap: (e) {
-              Get.toNamed(Routes.HOTLINE);
+
             },
           ),
           Padding(
@@ -298,7 +298,7 @@ class MainDrawerWidget extends GetWidget<RootController> {
                       icon: 'assets/drawer/term_condition.png',
                       text: "Terms and Conditions".tr,
                       onTap: (e) {
-                        Get.toNamed(Routes.TERMCONDITION);
+
                       },
                     ),
                     SizedBox(

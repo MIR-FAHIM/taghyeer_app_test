@@ -81,7 +81,7 @@ class TextFieldWidget extends StatelessWidget {
           labelText != null
               ? Text(
                   labelText ?? "",
-                  style: Get.textTheme.bodyMedium,
+                  style: TextStyle(color: Colors.black),
                   textAlign: textAlign ?? TextAlign.start,
                 )
               : Wrap(),

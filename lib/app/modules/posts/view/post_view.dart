@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:taghyeer/app/models/post/post_model.dart';
 import 'package:taghyeer/app/modules/posts/controller/posts_controller.dart';
+import 'package:taghyeer/app/routes/app_pages.dart';
 
 
 class PostView extends GetView<PostsController> {
@@ -9,74 +10,84 @@ class PostView extends GetView<PostsController> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Posts'),
-        centerTitle: true,
-      ),
-      body: Obx(() {
-        if (controller.isLoading.value && controller.posts.isEmpty) {
-          return const Center(
-            child: CircularProgressIndicator(),
-          );
-        }
+    return WillPopScope(
+        onWillPop: () async {
+      // Prevent the back button action from navigating
+      return false;
+    },
+      child: Scaffold(
+        appBar: AppBar(
+          title: const Text('Posts'),
+          centerTitle: true,
+        ),
+        body: Obx(() {
+          if (controller.isLoading.value && controller.posts.isEmpty) {
+            return const Center(
+              child: CircularProgressIndicator(),
+            );
+          }
 
-        if (controller.errorMessage.value.isNotEmpty &&
-            controller.posts.isEmpty) {
-          return Center(
-            child: Padding(
-              padding: const EdgeInsets.all(20),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    controller.errorMessage.value,
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(fontSize: 16),
-                  ),
-                  const SizedBox(height: 16),
-                  ElevatedButton(
-                    onPressed: controller.fetchPosts,
-                    child: const Text('Retry'),
-                  ),
-                ],
-              ),
-            ),
-          );
-        }
-
-        if (controller.posts.isEmpty) {
-          return const Center(
-            child: Text(
-              'No posts found',
-              style: TextStyle(fontSize: 16),
-            ),
-          );
-        }
-
-        return RefreshIndicator(
-          onRefresh: controller.refreshPosts,
-          child: ListView.builder(
-            controller: controller.scrollController,
-            padding: const EdgeInsets.all(12),
-            itemCount: controller.posts.length +
-                (controller.isPaginationLoading.value ? 1 : 0),
-            itemBuilder: (context, index) {
-              if (index < controller.posts.length) {
-                final PostModel post = controller.posts[index];
-                return _postCard(post);
-              }
-
-              return const Padding(
-                padding: EdgeInsets.symmetric(vertical: 16),
-                child: Center(
-                  child: CircularProgressIndicator(),
+          if (controller.errorMessage.value.isNotEmpty &&
+              controller.posts.isEmpty) {
+            return Center(
+              child: Padding(
+                padding: const EdgeInsets.all(20),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      controller.errorMessage.value,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(fontSize: 16),
+                    ),
+                    const SizedBox(height: 16),
+                    ElevatedButton(
+                      onPressed: controller.fetchPosts,
+                      child: const Text('Retry'),
+                    ),
+                  ],
                 ),
-              );
-            },
-          ),
-        );
-      }),
+              ),
+            );
+          }
+
+          if (controller.posts.isEmpty) {
+            return const Center(
+              child: Text(
+                'No posts found',
+                style: TextStyle(fontSize: 16),
+              ),
+            );
+          }
+
+          return RefreshIndicator(
+            onRefresh: controller.refreshPosts,
+            child: ListView.builder(
+              controller: controller.scrollController,
+              padding: const EdgeInsets.all(12),
+              itemCount: controller.posts.length +
+                  (controller.isPaginationLoading.value ? 1 : 0),
+              itemBuilder: (context, index) {
+                if (index < controller.posts.length) {
+                  final PostModel post = controller.posts[index];
+                  return InkWell(
+                    onTap: (){
+                      Get.toNamed(Routes.POST_DETAIL, arguments: [post]);
+                    },
+                      child: _postCard(post));
+                }
+
+                return const Padding(
+                  padding: EdgeInsets.symmetric(vertical: 16),
+                  child: Center(
+                    child: CircularProgressIndicator(),
+                  ),
+                );
+              },
+            ),
+          );
+        }),
+      ),
     );
   }
 

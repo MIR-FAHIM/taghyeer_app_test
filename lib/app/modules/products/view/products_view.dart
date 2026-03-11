@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:taghyeer/app/models/products/product_model.dart';
 import 'package:taghyeer/app/modules/products/controller/products_controller.dart';
+import 'package:taghyeer/app/routes/app_pages.dart';
 
 
 class ProductListView extends GetView<ProductController> {
@@ -9,76 +10,86 @@ class ProductListView extends GetView<ProductController> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Products'),
-        centerTitle: true,
-      ),
-      body: Obx(() {
-        if (controller.isLoading.value && controller.products.isEmpty) {
-          return const Center(
-            child: CircularProgressIndicator(),
-          );
-        }
+    return WillPopScope(
+        onWillPop: () async {
+      // Prevent the back button action from navigating
+      return false;
+    },
+      child: Scaffold(
+        appBar: AppBar(
+          title: const Text('Products'),
+          centerTitle: true,
+        ),
+        body: Obx(() {
+          if (controller.isLoading.value && controller.products.isEmpty) {
+            return const Center(
+              child: CircularProgressIndicator(),
+            );
+          }
 
-        if (controller.errorMessage.value.isNotEmpty &&
-            controller.products.isEmpty) {
-          return Center(
-            child: Padding(
-              padding: const EdgeInsets.all(20),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    controller.errorMessage.value,
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(fontSize: 16),
-                  ),
-                  const SizedBox(height: 16),
-                  ElevatedButton(
-                    onPressed: controller.fetchProducts,
-                    child: const Text('Retry'),
-                  ),
-                ],
-              ),
-            ),
-          );
-        }
-
-        if (controller.products.isEmpty) {
-          return const Center(
-            child: Text(
-              'No products found',
-              style: TextStyle(fontSize: 16),
-            ),
-          );
-        }
-
-        return RefreshIndicator(
-          onRefresh: () async {
-            await controller.refreshProducts();
-          },
-          child: ListView.builder(
-            controller: controller.scrollController,
-            padding: const EdgeInsets.all(12),
-            itemCount: controller.products.length +
-                (controller.isPaginationLoading.value ? 1 : 0),
-            itemBuilder: (context, index) {
-              if (index < controller.products.length) {
-                final ProductModel product = controller.products[index];
-                return _productCard(product);
-              }
-
-              return const Padding(
-                padding: EdgeInsets.symmetric(vertical: 16),
-                child: Center(
-                  child: CircularProgressIndicator(),
+          if (controller.errorMessage.value.isNotEmpty &&
+              controller.products.isEmpty) {
+            return Center(
+              child: Padding(
+                padding: const EdgeInsets.all(20),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      controller.errorMessage.value,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(fontSize: 16),
+                    ),
+                    const SizedBox(height: 16),
+                    ElevatedButton(
+                      onPressed: controller.fetchProducts,
+                      child: const Text('Retry'),
+                    ),
+                  ],
                 ),
-              );
+              ),
+            );
+          }
+
+          if (controller.products.isEmpty) {
+            return const Center(
+              child: Text(
+                'No products found',
+                style: TextStyle(fontSize: 16),
+              ),
+            );
+          }
+
+          return RefreshIndicator(
+            onRefresh: () async {
+              await controller.refreshProducts();
             },
-          ),
-        );
-      }),
+            child: ListView.builder(
+              controller: controller.scrollController,
+              padding: const EdgeInsets.all(12),
+              itemCount: controller.products.length +
+                  (controller.isPaginationLoading.value ? 1 : 0),
+              itemBuilder: (context, index) {
+                if (index < controller.products.length) {
+                  final ProductModel product = controller.products[index];
+                  return InkWell(
+                    onTap: (){
+                      Get.toNamed(Routes.PRODUCT_DETAILS, arguments: [product]);
+                    },
+                      child: _productCard(product));
+                }
+
+                return const Padding(
+                  padding: EdgeInsets.symmetric(vertical: 16),
+                  child: Center(
+                    child: CircularProgressIndicator(),
+                  ),
+                );
+              },
+            ),
+          );
+        }),
+      ),
     );
   }
 

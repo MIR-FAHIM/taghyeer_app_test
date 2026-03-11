@@ -107,18 +107,7 @@ class FireBaseMessagingService extends GetxService {
     FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) async {
       RemoteNotification notification = message.notification!;
 
-      if (message.data.isNotEmpty) {
-        print('FireBaseMessagingService.firebaseCloudMessagingListeners 3: ${message.data['notification_type'].runtimeType}');
-        if (message.data['notification_type'].toString() == '1') {
-          Get.toNamed(Routes.OFFER, arguments: message.data['notification_type'].toString());
-        } else if (message.data['notification_type'].toString() == '2') {
-          Get.toNamed(Routes.RECHARGE_REPORT, arguments: message.data['notification_type'].toString());
-        } else if (message.data['notification_type'].toString() == '3') {
-          Get.toNamed(Routes.PAYMENT_COLLECTION_HISTORY, arguments: message.data['notification_type'].toString());
-        } else if (message.data['notification_type'].toString() == '4') {
-          Get.toNamed(Routes.BILLPAY_REPORT, arguments: message.data['notification_type'].toString());
-        }
-      }
+
     });
   }
 
@@ -133,10 +122,6 @@ class FireBaseMessagingService extends GetxService {
     await _flutterTts.speak(text);
   }
   void onSelectNotification(String? payload) {
-    // print(notification.title!);
-    Get.toNamed(Routes.NUMBER_CHECK);
 
-    print("object");
-    // Map notificationModelMap = jsonDecode(payload!);
   }
 }

@@ -196,11 +196,7 @@ class LoginView extends GetView<LoginController> {
                                 alignment: Alignment.centerRight,
                                 child: TextButton(
                                   onPressed: () {
-                                    final data = {
-                                      "mobileNumber": controller.username.value,
-                                      "imeiNumber": controller.imeiNumber.value,
-                                    };
-                                    Get.toNamed(Routes.Forget_pass_otp, arguments: data);
+
                                   },
                                   style: TextButton.styleFrom(
                                     padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),

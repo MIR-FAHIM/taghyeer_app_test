@@ -38,7 +38,7 @@ class WelcomeView extends GetView<WelcomeController> {
                 child: GestureDetector(
                   onTap: () {
                     Get.find<AuthService>().setFirstUseOrNot();
-                    Get.offAllNamed(Routes.CHECK_PHONE_NUMBER);
+
                   },
                   child: Padding(
                     padding: const EdgeInsets.only(left: 20.0, right: 20, bottom: 120),

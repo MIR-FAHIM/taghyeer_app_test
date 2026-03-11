@@ -10,23 +10,29 @@ class SettingsView extends GetView<SettingsController> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Settings'),
-        centerTitle: true,
+    return WillPopScope(
+        onWillPop: () async {
+      // Prevent the back button action from navigating
+      return false;
+    },
+      child: Scaffold(
+        appBar: AppBar(
+          title: const Text('Settings'),
+          centerTitle: true,
 
-      ),
-      body: Obx(
-            () => SingleChildScrollView(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            children: [
-              _buildUserSection(),
-              const SizedBox(height: 16),
-              _buildThemeSection(),
-              const SizedBox(height: 16),
-              _buildLogoutSection(),
-            ],
+        ),
+        body: Obx(
+              () => SingleChildScrollView(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              children: [
+                _buildUserSection(),
+                const SizedBox(height: 16),
+                _buildThemeSection(),
+                const SizedBox(height: 16),
+                _buildLogoutSection(),
+              ],
+            ),
           ),
         ),
       ),
