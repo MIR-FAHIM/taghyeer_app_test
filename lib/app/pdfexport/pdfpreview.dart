@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
-import 'package:paystation/common/Color.dart';
+import 'package:taghyeer/common/Color.dart';
 import 'package:printing/printing.dart';
 import 'pdf/pdfexport.dart';
 

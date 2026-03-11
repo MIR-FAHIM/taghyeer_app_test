@@ -1,13 +1,14 @@
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
-import 'package:paystation/app/models/customer_model.dart';
+import 'package:taghyeer/app/models/auth/login_customer_model.dart';
+
 import 'package:path_provider/path_provider.dart';
-import 'package:paystation/app/repositories/operators_repository.dart';
-import 'package:paystation/app/routes/app_pages.dart';
+
+import 'package:taghyeer/app/routes/app_pages.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class AuthService extends GetxService {
-  final currentUser = CustomerModel().obs;
+  final currentUser = LoginResponseModel().obs;
   late GetStorage _box;
   final used = false.obs;
   final newAccessToken = ''.obs;
@@ -66,7 +67,7 @@ class AuthService extends GetxService {
     }
   }
 
-  void setUser(CustomerModel customer) async {
+  void setUser(LoginResponseModel customer) async {
     _box.write('current_user', customer.toJson());
 
     await getCurrentUser();
@@ -86,60 +87,34 @@ class AuthService extends GetxService {
   Future getCurrentUser() async {
     if (_box.hasData('current_user')) {
       currentUser.value =
-          CustomerModel.fromJson(await _box.read('current_user'));
+          LoginResponseModel.fromJson(await _box.read('current_user'));
     }
-    print('customer data: ${currentUser.value.customerName}');
+    print('customer data: ${currentUser.value.email}');
     print('customer data: ${currentUser.value.id}');
   }
-  Future removeCurrentUser(removeLoggedIn) async {
-    currentUser.value = CustomerModel();
-    if(removeLoggedIn == true){
-      await _box.remove('alreadyLogged');
-    }
+  Future removeCurrentUser() async {
 
+
+     alreadyLogged.value = false;
     await _box.remove('current_user');
+    await _box.remove('alreadyLogged');
 
     await _box.remove('used');
     Get.toNamed(Routes.SPLASHSCREEN);
   }
 
 
-  bool get isAuth => currentUser.value.token == null ? false : true;
-  //
-  // bool get isAdmin => currentUser.value.userType == 'admin_api' ? true : false;
-  //
-  // String get apiToken => currentUser.value.accessToken!;
-  logOutApi(removeLoggedIn) async {
-    OperatorRepository().logOut().then((resp) {
-      print("log out $resp");
-      removeCurrentUser(removeLoggedIn);
-    });
-  }
+  bool get isAuth => currentUser.value.accessToken == null ? false : true;
+
 
   void updateToken(String newToken) async {
     // Update the current model in memory
     currentUser.update((user) {
-      user?.token = newToken;
+      user?.accessToken = newToken;
     });
 
     // Save the updated model back to GetStorage
     _box.write('current_user', currentUser.value.toJson());
   }
 
-  refreshToken() async {
-    print("refresh token 23435656");
-    OperatorRepository().refreshToken().then((resp) {
-      if (resp['code'] == 200) {
-        print("refresh token $resp");
-        newAccessToken.value = resp['access_token'];
-        print("new access token is ${newAccessToken.value}");
-
-        updateToken(newAccessToken.value);
-      } else if (resp['message'] == 'Invalid or expired refresh token' ||
-          resp['message'] == 'Invalid Token.') {
-
-        logOutApi(false);
-      }
-    });
-  }
 }

@@ -1,20 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:package_info_plus/package_info_plus.dart';
-import 'package:paystation/app/modules/account_setting/controllers/account_setting_controller.dart';
-import 'package:paystation/app/modules/qr/view/qr_screen.dart';
-import 'package:paystation/app/modules/qr/view/qr_tab_screen.dart';
-import 'package:paystation/app/modules/root/repo/appinfor_repo.dart';
-import 'package:paystation/app/services/auth_service.dart';
-import 'package:paystation/common/ui.dart';
-import 'package:paystation/main.dart';
-import 'package:url_launcher/url_launcher.dart';
+import 'package:taghyeer/app/modules/posts/view/post_view.dart';
+import 'package:taghyeer/app/modules/products/view/products_view.dart';
+import 'package:taghyeer/app/modules/settings/views/settings_view.dart';
+
+import 'package:taghyeer/main.dart';
+
 import 'package:new_version_plus/new_version_plus.dart';
-import '../../../../service/sharedpref_service.dart';
+
 import '../../../routes/app_pages.dart';
-import '../../home/views/home_view.dart';
-import '../../inbox/views/inbox_view.dart';
-import '../../offer/views/offer_view.dart';
+
+
 
 class RootController extends GetxController {
   //TODO: Implement RootController
@@ -25,10 +21,8 @@ class RootController extends GetxController {
     super.onInit();
 
 
-    getAppInformation();
     advancedStatusCheck();
-    Get.put(AccountSettingController());
-    // getAppInformation();
+
   }
 
   @override
@@ -56,45 +50,20 @@ class RootController extends GetxController {
   void onClose() {}
 
   List<Widget> pages = [
-    HomeView(),
-    QrTabPage(),
-    InboxView(),
+    ProductListView(),
+    PostView(),
+    SettingsView(),
+
   ];
 
   Widget get currentPage => pages[currentIndex.value];
 
-  getAppInformation() async {
-    print("merchant id is ${Get.find<AuthService>().currentUser.value.id}");
-    PackageInfo packageInfo = await PackageInfo.fromPlatform();
-    AppInfoRepository().getAppinfo(packageInfo.version).then((response) async {
-      if (response[0]['update_required'].toString() == '1') {
-        Ui.showAwesomeDialog(
-            'INFO',
-            'A new version is available.\nPlease update your app.',
-            Colors.yellow.shade500,
-            isBarrierDismiss: false, () async {
-          if (!await launchUrl(
-            Uri.parse(
-                'https://play.google.com/store/apps/details?id=com.paystation.bd'),
-            mode: LaunchMode.externalNonBrowserApplication,
-          )) {
-            throw 'Could not launch ${Uri.parse('https://play.google.com/store/apps/details?id=com.paystation.bd')}';
-          }
-        });
-      }
-    }).catchError((onError) {
-      print('error: $onError');
-      //var response = json.decode(onError.toString());
-      //ScaffoldMessenger.of(Get.context!).showSnackBar(Ui.errorAwesomeSnackBar(message: response['message'], title: 'Error'));
 
-      throw (onError);
-    });
-  }
 
   advancedStatusCheck() async {
     print("hle broooooo");
     final newVersion = NewVersionPlus(
-      androidId: 'com.payplus.merchant',
+      androidId: 'com.taghyeer.test',
     );
     var status = await newVersion.getVersionStatus();
     print("version status ${status!.appStoreLink}");

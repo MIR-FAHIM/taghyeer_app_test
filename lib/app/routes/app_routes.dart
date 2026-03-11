@@ -141,6 +141,7 @@ abstract class Routes {
 
   static const PREVIOUS_DUE = _Paths.PREVIOUS_DUE;
   static const TODAY_DUE = _Paths.TODAY_DUE;
+  static const DUE_DETAIL_CUSTOMER = _Paths.DUE_DETAIL_CUSTOMER;
   static const CURRENT_DUE = _Paths.CURRENT_DUE;
   static const PRODUCT_LIST_FOR_BUY = _Paths.PRODUCT_LIST_FOR_BUY;
   static const PRODUCT_DETAILS = _Paths.PRODUCT_DETAILS;
@@ -226,6 +227,7 @@ abstract class _Paths {
   static const SETTINGS = '/settings';
   static const CREATEEMI = '/create-emi';
   static const CALCULATOREMI = '/calculator-emi';
+  static const DUE_DETAIL_CUSTOMER = '/DUE_DETAIL_CUSTOMER';
   static const BPDBFORMVIEW = '/BPDBFORMVIEW';
   static const BENIFICIARY_TAB = '/ADD_BENIFICIARY';
 

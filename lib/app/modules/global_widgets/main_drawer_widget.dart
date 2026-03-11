@@ -5,50 +5,24 @@ import 'package:flutter_svg/svg.dart';
 import 'package:flutter_switch/flutter_switch.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
-import 'package:paystation/app/modules/home/controllers/home_controller.dart';
-import 'package:paystation/app/modules/settings/controllers/language_controller.dart';
-import 'package:paystation/app/routes/app_pages.dart';
-import 'package:paystation/common/Color.dart';
-import 'package:paystation/app/services/auth_service.dart';
-import 'package:paystation/common/ui.dart';
+import 'package:taghyeer/app/modules/root/controllers/root_controller.dart';
+
+import 'package:taghyeer/app/modules/settings/controllers/language_controller.dart';
+import 'package:taghyeer/app/routes/app_pages.dart';
+import 'package:taghyeer/common/Color.dart';
+import 'package:taghyeer/app/services/auth_service.dart';
+import 'package:taghyeer/common/ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'drawer_link_widget.dart';
 
-class MainDrawerWidget extends GetWidget<HomeController> {
+class MainDrawerWidget extends GetWidget<RootController> {
   final _size = Get.size;
   final userdata = GetStorage();
   @override
   Widget build(BuildContext context) {
     return Drawer(
 
-      child:  controller.getFeaturePermissionOnCustomerModel.value.data  == null ?
-          ListView(
-            children: [
-              DrawerHeader(
-                  child: Center(
-                    child: SizedBox(
-                      height: Get.size.width * .15,
-                      width: Get.size.width * .5,
-                      child: new SvgPicture.asset(
-                        'assets/white.svg',
-                        color: AppColors.primaryColor,
-                        height: 50.0,
-                        width: 150.0,
-                        allowDrawingOutsideViewBox: true,
-                      ),
-                    ),
-                  )),
-              DrawerLinkWidget(
-                icon: 'assets/drawer/1.png',
-                text: "Sign Out".tr,
-                onTap: (e) {
-                  Get.find<AuthService>().logOutApi(true);
-                },
-              )
-            ],
-          )
-
-          :ListView(
+      child:  ListView(
         children: [
           DrawerHeader(
               child: Center(
@@ -243,27 +217,7 @@ class MainDrawerWidget extends GetWidget<HomeController> {
                         Get.toNamed(Routes.BANK_INFORMATION);
                       },
                     ),
-                    // SizedBox(
-                    //   height: 10,
-                    // ),
-                    DrawerLinkWidget(
-                      icon: 'assets/drawer/4.png',
-                      text: "Withdraw money".tr,
-                      onTap: (e) {
-                        if (Get.find<HomeController>()
-                                .getFeaturePermissionOnCustomerModel
-                                .value
-                                .data!
-                                .allowSales ==
-                            0) {
-                          Get.showSnackbar(Ui.ErrorSnackBar(
-                              message: "You are not allowed for now.",
-                              title: 'Error'.tr));
-                        } else {
-                          Get.toNamed(Routes.WITHDRAW);
-                        }
-                      },
-                    ),
+
                     SizedBox(
                       height: 10,
                     ),
@@ -278,11 +232,7 @@ class MainDrawerWidget extends GetWidget<HomeController> {
                       height: 10,
                     ),
 
-                    controller.getFeaturePermissionOnCustomerModel.value.data!
-                                .allowBeneficiary! ==
-                            0
-                        ? Container()
-                        : DrawerLinkWidget(
+                 DrawerLinkWidget(
                             icon: 'assets/drawer/4.png',
                             text: "Benificiary".tr,
                             onTap: (e) {
@@ -292,11 +242,7 @@ class MainDrawerWidget extends GetWidget<HomeController> {
                     SizedBox(
                       height: 10,
                     ),
-                    controller.getFeaturePermissionOnCustomerModel.value.data!
-                                .allowRTN ==
-                            0
-                        ? Container()
-                        : DrawerLinkWidget(
+            DrawerLinkWidget(
                             icon: 'assets/drawer/4.png',
                             text: "RTN".tr,
                             onTap: (e) {
@@ -370,7 +316,7 @@ class MainDrawerWidget extends GetWidget<HomeController> {
                     ),
                     DrawerLinkWidget(
                       icon: 'assets/drawer/term_condition.png',
-                      text: "Version:67",
+                      text: "Version:1",
                       onTap: (e) {},
                     ),
                   ],
@@ -383,7 +329,7 @@ class MainDrawerWidget extends GetWidget<HomeController> {
             icon: 'assets/drawer/1.png',
             text: "Sign Out".tr,
             onTap: (e) {
-              Get.find<AuthService>().logOutApi(true);
+
             },
           ),
           SizedBox(
@@ -397,7 +343,7 @@ class MainDrawerWidget extends GetWidget<HomeController> {
 
 launchURL() async {
   final String googleMapslocationUrl =
-      "https://www.paystation.com.bd/terms-and-conditions.php";
+      "https://www.taghyeer.com.bd/terms-and-conditions.php";
   final String encodedURl = Uri.encodeFull(googleMapslocationUrl);
   if (await canLaunch(encodedURl)) {
     await launch(encodedURl);

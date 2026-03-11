@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:paystation/common/loader/custom_loader.dart';
+import 'package:taghyeer/common/loader/custom_loader.dart';
 
 
 

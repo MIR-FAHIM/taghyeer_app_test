@@ -1,8 +1,8 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:paystation/common/Color.dart';
-import 'package:paystation/common/ui.dart';
+import 'package:taghyeer/common/Color.dart';
+import 'package:taghyeer/common/ui.dart';
 
 class SquareCardTextWidget extends StatelessWidget {
   SquareCardTextWidget(

@@ -1,11 +1,11 @@
 {
-    "name": "paystation",
-    "short_name": "paystation",
+    "name": "taghyeer",
+    "short_name": "taghyeer",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "PayStation.",
+    "description": "taghyeer.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

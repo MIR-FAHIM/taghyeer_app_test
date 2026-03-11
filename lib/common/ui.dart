@@ -6,9 +6,9 @@ import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:lottie/lottie.dart';
-import 'package:paystation/app/modules/global_widgets/block_button_widget.dart';
-import 'package:paystation/common/Color.dart';
-import 'package:paystation/common/custom_data.dart';
+import 'package:taghyeer/app/modules/global_widgets/block_button_widget.dart';
+import 'package:taghyeer/common/Color.dart';
+import 'package:taghyeer/common/custom_data.dart';
 import 'package:shimmer/shimmer.dart';
 
 class Ui {
@@ -28,7 +28,7 @@ class Ui {
     );
   }
 
-  static GetSnackBar ErrorSnackBar({String title = 'Something went wrong!', required String message}) {
+  static GetSnackBar ErrorSnackBar({String title = 'Something went wrong!', required String message,  int? seconds = 2}) {
     Get.log("[$title] $message", isError: true);
     return GetSnackBar(
       titleText: Text(title.tr, style: Get.textTheme.bodyMedium!.merge(const TextStyle(color: Colors.white))),
@@ -39,7 +39,7 @@ class Ui {
       icon: const Icon(Icons.remove_circle_outline, size: 32, color: Colors.white),
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
       borderRadius: 8,
-      duration: const Duration(seconds: 2),
+      duration:  Duration(seconds: seconds!),
     );
   }
 

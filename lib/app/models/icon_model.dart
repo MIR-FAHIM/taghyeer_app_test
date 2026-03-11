@@ -1,15 +1,8 @@
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
-import 'package:paystation/app/Page/Transaction_successful.dart';
-import 'package:paystation/app/Page/installment_page.dart';
-import 'package:paystation/app/Page/sale_page.dart';
-import 'package:paystation/app/modules/Sales/Buy/buy_item_list.dart';
-import 'package:paystation/app/modules/Sales/expense/expense_dashboard.dart';
-import 'package:paystation/app/modules/contacts_list/contact_list_view.dart';
-import 'package:paystation/app/modules/eTicket/views/bus_ticket/views/bus_ticket_web_view.dart';
-import 'package:paystation/app/modules/home/controllers/home_controller.dart';
-import 'package:paystation/app/routes/app_pages.dart';
-import 'package:paystation/common/ui.dart';
+
+import 'package:taghyeer/app/routes/app_pages.dart';
+import 'package:taghyeer/common/ui.dart';
 
 class IconModel {
   String? title;
@@ -25,12 +18,7 @@ List<IconModel> iconButtonData = [
       image: "assets/images/hand.png",
       press: () {
 
-        if(Get.find<HomeController>().getFeaturePermissionOnCustomerModel.value.data!.allowCollection == 0) {
-          Get.showSnackbar(Ui.ErrorSnackBar(
-              message: "You are not permitted for this feature now.", title: 'Error'.tr));
-        }else{
-          Get.toNamed(Routes.PAYMENT_COLLECTION);
-        }
+
 
       }),
   IconModel(
@@ -58,12 +46,7 @@ List<IconModel> iconButtonData = [
       image: "assets/drawer/4.png",
       press: () {
 
-        if(Get.find<HomeController>().getFeaturePermissionOnCustomerModel.value.data!.allowSales == 0) {
-          Get.showSnackbar(Ui.ErrorSnackBar(
-              message: "Upcoming....", title: 'Error'.tr));
-        }else{
-          Get.toNamed(Routes.WITHDRAW);
-        }
+
 
       }),
   IconModel(
@@ -72,37 +55,13 @@ List<IconModel> iconButtonData = [
 
       press: () {
 
-       if(Get.find<HomeController>().getFeaturePermissionOnCustomerModel.value.data!.allowSales == 0) {
-         Get.showSnackbar(Ui.ErrorSnackBar(
-             message: "Upcoming....", title: 'Error'.tr));
-       }else{
-         Get.toNamed(Routes.Due_DashBoard);
-       }
 
-       // Get.toNamed(Routes.SALES);
-      // Get.toNamed(Routes.Due_DashBoard);
-        // Get.to(SalePage());
       }),
   IconModel(
       title: 'EMI',
       image: "assets/emi.png",
       press: () {
-        // if(Get.find<HomeController>().getFeaturePermissionOnCustomerModel.value.data!.allowEmi == 0) {
-        //   Get.showSnackbar(Ui.ErrorSnackBar(
-        //       message: "You are not allowed yet....", title: 'Error'.tr));
-        // }else{
-        //   Get.toNamed(Routes.CREATEEMI);
-        // }
 
-        if(Get.find<HomeController>().getFeaturePermissionOnCustomerModel.value.data!.allowEmi == 0) {
-          Get.showSnackbar(Ui.ErrorSnackBar(
-              message: "You are not allowed for EMI.", title: 'Error'.tr));
-        }else{
-          Get.toNamed(Routes.CREATEEMI);
-        }
-
-
-        // Get.to(SalePage());
       }),
   IconModel(
       title: 'My shop',
@@ -117,12 +76,7 @@ List<IconModel> iconButtonData = [
       title: 'Distributor',
       image: "assets/sell.png",
       press: () {
-        if(Get.find<HomeController>().getFeaturePermissionOnCustomerModel.value.data!.allowSales == 0) {
-          Get.showSnackbar(Ui.ErrorSnackBar(
-              message: "Upcoming....", title: 'Error'.tr));
-        }else{
-          Get.toNamed(Routes.NAVANADUE);
-        }
+
 
       }),
 ];
@@ -171,14 +125,14 @@ List<IconModel> saless = [
       title: 'Sell',
       image: "assets/sales/sell.png",
       press: () {
-        Get.to(SalePage());
+
         // Get.toNamed(Routes.DTH_BILL);
       }),
   IconModel(
       title: 'Buy',
       image: "assets/sales/buy.png",
       press: () {
-        Get.to(BuyListItem());
+
       }),
   IconModel(
       title: 'Due',
@@ -190,7 +144,7 @@ List<IconModel> saless = [
       title: 'Consumption',
       image: "assets/sales/cost.png",
       press: () {
-        Get.to(ExpenseDashBoard());
+
       }),
   IconModel(
       title: 'Customer',
@@ -256,7 +210,7 @@ List<IconModel> simOperators = [
 List<IconModel> eticket = [
   IconModel(title: 'Biman', image: "assets/eticket/plane.png", press: () {}),
   IconModel(title: 'Bus', image: "assets/eticket/bus.png", press: () {
-    Get.to(()=>  BusTicketWeb(),);
+
   }),
   IconModel(title: 'Launch', image: "assets/eticket/ship.png", press: () {}),
   IconModel(title: 'Movie', image: "assets/eticket/movie.png", press: () {}),
@@ -327,13 +281,13 @@ List<IconModel> paymentMethod = [
       title: 'Hand Cash',
       image: "assets/images/hand.png",
       press: () {
-        Get.to(TransactionSuccessful());
+
       }),
   IconModel(
       title: 'EMI',
       image: "assets/recharge/cash.png",
       press: () {
-        InstallmentPage();
+
       }),
   IconModel(
       title: 'Digital Payment', image: "assets/sales/cost.png", press: () {}),
@@ -341,6 +295,6 @@ List<IconModel> paymentMethod = [
       title: 'Due Book',
       image: "assets/images/list.png",
       press: () {
-        Get.to(ContactListView());
+
       }),
 ];

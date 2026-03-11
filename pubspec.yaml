@@ -1,11 +1,8 @@
-name: paystation
-## last build - flutter - 3.10.4
-## last build sep 10 2024 ------3.19.0
-## last build sep 10 2024 ------3.32.0
-## last build sep 10 2025 ------3.24.3
-version: 1.0.97+97
+name: taghyeer
+
+version: 1.0.0+0
 publish_to: none
-description: PayStation.
+description: taghyeer.
 environment:
 
   sdk: '>=3.0.3 <4.0.0'
@@ -15,6 +12,7 @@ dependencies:
   flutter_local_notifications: ^19.4.1
   qr_flutter: ^4.0.0
   flutter_tts: ^4.2.2
+  google_mlkit_text_recognition: ^0.15.1
   share_plus: ^11.1.0
   shimmer: ^3.0.0
   flutter_svg: any
@@ -100,18 +98,5 @@ flutter:
 
   assets:
     - assets/
-    - assets/icons/
-    - assets/images/
+
     - assets/locales/
-    - assets/bill/
-    - assets/collection/
-    - assets/sales/
-    - assets/sim/
-    - assets/drawer/
-    - assets/hotline/
-    - assets/recharge/
-    - assets/link/
-    - assets/eticket/
-    - assets/due/
-    - assets/payment_method_icon/
-    - assets/animation/

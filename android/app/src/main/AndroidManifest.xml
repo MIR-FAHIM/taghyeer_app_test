@@ -24,7 +24,7 @@
 
    <application
 
-        android:label="PayStation Merchant"
+        android:label="Taghyeer"
         android:name="${applicationName}"
         android:usesCleartextTraffic="true"
        android:requestLegacyExternalStorage="true"

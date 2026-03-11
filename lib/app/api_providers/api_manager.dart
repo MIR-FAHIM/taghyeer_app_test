@@ -2,10 +2,10 @@ import 'dart:convert';
 import 'dart:io';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
-import 'package:paystation/app/api_providers/api_manager_ineterface.dart';
-import 'package:paystation/app/api_providers/customExceptions.dart';
-import 'package:paystation/app/routes/app_pages.dart';
-import 'package:paystation/app/services/auth_service.dart';
+import 'package:taghyeer/app/api_providers/api_manager_ineterface.dart';
+import 'package:taghyeer/app/api_providers/customExceptions.dart';
+import 'package:taghyeer/app/routes/app_pages.dart';
+import 'package:taghyeer/app/services/auth_service.dart';
 
 class APIManager extends APIManagerInterface {
   @override
@@ -24,7 +24,7 @@ class APIManager extends APIManagerInterface {
       print("response from api manager $responseJson");
 
       if (responseJson is Map && responseJson['message'] == 'Invalid token.') {
-        Get.find<AuthService>().refreshToken();
+
       }
     } on SocketException {
       throw FetchDataException('No Internet connection');
@@ -48,9 +48,7 @@ class APIManager extends APIManagerInterface {
       print(response);
       responseJson = apiresponse(response);
       print(responseJson);
-      if (responseJson is Map && responseJson['message'] == 'Invalid token.') {
-        Get.find<AuthService>().refreshToken();
-      }
+
     } on SocketException {
       throw FetchDataException('No Internet connection');
     }
@@ -69,10 +67,7 @@ class APIManager extends APIManagerInterface {
           await http.post(Uri.parse(url), body: param, headers: headerData);
       final responseJson = apiresponse(response);
 
-      // ✅ SAFELY CHECK if responseJson is a Map before accessing keys
-      if (responseJson is Map && responseJson['message'] == 'Invalid token.') {
-        Get.find<AuthService>().refreshToken();
-      }
+
 
       return responseJson;
     } on SocketException {
@@ -160,7 +155,7 @@ class APIManager extends APIManagerInterface {
       responseJson = apiresponse(response);
       print(responseJson);
       if (responseJson is Map && responseJson['message'] == 'Invalid token.') {
-        Get.find<AuthService>().refreshToken();
+
       }
     } on SocketException {
       throw FetchDataException('No Internet connection');
@@ -197,7 +192,7 @@ class APIManager extends APIManagerInterface {
       print(response.body);
       responseJson = apiresponse(response);
       if (responseJson is Map && responseJson['message'] == 'Invalid token.') {
-        Get.find<AuthService>().refreshToken();
+
 
         Get.find<AuthService>().deleteCacheDir();
         Get.find<AuthService>().deleteAppDir();
@@ -220,7 +215,7 @@ class APIManager extends APIManagerInterface {
       print(response.body);
       responseJson = apiresponse(response);
       if (responseJson is Map && responseJson['message'] == 'Invalid token.') {
-        Get.find<AuthService>().refreshToken();
+
       }
     } on SocketException {
       throw FetchDataException('No Internet connection');

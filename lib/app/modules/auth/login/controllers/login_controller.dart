@@ -3,25 +3,26 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:local_auth/local_auth.dart';
-import 'package:paystation/app/models/customer_model.dart';
-import 'package:paystation/app/modules/auth/checkPhoneNumber/controllers/check_phone_number_controller.dart';
-import 'package:paystation/app/modules/auth/login/repo/auth_repositories.dart';
-import 'package:paystation/app/modules/auth/login/repo/interface.dart';
+import 'package:taghyeer/app/models/auth/login_customer_model.dart';
+
+
+
 import 'package:flutter/foundation.dart' show kIsWeb;
-import 'package:paystation/app/routes/app_pages.dart';
-import 'package:paystation/app/services/location_service.dart';
-import 'package:paystation/common/Color.dart';
-import 'package:paystation/app/services/auth_service.dart';
-import 'package:paystation/common/ui.dart';
-import 'package:paystation/service/sharedpref_service.dart';
+import 'package:taghyeer/app/repositories/auth_repository.dart';
+import 'package:taghyeer/app/routes/app_pages.dart';
+
+import 'package:taghyeer/app/services/auth_service.dart';
+import 'package:taghyeer/common/ui.dart';
+import 'package:taghyeer/service/sharedpref_service.dart';
 
 class LoginController extends GetxController {
   //TODO: Implement LoginController
-  final AuthRepositoryInterface _authRepositoryInterface = AuthRepository();
-  final mobileNumber = ''.obs;
+
+  final username = ''.obs;
   final imeiNumber = ''.obs;
   final password = ''.obs;
   final deviceToken = ''.obs;
+  final errorText = ''.obs;
   final hidePassword = true.obs;
   final LocalAuthentication auth = LocalAuthentication();
   var isAuthenticated = false.obs;
@@ -29,134 +30,79 @@ class LoginController extends GetxController {
   late GlobalKey<FormState> loginFormKey;
   @override
   void onInit() {
-    mobileNumber.value = Get.arguments ?? '';
+    username.value = Get.arguments ?? '';
     loginFormKey = GlobalKey<FormState>();
 
-    //printSimCardsData();
-    // sendUssdRequest();
+
     super.onInit();
   }
 
-  getDeviceInfo() async {
+
+
+  Future<void> login() async {
+    if (!loginFormKey.currentState!.validate()) return;
+
+    loginFormKey.currentState!.save();
+
+    final String userNameValue = username.value.trim();
+    final String passwordValue = password.value.trim();
+
+    errorText.value = '';
+
+    Ui.customLoaderDialog();
+
     try {
+      final resp = await AuthRepository().userLogin(userNameValue, passwordValue);
 
-      imeiNumber.value = '12345678';
+      Get.back(); // close loader
 
-      print(imeiNumber.value);
-    } on PlatformException {
-      print('Failed to get platform version.');
-    }
-  }
-
-  void login() async {
-    if (loginFormKey.currentState!.validate()) {
-
-      loginFormKey.currentState!.save();
-      if (kIsWeb) {
-        Ui.customLoaderDialog();
-        _authRepositoryInterface
-            .userLogin(mobileNumber.value, password.value, imeiNumber.value)
-            .then((resp) {
-          if (resp['result'] == 'success') {
-            CustomerModel model = CustomerModel.fromJson(resp);
-            Get.find<AuthService>().setUser(model);
-            SharedPreff.to.prefss
-                .setString("logindate", DateTime.now().toString());
-            Get.offAllNamed(Routes.ROOT);
-          } else {
-            Get.back();
-            Get.showSnackbar(
-                Ui.ErrorSnackBar(message: resp['message'], title: 'Error'.tr));
-          }
-        });
-      } else {
-      //  await Get.find<FireBaseMessagingService>().setDeviceToken();
-        Ui.customLoaderDialog();
-        _authRepositoryInterface
-            .userLogin(mobileNumber.value, password.value,Get.find<LocationService>().imei.value)
-            .then((resp) {
-          if (resp['result'] == 'success') {
-            Get.find<AuthService>().setFirstLoggedOrNot(true);
-            CustomerModel model = CustomerModel.fromJson(resp);
-            Get.find<AuthService>().setUser(model);
-            AuthRepository().sendDeviceToken(
-                model.customerCode.toString(), deviceToken.value);
-            print('deviceToken : $deviceToken.value');
-            SharedPreff.to.prefss
-                .setString("logindate", DateTime.now().toString());
-            Get.offAllNamed(Routes.ROOT);
-          }else if(resp['result'] == 'fail'){
-            Get.showSnackbar(
-                Ui.ErrorSnackBar(message:resp['message'], title: 'Error'.tr));
-          } else {
-            Get.back();
-            if(resp['result'] == 'fail'){
-              Get.showSnackbar(
-                  Ui.ErrorSnackBar(message:resp['message'], title: 'Error'.tr));
-            }else{
-              Get.showSnackbar(
-                  Ui.ErrorSnackBar(message: resp['message'], title: 'Error'.tr));
-            }
-
-          }
-        });
+      if (resp == null) {
+        _handleLoginError('Login failed. No response from server.');
+        return;
       }
+
+      final String? message = resp['message']?.toString();
+
+      if (message == 'Invalid credentials') {
+        _handleLoginError(message!);
+        return;
+      }
+
+      if(resp['id'] != null){
+        final model = LoginResponseModel.fromJson(resp);
+
+        await _handleLoginSuccess(model);
+      }
+
+
+    } catch (e) {
+      if (Get.isDialogOpen ?? false) {
+        Get.back();
+      }
+      _handleLoginError('Something went wrong. Please try again.');
+      debugPrint('Login error: $e');
     }
   }
 
-  // void printSimCardsData() async {
-  //   try {
-  //     SimData simData = await SimDataPlugin.getSimData();
-  //     for (var s in simData.cards) {
-  //       print('Serial number: ${s.serialNumber}');
-  //       print('Serial number: ${s.subscriptionId}');
-  //       print('Serial number: ${s.carrierName}');
-  //     }
-  //   } on PlatformException catch (e) {
-  //     print("error! code: ${e.code} - message: ${e.message}");
-  //   }
-  // }
+  Future<void> _handleLoginSuccess(LoginResponseModel model) async {
+    errorText.value = '';
 
-  // makeMyRequest() async {
-  //   int subscriptionId = 2; // sim card subscription ID
-  //   String code = "*2#"; // ussd code payload
-  //   try {
-  //     String ussdResponseMessage = await UssdService.makeRequest(
-  //       subscriptionId,
-  //       code,
-  //       Duration(seconds: 10), // timeout (optional) - default is 10 seconds
-  //     );
-  //     print("succes! message: $ussdResponseMessage");
-  //   } catch (e) {
-  //     debugPrint("error! code: ${e} - message: ${e}");
-  //   }
-  // }
+    Get.find<AuthService>().setFirstLoggedOrNot(true);
+    Get.find<AuthService>().setUser(model);
 
-  // Future<void> sendUssdRequest() async {
-  //   String _requestCode = "*2#";
-  //   String _responseCode = "";
-  //   String _responseMessage = "";
-  //   try {
-  //     String responseMessage;
-  //     await Permission.phone.request();
-  //     if (!await Permission.phone.isGranted) {
-  //       throw Exception("permission missing");
-  //     }
 
-  //     SimData simData = await SimDataPlugin.getSimData();
-  //     for (var s in simData.cards) {
-  //       print('Serial number: ${s.serialNumber}');
-  //       print('Serial number: ${s.subscriptionId}');
-  //       print('Serial number: ${s.carrierName}');
-  //       responseMessage =
-  //           await UssdService.makeRequest(s.subscriptionId, '*2#');
 
-  //       print('ussd: ${responseMessage}');
-  //       _responseMessage = responseMessage;
-  //     }
-  //   } on PlatformException catch (e) {
-  //     _responseCode = e is PlatformException ? e.code : "";
-  //     _responseMessage = e.message ?? '';
-  //   }
-  // }
+    Get.offAllNamed(Routes.ROOT);
+  }
+
+  void _handleLoginError(String message) {
+    errorText.value = message;
+
+    Get.showSnackbar(
+      Ui.ErrorSnackBar(
+        message: message,
+        title: 'Error'.tr,
+      ),
+    );
+  }
 }

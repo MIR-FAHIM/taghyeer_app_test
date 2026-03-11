@@ -89,13 +89,13 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
-            VALUE "CompanyName", "com.paystation" "\0"
-            VALUE "FileDescription", "paystation" "\0"
+            VALUE "CompanyName", "com.taghyeer" "\0"
+            VALUE "FileDescription", "taghyeer" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "paystation" "\0"
-            VALUE "LegalCopyright", "Copyright (C) 2022 com.paystation. All rights reserved." "\0"
-            VALUE "OriginalFilename", "paystation.exe" "\0"
-            VALUE "ProductName", "paystation" "\0"
+            VALUE "InternalName", "taghyeer" "\0"
+            VALUE "LegalCopyright", "Copyright (C) 2022 com.taghyeer. All rights reserved." "\0"
+            VALUE "OriginalFilename", "taghyeer.exe" "\0"
+            VALUE "ProductName", "taghyeer" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

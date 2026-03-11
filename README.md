@@ -1,6 +1,6 @@
-# paystation
+# taghyeer
 
-PayStation.
+taghyeer.
 -- gate way merchant is -- payplus_merchant
 ## Getting Started
 https://shorturl.at/jb93N

@@ -20,11 +20,11 @@ def flutterVersionCode = localProperties.getProperty("flutter.versionCode") ?: "
 def flutterVersionName = localProperties.getProperty("flutter.versionName") ?: "1.0"
 
 android {
-    namespace "com.payplus.merchant"
+    namespace "com.taghyeer.test"
     compileSdkVersion 35
 
     defaultConfig {
-        applicationId "com.payplus.merchant"
+        applicationId "com.taghyeer.test"
         minSdkVersion flutter.minSdkVersion
         targetSdkVersion 35
         versionCode flutterVersionCode.toInteger()

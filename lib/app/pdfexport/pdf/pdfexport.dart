@@ -1,7 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:flutter/services.dart' show rootBundle;
-import 'package:paystation/common/custom_data.dart';
+import 'package:taghyeer/common/custom_data.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart';
 

@@ -1,5 +1,5 @@
 // import 'package:get/get.dart';
-// import 'package:paystation/app/modules/auth/login/controllers/login_controller.dart';
+// import 'package:taghyeer/app/modules/auth/login/controllers/login_controller.dart';
 //
 //
 // import '../../common/ui.dart';

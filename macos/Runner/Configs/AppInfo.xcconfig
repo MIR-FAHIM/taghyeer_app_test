@@ -5,10 +5,10 @@
 // 'flutter create' template.
 
 // The application's name. By default this is also the title of the Flutter window.
-PRODUCT_NAME = paystation
+PRODUCT_NAME = taghyeer
 
 // The application's bundle identifier
-PRODUCT_BUNDLE_IDENTIFIER = com.payplus.merchant
+PRODUCT_BUNDLE_IDENTIFIER = com.taghyeer.test
 
 // The copyright displayed in application information
-PRODUCT_COPYRIGHT = Copyright © 2022 com.paystation. All rights reserved.
+PRODUCT_COPYRIGHT = Copyright © 2022 com.taghyeer. All rights reserved.

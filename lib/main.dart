@@ -5,15 +5,15 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
-import 'package:paystation/app/modules/settings/controllers/language_controller.dart';
-import 'package:paystation/app/modules/settings/controllers/settings_controller.dart';
-import 'package:paystation/app/services/auth_service.dart';
-import 'package:paystation/app/services/firebase_messaging_service.dart';
-import 'package:paystation/app/services/location_service.dart';
-import 'package:paystation/app/services/settings_service.dart';
-import 'package:paystation/app/services/translation_service.dart';
-import 'package:paystation/common/Color.dart';
-import 'package:paystation/service/sharedpref_service.dart';
+import 'package:taghyeer/app/modules/settings/controllers/language_controller.dart';
+import 'package:taghyeer/app/modules/settings/controllers/settings_controller.dart';
+import 'package:taghyeer/app/services/auth_service.dart';
+import 'package:taghyeer/app/services/firebase_messaging_service.dart';
+import 'package:taghyeer/app/services/location_service.dart';
+import 'package:taghyeer/app/services/settings_service.dart';
+import 'package:taghyeer/app/services/translation_service.dart';
+import 'package:taghyeer/common/Color.dart';
+import 'package:taghyeer/service/sharedpref_service.dart';
 import 'app/routes/app_pages.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 
@@ -45,26 +45,16 @@ final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
 initServices() async {
   Get.log('starting services ...');
   await GetStorage.init();
-  if (kIsWeb) {
-  } else {
-    await Firebase.initializeApp();
-    // await Get.putAsync(() => FireBaseMessagingService().init());
-    // FirebaseMessaging.onBackgroundMessage(backgroundHander);
-    //
-    // ///remove
-    // await flutterLocalNotificationsPlugin
-    //     .resolvePlatformSpecificImplementation<
-    //         AndroidFlutterLocalNotificationsPlugin>()
-    //     ?.createNotificationChannel(channel);
-  }
 
-  ///remove
-  ///
+    await Firebase.initializeApp();
+
+
+  await Get.putAsync<AuthService>(() async => AuthService());
   await Get.putAsync<SettingsService>(() async => SettingsService());
   await Get.putAsync<SettingsController>(() async => SettingsController());
   await Get.putAsync<LanguageController>(() async => LanguageController());
   await Get.putAsync<LocationService>(() async => LocationService());
-  await Get.putAsync<AuthService>(() async => AuthService());
+
   await Get.putAsync(() => TranslationService().init());
 
   Get.log('All services started...');
@@ -79,16 +69,12 @@ void main() async {
       debugShowCheckedModeBanner: false,
       defaultTransition: Transition.cupertino,
       transitionDuration: const Duration(milliseconds: 800),
-      title: "PayStation Merchant",
-      theme: ThemeData(
-        appBarTheme: AppBarTheme(
-            iconTheme: IconThemeData(color: Colors.white),
-            centerTitle: true,
-            backgroundColor: AppColors.primaryColor,
-            titleTextStyle: TextStyle(color: Colors.white)),
-        primarySwatch: Colors.blue,
-        primaryColor: AppColors.themeAppColor,
-      ),
+      title: "Taghyeer",
+      theme: Get.find<SettingsService>().getLightTheme(),
+      darkTheme: ThemeData.dark(), // Add your dark theme if necessary
+      themeMode: Get.find<SettingsService>().getThemeMode(),
+
+
       initialRoute: AppPages.INITIAL,
       getPages: AppPages.routes,
       localizationsDelegates: const <LocalizationsDelegate<dynamic>>[

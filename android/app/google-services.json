@@ -9,7 +9,7 @@
       "client_info": {
         "mobilesdk_app_id": "1:1040584321669:android:95cbe1fc4da1daa4f617ec",
         "android_client_info": {
-          "package_name": "com.payplus.merchant"
+          "package_name": "com.taghyeer.test"
         }
       },
       "oauth_client": [
@@ -38,7 +38,7 @@
       "client_info": {
         "mobilesdk_app_id": "1:1040584321669:android:c4d00ef15d48df2ef617ec",
         "android_client_info": {
-          "package_name": "com.paystation.bd"
+          "package_name": "com.taghyeer.bd"
         }
       },
       "oauth_client": [

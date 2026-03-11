@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
-import 'package:paystation/app/routes/app_pages.dart';import 'package:paystation/common/Color.dart';
-import 'package:paystation/app/services/auth_service.dart';
+import 'package:taghyeer/app/routes/app_pages.dart';import 'package:taghyeer/common/Color.dart';
+import 'package:taghyeer/app/services/auth_service.dart';
 
 import '../controllers/welcome_controller.dart';
 

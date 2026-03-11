@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:paystation/common/Color.dart';
+import 'package:taghyeer/common/Color.dart';
 
 class DrawerLinkWidget extends StatelessWidget {
   final String? icon;

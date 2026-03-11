@@ -2,7 +2,7 @@ import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:paystation/common/Color.dart';
+import 'package:taghyeer/common/Color.dart';
 
 import '../../../common/ui.dart';
 

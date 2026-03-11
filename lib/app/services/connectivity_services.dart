@@ -2,7 +2,7 @@ import 'dart:async';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
-import 'package:paystation/common/ui.dart';
+import 'package:taghyeer/common/ui.dart';
 
 /// Maps connectivity status to:
 /// 0 = No Internet, 1 = Wi-Fi/LAN/VPN/Other, 2 = Mobile

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:paystation/common/custom_data.dart';
+import 'package:taghyeer/common/custom_data.dart';
 
 class BlockButtonWidget extends StatelessWidget {
   const BlockButtonWidget({Key? key, this.color, this.text, this.width, this.radius, this.onPressed, this.height}) : super(key: key);
